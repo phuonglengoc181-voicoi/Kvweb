@@ -1,0 +1,4 @@
+[INFO  2023-06-02T17:28:46,437 net.lightbody.bmp.proxy.Main] (main) Starting BrowserMob Proxy version 2.1.4 
+[INFO  2023-06-02T17:28:46,468 org.eclipse.jetty.util.log] (main) jetty-7.x.y-SNAPSHOT 
+[INFO  2023-06-02T17:28:46,787 org.eclipse.jetty.util.log] (main) started o.e.j.s.ServletContextHandler{/,null} 
+[INFO  2023-06-02T17:28:46,935 org.eclipse.jetty.util.log] (main) Started SelectChannelConnector@0.0.0.0:8080 
