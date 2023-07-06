@@ -1,6 +1,7 @@
 *** Variables ***
 ${browser}                  chrome
-${web_url}                  https://dev.kvfnb.vip/devkvwebfnbtestauto
+${web_url}                  https://stagingkvwebretailtestauto.kvpos.com/man/#
+${website}                  https://stagingkvwebretailtestauto.stg-kiotvietweb.fun/
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
