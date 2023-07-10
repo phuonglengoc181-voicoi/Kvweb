@@ -12,3 +12,11 @@ ${account}                  admin
 ${password}                 123
 
 #Api
+${API_URL}                  https://api-man.kvpos.com/api
+${BRANCH_ID}                996
+${URL}                      https://stagingkvwebretailtestauto.kvpos.com
+${USER_ADMIN}               admin
+${USER_ND}                  admin
+${USER_PASSWORD}            123
+${RETAILER_NAME}            stagingkvwebretailtestauto
+${retailer_id}              2737

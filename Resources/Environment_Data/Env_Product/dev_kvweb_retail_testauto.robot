@@ -12,5 +12,11 @@ ${account}                  admin
 ${password}                 123
 
 #Api
-${BRANCH_ID}
-${API_URL}                  https://api-dev.kiotonline.shop/api
+${API_URL}                  https://api-man.kvpos.com:8443/api
+${BRANCH_ID}                1404
+${URL}                      https://api-man.kvpos.com:8443
+${USER_ADMIN}               admin
+${USER_ND}                  admin
+${USER_PASSWORD}            123
+${RETAILER_NAME}            devkvwebretailtestauto
+${retailer_id}              2735
