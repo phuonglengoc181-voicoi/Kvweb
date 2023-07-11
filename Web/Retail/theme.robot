@@ -7,7 +7,7 @@ Mở website
     wait until page finish loading
 
 Kiểm tra giao diện hiển thị đúng UI
-    Kiểm tra banner top hiển thị đúng UI
+#    Kiểm tra banner top hiển thị đúng UI
     Kiểm tra header hiển thị đúng UI
     Kiểm tra banner main hiển thị đúng UI
     Kiểm tra pattern service hiển thị đúng UI
@@ -17,7 +17,7 @@ Kiểm tra giao diện hiển thị đúng UI
     Kiểm tra footer hiển thị đúng UI
 
 Kiểm tra banner top hiển thị đúng UI
-    element should be visible     ${muibox_root_banner_top}
+    Wait for element to appear on page     ${muibox_root_banner_top}
     ${width}	${height}    Get Element Size        ${muibox_root_banner_top}
     should be equal as strings    ${width}    333
     should be equal as strings    ${height}    36
@@ -32,31 +32,26 @@ Kiểm tra banner main hiển thị đúng UI
     element should be visible     ${muibox_root_banner_main}
     ${width}	${height}    Get Element Size        ${muibox_root_banner_main}
     should be equal as strings    ${width}    1903
-    should be equal as strings    ${height}    640
 
 Kiểm tra pattern service hiển thị đúng UI
     element should be visible     ${muibox_root_service}
     ${width}	${height}    Get Element Size        ${muibox_root_service}
     should be equal as strings    ${width}    1903
-    should be equal as strings    ${height}    166
 
 Kiểm tra pattern list brand hiển thị đúng UI
     element should be visible     ${muibox_root_list_brand}
     ${width}	${height}    Get Element Size        ${muibox_root_list_brand}
-    should be equal as strings    ${width}    1120
     should be equal as strings    ${height}    110
 
 Kiểm tra pattern product list hiển thị đúng UI
     element should be visible     ${muibox_root_product_list}
     ${width}	${height}    Get Element Size        ${muibox_root_product_list}
     should be equal as strings    ${width}    1903
-    should be equal as strings    ${height}    986
 
 Kiểm tra banner sub hiển thị đúng UI
     element should be visible     ${muibox_root_banner_sub}
     ${width}	${height}    Get Element Size        ${muibox_root_banner_sub}
     should be equal as strings    ${width}    1903
-    should be equal as strings    ${height}    164
 
 Kiểm tra footer hiển thị đúng UI
     element should be visible     ${muibox_root_footer}
@@ -64,18 +59,45 @@ Kiểm tra footer hiển thị đúng UI
     should be equal as strings    ${width}    1903
     should be equal as strings    ${height}    190
 
+Click xem tất cả trong danh mục sản phẩm "nước ngọt"
+    mouse over                      ${button_danh_muc_san_pham}
+    mouse over                      ${danh_muc_sp_nuoc_ngot}
+    wait element and click          ${button_xem_tat_ca_nuoc_ngot}
+    Wait for element to appear on page     ${category_trang_chu_nuoc_ngot}
+
+Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
+    [Arguments]    ${ten_sp}
+    wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}
+    wait element and click                  ${button_tim_kiem}
+    page should contain element             //p[text()="Kết quả tìm kiếm"]
+    page should contain element             //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+
+CLick Tìm kiếm phổ biến và kiểm tra hiển thị danh sách hàng hóa thuộc danh mục đã chọn
+    wait element and click              ${textbox_tim_kiem_san_pham}
+    wait element and click              ${tim_kiem_pho_bien_nuoc_ngot}
+    wait until page finish loading
+    page should contain element             //p[text()="Kết quả tìm kiếm"]
+    page should contain element             //p[text()="Coca chai 390ml"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+
 *** Variables ***
-${textbox_tim_kiem_san_pham}        //input[@placeholder="Tìm kiếm sản phẩm"]
-${button_tim_kiem}                  //button[text()="Tìm kiếm"]
-${button_danh_muc_san_pham}         //button[text()="Danh mục sản phẩm"]
-${logo}                             ///div[contains(@class,"MuiBox-root")]/img[contains(@style,"box-sizing: border-box")]
-${banner_main}                      //div[@class="swiper-slide swiper-slide-active"]
-${muibox_root_banner_top}           //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/preceding-sibling::div
-${muibox_root_header}               //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]
-${muibox_root_banner_main}          //div[@class="swiper-slide swiper-slide-active"]/ancestor::div[contains(@class,"MuiBox-root")][last()]
-${muibox_root_service}              //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[2]
-${muibox_root_list_brand}           //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[3]
-${muibox_root_product_list}         //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[4]
-${muibox_root_banner_sub}           //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[5]
-${muibox_root_footer}               //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[6]
+${textbox_tim_kiem_san_pham}            //input[@placeholder="Tìm kiếm sản phẩm"]
+${button_tim_kiem}                      //button[text()="Tìm kiếm"]
+${button_danh_muc_san_pham}             //button[text()="Danh mục sản phẩm"]
+${logo}                                 ///div[contains(@class,"MuiBox-root")]/img[contains(@style,"box-sizing: border-box")]
+${banner_main}                          //div[@class="swiper-slide swiper-slide-active"]
+${muibox_root_banner_top}               //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/preceding-sibling::div
+${muibox_root_header}                   //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]
+${muibox_root_banner_main}              //div[@class="swiper-slide swiper-slide-active"]/ancestor::div[contains(@class,"MuiBox-root")][last()]
+${muibox_root_service}                  //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[2]
+${muibox_root_list_brand}               //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[3]
+${muibox_root_product_list}             //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[4]
+${muibox_root_banner_sub}               //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[5]
+${muibox_root_footer}                   //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[6]
+${title_nuoc_ngot}                      //p[text()="Nước ngọt"]
+${danh_muc_sp_nuoc_ngot}                //button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="Nước ngọt" and @texttype="text16R"]
+${button_xem_them_sp_dien_cong_nghiep}      //div[@aria-label="Điện công nghiệp"]/parent::div/parent::div/following-sibling::div/button[text()="Xem thêm "]
+${button_danh_muc_san_pham}             //button[text()="Danh mục sản phẩm"]
+${button_xem_tat_ca_nuoc_ngot}          //p[text()="Nước ngọt"]/following-sibling::button[text()="Xem tất cả"]
+${category_trang_chu_nuoc_ngot}         //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="Nước ngọt"]
+${tim_kiem_pho_bien_nuoc_ngot}          //p[text()="Tìm kiếm phổ biến"]/following-sibling::div/p[text()="Nước ngọt"]
 

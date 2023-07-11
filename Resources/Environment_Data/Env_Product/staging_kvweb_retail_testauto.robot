@@ -20,3 +20,4 @@ ${USER_ND}                  admin
 ${USER_PASSWORD}            123
 ${RETAILER_NAME}            stagingkvwebretailtestauto
 ${retailer_id}              2737
+${api_gateway_url}          https://gateway-staging.mykiot.vn/api
