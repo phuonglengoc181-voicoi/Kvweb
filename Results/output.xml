@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 5.0 (Python 3.7.7 on win32)" generated="20230711 17:34:24.828" rpa="false" schemaversion="3">
+<robot generator="Robot 5.0 (Python 3.7.7 on win32)" generated="20230712 18:17:38.779" rpa="false" schemaversion="3">
 <suite id="s1" name="Theme" source="C:\kvweb_automationtest\Tests\Retail\theme.robot">
-<test id="s1-t1" name="Check luồng tìm kiếm - nhập tìm kiếm hàng hóa" line="16">
+<test id="s1-t1" name="Check màn home hiển thị đúng UI" line="10">
 <kw name="Mở website" library="theme">
 <arg>${website}</arg>
 <arg>${browser}</arg>
@@ -13,8 +13,8 @@
 <var>${browser}</var>
 <arg>${browser}</arg>
 <doc>Converts string to lower case.</doc>
-<msg timestamp="20230711 17:34:25.489" level="INFO">${browser} = chrome</msg>
-<status status="PASS" starttime="20230711 17:34:25.489" endtime="20230711 17:34:25.489"/>
+<msg timestamp="20230712 18:17:39.608" level="INFO">${browser} = chrome</msg>
+<status status="PASS" starttime="20230712 18:17:39.607" endtime="20230712 18:17:39.608"/>
 </kw>
 <kw name="Run Keyword If" library="BuiltIn">
 <arg>'${browser}' == 'phantomjs'</arg>
@@ -40,33 +40,33 @@
 <doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
 <kw name="Start Chrome Browser" library="common_web">
 <arg>${url}</arg>
-<msg timestamp="20230711 17:34:25.490" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
-<msg timestamp="20230711 17:34:26.612" level="INFO">Opening url 'https://devkvwebretailtestauto.dev-kiotvietweb.fun/'</msg>
-<msg timestamp="20230711 17:34:27.733" level="INFO">Windows</msg>
-<status status="PASS" starttime="20230711 17:34:25.489" endtime="20230711 17:34:27.733"/>
+<msg timestamp="20230712 18:17:39.609" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<msg timestamp="20230712 18:17:40.836" level="INFO">Opening url 'https://devkvwebretailtestauto.dev-kiotvietweb.fun/'</msg>
+<msg timestamp="20230712 18:17:41.945" level="INFO">Windows</msg>
+<status status="PASS" starttime="20230712 18:17:39.608" endtime="20230712 18:17:41.945"/>
 </kw>
-<status status="PASS" starttime="20230711 17:34:25.489" endtime="20230711 17:34:27.733"/>
+<status status="PASS" starttime="20230712 18:17:39.608" endtime="20230712 18:17:41.945"/>
 </kw>
 <kw name="Set Selenium Implicit Wait" library="SeleniumLibrary">
 <arg>1s</arg>
 <doc>Sets the implicit wait value used by Selenium.</doc>
-<status status="PASS" starttime="20230711 17:34:27.733" endtime="20230711 17:34:27.734"/>
+<status status="PASS" starttime="20230712 18:17:41.945" endtime="20230712 18:17:41.947"/>
 </kw>
-<status status="PASS" starttime="20230711 17:34:25.488" endtime="20230711 17:34:27.734"/>
+<status status="PASS" starttime="20230712 18:17:39.607" endtime="20230712 18:17:41.947"/>
 </kw>
 <kw name="Wait until page finish loading" library="common_kiotviet_keywords">
 <kw name="Get Element Count" library="SeleniumLibrary">
 <var>${count}</var>
 <arg>${popup_content}</arg>
 <doc>Returns the number of elements matching ``locator``.</doc>
-<msg timestamp="20230711 17:34:28.763" level="INFO">${count} = 0</msg>
-<status status="PASS" starttime="20230711 17:34:27.735" endtime="20230711 17:34:28.763"/>
+<msg timestamp="20230712 18:17:42.974" level="INFO">${count} = 0</msg>
+<status status="PASS" starttime="20230712 18:17:41.947" endtime="20230712 18:17:42.974"/>
 </kw>
 <kw name="Run Keyword If" library="BuiltIn">
 <arg>${count}!=0</arg>
 <arg>reload page</arg>
 <doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
-<status status="PASS" starttime="20230711 17:34:28.764" endtime="20230711 17:34:28.764"/>
+<status status="PASS" starttime="20230712 18:17:42.975" endtime="20230712 18:17:42.975"/>
 </kw>
 <kw name="Run Keyword And Ignore Error" library="BuiltIn">
 <arg>SeleniumLibrary.wait until page does not contain element</arg>
@@ -77,9 +77,9 @@
 <arg>${loading_pannel}</arg>
 <arg>${timeout}</arg>
 <doc>Waits until the element ``locator`` disappears from the current page.</doc>
-<status status="PASS" starttime="20230711 17:34:28.764" endtime="20230711 17:34:29.784"/>
+<status status="PASS" starttime="20230712 18:17:42.975" endtime="20230712 18:17:43.986"/>
 </kw>
-<status status="PASS" starttime="20230711 17:34:28.764" endtime="20230711 17:34:29.785"/>
+<status status="PASS" starttime="20230712 18:17:42.975" endtime="20230712 18:17:43.986"/>
 </kw>
 <kw name="Run Keyword And Ignore Error" library="BuiltIn">
 <arg>SeleniumLibrary.wait until page does not contain element</arg>
@@ -90,9 +90,9 @@
 <arg>${loading_mask}</arg>
 <arg>${timeout}</arg>
 <doc>Waits until the element ``locator`` disappears from the current page.</doc>
-<status status="PASS" starttime="20230711 17:34:29.785" endtime="20230711 17:34:30.797"/>
+<status status="PASS" starttime="20230712 18:17:43.986" endtime="20230712 18:17:45.044"/>
 </kw>
-<status status="PASS" starttime="20230711 17:34:29.785" endtime="20230711 17:34:30.797"/>
+<status status="PASS" starttime="20230712 18:17:43.986" endtime="20230712 18:17:45.044"/>
 </kw>
 <kw name="Run Keyword And Ignore Error" library="BuiltIn">
 <arg>SeleniumLibrary.Wait Until Page Contains Element</arg>
@@ -105,52 +105,273 @@
 <doc>Waits until the element ``locator`` appears on the current page.</doc>
 <kw name="Capture Page Screenshot" library="SeleniumLibrary">
 <doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
-<msg timestamp="20230711 17:34:46.477" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-73.png"&gt;&lt;img src="selenium-screenshot-73.png" width="800px"&gt;&lt;/a&gt;</msg>
-<status status="PASS" starttime="20230711 17:34:45.813" endtime="20230711 17:34:46.477"/>
+<msg timestamp="20230712 18:18:00.839" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-118.png"&gt;&lt;img src="selenium-screenshot-118.png" width="800px"&gt;&lt;/a&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.203" endtime="20230712 18:18:00.839"/>
 </kw>
-<msg timestamp="20230711 17:34:46.478" level="FAIL">Element '//div[@id='LoadingPanel' and @style='display: none;']' did not appear in 15 seconds.</msg>
-<status status="FAIL" starttime="20230711 17:34:30.798" endtime="20230711 17:34:46.479"/>
+<msg timestamp="20230712 18:18:00.840" level="FAIL">Element '//div[@id='LoadingPanel' and @style='display: none;']' did not appear in 15 seconds.</msg>
+<status status="FAIL" starttime="20230712 18:17:45.044" endtime="20230712 18:18:00.841"/>
 </kw>
-<status status="PASS" starttime="20230711 17:34:30.798" endtime="20230711 17:34:46.479"/>
+<status status="PASS" starttime="20230712 18:17:45.044" endtime="20230712 18:18:00.841"/>
 </kw>
-<status status="PASS" starttime="20230711 17:34:27.734" endtime="20230711 17:34:46.479"/>
+<status status="PASS" starttime="20230712 18:17:41.947" endtime="20230712 18:18:00.841"/>
 </kw>
-<status status="PASS" starttime="20230711 17:34:25.488" endtime="20230711 17:34:46.479"/>
+<status status="PASS" starttime="20230712 18:17:39.607" endtime="20230712 18:18:00.841"/>
 </kw>
-<kw name="Wait Element And Input Text" library="common_web_keywords">
-<arg>${textbox_tim_kiem_san_pham}</arg>
-<arg>${ten_hh_kv}</arg>
-<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
-<arg>${locator}</arg>
-<arg>timeout=10s</arg>
-<doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" starttime="20230711 17:34:46.481" endtime="20230711 17:34:46.500"/>
+<kw name="Kiểm tra giao diện hiển thị đúng UI" library="theme">
+<kw name="Kiểm tra banner top hiển thị đúng UI" library="theme">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${muibox_root_banner_top}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230712 18:18:00.851" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/preceding-sibling::div'.</msg>
+<status status="PASS" starttime="20230712 18:18:00.842" endtime="20230712 18:18:00.851"/>
 </kw>
-<kw name="Input Text" library="SeleniumLibrary">
-<arg>${locator}</arg>
-<arg>${text}</arg>
-<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<msg timestamp="20230711 17:34:46.501" level="INFO">Typing text 'Coca chai 390ml' into text field '//input[@placeholder="Tìm kiếm sản phẩm"]'.</msg>
-<status status="PASS" starttime="20230711 17:34:46.500" endtime="20230711 17:34:46.656"/>
+<kw name="Get Element Size" library="SeleniumLibrary">
+<var>${width}</var>
+<var>${height}</var>
+<arg>${muibox_root_banner_top}</arg>
+<doc>Returns width and height of the element identified by ``locator``.</doc>
+<msg timestamp="20230712 18:18:00.867" level="INFO">${width} = 333</msg>
+<msg timestamp="20230712 18:18:00.868" level="INFO">${height} = 36</msg>
+<status status="PASS" starttime="20230712 18:18:00.851" endtime="20230712 18:18:00.868"/>
 </kw>
-<status status="PASS" starttime="20230711 17:34:46.480" endtime="20230711 17:34:46.656"/>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${width}</arg>
+<arg>333</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:00.868" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.868" endtime="20230712 18:18:00.868"/>
 </kw>
-<kw name="Click Element" library="SeleniumLibrary">
-<arg>${button_tim_kiem}</arg>
-<doc>Click the element identified by ``locator``.</doc>
-<msg timestamp="20230711 17:34:46.657" level="INFO">Clicking element '//button[text()="Tìm kiếm"]'.</msg>
-<status status="PASS" starttime="20230711 17:34:46.657" endtime="20230711 17:34:46.713"/>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${height}</arg>
+<arg>36</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:00.868" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.868" endtime="20230712 18:18:00.868"/>
 </kw>
-<doc>tạm thời bỏ qua luồng tìm kiếm để fix tính năng này</doc>
+<status status="PASS" starttime="20230712 18:18:00.842" endtime="20230712 18:18:00.868"/>
+</kw>
+<kw name="Kiểm tra header hiển thị đúng UI" library="theme">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${muibox_root_header}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230712 18:18:00.879" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]'.</msg>
+<status status="PASS" starttime="20230712 18:18:00.869" endtime="20230712 18:18:00.879"/>
+</kw>
+<kw name="Get Element Size" library="SeleniumLibrary">
+<var>${width}</var>
+<var>${height}</var>
+<arg>${muibox_root_header}</arg>
+<doc>Returns width and height of the element identified by ``locator``.</doc>
+<msg timestamp="20230712 18:18:00.895" level="INFO">${width} = 1903</msg>
+<msg timestamp="20230712 18:18:00.895" level="INFO">${height} = 104</msg>
+<status status="PASS" starttime="20230712 18:18:00.880" endtime="20230712 18:18:00.895"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${width}</arg>
+<arg>1903</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:00.896" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.895" endtime="20230712 18:18:00.896"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${height}</arg>
+<arg>104</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:00.896" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.896" endtime="20230712 18:18:00.896"/>
+</kw>
+<status status="PASS" starttime="20230712 18:18:00.869" endtime="20230712 18:18:00.896"/>
+</kw>
+<kw name="Kiểm tra banner main hiển thị đúng UI" library="theme">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${muibox_root_banner_main}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230712 18:18:00.905" level="INFO">Current page contains element '//div[@class="swiper-slide swiper-slide-active"]/ancestor::div[contains(@class,"MuiBox-root")][last()]'.</msg>
+<status status="PASS" starttime="20230712 18:18:00.897" endtime="20230712 18:18:00.905"/>
+</kw>
+<kw name="Get Element Size" library="SeleniumLibrary">
+<var>${width}</var>
+<var>${height}</var>
+<arg>${muibox_root_banner_main}</arg>
+<doc>Returns width and height of the element identified by ``locator``.</doc>
+<msg timestamp="20230712 18:18:00.919" level="INFO">${width} = 1903</msg>
+<msg timestamp="20230712 18:18:00.919" level="INFO">${height} = 640</msg>
+<status status="PASS" starttime="20230712 18:18:00.905" endtime="20230712 18:18:00.919"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${width}</arg>
+<arg>1903</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:00.919" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.919" endtime="20230712 18:18:00.919"/>
+</kw>
+<status status="PASS" starttime="20230712 18:18:00.896" endtime="20230712 18:18:00.919"/>
+</kw>
+<kw name="Kiểm tra pattern service hiển thị đúng UI" library="theme">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${muibox_root_service}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230712 18:18:00.928" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[2]'.</msg>
+<status status="PASS" starttime="20230712 18:18:00.920" endtime="20230712 18:18:00.928"/>
+</kw>
+<kw name="Get Element Size" library="SeleniumLibrary">
+<var>${width}</var>
+<var>${height}</var>
+<arg>${muibox_root_service}</arg>
+<doc>Returns width and height of the element identified by ``locator``.</doc>
+<msg timestamp="20230712 18:18:00.944" level="INFO">${width} = 1903</msg>
+<msg timestamp="20230712 18:18:00.944" level="INFO">${height} = 166</msg>
+<status status="PASS" starttime="20230712 18:18:00.928" endtime="20230712 18:18:00.944"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${width}</arg>
+<arg>1903</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:00.944" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.944" endtime="20230712 18:18:00.944"/>
+</kw>
+<status status="PASS" starttime="20230712 18:18:00.920" endtime="20230712 18:18:00.944"/>
+</kw>
+<kw name="Kiểm tra pattern list brand hiển thị đúng UI" library="theme">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${muibox_root_list_brand}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230712 18:18:00.953" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[3]'.</msg>
+<status status="PASS" starttime="20230712 18:18:00.945" endtime="20230712 18:18:00.953"/>
+</kw>
+<kw name="Get Element Size" library="SeleniumLibrary">
+<var>${width}</var>
+<var>${height}</var>
+<arg>${muibox_root_list_brand}</arg>
+<doc>Returns width and height of the element identified by ``locator``.</doc>
+<msg timestamp="20230712 18:18:00.971" level="INFO">${width} = 1120</msg>
+<msg timestamp="20230712 18:18:00.971" level="INFO">${height} = 110</msg>
+<status status="PASS" starttime="20230712 18:18:00.953" endtime="20230712 18:18:00.971"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${height}</arg>
+<arg>110</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:00.971" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.971" endtime="20230712 18:18:00.972"/>
+</kw>
+<status status="PASS" starttime="20230712 18:18:00.944" endtime="20230712 18:18:00.972"/>
+</kw>
+<kw name="Kiểm tra pattern product list hiển thị đúng UI" library="theme">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${muibox_root_product_list}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230712 18:18:00.981" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[4]'.</msg>
+<status status="PASS" starttime="20230712 18:18:00.972" endtime="20230712 18:18:00.981"/>
+</kw>
+<kw name="Get Element Size" library="SeleniumLibrary">
+<var>${width}</var>
+<var>${height}</var>
+<arg>${muibox_root_product_list}</arg>
+<doc>Returns width and height of the element identified by ``locator``.</doc>
+<msg timestamp="20230712 18:18:00.997" level="INFO">${width} = 1903</msg>
+<msg timestamp="20230712 18:18:00.997" level="INFO">${height} = 912</msg>
+<status status="PASS" starttime="20230712 18:18:00.981" endtime="20230712 18:18:00.997"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${width}</arg>
+<arg>1903</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:00.998" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:00.997" endtime="20230712 18:18:00.998"/>
+</kw>
+<status status="PASS" starttime="20230712 18:18:00.972" endtime="20230712 18:18:00.998"/>
+</kw>
+<kw name="Kiểm tra banner sub hiển thị đúng UI" library="theme">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${muibox_root_banner_sub}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230712 18:18:01.008" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[5]'.</msg>
+<status status="PASS" starttime="20230712 18:18:00.998" endtime="20230712 18:18:01.009"/>
+</kw>
+<kw name="Get Element Size" library="SeleniumLibrary">
+<var>${width}</var>
+<var>${height}</var>
+<arg>${muibox_root_banner_sub}</arg>
+<doc>Returns width and height of the element identified by ``locator``.</doc>
+<msg timestamp="20230712 18:18:01.025" level="INFO">${width} = 1903</msg>
+<msg timestamp="20230712 18:18:01.025" level="INFO">${height} = 164</msg>
+<status status="PASS" starttime="20230712 18:18:01.009" endtime="20230712 18:18:01.025"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${width}</arg>
+<arg>1903</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:01.025" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:01.025" endtime="20230712 18:18:01.025"/>
+</kw>
+<status status="PASS" starttime="20230712 18:18:00.998" endtime="20230712 18:18:01.025"/>
+</kw>
+<kw name="Kiểm tra footer hiển thị đúng UI" library="theme">
+<kw name="Page Should Contain Element" library="SeleniumLibrary">
+<arg>${muibox_root_footer}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<msg timestamp="20230712 18:18:01.035" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[6]'.</msg>
+<status status="PASS" starttime="20230712 18:18:01.026" endtime="20230712 18:18:01.035"/>
+</kw>
+<kw name="Get Element Size" library="SeleniumLibrary">
+<var>${width}</var>
+<var>${height}</var>
+<arg>${muibox_root_footer}</arg>
+<doc>Returns width and height of the element identified by ``locator``.</doc>
+<msg timestamp="20230712 18:18:01.050" level="INFO">${width} = 1903</msg>
+<msg timestamp="20230712 18:18:01.050" level="INFO">${height} = 190</msg>
+<status status="PASS" starttime="20230712 18:18:01.035" endtime="20230712 18:18:01.050"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${width}</arg>
+<arg>1903</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:01.050" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:01.050" endtime="20230712 18:18:01.050"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${height}</arg>
+<arg>190</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230712 18:18:01.050" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230712 18:18:01.050" endtime="20230712 18:18:01.050"/>
+</kw>
+<status status="PASS" starttime="20230712 18:18:01.026" endtime="20230712 18:18:01.051"/>
+</kw>
+<status status="PASS" starttime="20230712 18:18:00.842" endtime="20230712 18:18:01.051"/>
+</kw>
 <tag>dev</tag>
 <tag>live</tag>
 <tag>retail</tag>
 <tag>staging</tag>
 <tag>theme</tag>
-<tag>Theme_02</tag>
-<status status="PASS" starttime="20230711 17:34:25.487" endtime="20230711 17:34:46.713"/>
+<tag>Theme_01</tag>
+<status status="PASS" starttime="20230712 18:17:39.606" endtime="20230712 18:18:01.051"/>
 </test>
-<status status="PASS" starttime="20230711 17:34:24.831" endtime="20230711 17:34:46.714"/>
+<status status="PASS" starttime="20230712 18:17:38.782" endtime="20230712 18:18:01.052"/>
 </suite>
 <statistics>
 <total>
@@ -162,7 +383,7 @@
 <stat pass="1" fail="0" skip="0">retail</stat>
 <stat pass="1" fail="0" skip="0">staging</stat>
 <stat pass="1" fail="0" skip="0">theme</stat>
-<stat pass="1" fail="0" skip="0">Theme_02</stat>
+<stat pass="1" fail="0" skip="0">Theme_01</stat>
 </tag>
 <suite>
 <stat pass="1" fail="0" skip="0" id="s1" name="Theme">Theme</stat>

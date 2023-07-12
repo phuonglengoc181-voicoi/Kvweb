@@ -7,3 +7,4 @@ Get thông tin cửa hàng
     ${resp1}=    RequestsLibrary.Get Request    lolo    /v1/retail/branch/info    headers=${header}
     Log   ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}

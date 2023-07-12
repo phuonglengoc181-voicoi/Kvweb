@@ -7,10 +7,10 @@ Library           String
 Library           JSONLibrary
 Library           StringFormat
 Resource          ../../../../Api/api_access.robot
-Resource          ../../../../Api/api_nha_cung_cap.robot
+#Resource          ../../../../Api/api_nha_cung_cap.robot
 Resource          ../../../Lib/computation.robot
-Resource          ../../../../Api/api_thietlapgia.robot
-Resource          ../../../../Api/api_danhmuc_thuoc.robot
+#Resource          ../../../../Api/api_thietlapgia.robot
+#Resource          ../../../../Api/api_danhmuc_thuoc.robot
 
 *** Variables ***
 ${uri_tim_hh}                        /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=[]&ProductKey={}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter[logic]=and
