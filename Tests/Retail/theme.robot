@@ -6,6 +6,7 @@ Resource    ../../Web/Retail/theme.robot
 *** Variables ***
 ${ma_hh_kv}         SP000010
 ${ten_hh_kv}        Coca chai 390ml
+${ten_danh_muc}     Nước ngọt
 *** Test Cases ***
 Check màn home hiển thị đúng UI
     [Tags]    theme     Theme_01    retail    dev    staging    live
@@ -32,36 +33,86 @@ Check mua hàng từ luồng tìm kiếm > Click btn chọn mua hàng hóa đơn
     [Tags]    theme     Theme_05    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    [Teardown]    close all browsers
 
 Hiển thị màn detail của sản phẩm tìm kiếm
     [Tags]    theme     Theme_07    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
     Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}
+    [Teardown]    close all browsers
 
 Check hiển thị thông tin gian hàng
     [Tags]    theme     Theme_08    retail    dev    staging    live
     [Setup]    Get BearerToken as suite variable    admin
     Lấy thông tin địa chỉ và sdt của gian hàng
     Mở website      ${website}    ${browser}
-
+    Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant
+    [Teardown]    close all browsers
 
 Check list danh mục - CLick tên danh mục
     [Tags]    theme     Theme_09    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Click xem tất cả trong danh mục sản phẩm "nước ngọt"
+    [Teardown]    close all browsers
 
-Check sản phẩm ở màn home - check hiển thị hàng hóa còn hàng
-#    [Tags]    theme     Theme_13    retail    dev    staging    live
+Check sản phẩm ở màn home - hàng hóa còn hàng
+    [Tags]    theme     Theme_13    Theme_14    Theme_15        retail    dev    staging    live
+    [Setup]    Get BearerToken as suite variable    admin
+    Mở website      ${website}    ${browser}
+    Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home      ${ten_hh_kv}
+    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home    ${ten_hh_kv}
+    Kiểm tra hiển thị màn detail khi click card sản phẩm còn hàng ở màn home        ${ten_hh_kv}
+    [Teardown]    close all browsers
+
+Check sản phẩm ở màn home - hàng hóa hết hàng
+#    [Tags]    theme     Theme_09    retail    dev    staging    live
     [Setup]    Get BearerToken as suite variable    admin
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho
+    [Teardown]    close all browsers
+
+Hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào
+    [Tags]    theme     Theme_18    retail    dev    staging    live
+    [Setup]    Get BearerToken as suite variable    admin
+    Mở website      ${website}    ${browser}
+    Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}
+    [Teardown]    close all browsers
+
+Màn category detail - check hiển thị đúng UI
+    [Tags]    theme     Theme_20    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Đi đến màn category theo tên danh mục       ${ten_danh_muc}
+    Check hiển thị đúng UI trong màn category detail        ${ten_hh_kv}
+    [Teardown]    close all browsers
+
+Màn category detail - Check hiển thị hàng hóa thuộc danh mục cấp 1
+#    [Tags]    theme     Theme_21    retail    dev    staging    live
     Mở website      ${website}    ${browser}
 
-test
-    [Tags]    1
-    ${phone}    set variable    0923013710
-    ${pre}	${post} =	Split String	${phone}	::	1
+Màn category detail - Check đúng luồng chọn mua sản phẩm
+    [Tags]    theme     Theme_24    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Đi đến màn category theo tên danh mục       ${ten_danh_muc}
+    Check đúng luồng chọn mua sản phẩm          ${ten_hh_kv}
+    [Teardown]    close all browsers
+
+Màn category detail - Hiển thị màn detail sản phẩm được chọn
+    [Tags]    theme     Theme_25    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Đi đến màn category theo tên danh mục       ${ten_danh_muc}
+    Click sản phẩm theo tên sản phẩm            ${ten_hh_kv}
+    Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
+    [Teardown]    close all browsers
+
+Màn detail sản phẩm - Check hiển thị đúng UI và thông tin sản phẩm
+    [Tags]    theme     Theme_26    Theme_27    Theme_28   retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Click sản phẩm theo tên sản phẩm            ${ten_hh_kv}
+    Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
+    Kiểm tra tăng giảm hoặc nhập số lượng sản phẩm trong màn detail
+    [Teardown]    close all browsers
+
 
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng

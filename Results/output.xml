@@ -1,7 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 5.0 (Python 3.7.7 on win32)" generated="20230712 18:17:38.779" rpa="false" schemaversion="3">
+<robot generator="Robot 5.0 (Python 3.7.7 on win32)" generated="20230713 15:32:41.587" rpa="false" schemaversion="3">
 <suite id="s1" name="Theme" source="C:\kvweb_automationtest\Tests\Retail\theme.robot">
-<test id="s1-t1" name="Check màn home hiển thị đúng UI" line="10">
+<test id="s1-t1" name="Hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào" line="74">
+<kw name="Get BearerToken as suite variable" library="api_access" type="SETUP">
+<arg>admin</arg>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<var>${token_value}</var>
+<var>${resp.cookies}</var>
+<arg>${retry}x</arg>
+<arg>1s</arg>
+<arg>Get BearerToken from API</arg>
+<arg>${account}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<kw name="Get BearerToken from API" library="api_access">
+<arg>${account}</arg>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>'${account}'=='admin'</arg>
+<arg>Set Global Variable</arg>
+<arg>\${USER_NAME}</arg>
+<arg>${USER_ADMIN}</arg>
+<arg>ELSE</arg>
+<arg>Set Global Variable</arg>
+<arg>\${USER_NAME}</arg>
+<arg>${USER_ND}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${USER_NAME}</arg>
+<arg>${USER_ADMIN}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20230713 15:32:42.490" level="INFO">${USER_NAME} = admin</msg>
+<status status="PASS" starttime="20230713 15:32:42.490" endtime="20230713 15:32:42.490"/>
+</kw>
+<status status="PASS" starttime="20230713 15:32:42.490" endtime="20230713 15:32:42.491"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${credential}</var>
+<arg>UserName=${USER_NAME}</arg>
+<arg>Password=${USER_PASSWORD}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20230713 15:32:42.491" level="INFO">${credential} = {'UserName': 'admin', 'Password': '123'}</msg>
+<status status="PASS" starttime="20230713 15:32:42.491" endtime="20230713 15:32:42.491"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${headers1}</var>
+<arg>Content-Type=application/json</arg>
+<arg>Retailer=${RETAILER_NAME}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20230713 15:32:42.491" level="INFO">${headers1} = {'Content-Type': 'application/json', 'Retailer': 'devkvwebretailtestauto'}</msg>
+<status status="PASS" starttime="20230713 15:32:42.491" endtime="20230713 15:32:42.492"/>
+</kw>
+<kw name="Create Session" library="RequestsLibrary">
+<arg>ali</arg>
+<arg>${URL}</arg>
+<arg>headers=${headers1}</arg>
+<arg>timeout=${timeout}</arg>
+<arg>max_retries=${max_retries}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<msg timestamp="20230713 15:32:42.493" level="INFO">Creating Session using : alias=ali, url=https://api-man.kvpos.com:8443, headers={'Content-Type': 'application/json', 'Retailer': 'devkvwebretailtestauto'},                     cookies=None, auth=None, timeout=30, proxies=None, verify=False,                     debug=0 </msg>
+<status status="PASS" starttime="20230713 15:32:42.492" endtime="20230713 15:32:42.493"/>
+</kw>
+<kw name="Post Request" library="RequestsLibrary">
+<var>${resp}</var>
+<arg>ali</arg>
+<arg>/api/auth/salelogin</arg>
+<arg>data=${credential}</arg>
+<doc>Send a POST request on the session object found using the
+given `alias`</doc>
+<msg timestamp="20230713 15:32:42.728" level="INFO">Post Request using : alias=ali, uri=/api/auth/salelogin, data=&lt;empty&gt;, headers=None, files=None, allow_redirects=True </msg>
+<msg timestamp="20230713 15:32:42.728" level="INFO">C:\Python\Python\lib\site-packages\urllib3\connectionpool.py:1050: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api-man.kvpos.com'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  InsecureRequestWarning,</msg>
+<msg timestamp="20230713 15:32:42.728" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20230713 15:32:42.494" endtime="20230713 15:32:42.728"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${resp.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:32:42.730" level="INFO">{"UserId":1340,"UserName":"admin","SessionId":"Qdpqp9Dn322YuYVOb6Pf","BearerToken":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c291cmNlIjoiUmV0YWlsIiwia3Z1c2V0ZmEiOjAsImt2d2FpdG90cCI6MCwia3ZzZXMiOiI5YTMzYzFlODNkODM0ZDVmYWQ1MTZjNTA0M2ViZmRhZCIsImt2dWlkIjoxMzQwLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZjdHlwZSI6MywidXNlQkkiOnsiQ3VzdG9tZXJCSVJlcG9ydF9SZWFkIjpbXSwiU2FsZUJJUmVwb3J0X1JlYWQiOltdLCJQcm9kdWN0QklSZXBvcnRfUmVhZCI6W10sIkZpbmFuY2VCSVJlcG9ydF9SZWFkIjpbXX0sImt2YmlkIjoxNDA0LCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6ImRldmt2d2VicmV0YWlsdGVzdGF1dG8iLCJrdnJpZCI6MjczNSwia3Z1cmlkIjoyNzM1LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.K0P2DZybXgh3aQ7iS_9JHpmYmuWaOTBTUtjaNDRSpvJmMbvJBmUDZTiH1hus6OkZgmOBRiMssYZrEqa7oYRtUiXWrAUakw6q5ecNohwk_F_KNY4r7sjH2tEcpRT4uVUEOFuPAPyJckH5m_lqAzMUWsJOhEgtngbBEjXsqJIgZ-bUWBnpf2mIH_y2VvngyLYgfmj1lIG1aQPlnNlWYe_E_Fuh-hkPb8JuJShr0v5RBEL5gerY0CCCUMJJDLeJsexU9LzVshKaKzr_fvL7yo6rqrm9UAiDzG4OXmYNDu_jD9MKSIn3KkvdgXur-D7Cl0_mBOEcIlfECIOcnDsFF00WtQ","CurrentBranchId":1404,"PermittedBranchIds":[1404],"IsShowNotificationPopupDr":true,"IsOTPVerifcationRequired":false}</msg>
+<status status="PASS" starttime="20230713 15:32:42.728" endtime="20230713 15:32:42.730"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${resp.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:32:42.731" level="INFO">{'UserId': 1340, 'UserName': 'admin', 'SessionId': 'Qdpqp9Dn322YuYVOb6Pf', 'BearerToken': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c291cmNlIjoiUmV0YWlsIiwia3Z1c2V0ZmEiOjAsImt2d2FpdG90cCI6MCwia3ZzZXMiOiI5YTMzYzFlODNkODM0ZDVmYWQ1MTZjNTA0M2ViZmRhZCIsImt2dWlkIjoxMzQwLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZjdHlwZSI6MywidXNlQkkiOnsiQ3VzdG9tZXJCSVJlcG9ydF9SZWFkIjpbXSwiU2FsZUJJUmVwb3J0X1JlYWQiOltdLCJQcm9kdWN0QklSZXBvcnRfUmVhZCI6W10sIkZpbmFuY2VCSVJlcG9ydF9SZWFkIjpbXX0sImt2YmlkIjoxNDA0LCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6ImRldmt2d2VicmV0YWlsdGVzdGF1dG8iLCJrdnJpZCI6MjczNSwia3Z1cmlkIjoyNzM1LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.K0P2DZybXgh3aQ7iS_9JHpmYmuWaOTBTUtjaNDRSpvJmMbvJBmUDZTiH1hus6OkZgmOBRiMssYZrEqa7oYRtUiXWrAUakw6q5ecNohwk_F_KNY4r7sjH2tEcpRT4uVUEOFuPAPyJckH5m_lqAzMUWsJOhEgtngbBEjXsqJIgZ-bUWBnpf2mIH_y2VvngyLYgfmj1lIG1aQPlnNlWYe_E_Fuh-hkPb8JuJShr0v5RBEL5gerY0CCCUMJJDLeJsexU9LzVshKaKzr_fvL7yo6rqrm9UAiDzG4OXmYNDu_jD9MKSIn3KkvdgXur-D7Cl0_mBOEcIlfECIOcnDsFF00WtQ', 'CurrentBranchId': 1404, 'PermittedBranchIds': [1404], 'IsShowNotificationPopupDr': True, 'IsOTPVerifcationRequired': False}</msg>
+<status status="PASS" starttime="20230713 15:32:42.730" endtime="20230713 15:32:42.732"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20230713 15:32:42.733" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20230713 15:32:42.732" endtime="20230713 15:32:42.733"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${resp.cookies}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:32:42.735" level="INFO">&lt;RequestsCookieJar[&lt;Cookie LatestBranch_2735_1340=1404 for api-man.kvpos.com/&gt;, &lt;Cookie Retailer=devkvwebretailtestauto for api-man.kvpos.com/&gt;, &lt;Cookie newfnb=0 for api-man.kvpos.com/&gt;, &lt;Cookie ss-id=Qdpqp9Dn322YuYVOb6Pf for api-man.kvpos.com/&gt;, &lt;Cookie ss-opt=temp for api-man.kvpos.com/&gt;, &lt;Cookie ss-pid=Ege2efn16ISsKCCTrINC for api-man.kvpos.com/&gt;, &lt;Cookie ss-tok=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c291cmNlIjoiUmV0YWlsIiwia3Z1c2V0ZmEiOjAsImt2d2FpdG90cCI6MCwia3ZzZXMiOiI5YTMzYzFlODNkODM0ZDVmYWQ1MTZjNTA0M2ViZmRhZCIsImt2dWlkIjoxMzQwLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZjdHlwZSI6MywidXNlQkkiOnsiQ3VzdG9tZXJCSVJlcG9ydF9SZWFkIjpbXSwiU2FsZUJJUmVwb3J0X1JlYWQiOltdLCJQcm9kdWN0QklSZXBvcnRfUmVhZCI6W10sIkZpbmFuY2VCSVJlcG9ydF9SZWFkIjpbXX0sImt2YmlkIjoxNDA0LCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6ImRldmt2d2VicmV0YWlsdGVzdGF1dG8iLCJrdnJpZCI6MjczNSwia3Z1cmlkIjoyNzM1LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.K0P2DZybXgh3aQ7iS_9JHpmYmuWaOTBTUtjaNDRSpvJmMbvJBmUDZTiH1hus6OkZgmOBRiMssYZrEqa7oYRtUiXWrAUakw6q5ecNohwk_F_KNY4r7sjH2tEcpRT4uVUEOFuPAPyJckH5m_lqAzMUWsJOhEgtngbBEjXsqJIgZ-bUWBnpf2mIH_y2VvngyLYgfmj1lIG1aQPlnNlWYe_E_Fuh-hkPb8JuJShr0v5RBEL5gerY0CCCUMJJDLeJsexU9LzVshKaKzr_fvL7yo6rqrm9UAiDzG4OXmYNDu_jD9MKSIn3KkvdgXur-D7Cl0_mBOEcIlfECIOcnDsFF00WtQ for api-man.kvpos.com/&gt;]&gt;</msg>
+<status status="PASS" starttime="20230713 15:32:42.733" endtime="20230713 15:32:42.735"/>
+</kw>
+<kw name="Get Value From Json" library="JSONLibrary">
+<var>${bearertoken}</var>
+<arg>${resp.json()}</arg>
+<arg>$..BearerToken</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<msg timestamp="20230713 15:32:42.756" level="INFO">${bearertoken} = ['eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sI...</msg>
+<status status="PASS" starttime="20230713 15:32:42.735" endtime="20230713 15:32:42.756"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${bearertoken}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:32:42.757" level="INFO">['eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c291cmNlIjoiUmV0YWlsIiwia3Z1c2V0ZmEiOjAsImt2d2FpdG90cCI6MCwia3ZzZXMiOiI5YTMzYzFlODNkODM0ZDVmYWQ1MTZjNTA0M2ViZmRhZCIsImt2dWlkIjoxMzQwLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZjdHlwZSI6MywidXNlQkkiOnsiQ3VzdG9tZXJCSVJlcG9ydF9SZWFkIjpbXSwiU2FsZUJJUmVwb3J0X1JlYWQiOltdLCJQcm9kdWN0QklSZXBvcnRfUmVhZCI6W10sIkZpbmFuY2VCSVJlcG9ydF9SZWFkIjpbXX0sImt2YmlkIjoxNDA0LCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6ImRldmt2d2VicmV0YWlsdGVzdGF1dG8iLCJrdnJpZCI6MjczNSwia3Z1cmlkIjoyNzM1LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.K0P2DZybXgh3aQ7iS_9JHpmYmuWaOTBTUtjaNDRSpvJmMbvJBmUDZTiH1hus6OkZgmOBRiMssYZrEqa7oYRtUiXWrAUakw6q5ecNohwk_F_KNY4r7sjH2tEcpRT4uVUEOFuPAPyJckH5m_lqAzMUWsJOhEgtngbBEjXsqJIgZ-bUWBnpf2mIH_y2VvngyLYgfmj1lIG1aQPlnNlWYe_E_Fuh-hkPb8JuJShr0v5RBEL5gerY0CCCUMJJDLeJsexU9LzVshKaKzr_fvL7yo6rqrm9UAiDzG4OXmYNDu_jD9MKSIn3KkvdgXur-D7Cl0_mBOEcIlfECIOcnDsFF00WtQ']</msg>
+<status status="PASS" starttime="20230713 15:32:42.756" endtime="20230713 15:32:42.757"/>
+</kw>
+<kw name="Set Variable If" library="BuiltIn">
+<var>${bearertoken}</var>
+<arg>${bearertoken}</arg>
+<arg>${bearertoken}[0]</arg>
+<arg>0</arg>
+<doc>Sets variable based on the given condition.</doc>
+<msg timestamp="20230713 15:32:42.757" level="INFO">${bearertoken} = eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt...</msg>
+<status status="PASS" starttime="20230713 15:32:42.757" endtime="20230713 15:32:42.757"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${bearertoken}</var>
+<arg>Bearer</arg>
+<arg>${bearertoken}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20230713 15:32:42.758" level="INFO">${bearertoken} = Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2Vy...</msg>
+<status status="PASS" starttime="20230713 15:32:42.757" endtime="20230713 15:32:42.758"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${bearertoken}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:32:42.759" level="INFO">Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c291cmNlIjoiUmV0YWlsIiwia3Z1c2V0ZmEiOjAsImt2d2FpdG90cCI6MCwia3ZzZXMiOiI5YTMzYzFlODNkODM0ZDVmYWQ1MTZjNTA0M2ViZmRhZCIsImt2dWlkIjoxMzQwLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZjdHlwZSI6MywidXNlQkkiOnsiQ3VzdG9tZXJCSVJlcG9ydF9SZWFkIjpbXSwiU2FsZUJJUmVwb3J0X1JlYWQiOltdLCJQcm9kdWN0QklSZXBvcnRfUmVhZCI6W10sIkZpbmFuY2VCSVJlcG9ydF9SZWFkIjpbXX0sImt2YmlkIjoxNDA0LCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6ImRldmt2d2VicmV0YWlsdGVzdGF1dG8iLCJrdnJpZCI6MjczNSwia3Z1cmlkIjoyNzM1LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.K0P2DZybXgh3aQ7iS_9JHpmYmuWaOTBTUtjaNDRSpvJmMbvJBmUDZTiH1hus6OkZgmOBRiMssYZrEqa7oYRtUiXWrAUakw6q5ecNohwk_F_KNY4r7sjH2tEcpRT4uVUEOFuPAPyJckH5m_lqAzMUWsJOhEgtngbBEjXsqJIgZ-bUWBnpf2mIH_y2VvngyLYgfmj1lIG1aQPlnNlWYe_E_Fuh-hkPb8JuJShr0v5RBEL5gerY0CCCUMJJDLeJsexU9LzVshKaKzr_fvL7yo6rqrm9UAiDzG4OXmYNDu_jD9MKSIn3KkvdgXur-D7Cl0_mBOEcIlfECIOcnDsFF00WtQ</msg>
+<status status="PASS" starttime="20230713 15:32:42.758" endtime="20230713 15:32:42.759"/>
+</kw>
+<kw name="Return From Keyword" library="BuiltIn">
+<arg>${bearertoken}</arg>
+<arg>${resp.cookies}</arg>
+<doc>Returns from the enclosing user keyword.</doc>
+<msg timestamp="20230713 15:32:42.759" level="INFO">Returning from the enclosing user keyword.</msg>
+<status status="PASS" starttime="20230713 15:32:42.759" endtime="20230713 15:32:42.760"/>
+</kw>
+<timeout value="5 minutes"/>
+<status status="PASS" starttime="20230713 15:32:42.489" endtime="20230713 15:32:42.761"/>
+</kw>
+<msg timestamp="20230713 15:32:42.761" level="INFO">${token_value} = Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2Vy...</msg>
+<msg timestamp="20230713 15:32:42.763" level="INFO">${resp.cookies} = &lt;RequestsCookieJar[&lt;Cookie LatestBranch_2735_1340=1404 for api-man.kvpos.com/&gt;, &lt;Cookie Retailer=devkvwebretailtestauto for api-man.kvpos.com/&gt;, &lt;Cookie newfnb=0 for api-man.kvpos.com/&gt;, &lt;Cookie ss-id...</msg>
+<status status="PASS" starttime="20230713 15:32:42.489" endtime="20230713 15:32:42.763"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>\${bearertoken}</arg>
+<arg>${token_value}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20230713 15:32:42.764" level="INFO">${bearertoken} = Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2Vy...</msg>
+<status status="PASS" starttime="20230713 15:32:42.763" endtime="20230713 15:32:42.764"/>
+</kw>
+<kw name="Set Suite Variable" library="BuiltIn">
+<arg>\${resp.cookies}</arg>
+<arg>${resp.cookies}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<msg timestamp="20230713 15:32:42.765" level="INFO">${resp.cookies} = &lt;RequestsCookieJar[&lt;Cookie LatestBranch_2735_1340=1404 for api-man.kvpos.com/&gt;, &lt;Cookie Retailer=devkvwebretailtestauto for api-man.kvpos.com/&gt;, &lt;Cookie newfnb=0 for api-man.kvpos.com/&gt;, &lt;Cookie ss-id...</msg>
+<status status="PASS" starttime="20230713 15:32:42.765" endtime="20230713 15:32:42.765"/>
+</kw>
+<status status="PASS" starttime="20230713 15:32:42.488" endtime="20230713 15:32:42.765"/>
+</kw>
 <kw name="Mở website" library="theme">
 <arg>${website}</arg>
 <arg>${browser}</arg>
@@ -13,8 +177,8 @@
 <var>${browser}</var>
 <arg>${browser}</arg>
 <doc>Converts string to lower case.</doc>
-<msg timestamp="20230712 18:17:39.608" level="INFO">${browser} = chrome</msg>
-<status status="PASS" starttime="20230712 18:17:39.607" endtime="20230712 18:17:39.608"/>
+<msg timestamp="20230713 15:32:42.767" level="INFO">${browser} = chrome</msg>
+<status status="PASS" starttime="20230713 15:32:42.767" endtime="20230713 15:32:42.767"/>
 </kw>
 <kw name="Run Keyword If" library="BuiltIn">
 <arg>'${browser}' == 'phantomjs'</arg>
@@ -40,33 +204,33 @@
 <doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
 <kw name="Start Chrome Browser" library="common_web">
 <arg>${url}</arg>
-<msg timestamp="20230712 18:17:39.609" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
-<msg timestamp="20230712 18:17:40.836" level="INFO">Opening url 'https://devkvwebretailtestauto.dev-kiotvietweb.fun/'</msg>
-<msg timestamp="20230712 18:17:41.945" level="INFO">Windows</msg>
-<status status="PASS" starttime="20230712 18:17:39.608" endtime="20230712 18:17:41.945"/>
+<msg timestamp="20230713 15:32:42.768" level="INFO">Creating an instance of the Chrome WebDriver.</msg>
+<msg timestamp="20230713 15:32:43.920" level="INFO">Opening url 'https://devkvwebretailtestauto.dev-kiotvietweb.fun/'</msg>
+<msg timestamp="20230713 15:32:45.555" level="INFO">Windows</msg>
+<status status="PASS" starttime="20230713 15:32:42.767" endtime="20230713 15:32:45.555"/>
 </kw>
-<status status="PASS" starttime="20230712 18:17:39.608" endtime="20230712 18:17:41.945"/>
+<status status="PASS" starttime="20230713 15:32:42.767" endtime="20230713 15:32:45.555"/>
 </kw>
 <kw name="Set Selenium Implicit Wait" library="SeleniumLibrary">
 <arg>1s</arg>
 <doc>Sets the implicit wait value used by Selenium.</doc>
-<status status="PASS" starttime="20230712 18:17:41.945" endtime="20230712 18:17:41.947"/>
+<status status="PASS" starttime="20230713 15:32:45.556" endtime="20230713 15:32:45.557"/>
 </kw>
-<status status="PASS" starttime="20230712 18:17:39.607" endtime="20230712 18:17:41.947"/>
+<status status="PASS" starttime="20230713 15:32:42.766" endtime="20230713 15:32:45.557"/>
 </kw>
 <kw name="Wait until page finish loading" library="common_kiotviet_keywords">
 <kw name="Get Element Count" library="SeleniumLibrary">
 <var>${count}</var>
 <arg>${popup_content}</arg>
 <doc>Returns the number of elements matching ``locator``.</doc>
-<msg timestamp="20230712 18:17:42.974" level="INFO">${count} = 0</msg>
-<status status="PASS" starttime="20230712 18:17:41.947" endtime="20230712 18:17:42.974"/>
+<msg timestamp="20230713 15:32:46.621" level="INFO">${count} = 0</msg>
+<status status="PASS" starttime="20230713 15:32:45.557" endtime="20230713 15:32:46.621"/>
 </kw>
 <kw name="Run Keyword If" library="BuiltIn">
 <arg>${count}!=0</arg>
 <arg>reload page</arg>
 <doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
-<status status="PASS" starttime="20230712 18:17:42.975" endtime="20230712 18:17:42.975"/>
+<status status="PASS" starttime="20230713 15:32:46.621" endtime="20230713 15:32:46.622"/>
 </kw>
 <kw name="Run Keyword And Ignore Error" library="BuiltIn">
 <arg>SeleniumLibrary.wait until page does not contain element</arg>
@@ -77,9 +241,9 @@
 <arg>${loading_pannel}</arg>
 <arg>${timeout}</arg>
 <doc>Waits until the element ``locator`` disappears from the current page.</doc>
-<status status="PASS" starttime="20230712 18:17:42.975" endtime="20230712 18:17:43.986"/>
+<status status="PASS" starttime="20230713 15:32:46.622" endtime="20230713 15:32:47.637"/>
 </kw>
-<status status="PASS" starttime="20230712 18:17:42.975" endtime="20230712 18:17:43.986"/>
+<status status="PASS" starttime="20230713 15:32:46.622" endtime="20230713 15:32:47.637"/>
 </kw>
 <kw name="Run Keyword And Ignore Error" library="BuiltIn">
 <arg>SeleniumLibrary.wait until page does not contain element</arg>
@@ -90,9 +254,9 @@
 <arg>${loading_mask}</arg>
 <arg>${timeout}</arg>
 <doc>Waits until the element ``locator`` disappears from the current page.</doc>
-<status status="PASS" starttime="20230712 18:17:43.986" endtime="20230712 18:17:45.044"/>
+<status status="PASS" starttime="20230713 15:32:47.637" endtime="20230713 15:32:48.648"/>
 </kw>
-<status status="PASS" starttime="20230712 18:17:43.986" endtime="20230712 18:17:45.044"/>
+<status status="PASS" starttime="20230713 15:32:47.637" endtime="20230713 15:32:48.648"/>
 </kw>
 <kw name="Run Keyword And Ignore Error" library="BuiltIn">
 <arg>SeleniumLibrary.Wait Until Page Contains Element</arg>
@@ -105,273 +269,398 @@
 <doc>Waits until the element ``locator`` appears on the current page.</doc>
 <kw name="Capture Page Screenshot" library="SeleniumLibrary">
 <doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
-<msg timestamp="20230712 18:18:00.839" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-118.png"&gt;&lt;img src="selenium-screenshot-118.png" width="800px"&gt;&lt;/a&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.203" endtime="20230712 18:18:00.839"/>
+<msg timestamp="20230713 15:33:05.313" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-125.png"&gt;&lt;img src="selenium-screenshot-125.png" width="800px"&gt;&lt;/a&gt;</msg>
+<status status="PASS" starttime="20230713 15:33:04.592" endtime="20230713 15:33:05.313"/>
 </kw>
-<msg timestamp="20230712 18:18:00.840" level="FAIL">Element '//div[@id='LoadingPanel' and @style='display: none;']' did not appear in 15 seconds.</msg>
-<status status="FAIL" starttime="20230712 18:17:45.044" endtime="20230712 18:18:00.841"/>
+<msg timestamp="20230713 15:33:05.313" level="FAIL">Element '//div[@id='LoadingPanel' and @style='display: none;']' did not appear in 15 seconds.</msg>
+<status status="FAIL" starttime="20230713 15:32:48.648" endtime="20230713 15:33:05.315"/>
 </kw>
-<status status="PASS" starttime="20230712 18:17:45.044" endtime="20230712 18:18:00.841"/>
+<status status="PASS" starttime="20230713 15:32:48.648" endtime="20230713 15:33:05.315"/>
 </kw>
-<status status="PASS" starttime="20230712 18:17:41.947" endtime="20230712 18:18:00.841"/>
+<status status="PASS" starttime="20230713 15:32:45.557" endtime="20230713 15:33:05.315"/>
 </kw>
-<status status="PASS" starttime="20230712 18:17:39.607" endtime="20230712 18:18:00.841"/>
+<status status="PASS" starttime="20230713 15:32:42.766" endtime="20230713 15:33:05.315"/>
 </kw>
-<kw name="Kiểm tra giao diện hiển thị đúng UI" library="theme">
-<kw name="Kiểm tra banner top hiển thị đúng UI" library="theme">
-<kw name="Page Should Contain Element" library="SeleniumLibrary">
-<arg>${muibox_root_banner_top}</arg>
-<doc>Verifies that element ``locator`` is found on the current page.</doc>
-<msg timestamp="20230712 18:18:00.851" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/preceding-sibling::div'.</msg>
-<status status="PASS" starttime="20230712 18:18:00.842" endtime="20230712 18:18:00.851"/>
+<kw name="Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào" library="theme">
+<arg>${ten_hh_kv}</arg>
+<kw name="Wait Element And Click" library="common_web_keywords">
+<arg>//p[text()="${ten_sp}"]/preceding-sibling::div</arg>
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20230713 15:33:05.316" endtime="20230713 15:33:05.336"/>
 </kw>
-<kw name="Get Element Size" library="SeleniumLibrary">
-<var>${width}</var>
-<var>${height}</var>
-<arg>${muibox_root_banner_top}</arg>
-<doc>Returns width and height of the element identified by ``locator``.</doc>
-<msg timestamp="20230712 18:18:00.867" level="INFO">${width} = 333</msg>
-<msg timestamp="20230712 18:18:00.868" level="INFO">${height} = 36</msg>
-<status status="PASS" starttime="20230712 18:18:00.851" endtime="20230712 18:18:00.868"/>
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230713 15:33:05.337" level="INFO">Clicking element '//p[text()="Coca chai 390ml"]/preceding-sibling::div'.</msg>
+<status status="PASS" starttime="20230713 15:33:05.336" endtime="20230713 15:33:05.406"/>
 </kw>
+<status status="PASS" starttime="20230713 15:33:05.316" endtime="20230713 15:33:05.406"/>
+</kw>
+<kw name="Wait until page finish loading" library="common_kiotviet_keywords">
+<kw name="Get Element Count" library="SeleniumLibrary">
+<var>${count}</var>
+<arg>${popup_content}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<msg timestamp="20230713 15:33:06.437" level="INFO">${count} = 0</msg>
+<status status="PASS" starttime="20230713 15:33:05.407" endtime="20230713 15:33:06.437"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${count}!=0</arg>
+<arg>reload page</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" starttime="20230713 15:33:06.437" endtime="20230713 15:33:06.438"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" library="BuiltIn">
+<arg>SeleniumLibrary.wait until page does not contain element</arg>
+<arg>${loading_pannel}</arg>
+<arg>${timeout}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<kw name="Wait Until Page Does Not Contain Element" library="SeleniumLibrary">
+<arg>${loading_pannel}</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` disappears from the current page.</doc>
+<status status="PASS" starttime="20230713 15:33:06.438" endtime="20230713 15:33:07.463"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:06.438" endtime="20230713 15:33:07.463"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" library="BuiltIn">
+<arg>SeleniumLibrary.wait until page does not contain element</arg>
+<arg>${loading_mask}</arg>
+<arg>${timeout}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<kw name="Wait Until Page Does Not Contain Element" library="SeleniumLibrary">
+<arg>${loading_mask}</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` disappears from the current page.</doc>
+<status status="PASS" starttime="20230713 15:33:07.464" endtime="20230713 15:33:08.523"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:07.464" endtime="20230713 15:33:08.523"/>
+</kw>
+<kw name="Run Keyword And Ignore Error" library="BuiltIn">
+<arg>SeleniumLibrary.Wait Until Page Contains Element</arg>
+<arg>${loading_pannel_display_none}</arg>
+<arg>${timeout}</arg>
+<doc>Runs the given keyword with the given arguments and ignores possible error.</doc>
+<kw name="Wait Until Page Contains Element" library="SeleniumLibrary">
+<arg>${loading_pannel_display_none}</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<kw name="Capture Page Screenshot" library="SeleniumLibrary">
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<msg timestamp="20230713 15:33:23.888" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-126.png"&gt;&lt;img src="selenium-screenshot-126.png" width="800px"&gt;&lt;/a&gt;</msg>
+<status status="PASS" starttime="20230713 15:33:23.760" endtime="20230713 15:33:23.889"/>
+</kw>
+<msg timestamp="20230713 15:33:23.889" level="FAIL">Element '//div[@id='LoadingPanel' and @style='display: none;']' did not appear in 15 seconds.</msg>
+<status status="FAIL" starttime="20230713 15:33:08.524" endtime="20230713 15:33:23.889"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:08.524" endtime="20230713 15:33:23.889"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:05.406" endtime="20230713 15:33:23.889"/>
+</kw>
+<kw name="Wait Element And Click" library="common_web_keywords">
+<arg>${button_+}</arg>
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20230713 15:33:23.890" endtime="20230713 15:33:23.920"/>
+</kw>
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230713 15:33:23.920" level="INFO">Clicking element '//p[text()="Số lượng:"]/parent::div//button[@btntype="outlined"][last()]'.</msg>
+<status status="PASS" starttime="20230713 15:33:23.920" endtime="20230713 15:33:23.968"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:23.889" endtime="20230713 15:33:23.968"/>
+</kw>
+<kw name="Wait Element And Click" library="common_web_keywords">
+<arg>${button_them_gio_hang}</arg>
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20230713 15:33:23.968" endtime="20230713 15:33:23.987"/>
+</kw>
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230713 15:33:23.988" level="INFO">Clicking element '//button[text()="Thêm giỏ hàng"]'.</msg>
+<status status="PASS" starttime="20230713 15:33:23.987" endtime="20230713 15:33:24.017"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:23.968" endtime="20230713 15:33:24.017"/>
+</kw>
+<kw name="Wait for element to appear on page" library="common_web_keywords">
+<arg>${toast_sp_duoc_them_vao_gio_hang}</arg>
+<doc>Try to wait for element at ${locator} with the total timeout of 30</doc>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>${timeout}s</arg>
+<arg>1s</arg>
+<arg>SeleniumLibrary.element should be visible</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<kw name="Element Should Be Visible" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<msg timestamp="20230713 15:33:24.407" level="INFO">Element '//p[text()="Sản phẩm được thêm vào giỏ hàng"]' is displayed.</msg>
+<status status="PASS" starttime="20230713 15:33:24.020" endtime="20230713 15:33:24.407"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:24.019" endtime="20230713 15:33:24.407"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:24.019" endtime="20230713 15:33:24.407"/>
+</kw>
+<kw name="Wait Element And Click" library="common_web_keywords">
+<arg>${menu_gio_hang}</arg>
+<kw name="Wait Until Element Is Visible" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<arg>${timeout}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" starttime="20230713 15:33:24.408" endtime="20230713 15:33:24.421"/>
+</kw>
+<kw name="Click Element" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20230713 15:33:24.422" level="INFO">Clicking element '//span/following-sibling::p[text()="Giỏ hàng"]'.</msg>
+<status status="PASS" starttime="20230713 15:33:24.422" endtime="20230713 15:33:24.476"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:24.407" endtime="20230713 15:33:24.476"/>
+</kw>
+<kw name="Wait for element to appear on page" library="common_web_keywords">
+<arg>//p[text()="${ten_sp}"]</arg>
+<doc>Try to wait for element at ${locator} with the total timeout of 30</doc>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>${timeout}s</arg>
+<arg>1s</arg>
+<arg>SeleniumLibrary.element should be visible</arg>
+<arg>${locator}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<kw name="Element Should Be Visible" library="SeleniumLibrary">
+<arg>${locator}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<msg timestamp="20230713 15:33:24.830" level="INFO">Element '//p[text()="Coca chai 390ml"]' is displayed.</msg>
+<status status="PASS" starttime="20230713 15:33:24.480" endtime="20230713 15:33:24.830"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:24.479" endtime="20230713 15:33:24.830"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:24.478" endtime="20230713 15:33:24.830"/>
+</kw>
+<kw name="Lấy số lượng của sản phẩm trong giỏ hàng theo tên sản phẩm" library="theme">
+<var>${so_luong}</var>
+<arg>${ten_sp}</arg>
+<kw name="Get Value" library="SeleniumLibrary">
+<var>${so_luong}</var>
+<arg>//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[4]//input</arg>
+<doc>Returns the value attribute of the element identified by ``locator``.</doc>
+<msg timestamp="20230713 15:33:24.848" level="INFO">${so_luong} = 2</msg>
+<status status="PASS" starttime="20230713 15:33:24.831" endtime="20230713 15:33:24.848"/>
+</kw>
+<msg timestamp="20230713 15:33:24.849" level="INFO">${so_luong} = 2</msg>
+<status status="PASS" starttime="20230713 15:33:24.830" endtime="20230713 15:33:24.849"/>
+</kw>
+<kw name="Should Be Equal As Numbers" library="BuiltIn">
+<arg>${so_luong}</arg>
+<arg>2</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<status status="PASS" starttime="20230713 15:33:24.849" endtime="20230713 15:33:24.849"/>
+</kw>
+<kw name="Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản phẩm" library="theme">
+<var>${thanh_tien}</var>
+<arg>${ten_sp}</arg>
+<kw name="Get Text" library="SeleniumLibrary">
+<var>${thanh_tien}</var>
+<arg>//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[5]//span</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<msg timestamp="20230713 15:33:24.867" level="INFO">${thanh_tien} = 14.000đ</msg>
+<status status="PASS" starttime="20230713 15:33:24.850" endtime="20230713 15:33:24.867"/>
+</kw>
+<msg timestamp="20230713 15:33:24.867" level="INFO">${thanh_tien} = 14.000đ</msg>
+<status status="PASS" starttime="20230713 15:33:24.850" endtime="20230713 15:33:24.867"/>
+</kw>
+<kw name="Remove String" library="String">
+<var>${thanh_tien}</var>
+<arg>${thanh_tien}</arg>
+<arg>.</arg>
+<arg>đ</arg>
+<doc>Removes all ``removables`` from the given ``string``.</doc>
+<msg timestamp="20230713 15:33:24.867" level="INFO">${thanh_tien} = 14000</msg>
+<status status="PASS" starttime="20230713 15:33:24.867" endtime="20230713 15:33:24.867"/>
+</kw>
+<kw name="Lấy thông tin hàng hóa KV" library="api_danh_muc_hang_hoa">
+<var>${info}</var>
+<arg>${ten_sp}</arg>
+<kw name="Format String" library="StringFormat">
+<var>${endpoint_hh_co_dvt}</var>
+<arg>${endpoint_danhmuc_hh_search_product_key}</arg>
+<arg>${BRANCH_ID}</arg>
+<arg>${search_key}</arg>
+<msg timestamp="20230713 15:33:24.868" level="INFO">${endpoint_hh_co_dvt} = /branchs/1404/masterproducts?format=json&amp;Includes=ProductAttributes&amp;IsTabVariants=true&amp;%24inlinecount=allpages&amp;ProductKey=Coca chai 390ml</msg>
+<status status="PASS" starttime="20230713 15:33:24.868" endtime="20230713 15:33:24.868"/>
+</kw>
+<kw name="Get Request and return body" library="api_access">
+<var>${resp}</var>
+<arg>${endpoint_hh_co_dvt}</arg>
+<for flavor="IN RANGE">
+<var>${time}</var>
+<value>5</value>
+<iter>
+<var name="${time}">0</var>
+<kw name="Get Request and validate status code" library="api_access">
+<var>${resp1}</var>
+<var>${resp1.status_code}</var>
+<arg>${END_POINT}</arg>
+<arg>${URL}</arg>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${header}</var>
+<arg>Authorization=${bearertoken}</arg>
+<arg>Retailer=${RETAILER_NAME}</arg>
+<arg>Branchid=${BRANCH_ID}</arg>
+<arg>accept=application/json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20230713 15:33:24.870" level="INFO">${header} = {'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iL...</msg>
+<status status="PASS" starttime="20230713 15:33:24.869" endtime="20230713 15:33:24.870"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${params}</var>
+<arg>format=json</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20230713 15:33:24.870" level="INFO">${params} = {'format': 'json'}</msg>
+<status status="PASS" starttime="20230713 15:33:24.870" endtime="20230713 15:33:24.870"/>
+</kw>
+<kw name="Create Session" library="RequestsLibrary">
+<arg>lolo</arg>
+<arg>${URL}</arg>
+<arg>cookies=${resp.cookies}</arg>
+<arg>verify=True</arg>
+<arg>timeout=${timeout}</arg>
+<arg>max_retries=${max_retries}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<msg timestamp="20230713 15:33:24.872" level="INFO">Creating Session using : alias=lolo, url=https://api-man.kvpos.com:8443/api, headers={},                     cookies=&lt;RequestsCookieJar[&lt;Cookie LatestBranch_2735_1340=1404 for api-man.kvpos.com/&gt;, &lt;Cookie Retailer=devkvwebretailtestauto for api-man.kvpos.com/&gt;, &lt;Cookie newfnb=0 for api-man.kvpos.com/&gt;, &lt;Cookie ss-id=Qdpqp9Dn322YuYVOb6Pf for api-man.kvpos.com/&gt;, &lt;Cookie ss-opt=temp for api-man.kvpos.com/&gt;, &lt;Cookie ss-pid=Ege2efn16ISsKCCTrINC for api-man.kvpos.com/&gt;, &lt;Cookie ss-tok=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c291cmNlIjoiUmV0YWlsIiwia3Z1c2V0ZmEiOjAsImt2d2FpdG90cCI6MCwia3ZzZXMiOiI5YTMzYzFlODNkODM0ZDVmYWQ1MTZjNTA0M2ViZmRhZCIsImt2dWlkIjoxMzQwLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZjdHlwZSI6MywidXNlQkkiOnsiQ3VzdG9tZXJCSVJlcG9ydF9SZWFkIjpbXSwiU2FsZUJJUmVwb3J0X1JlYWQiOltdLCJQcm9kdWN0QklSZXBvcnRfUmVhZCI6W10sIkZpbmFuY2VCSVJlcG9ydF9SZWFkIjpbXX0sImt2YmlkIjoxNDA0LCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6ImRldmt2d2VicmV0YWlsdGVzdGF1dG8iLCJrdnJpZCI6MjczNSwia3Z1cmlkIjoyNzM1LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.K0P2DZybXgh3aQ7iS_9JHpmYmuWaOTBTUtjaNDRSpvJmMbvJBmUDZTiH1hus6OkZgmOBRiMssYZrEqa7oYRtUiXWrAUakw6q5ecNohwk_F_KNY4r7sjH2tEcpRT4uVUEOFuPAPyJckH5m_lqAzMUWsJOhEgtngbBEjXsqJIgZ-bUWBnpf2mIH_y2VvngyLYgfmj1lIG1aQPlnNlWYe_E_Fuh-hkPb8JuJShr0v5RBEL5gerY0CCCUMJJDLeJsexU9LzVshKaKzr_fvL7yo6rqrm9UAiDzG4OXmYNDu_jD9MKSIn3KkvdgXur-D7Cl0_mBOEcIlfECIOcnDsFF00WtQ for api-man.kvpos.com/&gt;]&gt;, auth=None, timeout=30, proxies=None, verify=True,                     debug=0 </msg>
+<status status="PASS" starttime="20230713 15:33:24.870" endtime="20230713 15:33:24.872"/>
+</kw>
+<kw name="Get Request" library="RequestsLibrary">
+<var>${resp1}</var>
+<arg>lolo</arg>
+<arg>${END_POINT}</arg>
+<arg>params=${params}</arg>
+<arg>headers=${header}</arg>
+<doc>Send a GET request on the session object found using the
+given `alias`</doc>
+<msg timestamp="20230713 15:33:25.691" level="INFO">Get Request using : alias=lolo, uri=/branchs/1404/masterproducts?format=json&amp;Includes=ProductAttributes&amp;IsTabVariants=true&amp;%24inlinecount=allpages&amp;ProductKey=Coca chai 390ml, headers={'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzQwLCJpYXQiOjE2ODkyMzcxNjIsImV4cCI6MTY5MTY1NjM2MiwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c291cmNlIjoiUmV0YWlsIiwia3Z1c2V0ZmEiOjAsImt2d2FpdG90cCI6MCwia3ZzZXMiOiI5YTMzYzFlODNkODM0ZDVmYWQ1MTZjNTA0M2ViZmRhZCIsImt2dWlkIjoxMzQwLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZjdHlwZSI6MywidXNlQkkiOnsiQ3VzdG9tZXJCSVJlcG9ydF9SZWFkIjpbXSwiU2FsZUJJUmVwb3J0X1JlYWQiOltdLCJQcm9kdWN0QklSZXBvcnRfUmVhZCI6W10sIkZpbmFuY2VCSVJlcG9ydF9SZWFkIjpbXX0sImt2YmlkIjoxNDA0LCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6ImRldmt2d2VicmV0YWlsdGVzdGF1dG8iLCJrdnJpZCI6MjczNSwia3Z1cmlkIjoyNzM1LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.K0P2DZybXgh3aQ7iS_9JHpmYmuWaOTBTUtjaNDRSpvJmMbvJBmUDZTiH1hus6OkZgmOBRiMssYZrEqa7oYRtUiXWrAUakw6q5ecNohwk_F_KNY4r7sjH2tEcpRT4uVUEOFuPAPyJckH5m_lqAzMUWsJOhEgtngbBEjXsqJIgZ-bUWBnpf2mIH_y2VvngyLYgfmj1lIG1aQPlnNlWYe_E_Fuh-hkPb8JuJShr0v5RBEL5gerY0CCCUMJJDLeJsexU9LzVshKaKzr_fvL7yo6rqrm9UAiDzG4OXmYNDu_jD9MKSIn3KkvdgXur-D7Cl0_mBOEcIlfECIOcnDsFF00WtQ', 'Retailer': 'devkvwebretailtestauto', 'Branchid': '1404', 'accept': 'application/json'} json=None</msg>
+<msg timestamp="20230713 15:33:25.691" level="INFO">${resp1} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20230713 15:33:24.872" endtime="20230713 15:33:25.691"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${resp1.request.body}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:33:25.693" level="INFO">None</msg>
+<status status="PASS" starttime="20230713 15:33:25.692" endtime="20230713 15:33:25.693"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${resp1.text}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:33:25.694" level="INFO">{"TotalOnHand":0,"TotalOrder":0,"TotalProduct":1,"TotalOnOrder":0,"MaxPosition":0,"Total":1,"Data":[{"ProductImage":"https://cdn-app.kiotviet.vn/sample/retail/10.jpg","GroupProductType":0,"MasterCode":"","ProductId":183142,"ProductShelvesStr":"","BatchExpire":"","BatchExpireCount":0,"Suppliers":[{"IdOld":0,"TotalInvoiced":0,"CompareCode":"NCC0005","CompareName":"Cửa hàng Đại Việt","IsCusSupCombine":false,"Id":2244,"Name":"Cửa hàng Đại Việt","RetailerId":0,"Code":"NCC0005","CreatedBy":0,"isActive":false,"PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[],"CustomerSupplierCombines":[]},{"IdOld":0,"TotalInvoiced":0,"CompareCode":"NCC0003","CompareName":"Công ty Pharmedic","IsCusSupCombine":false,"Id":2242,"Name":"Công ty Pharmedic","RetailerId":0,"Code":"NCC0003","CreatedBy":0,"isActive":false,"PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[],"CustomerSupplierCombines":[]},{"IdOld":0,"TotalInvoiced":0,"CompareCode":"NCC0002","CompareName":"Công ty Hoàng Gia","IsCusSupCombine":false,"Id":2241,"Name":"Công ty Hoàng Gia","RetailerId":0,"Code":"NCC0002","CreatedBy":0,"isActive":false,"PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[],"CustomerSupplierCombines":[]},{"IdOld":0,"TotalInvoiced":0,"CompareCode":"NCC0004","CompareName":"Đại lý Hồng Phúc","IsCusSupCombine":false,"Id":2243,"Name":"Đại lý Hồng Phúc","RetailerId":0,"Code":"NCC0004","CreatedBy":0,"isActive":false,"PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[],"CustomerSupplierCombines":[]},{"IdOld":0,"TotalInvoiced":0,"CompareCode":"NCC0001","CompareName":"Công ty TNHH Citigo","IsCusSupCombine":false,"Id":2240,"Name":"Công ty TNHH Citigo","RetailerId":0,"Code":"NCC0001","CreatedBy":0,"isActive":false,"PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[],"CustomerSupplierCombines":[]}],"Id":183142,"ProductType":2,"CategoryId":4683,"CategoryName":"Nước ngọt","CategoryNameTree":"Nước ngọt","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"Coca chai 390ml","FullName":"Coca chai 390ml","Code":"SP000010","BasePrice":7000.0000,"Cost":6500.0000,"LatestPurchasePrice":6500.0000,"OnHand":92,"OnOrder":0,"OnHandCompareMin":-92,"OnHandCompareMax":82,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":10,"Image":"https://cdn-app.kiotviet.vn/sample/retail/10.jpg","CustomId":0,"CustomValue":0,"ConversionValue":1,"IsFavourite":0,"IsLotSerialControl":false,"IsRewardPoint":false,"RewardPoint":0,"IsBatchExpireControl":false,"FormulaCount":0,"Barcode":"8935049510673","TradeMarkId":0,"TradeMarkName":"","CreatedDate":"2023-07-04T11:34:24.3100000+07:00"}],"Filter":{"__type":"KiotViet.Web.Api.BranchMasterProductList, KiotViet.Web.Api","Id":1404,"Includes":["ProductAttributes"],"ForSummaryRow":false,"FullInformation":false,"CategoryId":0,"ProductKey":"Coca chai 390ml","AllowUpdateCost":true,"IsExport":false},"Timestamp":"2023-07-13T15:33:25.6477022+07:00"}</msg>
+<status status="PASS" starttime="20230713 15:33:25.693" endtime="20230713 15:33:25.694"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${resp1.status_code}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:33:25.696" level="INFO">200</msg>
+<status status="PASS" starttime="20230713 15:33:25.694" endtime="20230713 15:33:25.696"/>
+</kw>
+<kw name="Return From Keyword" library="BuiltIn">
+<arg>${resp1}</arg>
+<arg>${resp1.status_code}</arg>
+<doc>Returns from the enclosing user keyword.</doc>
+<msg timestamp="20230713 15:33:25.696" level="INFO">Returning from the enclosing user keyword.</msg>
+<status status="PASS" starttime="20230713 15:33:25.696" endtime="20230713 15:33:25.696"/>
+</kw>
+<msg timestamp="20230713 15:33:25.697" level="INFO">${resp1} = &lt;Response [200]&gt;</msg>
+<msg timestamp="20230713 15:33:25.697" level="INFO">${resp1.status_code} = 200</msg>
+<timeout value="5 minutes"/>
+<status status="PASS" starttime="20230713 15:33:24.869" endtime="20230713 15:33:25.697"/>
+</kw>
+<kw name="Exit For Loop If" library="BuiltIn">
+<arg>'${resp1.status_code}'=='200'</arg>
+<doc>Stops executing the enclosing FOR loop if the ``condition`` is true.</doc>
+<msg timestamp="20230713 15:33:25.700" level="INFO">Exiting for loop altogether.</msg>
+<status status="PASS" starttime="20230713 15:33:25.697" endtime="20230713 15:33:25.700"/>
+</kw>
+<status status="PASS" starttime="20230713 15:33:24.869" endtime="20230713 15:33:25.700"/>
+</iter>
+<status status="PASS" starttime="20230713 15:33:24.868" endtime="20230713 15:33:25.700"/>
+</for>
 <kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${width}</arg>
-<arg>333</arg>
+<arg>${resp1.status_code}</arg>
+<arg>200</arg>
 <doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:00.868" level="INFO">Argument types are:
+<msg timestamp="20230713 15:33:25.701" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.868" endtime="20230712 18:18:00.868"/>
+<status status="PASS" starttime="20230713 15:33:25.700" endtime="20230713 15:33:25.701"/>
 </kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${height}</arg>
-<arg>36</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:00.868" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.868" endtime="20230712 18:18:00.868"/>
+<kw name="Log" library="BuiltIn">
+<arg>${resp1.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20230713 15:33:25.703" level="INFO">{'TotalOnHand': 0, 'TotalOrder': 0, 'TotalProduct': 1, 'TotalOnOrder': 0, 'MaxPosition': 0, 'Total': 1, 'Data': [{'ProductImage': 'https://cdn-app.kiotviet.vn/sample/retail/10.jpg', 'GroupProductType': 0, 'MasterCode': '', 'ProductId': 183142, 'ProductShelvesStr': '', 'BatchExpire': '', 'BatchExpireCount': 0, 'Suppliers': [{'IdOld': 0, 'TotalInvoiced': 0, 'CompareCode': 'NCC0005', 'CompareName': 'Cửa hàng Đại Việt', 'IsCusSupCombine': False, 'Id': 2244, 'Name': 'Cửa hàng Đại Việt', 'RetailerId': 0, 'Code': 'NCC0005', 'CreatedBy': 0, 'isActive': False, 'PurchaseOrders': [], 'PurchaseReturns': [], 'PurchasePayments': [], 'SupplierGroupDetails': [], 'OrderSuppliers': [], 'CustomerSupplierCombines': []}, {'IdOld': 0, 'TotalInvoiced': 0, 'CompareCode': 'NCC0003', 'CompareName': 'Công ty Pharmedic', 'IsCusSupCombine': False, 'Id': 2242, 'Name': 'Công ty Pharmedic', 'RetailerId': 0, 'Code': 'NCC0003', 'CreatedBy': 0, 'isActive': False, 'PurchaseOrders': [], 'PurchaseReturns': [], 'PurchasePayments': [], 'SupplierGroupDetails': [], 'OrderSuppliers': [], 'CustomerSupplierCombines': []}, {'IdOld': 0, 'TotalInvoiced': 0, 'CompareCode': 'NCC0002', 'CompareName': 'Công ty Hoàng Gia', 'IsCusSupCombine': False, 'Id': 2241, 'Name': 'Công ty Hoàng Gia', 'RetailerId': 0, 'Code': 'NCC0002', 'CreatedBy': 0, 'isActive': False, 'PurchaseOrders': [], 'PurchaseReturns': [], 'PurchasePayments': [], 'SupplierGroupDetails': [], 'OrderSuppliers': [], 'CustomerSupplierCombines': []}, {'IdOld': 0, 'TotalInvoiced': 0, 'CompareCode': 'NCC0004', 'CompareName': 'Đại lý Hồng Phúc', 'IsCusSupCombine': False, 'Id': 2243, 'Name': 'Đại lý Hồng Phúc', 'RetailerId': 0, 'Code': 'NCC0004', 'CreatedBy': 0, 'isActive': False, 'PurchaseOrders': [], 'PurchaseReturns': [], 'PurchasePayments': [], 'SupplierGroupDetails': [], 'OrderSuppliers': [], 'CustomerSupplierCombines': []}, {'IdOld': 0, 'TotalInvoiced': 0, 'CompareCode': 'NCC0001', 'CompareName': 'Công ty TNHH Citigo', 'IsCusSupCombine': False, 'Id': 2240, 'Name': 'Công ty TNHH Citigo', 'RetailerId': 0, 'Code': 'NCC0001', 'CreatedBy': 0, 'isActive': False, 'PurchaseOrders': [], 'PurchaseReturns': [], 'PurchasePayments': [], 'SupplierGroupDetails': [], 'OrderSuppliers': [], 'CustomerSupplierCombines': []}], 'Id': 183142, 'ProductType': 2, 'CategoryId': 4683, 'CategoryName': 'Nước ngọt', 'CategoryNameTree': 'Nước ngọt', 'isActive': True, 'HasVariants': False, 'VariantCount': 0, 'AllowsSale': True, 'isDeleted': False, 'Name': 'Coca chai 390ml', 'FullName': 'Coca chai 390ml', 'Code': 'SP000010', 'BasePrice': 7000.0, 'Cost': 6500.0, 'LatestPurchasePrice': 6500.0, 'OnHand': 92, 'OnOrder': 0, 'OnHandCompareMin': -92, 'OnHandCompareMax': 82, 'CompareOnHand': 0, 'CompareCost': 0, 'CompareBasePrice': 0, 'Reserved': 0, 'ActualReserved': 0, 'MinQuantity': 0, 'MaxQuantity': 10, 'Image': 'https://cdn-app.kiotviet.vn/sample/retail/10.jpg', 'CustomId': 0, 'CustomValue': 0, 'ConversionValue': 1, 'IsFavourite': 0, 'IsLotSerialControl': False, 'IsRewardPoint': False, 'RewardPoint': 0, 'IsBatchExpireControl': False, 'FormulaCount': 0, 'Barcode': '8935049510673', 'TradeMarkId': 0, 'TradeMarkName': '', 'CreatedDate': '2023-07-04T11:34:24.3100000+07:00'}], 'Filter': {'__type': 'KiotViet.Web.Api.BranchMasterProductList, KiotViet.Web.Api', 'Id': 1404, 'Includes': ['ProductAttributes'], 'ForSummaryRow': False, 'FullInformation': False, 'CategoryId': 0, 'ProductKey': 'Coca chai 390ml', 'AllowUpdateCost': True, 'IsExport': False}, 'Timestamp': '2023-07-13T15:33:25.6477022+07:00'}</msg>
+<status status="PASS" starttime="20230713 15:33:25.701" endtime="20230713 15:33:25.703"/>
 </kw>
-<status status="PASS" starttime="20230712 18:18:00.842" endtime="20230712 18:18:00.868"/>
+<kw name="Return From Keyword" library="BuiltIn">
+<arg>${resp1.json()}</arg>
+<doc>Returns from the enclosing user keyword.</doc>
+<msg timestamp="20230713 15:33:25.703" level="INFO">Returning from the enclosing user keyword.</msg>
+<status status="PASS" starttime="20230713 15:33:25.703" endtime="20230713 15:33:25.703"/>
 </kw>
-<kw name="Kiểm tra header hiển thị đúng UI" library="theme">
-<kw name="Page Should Contain Element" library="SeleniumLibrary">
-<arg>${muibox_root_header}</arg>
-<doc>Verifies that element ``locator`` is found on the current page.</doc>
-<msg timestamp="20230712 18:18:00.879" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]'.</msg>
-<status status="PASS" starttime="20230712 18:18:00.869" endtime="20230712 18:18:00.879"/>
+<msg timestamp="20230713 15:33:25.704" level="INFO">${resp} = {'TotalOnHand': 0, 'TotalOrder': 0, 'TotalProduct': 1, 'TotalOnOrder': 0, 'MaxPosition': 0, 'Total': 1, 'Data': [{'ProductImage': 'https://cdn-app.kiotviet.vn/sample/retail/10.jpg', 'GroupProductType'...</msg>
+<timeout value="5 minutes"/>
+<status status="PASS" starttime="20230713 15:33:24.868" endtime="20230713 15:33:25.704"/>
 </kw>
-<kw name="Get Element Size" library="SeleniumLibrary">
-<var>${width}</var>
-<var>${height}</var>
-<arg>${muibox_root_header}</arg>
-<doc>Returns width and height of the element identified by ``locator``.</doc>
-<msg timestamp="20230712 18:18:00.895" level="INFO">${width} = 1903</msg>
-<msg timestamp="20230712 18:18:00.895" level="INFO">${height} = 104</msg>
-<status status="PASS" starttime="20230712 18:18:00.880" endtime="20230712 18:18:00.895"/>
+<msg timestamp="20230713 15:33:25.705" level="INFO">${info} = {'TotalOnHand': 0, 'TotalOrder': 0, 'TotalProduct': 1, 'TotalOnOrder': 0, 'MaxPosition': 0, 'Total': 1, 'Data': [{'ProductImage': 'https://cdn-app.kiotviet.vn/sample/retail/10.jpg', 'GroupProductType'...</msg>
+<status status="PASS" starttime="20230713 15:33:24.867" endtime="20230713 15:33:25.705"/>
 </kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${width}</arg>
-<arg>1903</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:00.896" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.895" endtime="20230712 18:18:00.896"/>
+<kw name="Get Value From Json" library="JSONLibrary">
+<var>${gia_sp}</var>
+<arg>${info}</arg>
+<arg>$..BasePrice</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<msg timestamp="20230713 15:33:25.720" level="INFO">${gia_sp} = [7000.0]</msg>
+<status status="PASS" starttime="20230713 15:33:25.705" endtime="20230713 15:33:25.720"/>
 </kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${height}</arg>
-<arg>104</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:00.896" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.896" endtime="20230712 18:18:00.896"/>
+<kw name="Set Variable" library="BuiltIn">
+<var>${gia_sp}</var>
+<arg>${gia_sp}[0]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20230713 15:33:25.720" level="INFO">${gia_sp} = 7000.0</msg>
+<status status="PASS" starttime="20230713 15:33:25.720" endtime="20230713 15:33:25.720"/>
 </kw>
-<status status="PASS" starttime="20230712 18:18:00.869" endtime="20230712 18:18:00.896"/>
+<kw name="Evaluate" library="BuiltIn">
+<var>${tong_tien}</var>
+<arg>${gia_sp}*${so_luong}</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<msg timestamp="20230713 15:33:25.721" level="INFO">${tong_tien} = 14000.0</msg>
+<status status="PASS" starttime="20230713 15:33:25.721" endtime="20230713 15:33:25.721"/>
 </kw>
-<kw name="Kiểm tra banner main hiển thị đúng UI" library="theme">
-<kw name="Page Should Contain Element" library="SeleniumLibrary">
-<arg>${muibox_root_banner_main}</arg>
-<doc>Verifies that element ``locator`` is found on the current page.</doc>
-<msg timestamp="20230712 18:18:00.905" level="INFO">Current page contains element '//div[@class="swiper-slide swiper-slide-active"]/ancestor::div[contains(@class,"MuiBox-root")][last()]'.</msg>
-<status status="PASS" starttime="20230712 18:18:00.897" endtime="20230712 18:18:00.905"/>
+<kw name="Should Be Equal As Numbers" library="BuiltIn">
+<arg>${thanh_tien}</arg>
+<arg>${tong_tien}</arg>
+<doc>Fails if objects are unequal after converting them to real numbers.</doc>
+<msg timestamp="20230713 15:33:25.721" level="INFO">Argument types are:
+&lt;class 'str'&gt;
+&lt;class 'float'&gt;</msg>
+<status status="PASS" starttime="20230713 15:33:25.721" endtime="20230713 15:33:25.721"/>
 </kw>
-<kw name="Get Element Size" library="SeleniumLibrary">
-<var>${width}</var>
-<var>${height}</var>
-<arg>${muibox_root_banner_main}</arg>
-<doc>Returns width and height of the element identified by ``locator``.</doc>
-<msg timestamp="20230712 18:18:00.919" level="INFO">${width} = 1903</msg>
-<msg timestamp="20230712 18:18:00.919" level="INFO">${height} = 640</msg>
-<status status="PASS" starttime="20230712 18:18:00.905" endtime="20230712 18:18:00.919"/>
-</kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${width}</arg>
-<arg>1903</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:00.919" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.919" endtime="20230712 18:18:00.919"/>
-</kw>
-<status status="PASS" starttime="20230712 18:18:00.896" endtime="20230712 18:18:00.919"/>
-</kw>
-<kw name="Kiểm tra pattern service hiển thị đúng UI" library="theme">
-<kw name="Page Should Contain Element" library="SeleniumLibrary">
-<arg>${muibox_root_service}</arg>
-<doc>Verifies that element ``locator`` is found on the current page.</doc>
-<msg timestamp="20230712 18:18:00.928" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[2]'.</msg>
-<status status="PASS" starttime="20230712 18:18:00.920" endtime="20230712 18:18:00.928"/>
-</kw>
-<kw name="Get Element Size" library="SeleniumLibrary">
-<var>${width}</var>
-<var>${height}</var>
-<arg>${muibox_root_service}</arg>
-<doc>Returns width and height of the element identified by ``locator``.</doc>
-<msg timestamp="20230712 18:18:00.944" level="INFO">${width} = 1903</msg>
-<msg timestamp="20230712 18:18:00.944" level="INFO">${height} = 166</msg>
-<status status="PASS" starttime="20230712 18:18:00.928" endtime="20230712 18:18:00.944"/>
-</kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${width}</arg>
-<arg>1903</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:00.944" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.944" endtime="20230712 18:18:00.944"/>
-</kw>
-<status status="PASS" starttime="20230712 18:18:00.920" endtime="20230712 18:18:00.944"/>
-</kw>
-<kw name="Kiểm tra pattern list brand hiển thị đúng UI" library="theme">
-<kw name="Page Should Contain Element" library="SeleniumLibrary">
-<arg>${muibox_root_list_brand}</arg>
-<doc>Verifies that element ``locator`` is found on the current page.</doc>
-<msg timestamp="20230712 18:18:00.953" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[3]'.</msg>
-<status status="PASS" starttime="20230712 18:18:00.945" endtime="20230712 18:18:00.953"/>
-</kw>
-<kw name="Get Element Size" library="SeleniumLibrary">
-<var>${width}</var>
-<var>${height}</var>
-<arg>${muibox_root_list_brand}</arg>
-<doc>Returns width and height of the element identified by ``locator``.</doc>
-<msg timestamp="20230712 18:18:00.971" level="INFO">${width} = 1120</msg>
-<msg timestamp="20230712 18:18:00.971" level="INFO">${height} = 110</msg>
-<status status="PASS" starttime="20230712 18:18:00.953" endtime="20230712 18:18:00.971"/>
-</kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${height}</arg>
-<arg>110</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:00.971" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.971" endtime="20230712 18:18:00.972"/>
-</kw>
-<status status="PASS" starttime="20230712 18:18:00.944" endtime="20230712 18:18:00.972"/>
-</kw>
-<kw name="Kiểm tra pattern product list hiển thị đúng UI" library="theme">
-<kw name="Page Should Contain Element" library="SeleniumLibrary">
-<arg>${muibox_root_product_list}</arg>
-<doc>Verifies that element ``locator`` is found on the current page.</doc>
-<msg timestamp="20230712 18:18:00.981" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[4]'.</msg>
-<status status="PASS" starttime="20230712 18:18:00.972" endtime="20230712 18:18:00.981"/>
-</kw>
-<kw name="Get Element Size" library="SeleniumLibrary">
-<var>${width}</var>
-<var>${height}</var>
-<arg>${muibox_root_product_list}</arg>
-<doc>Returns width and height of the element identified by ``locator``.</doc>
-<msg timestamp="20230712 18:18:00.997" level="INFO">${width} = 1903</msg>
-<msg timestamp="20230712 18:18:00.997" level="INFO">${height} = 912</msg>
-<status status="PASS" starttime="20230712 18:18:00.981" endtime="20230712 18:18:00.997"/>
-</kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${width}</arg>
-<arg>1903</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:00.998" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:00.997" endtime="20230712 18:18:00.998"/>
-</kw>
-<status status="PASS" starttime="20230712 18:18:00.972" endtime="20230712 18:18:00.998"/>
-</kw>
-<kw name="Kiểm tra banner sub hiển thị đúng UI" library="theme">
-<kw name="Page Should Contain Element" library="SeleniumLibrary">
-<arg>${muibox_root_banner_sub}</arg>
-<doc>Verifies that element ``locator`` is found on the current page.</doc>
-<msg timestamp="20230712 18:18:01.008" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[5]'.</msg>
-<status status="PASS" starttime="20230712 18:18:00.998" endtime="20230712 18:18:01.009"/>
-</kw>
-<kw name="Get Element Size" library="SeleniumLibrary">
-<var>${width}</var>
-<var>${height}</var>
-<arg>${muibox_root_banner_sub}</arg>
-<doc>Returns width and height of the element identified by ``locator``.</doc>
-<msg timestamp="20230712 18:18:01.025" level="INFO">${width} = 1903</msg>
-<msg timestamp="20230712 18:18:01.025" level="INFO">${height} = 164</msg>
-<status status="PASS" starttime="20230712 18:18:01.009" endtime="20230712 18:18:01.025"/>
-</kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${width}</arg>
-<arg>1903</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:01.025" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:01.025" endtime="20230712 18:18:01.025"/>
-</kw>
-<status status="PASS" starttime="20230712 18:18:00.998" endtime="20230712 18:18:01.025"/>
-</kw>
-<kw name="Kiểm tra footer hiển thị đúng UI" library="theme">
-<kw name="Page Should Contain Element" library="SeleniumLibrary">
-<arg>${muibox_root_footer}</arg>
-<doc>Verifies that element ``locator`` is found on the current page.</doc>
-<msg timestamp="20230712 18:18:01.035" level="INFO">Current page contains element '//input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[6]'.</msg>
-<status status="PASS" starttime="20230712 18:18:01.026" endtime="20230712 18:18:01.035"/>
-</kw>
-<kw name="Get Element Size" library="SeleniumLibrary">
-<var>${width}</var>
-<var>${height}</var>
-<arg>${muibox_root_footer}</arg>
-<doc>Returns width and height of the element identified by ``locator``.</doc>
-<msg timestamp="20230712 18:18:01.050" level="INFO">${width} = 1903</msg>
-<msg timestamp="20230712 18:18:01.050" level="INFO">${height} = 190</msg>
-<status status="PASS" starttime="20230712 18:18:01.035" endtime="20230712 18:18:01.050"/>
-</kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${width}</arg>
-<arg>1903</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:01.050" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:01.050" endtime="20230712 18:18:01.050"/>
-</kw>
-<kw name="Should Be Equal As Strings" library="BuiltIn">
-<arg>${height}</arg>
-<arg>190</arg>
-<doc>Fails if objects are unequal after converting them to strings.</doc>
-<msg timestamp="20230712 18:18:01.050" level="INFO">Argument types are:
-&lt;class 'int'&gt;
-&lt;class 'str'&gt;</msg>
-<status status="PASS" starttime="20230712 18:18:01.050" endtime="20230712 18:18:01.050"/>
-</kw>
-<status status="PASS" starttime="20230712 18:18:01.026" endtime="20230712 18:18:01.051"/>
-</kw>
-<status status="PASS" starttime="20230712 18:18:00.842" endtime="20230712 18:18:01.051"/>
+<status status="PASS" starttime="20230713 15:33:05.315" endtime="20230713 15:33:25.721"/>
 </kw>
 <tag>dev</tag>
 <tag>live</tag>
 <tag>retail</tag>
 <tag>staging</tag>
 <tag>theme</tag>
-<tag>Theme_01</tag>
-<status status="PASS" starttime="20230712 18:17:39.606" endtime="20230712 18:18:01.051"/>
+<tag>Theme_18</tag>
+<status status="PASS" starttime="20230713 15:32:42.486" endtime="20230713 15:33:25.722"/>
 </test>
-<status status="PASS" starttime="20230712 18:17:38.782" endtime="20230712 18:18:01.052"/>
+<status status="PASS" starttime="20230713 15:32:41.590" endtime="20230713 15:33:25.724"/>
 </suite>
 <statistics>
 <total>
@@ -383,7 +672,7 @@
 <stat pass="1" fail="0" skip="0">retail</stat>
 <stat pass="1" fail="0" skip="0">staging</stat>
 <stat pass="1" fail="0" skip="0">theme</stat>
-<stat pass="1" fail="0" skip="0">Theme_01</stat>
+<stat pass="1" fail="0" skip="0">Theme_18</stat>
 </tag>
 <suite>
 <stat pass="1" fail="0" skip="0" id="s1" name="Theme">Theme</stat>

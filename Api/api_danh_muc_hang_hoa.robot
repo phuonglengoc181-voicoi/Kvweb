@@ -60,3 +60,9 @@ Tạo hàng hoá KV trên trang Danh mục qua API
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
+
+Lấy thông tin hàng hóa KV
+    [Arguments]    ${search_key}
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${search_key}
+    ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
+    [Return]    ${resp}
