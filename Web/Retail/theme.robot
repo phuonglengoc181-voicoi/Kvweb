@@ -7,6 +7,10 @@ Mở website
     Open browser url       ${url}    ${browser}
     wait until page finish loading
 
+Đi đến trang chủ
+    go to   ${website}
+    wait until page finish loading
+
 Kiểm tra giao diện hiển thị đúng UI
     Kiểm tra banner top hiển thị đúng UI
     Kiểm tra header hiển thị đúng UI
@@ -71,7 +75,7 @@ Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}
     wait element and click                  ${button_tim_kiem}
     wait until page finish loading
-    page should contain element             //p[text()="Kết quả tìm kiếm"]
+    page should contain element             ${title_ket_qua_tim_kiem}
     page should contain element             //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
 
 Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm
@@ -101,7 +105,7 @@ CLick Tìm kiếm phổ biến và kiểm tra hiển thị danh sách hàng hóa
     wait element and click              ${textbox_tim_kiem_san_pham}
     wait element and click              ${tim_kiem_pho_bien_nuoc_ngot}
     wait until page finish loading
-    page should contain element             //p[text()="Kết quả tìm kiếm"]
+    page should contain element             ${title_ket_qua_tim_kiem}
     page should contain element             //p[text()="Coca chai 390ml"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
 
 Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant
@@ -196,12 +200,54 @@ Check hiển thị màn detail sản phẩm được chọn
     page should contain element      ${button_them_gio_hang}
 
 Kiểm tra tăng giảm hoặc nhập số lượng sản phẩm trong màn detail
-    ${so_luong}    Get value        ${input_sl_man_hinh_detail}
+    ${so_luong_ban_dau}    Get value        ${input_sl_man_hinh_detail}
+    wait element and click          ${button_+}
+    ${so_luong_luc_sau}    Get value        ${input_sl_man_hinh_detail}
+    ${check}    evaluate    ${so_luong_ban_dau}+1
+    should be equal as numbers    ${so_luong_luc_sau}    ${check}
+    wait element and click          ${button_-}
+    ${so_luong_luc_sau}    Get value        ${input_sl_man_hinh_detail}
+    should be equal as numbers    ${so_luong_luc_sau}    ${so_luong_ban_dau}
+
+Nhập số lượng mua và thêm vào giỏ hàng trong màn detail sản phẩm
+    [Arguments]    ${so_luong}
+    wait element and input text    ${input_sl_man_hinh_detail}      ${so_luong}
+    wait element and click         ${button_them_gio_hang}
+    Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
+
+Click "Mua ngay" trong màn detail và kiểm tra hiển thị màn xác nhận đơn hàng
+    wait element and click         ${button_mua_ngay}
+    Wait for element to appear on page      ${title_xac_nhan_don_hang}
+
+Tìm kiếm sản phẩm theo tên sản phẩm
+    [Arguments]    ${ten_sp}
+    wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}
+    wait element and click                  ${button_tim_kiem}
+    wait until page finish loading
+
+Kiểm tra màn hình tìm kiếm đúng UI khi không có kết quả tìm kiếm phù hợp
+    page should contain element    ${title_ket_qua_tim_kiem}
+    ${text}    get text           ${text_ket_qua_tim_kiem}
+    should be equal as strings    ${text}    Tìm kiếm 0 kết quả phù hợp với từ khóa
+    page should contain element    ${button_ve_trang_chu}
+
+Kiểm tra hiển thị đúng luồng chọn mua khi click chọn mua ở màn hình tìm kiếm
+    [Arguments]    ${ten_sp}
+    wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
+    wait element and click    ${menu_gio_hang}
+    Wait for element to appear on page      //p[text()="${ten_sp}"]
 
 *** Variables ***
+${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
+${text_ket_qua_tim_kiem}                (//p[text()="Kết quả tìm kiếm"]/following-sibling::div)[1]/p[1]
+${title_ket_qua_tim_kiem}               //p[text()="Kết quả tìm kiếm"]
+${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]
 ${input_sl_man_hinh_detail}             //p[text()="Số lượng:"]/following-sibling::div//input
 ${button_them_gio_hang}                 //button[text()="Thêm giỏ hàng"]
+${button_mua_ngay}                      //button[text()="Mua ngay"]
 ${button_+}                             //p[text()="Số lượng:"]/parent::div//button[@btntype="outlined"][last()]
+${button_-}                             //p[text()="Số lượng:"]/parent::div//button[@btntype="outlined"][1]
 ${menu_gio_hang}                        //span/following-sibling::p[text()="Giỏ hàng"]
 ${toast_sp_duoc_them_vao_gio_hang}      //p[text()="Sản phẩm được thêm vào giỏ hàng"]
 ${title_tim_kiem_gan_day}               //p[text()="Tìm kiếm gần đây"]

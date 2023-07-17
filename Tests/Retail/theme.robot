@@ -2,11 +2,19 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../../Api/import_api.robot
 Resource    ../../Web/Retail/theme.robot
-#Suite Setup        Get BearerToken as suite variable    admin
+Resource    ../../Web/Retail/gio_hang.robot
+Resource    ../../Web/Retail/xac_nhan_don_hang.robot
+
+Suite Setup        run keywords    Get BearerToken as suite variable    admin
+...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
+...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
 ${ma_hh_kv}         SP000010
 ${ten_hh_kv}        Coca chai 390ml
 ${ten_danh_muc}     Nước ngọt
+${ma_hh_het_hang}   pepsi390
+${ten_hh_het_hang}  Pepsi chai 390ml
+
 *** Test Cases ***
 Check màn home hiển thị đúng UI
     [Tags]    theme     Theme_01    retail    dev    staging    live
@@ -16,8 +24,6 @@ Check màn home hiển thị đúng UI
 
 Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm gần đây
     [Tags]    theme     Theme_02    Theme_04    retail    dev    staging    live
-#    [Setup]    run keywords      Get BearerToken as suite variable    admin
-#    ...        AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}
     Mở website      ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả             ${ten_hh_kv}
     Tìm kiếm gần đây và kiểm tra hiển thị đúng kết quả                   ${ten_hh_kv}
@@ -44,7 +50,6 @@ Hiển thị màn detail của sản phẩm tìm kiếm
 
 Check hiển thị thông tin gian hàng
     [Tags]    theme     Theme_08    retail    dev    staging    live
-    [Setup]    Get BearerToken as suite variable    admin
     Lấy thông tin địa chỉ và sdt của gian hàng
     Mở website      ${website}    ${browser}
     Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant
@@ -58,7 +63,6 @@ Check list danh mục - CLick tên danh mục
 
 Check sản phẩm ở màn home - hàng hóa còn hàng
     [Tags]    theme     Theme_13    Theme_14    Theme_15        retail    dev    staging    live
-    [Setup]    Get BearerToken as suite variable    admin
     Mở website      ${website}    ${browser}
     Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home      ${ten_hh_kv}
     Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home    ${ten_hh_kv}
@@ -67,14 +71,12 @@ Check sản phẩm ở màn home - hàng hóa còn hàng
 
 Check sản phẩm ở màn home - hàng hóa hết hàng
 #    [Tags]    theme     Theme_09    retail    dev    staging    live
-    [Setup]    Get BearerToken as suite variable    admin
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho
     [Teardown]    close all browsers
 
 Hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào
     [Tags]    theme     Theme_18    retail    dev    staging    live
-    [Setup]    Get BearerToken as suite variable    admin
     Mở website      ${website}    ${browser}
     Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}
     [Teardown]    close all browsers
@@ -106,13 +108,67 @@ Màn category detail - Hiển thị màn detail sản phẩm được chọn
     [Teardown]    close all browsers
 
 Màn detail sản phẩm - Check hiển thị đúng UI và thông tin sản phẩm
-    [Tags]    theme     Theme_26    Theme_27    Theme_28   retail    dev    staging    live
+    [Tags]    theme     Theme_26    Theme_27    Theme_28    Theme_29    Theme_30          retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Click sản phẩm theo tên sản phẩm            ${ten_hh_kv}
     Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
     Kiểm tra tăng giảm hoặc nhập số lượng sản phẩm trong màn detail
+    Nhập số lượng mua và thêm vào giỏ hàng trong màn detail sản phẩm        1
+    Click "Mua ngay" trong màn detail và kiểm tra hiển thị màn xác nhận đơn hàng
     [Teardown]    close all browsers
 
+Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả phù hợp
+    [Tags]    theme     Theme_35    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Tìm kiếm sản phẩm theo tên sản phẩm     fgsdagag
+    Kiểm tra màn hình tìm kiếm đúng UI khi không có kết quả tìm kiếm phù hợp
+    [Teardown]    close all browsers
+
+Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả phù hợp
+    [Tags]    theme     Theme_36    Theme_37    Theme_38    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Tìm kiếm sản phẩm theo tên sản phẩm      ${ten_hh_kv}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}
+    go back
+    Kiểm tra hiển thị đúng luồng chọn mua khi click chọn mua ở màn hình tìm kiếm    ${ten_hh_kv}
+    [Teardown]    close all browsers
+
+Màn giỏ hàng - Check hiển thị
+    [Tags]    theme     Theme_39    Theme_40    retail    dev    staging    live
+    Thiết lập hiển thị hàng hóa và đặt hàng
+    Mở website      ${website}    ${browser}
+    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home    ${ten_hh_kv}
+    Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}
+    Đi đến trang chủ
+    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home    ${ten_hh_het_hang}
+    Thiết lập hiển thị hàng hóa và đặt hàng    false    false
+    reload page
+    Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng      ${ten_hh_het_hang}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm     ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    [Teardown]    run keywords    close all browsers
+    ...    AND    Thiết lập hiển thị hàng hóa và đặt hàng    false    true
+
+Xóa hàng hóa
+    [Tags]    theme     Theme_42    retail    dev    staging    live
+    Thiết lập hiển thị hàng hóa và đặt hàng    false    true
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Đi đến trang chủ
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_het_hang}
+    Xóa sản phẩm trong giỏ hàng     ${ten_hh_kv}
+    Xóa tất cả sản phẩm trong giỏ hàng
+    [Teardown]    close all browsers
+
+Mua hàng khi khi có thay đổi thông tin sản phẩm
+    [Tags]    theme     Theme_43    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Thay đổi giá sản phẩm KV      ${ma_hh_kv}
+    reload page
+    Lấy đơn giá của sản phẩm trong giỏ hàng     ${ten_hh_kv}
+    Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_ban}    ${gia_sp_trong_gio_hang}
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
@@ -122,3 +178,9 @@ Lấy thông tin địa chỉ và sdt của gian hàng
     set test variable   ${address}    ${address}[0]
     set test variable    ${phone}       ${phone}[0]
 
+Thay đổi giá sản phẩm KV
+    [Arguments]     ${ma_sp_kv}     ${gia_ban}=random
+    ${price}                  generate random string      2    12345
+    ${gia_ban}    set variable if     '${gia_ban}'!='random'     ${gia_ban}    ${price}
+    set test variable           ${gia_ban}     ${gia_ban}000
+    Update product thr API      none  ${ma_sp_kv}  none  ${gia_ban}   none

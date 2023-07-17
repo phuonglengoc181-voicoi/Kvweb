@@ -1,0 +1,54 @@
+*** Settings ***
+Resource    ../../Common/Lib/import.robot
+Resource    ../../Api/import_api.robot
+Resource    xac_nhan_don_hang.robot
+*** Keywords ***
+Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng
+    [Arguments]    ${ten_sp}
+    page should contain element    ${title_san_pham_khong_co_san}
+    page should contain element    //p[text()="Sản phẩm không có sẵn"]/following-sibling::div//p[text()="${ten_sp}"]
+
+Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm
+    [Arguments]    ${ten_sp}
+    wait element and click      //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div//input
+
+Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    wait element and click      ${button_mua_hang}
+    wait for element to appear on page    ${title_xac_nhan_don_hang}
+
+Xóa tất cả sản phẩm trong giỏ hàng
+    wait element and click      ${checkbox_all_san_pham}
+    wait element and click      ${button_xoa_all_san_pham}
+    wait for element to appear on page    ${title_popup_xoa_san_pham}
+    wait element and click      ${button_xoa_san_pham}
+    wait for element to appear on page    ${button_tiep_tuc_mua_sam}
+
+Xóa sản phẩm trong giỏ hàng
+    [Arguments]    ${ten_sp}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm     ${ten_sp}
+    wait element and click      ${button_xoa_all_san_pham}
+    wait for element to appear on page    ${title_popup_xoa_san_pham}
+    wait element and click      ${button_xoa_san_pham}
+    ${check}    run keyword and return status     wait for element to appear on page    ${popup_da_xoa_hang_hoa}
+    run keyword if    '${check}'=='false'    page should contain element    ${button_tiep_tuc_mua_sam}
+
+Lấy đơn giá của sản phẩm trong giỏ hàng
+    [Arguments]    ${ten_sp}
+    ${text}    get text    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[3]//span
+    set test variable    ${gia_sp_trong_gio_hang}    ${text}
+
+Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng
+    [Arguments]    ${gia_update}    ${gia_sp_trong_gio_hang}
+    ${text_gia_sp}    remove string    ${gia_sp_trong_gio_hang}    .    đ
+    should be equal as numbers    ${gia_update}    ${text_gia_sp}
+
+*** Variables ***
+${button_mua_hang}                      //p[contains(text(),"Mua hàng")]
+${title_san_pham_khong_co_san}          //p[text()="Sản phẩm không có sẵn"]
+${title_column_san_pham}                //p[contains(text(),"Sản phẩm")]
+${checkbox_all_san_pham}                //p[contains(text(),"Sản phẩm")]/preceding-sibling::div//input
+${button_xoa_all_san_pham}              (//p[contains(text(),"Sản phẩm")]/preceding-sibling::div/parent::div/div)[last()]/button
+${title_popup_xoa_san_pham}             //p[text()="Xóa sản phẩm?"]
+${button_xoa_san_pham}                  //button[text()="Xóa"]
+${button_tiep_tuc_mua_sam}              //p[text()="Tiếp tục mua sắm"]
+${popup_da_xoa_hang_hoa}                //p[text()="Đã xóa hàng hóa"]
