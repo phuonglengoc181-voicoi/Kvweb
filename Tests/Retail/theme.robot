@@ -9,7 +9,7 @@ Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
-${ma_hh_kv}         SP000010
+${ma_hh_kv}         coca390
 ${ten_hh_kv}        Coca chai 390ml
 ${ten_danh_muc}     Nước ngọt
 ${ma_hh_het_hang}   pepsi390
@@ -64,7 +64,7 @@ Check list danh mục - CLick tên danh mục
 Check sản phẩm ở màn home - hàng hóa còn hàng
     [Tags]    theme     Theme_13    Theme_14    Theme_15        retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home      ${ten_hh_kv}
+    Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home                       ${ten_hh_kv}
     Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home    ${ten_hh_kv}
     Kiểm tra hiển thị màn detail khi click card sản phẩm còn hàng ở màn home        ${ten_hh_kv}
     [Teardown]    close all browsers
@@ -84,7 +84,7 @@ Hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã
 Màn category detail - check hiển thị đúng UI
     [Tags]    theme     Theme_20    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Đi đến màn category theo tên danh mục       ${ten_danh_muc}
+    Đi đến màn category theo tên danh mục                   ${ten_danh_muc}
     Check hiển thị đúng UI trong màn category detail        ${ten_hh_kv}
     [Teardown]    close all browsers
 
@@ -102,15 +102,15 @@ Màn category detail - Check đúng luồng chọn mua sản phẩm
 Màn category detail - Hiển thị màn detail sản phẩm được chọn
     [Tags]    theme     Theme_25    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Đi đến màn category theo tên danh mục       ${ten_danh_muc}
-    Click sản phẩm theo tên sản phẩm            ${ten_hh_kv}
+    Đi đến màn category theo tên danh mục               ${ten_danh_muc}
+    Click sản phẩm theo tên sản phẩm                    ${ten_hh_kv}
     Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
     [Teardown]    close all browsers
 
 Màn detail sản phẩm - Check hiển thị đúng UI và thông tin sản phẩm
     [Tags]    theme     Theme_26    Theme_27    Theme_28    Theme_29    Theme_30          retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Click sản phẩm theo tên sản phẩm            ${ten_hh_kv}
+    Click sản phẩm theo tên sản phẩm                    ${ten_hh_kv}
     Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
     Kiểm tra tăng giảm hoặc nhập số lượng sản phẩm trong màn detail
     Nhập số lượng mua và thêm vào giỏ hàng trong màn detail sản phẩm        1
@@ -127,8 +127,8 @@ Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả ph
 Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả phù hợp
     [Tags]    theme     Theme_36    Theme_37    Theme_38    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Tìm kiếm sản phẩm theo tên sản phẩm      ${ten_hh_kv}
-    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}
+    Tìm kiếm sản phẩm theo tên sản phẩm                                             ${ten_hh_kv}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm            ${ten_hh_kv}
     go back
     Kiểm tra hiển thị đúng luồng chọn mua khi click chọn mua ở màn hình tìm kiếm    ${ten_hh_kv}
     [Teardown]    close all browsers
@@ -137,14 +137,14 @@ Màn giỏ hàng - Check hiển thị
     [Tags]    theme     Theme_39    Theme_40    retail    dev    staging    live
     Thiết lập hiển thị hàng hóa và đặt hàng
     Mở website      ${website}    ${browser}
-    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home    ${ten_hh_kv}
+    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_kv}
     Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}
     Đi đến trang chủ
-    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home    ${ten_hh_het_hang}
+    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_het_hang}
     Thiết lập hiển thị hàng hóa và đặt hàng    false    false
     reload page
-    Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng      ${ten_hh_het_hang}
-    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm     ${ten_hh_kv}
+    Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng                               ${ten_hh_het_hang}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                              ${ten_hh_kv}
     Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
     [Teardown]    run keywords    close all browsers
     ...    AND    Thiết lập hiển thị hàng hóa và đặt hàng    false    true
@@ -164,17 +164,78 @@ Mua hàng khi khi có thay đổi thông tin sản phẩm
     [Tags]    theme     Theme_43    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
-    Thay đổi giá sản phẩm KV      ${ma_hh_kv}
+    Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}
     reload page
-    Lấy đơn giá của sản phẩm trong giỏ hàng     ${ten_hh_kv}
-    Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_ban}    ${gia_sp_trong_gio_hang}
+    Lấy đơn giá của sản phẩm trong giỏ hàng                                               ${ten_hh_kv}
+    Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_ban}   ${gia_sp_trong_gio_hang}
+    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - nhận tại cửa hàng - check hiển thị
+    [Tags]    theme     Theme_44    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Kiểm tra hiển thị đúng ui hình thức nhận tại cửa hàng, đúng thông tin sản phẩm chọn mua và hiển thị thông tin địa chỉ cửa hàng    ${ten_hh_kv}
+    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - nhận tại cửa hàng - check nhập tên khách hàng, sdt và ghi chú
+    [Tags]    theme     Theme_45    Theme_46    Theme_47   retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Kiểm tra hiển thị validate khi không nhập hoặc nhập sai tên khách hàng và sdt
+    Kiểm tra hiển thị khi nhập đúng tên khách hàng và sdt, ghi chú
+    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng thành công
+    [Tags]    theme     Theme_48    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Điền thông tin khách hàng, chọn hình thức giao hàng tận nơi
+    kiểm tra đặt hàng thành công
+    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng khi thay đổi thông tin hàng hóa
+    [Tags]    theme     Theme_49    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Điền thông tin khách hàng, chọn hình thức giao hàng tận nơi
+    Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}
+    Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn giỏ hàng
+    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - giao hàng tận nơi - check hiển thị và nhập ghi chú, tên, sdt khách hàng
+    [Tags]    theme     Theme_50    Theme_51      Theme_52      Theme_56    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Kiểm tra hiển thị đúng ui hình thức giao hàng tận nơi, đúng thông tin sản phẩm chọn mua và hiển thị thông tin địa chỉ cửa hàng    ${ten_hh_kv}
+    Kiểm tra hiển thị validate khi không nhập hoặc nhập sai tên khách hàng và sdt
+    Kiểm tra hiển thị khi nhập đúng tên khách hàng và sdt, ghi chú
+#    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - giao hàng tận nơi - check nhập địa chỉ nhận hàng
+    [Tags]    theme     Theme_53    Theme_54    Theme_55    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Kiểm tra hiển thị validate khi không nhập địa chỉ
+    Kiểm tra hiển thị khi chọn địa chỉ nhận hàng
     [Teardown]    close all browsers
 
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng
-    ${address}    get value from json    ${response.json()}     $..address
-    ${phone}    get value from json    ${response.json()}     $..phone
+    ${address}    get value from json    ${response.json()}     $.branch.address
+    ${phone}    get value from json    ${response.json()}     $.branch.phone
     set test variable   ${address}    ${address}[0]
     set test variable    ${phone}       ${phone}[0]
 
