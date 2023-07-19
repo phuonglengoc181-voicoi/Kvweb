@@ -78,6 +78,14 @@ Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     page should contain element             ${title_ket_qua_tim_kiem}
     page should contain element             //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
 
+Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị
+    [Arguments]    ${ten_sp}
+    wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}
+    wait element and click                  ${button_tim_kiem}
+    wait until page finish loading
+    page should contain element             ${title_ket_qua_tim_kiem}
+    page should not contain element         //p[text()="${ten_sp}"]
+
 Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm
     [Arguments]    ${ten_sp}
     wait element and click                  //p[text()="${ten_sp}"]/preceding-sibling::div
@@ -238,6 +246,34 @@ Kiểm tra hiển thị đúng luồng chọn mua khi click chọn mua ở màn 
     wait element and click    ${menu_gio_hang}
     Wait for element to appear on page      //p[text()="${ten_sp}"]
 
+Kiểm tra giá hàng hóa đã update
+    [Arguments]    ${ten_sp}        ${gia_sp}
+    FOR    ${i}    IN RANGE    ${retry}
+        reload page
+        ${get_price}    wait element and get text    (//p[text()="${ten_sp}"]/ancestor::div)[last()]/following-sibling::div/p/span
+        ${get_price}    remove string    ${get_price}    .    đ
+        ${check}    should be equal as numbers    ${get_price}    ${gia_sp}
+        exit for loop if    ${check}
+    END
+
+Xem tất cả danh mục sản phẩm
+    mouse over    ${button_danh_muc_san_pham}
+    wait element and click    ${button_xem_tat_ca_danh_muc}
+
+Kiểm tra danh mục sản phẩm hiển thị trên website
+    [Arguments]    ${ten_danh_muc}
+    FOR    ${i}    IN RANGE    ${retry}
+        scroll down on page
+        ${check}    run keyword and return status     page should contain element    (//p[text()="${ten_danh_muc}"])[1]
+        exit for loop if    ${check}
+        sleep    5s
+        reload page
+    END
+
+Kiểm tra danh mục sản phẩm không có trên website
+    [Arguments]    ${ten_danh_muc}
+    scroll down on page
+    page should not contain element   (//p[text()="${ten_danh_muc}"])[1]
 *** Variables ***
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${text_ket_qua_tim_kiem}                (//p[text()="Kết quả tìm kiếm"]/following-sibling::div)[1]/p[1]
@@ -267,6 +303,7 @@ ${title_nuoc_ngot}                      //p[text()="Nước ngọt"]
 ${danh_muc_sp_nuoc_ngot}                //button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="Nước ngọt" and @texttype="text16R"]
 ${button_xem_them_sp_dien_cong_nghiep}      //div[@aria-label="Điện công nghiệp"]/parent::div/parent::div/following-sibling::div/button[text()="Xem thêm "]
 ${button_danh_muc_san_pham}             //button[text()="Danh mục sản phẩm"]
+${button_xem_tat_ca_danh_muc}           (//button[text()="Xem tất cả danh mục"])[1]
 ${button_xem_tat_ca}                    //button[text()="Xem tất cả"]
 ${button_xem_tat_ca_nuoc_ngot}          //p[text()="Nước ngọt"]/following-sibling::button[text()="Xem tất cả"]
 ${category_trang_chu_nuoc_ngot}         //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="Nước ngọt"]

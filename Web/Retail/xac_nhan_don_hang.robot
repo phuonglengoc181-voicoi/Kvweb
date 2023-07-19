@@ -82,21 +82,22 @@ Kiểm tra hiển thị khi chọn địa chỉ nhận hàng
     page should not contain element        ${validate_vui_long_chon_tinh_thanh}
     page should not contain element        ${validate_vui_long_chon_phuong_xa}
     page should not contain element        ${validate_vui_long_nhap_dia_chi}
+
 Nhập ghi chú cho hàng hóa và đơn hàng
     [Arguments]    ${text}
     wait element and input text         ${textbox_ghi_chu_don_hang}     ${text}
 
-Điền thông tin khách hàng, chọn hình thức giao hàng tận nơi
+Điền thông tin khách hàng, chọn hình thức nhận tại cửa hàng
     wait element and input text    ${textbox_ten_khach_hang}    anh quan nguyen
     wait element and input text    ${textbox_so_dien_thoai}     0901231234
     wait element and click         ${radio_button_nhan_tai_cua_hang}
 
-kiểm tra đặt hàng thành công
+Click đặt hàng và kiểm tra đặt hàng thành công
     wait element and click         ${button_dat_hang}
     wait until page contains element    ${title_don_hang_dang_duoc_xu_ly}
 
 Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn giỏ hàng
-    sleep    5s
+    sleep    20s
     wait element and click         ${button_dat_hang}
     wait until page contains element    ${popup_cap_nhat_san_pham}
     wait element and click         ${button_cap_nhat_ngay}
@@ -115,6 +116,34 @@ Kiểm tra hiển thị đúng ui hình thức giao hàng tận nơi, đúng th�
     page should contain element     ${dropdown_list_phuong_xa}
     page should contain element     ${textbox_dia_chi_nhan_hang}
     Kiểm tra hiển thị đúng thông tin sản phẩm chọn mua    ${ten_sp}
+
+Nhập đầy đủ thông tin màn hình thanh toán giao hàng tận nơi
+    wait element and input text    ${textbox_ten_khach_hang}    anh quan nguyen
+    wait element and input text    ${textbox_so_dien_thoai}     0901231234
+    wait element and input text    ${textbox_dia_chi_nhan_hang}    1A yet kieu
+    wait element and click      ${dropdown_list_tinh_tp_quan_huyen}
+    wait element and click      ${button_an_giang_huyen_an_phu}
+    wait element and click      ${button_xac_nhan}
+    wait element and click      ${dropdown_list_phuong_xa}
+    wait element and click      ${button_thi_tran_an_phu}
+    wait element and click      ${button_xac_nhan}
+
+Kiểm tra thông tin đặt hàng sau được tự động fill lại ở màn hình xác nhận đơn hàng
+    [Arguments]    ${ten_kh}    ${sdt}    ${tinh_tp}    ${phuong_xa}    ${dia_chi}
+    ${get_ten_kh}       wait element and get text    ${textbox_ten_khach_hang}
+    ${get_sdt}          wait element and get text    ${textbox_so_dien_thoai}
+    ${get_tinh_tp}      wait element and get text    ${dropdown_list_tinh_tp_quan_huyen}
+    ${get_phuong_xa}    wait element and get text    ${dropdown_list_phuong_xa}
+    ${get_dia_chi}      wait element and get text    ${textbox_dia_chi_nhan_hang}
+    should be equal as strings    ${get_ten_kh}    ${ten_kh}
+    should be equal as strings    ${get_sdt}    ${sdt}
+    should be equal as strings    ${get_tinh_tp}    ${tinh_tp}
+    should be equal as strings    ${get_phuong_xa}    ${phuong_xa}
+    should be equal as strings    ${get_dia_chi}    ${dia_chi}
+
+Kiểm tra giá hàng hóa đã thay đổi
+    [Arguments]    ${ten_sp}
+    ${resp}    Lấy thông tin trên web bán hàng
 
 *** Variables ***
 ${title_don_hang_dang_duoc_xu_ly}       //p[text()="Đơn hàng đang được xử lý"]
@@ -139,9 +168,9 @@ ${button_dat_hang}                      //button[text()="Đặt hàng"]
 ${popup_cap_nhat_san_pham}              //p[text()="Cập nhật sản phẩm"]
 ${button_cap_nhat_ngay}                 //button[text()="Cập nhật ngay"]
 ${title_gio_hang}                       //p[text()="Giỏ hàng"]
-${dropdown_list_tinh_tp_quan_huyen}     (//p[text()="Giao hàng tận nơi"]/ancestor::div[@role="radiogroup"]/following-sibling::div//label)[1]
-${dropdown_list_phuong_xa}              (//p[text()="Giao hàng tận nơi"]/ancestor::div[@role="radiogroup"]/following-sibling::div//label)[2]
-${textbox_dia_chi_nhan_hang}            (//p[text()="Giao hàng tận nơi"]/ancestor::div[@role="radiogroup"]/following-sibling::div//label)[3]
+${dropdown_list_tinh_tp_quan_huyen}     (//p[text()="Giao hàng tận nơi"]/ancestor::div[@role="radiogroup"]/following-sibling::div//input)[1]
+${dropdown_list_phuong_xa}              (//p[text()="Giao hàng tận nơi"]/ancestor::div[@role="radiogroup"]/following-sibling::div//input)[2]
+${textbox_dia_chi_nhan_hang}            (//p[text()="Giao hàng tận nơi"]/ancestor::div[@role="radiogroup"]/following-sibling::div//input)[last()]
 ${validate_vui_long_chon_tinh_thanh}    //p[text()="Vui lòng chọn Tỉnh/Thành phố - Quận/Huyện"]
 ${validate_vui_long_chon_phuong_xa}     //p[text()="Vui lòng chọn Phường/Xã"]
 ${validate_vui_long_nhap_dia_chi}       //p[text()="Vui lòng nhập địa chỉ nhận hàng"]

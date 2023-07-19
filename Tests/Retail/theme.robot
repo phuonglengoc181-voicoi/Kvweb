@@ -9,11 +9,12 @@ Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
-${ma_hh_kv}         coca390
-${ten_hh_kv}        Coca chai 390ml
-${ten_danh_muc}     Nước ngọt
-${ma_hh_het_hang}   pepsi390
-${ten_hh_het_hang}  Pepsi chai 390ml
+${ma_hh_kv}             coca390
+${ten_hh_kv}            Coca chai 390ml
+${handler_id_coca390}   64b65326a19cb5a7860eacf7
+${ten_danh_muc}         Nước ngọt
+${ma_hh_het_hang}       pepsi390
+${ten_hh_het_hang}      Pepsi chai 390ml
 
 *** Test Cases ***
 Check màn home hiển thị đúng UI
@@ -195,8 +196,8 @@ Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng th�
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
     Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
-    Điền thông tin khách hàng, chọn hình thức giao hàng tận nơi
-    kiểm tra đặt hàng thành công
+    Điền thông tin khách hàng, chọn hình thức nhận tại cửa hàng
+    Click đặt hàng và kiểm tra đặt hàng thành công
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng khi thay đổi thông tin hàng hóa
@@ -205,7 +206,7 @@ Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng khi
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
     Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
-    Điền thông tin khách hàng, chọn hình thức giao hàng tận nơi
+    Điền thông tin khách hàng, chọn hình thức nhận tại cửa hàng
     Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}
     Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn giỏ hàng
     [Teardown]    close all browsers
@@ -219,7 +220,7 @@ Màn xác nhận đơn hàng - giao hàng tận nơi - check hiển thị và nh
     Kiểm tra hiển thị đúng ui hình thức giao hàng tận nơi, đúng thông tin sản phẩm chọn mua và hiển thị thông tin địa chỉ cửa hàng    ${ten_hh_kv}
     Kiểm tra hiển thị validate khi không nhập hoặc nhập sai tên khách hàng và sdt
     Kiểm tra hiển thị khi nhập đúng tên khách hàng và sdt, ghi chú
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - giao hàng tận nơi - check nhập địa chỉ nhận hàng
     [Tags]    theme     Theme_53    Theme_54    Theme_55    retail    dev    staging    live
@@ -230,6 +231,85 @@ Màn xác nhận đơn hàng - giao hàng tận nơi - check nhập địa chỉ
     Kiểm tra hiển thị validate khi không nhập địa chỉ
     Kiểm tra hiển thị khi chọn địa chỉ nhận hàng
     [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - giao hàng tận nơi - click đặt hàng
+    [Tags]    theme     Theme_57    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Nhập đầy đủ thông tin màn hình thanh toán giao hàng tận nơi
+    Click đặt hàng và kiểm tra đặt hàng thành công
+    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - giao hàng tận nơi - check hiển thị thông báo khi thông tin hàng hóa thay đổi
+    [Tags]    theme     Theme_58    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}
+    Nhập đầy đủ thông tin màn hình thanh toán giao hàng tận nơi
+
+    Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn giỏ hàng
+#    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - giao hàng tận nơi - Check lưu thông tin của đơn hàng trước
+    [Tags]    theme     Theme_59    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Nhập đầy đủ thông tin màn hình thanh toán giao hàng tận nơi
+    Click đặt hàng và kiểm tra đặt hàng thành công
+    Đi đến trang chủ
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Kiểm tra thông tin đặt hàng sau được tự động fill lại ở màn hình xác nhận đơn hàng    anh quan nguyen   0901231234      1A yet kieu     An Giang - Huyện An Phú     Thị trấn An Phú
+    [Teardown]    close all browsers
+
+Thêm, sửa, xóa thông tin hàng hóa
+    [Tags]    theme     Theme_70    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}
+    Thay đổi giá sản phẩm KV                                                ${ma_hh_kv}
+    Kiểm tra giá hàng hóa đã update                                         ${ten_hh_kv}        ${gia_ban}
+    [Teardown]    close all browsers
+
+Sửa trạng thái hàng hóa
+    [Tags]    theme     Theme_71    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
+    Sửa trạng thái hàng hóa                                                 ${ma_hh_kv}     false
+    Đi đến trang chủ
+    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị     ${ten_hh_kv}
+    [Teardown]    run keywords      close all browsers
+    ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
+
+Thêm, sửa, xóa danh mục hàng hóa
+    [Tags]    theme     Theme_72    retail    dev    staging    live
+    Tạo nhóm hàng
+    Kiểm tra hàng hóa KV đã được tạo     mahhrandom123     hhkv add category     ${ten_nhom_hang}
+    Mở website      ${website}    ${browser}
+    Xem tất cả danh mục sản phẩm
+    Kiểm tra danh mục sản phẩm hiển thị trên website        ${ten_nhom_hang}
+    Sửa nhóm hàng       ${ten_nhom_hang}      ten_nhom_hang_moi
+    reload page
+    Kiểm tra danh mục sản phẩm hiển thị trên website        ten_nhom_hang_moi
+    Delete product thr API    mahhrandom123
+    Xóa nhóm hàng       ten_nhom_hang_moi
+    reload page
+    Kiểm tra danh mục sản phẩm không có trên website        ten_nhom_hang_moi
+    [Teardown]    run keywords      close all browsers
+    ...    AND    Kiểm tra hàng hóa KV đã xóa    mahhrandom123
+    ...    AND    Kiểm tra nhóm hàng đã được xóa      ${ten_nhom_hang}
+    ...    AND    Kiểm tra nhóm hàng đã được xóa      ten_nhom_hang_moi
+
+Thêm, sửa, xóa bảng giá
+    [Tags]    theme     Theme_73    retail    dev    staging    live
+    
 
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
@@ -245,3 +325,8 @@ Thay đổi giá sản phẩm KV
     ${gia_ban}    set variable if     '${gia_ban}'!='random'     ${gia_ban}    ${price}
     set test variable           ${gia_ban}     ${gia_ban}000
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_ban}   none
+
+Sửa trạng thái hàng hóa
+    [Documentation]    ${status}=false : không tích chọn bán trực tiếp
+    [Arguments]    ${ma_sp_kv}    ${status}
+    Update product thr API      none  ${ma_sp_kv}  none  none   none      ban_truc_tiep=${status}

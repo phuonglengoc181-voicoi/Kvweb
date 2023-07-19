@@ -15,3 +15,27 @@ Thiết lập hiển thị hàng hóa và đặt hàng
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Get thông tin thiết lập web bán hàng
+    ${headers}     Create Dictionary    Authorization=${bearer_token}    content-type=application/json;charset=utf-8
+    Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
+    ${response}=     Get Request    API    /v1/retail/branch/info
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Lấy thông tin trên web bán hàng
+    [Documentation]    truyền vào handler_id của sản phẩm trên website
+    [Arguments]    ${handler_id}
+    ${resp}    Get thông tin thiết lập web bán hàng
+    ${merchant_id}    get value from json    ${resp.json()}    $.merchant.id
+    ${merchant_id}    set variable    ${merchant_id}[0]
+    ${branch_id}      get value from json    ${resp.json()}    $.branch.id
+    ${branch_id}    set variable    ${branch_id}[0]
+    ${headers}     Create Dictionary    content-type=application/json;charset=utf-8
+    ${body}    catenate    {"params":{"is_draft":false},"handler_id":"${handler_id}"}
+    Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
+    ${response}=     Post Request    API    /v2/retail/consumer/theme/storefront/${merchant_id}/${branch_id}/${location_id_chi_nhanh_trung_tam}     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}

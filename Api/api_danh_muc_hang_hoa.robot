@@ -35,13 +35,18 @@ Kiểm tra hàng hóa KV đã được tạo
     ${get_pr_id_1}    api_danh_muc_hang_hoa.Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    ${nhom_hh}   ${gia_ban}    ${giavon}    ${ton}     is_reward_point=${is_reward_point}
 
+Kiểm tra hàng hóa KV đã xóa
+    [Arguments]     ${ma_hh}
+    ${get_pr_id_1}    api_danh_muc_hang_hoa.Get product ID    ${ma_hh}
+    run keyword if    '${get_pr_id_1}'!='0'    Delete product thr API    ${ma_hh}
+
 Tạo hàng hoá KV trên trang Danh mục qua API
     [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${giavon}    ${ton}     ${is_reward_point}=false     ${diem_quy_doi}=10000
     #Tính điểm nếu có tích điêm. ${diem_quy_doi} là ví dụ 10000 vnđ = 1 điểm, nếu giá hh là 90.000    -> thì hàng hóa này đc tích 9 điểm
     ${tich_diem}    evaluate    ${gia_ban}//${diem_quy_doi}
     ${tich_diem}     set variable if    '${is_reward_point}'=='false'         0      ${tich_diem}
     #
-    ${cat_id}    Get category ID    ${ten_nhom}
+    ${cat_id}    api_danh_muc_hang_hoa.Get category ID    ${ten_nhom}
     log    ${cat_id}
     ${format_data}    StringFormat.Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":{3},"LatestPurchasePrice":0,"OnHand":{4},"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareUnit":"","Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":${is_reward_point},"ProductFormulas":[],"Name":"{5}","RewardPoint": ${tich_diem},"ListPriceBookDetail":[],"ProductImages":[]    ${cat_id}    ${ui_product_code}    ${gia_ban}    ${giavon}
     ...    ${ton}    ${ten_sp}
@@ -66,3 +71,74 @@ Lấy thông tin hàng hóa KV
     ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${search_key}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     [Return]    ${resp}
+
+Delete product thr API
+    [Arguments]    ${input_prd_code}
+    [Timeout]    3 minutes
+    ${product_id}    api_danh_muc_hang_hoa.get product id     ${input_prd_code}
+    ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}     content-type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     headers=${headers}      verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    run keyword if    '${product_id}'!='0'     Delete Request    lolo    /products/${product_id}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    should contain     ${resp1.text}       Xóa dữ liệu thành công
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    log to console     Xóa dữ liệu thành công "${input_prd_code}"
+
+Tạo nhóm hàng
+    [Arguments]    ${ten_nhom_hang}=random
+    ${random}     generate random string     10     [LETTERS][NUMBERS]
+    ${ten_nhom_hang}     set variable if        '${ten_nhom_hang}'=='random'    ${random}       ${ten_nhom_hang}
+    ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    ${body}           set variable         {"Category":{"Id":0,"Name":"${ten_nhom_hang}","ParentId":0},"CompareCateName":""}
+    log               ${body}
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session    /categories    ${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    set test variable    ${ten_nhom_hang}   ${ten_nhom_hang}
+    [Return]    ${response}
+
+Get thông tin nhóm hàng
+    ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session    /categories
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Sửa nhóm hàng
+    [Arguments]    ${ten_nhom_hang}     ${ten_moi}
+    ${resp}    Get thông tin nhóm hàng
+    ${category_id}    get value from json    ${resp.json()}     $..Data[?(@.Name=="${ten_nhom_hang}")].Id
+    ${category_id}    set variable    ${category_id}[0]
+    ${created_date}   get value from json    ${resp.json()}     $..Data[?(@.Name=="${ten_nhom_hang}")].CreatedDate
+    ${created_date}    set variable    ${created_date}[0]
+    ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    ${body}           set variable         {"Category":{"Id":${category_id},"Name":"${ten_moi}","HasChild":false,"RetailerId":${retailer_id},"CreatedDate":"${created_date}","CreatedBy":1384234,"IsActive":false,"Rank":0,"ProductNumber":0,"lowerAsciiName":"${ten_nhom_hang}","lowerName":"${ten_nhom_hang}","index":62,"ParentId":0},"CompareCateName":"${ten_nhom_hang}"}
+    log               ${body}
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session    /categories    ${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xóa nhóm hàng
+    [Arguments]    ${ten_nhom_hang}
+    ${resp}    Get thông tin nhóm hàng
+    ${category_id}    get value from json    ${resp.json()}     $..Data[?(@.Name=="${ten_nhom_hang}")].Id
+    ${category_id}    set variable    ${category_id}[0]
+    ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Delete request    session    /categories?Id=${category_id}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Kiểm tra nhóm hàng đã được xóa
+    [Arguments]     ${ten_nhom_hang}
+    ${resp}    Get thông tin nhóm hàng
+    ${category_id}    get value from json    ${resp.json()}     $..Data[?(@.Name=="${ten_nhom_hang}")].Id
+    ${check}    run keyword and return status     log   ${category_id}[0]
+    ${category_id}    set variable if    '${check}'=='True'     ${category_id}[0]    0
+    run keyword if    '${category_id}'!='0'    Xóa nhóm hàng    ${ten_nhom_hang}
