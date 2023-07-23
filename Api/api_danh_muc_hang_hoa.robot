@@ -142,3 +142,4 @@ Kiểm tra nhóm hàng đã được xóa
     ${check}    run keyword and return status     log   ${category_id}[0]
     ${category_id}    set variable if    '${check}'=='True'     ${category_id}[0]    0
     run keyword if    '${category_id}'!='0'    Xóa nhóm hàng    ${ten_nhom_hang}
+

@@ -55,6 +55,9 @@ Scroll right on page
 Scroll down on page
     Execute Javascript    window.scrollTo(0,document.body.scrollHeight);
 
+Scroll up on page
+    execute javascript    window.scrollTo(document.body.scrollHeight,0);
+
 Wait Element And Click
     [Arguments]    ${locator}   ${timeout}=10s
     SeleniumLibrary.wait until element is visible    ${locator}    ${timeout}

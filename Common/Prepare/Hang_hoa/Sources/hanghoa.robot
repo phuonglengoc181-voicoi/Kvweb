@@ -9,7 +9,7 @@ Library           StringFormat
 Resource          ../../../../Api/api_access.robot
 #Resource          ../../../../Api/api_nha_cung_cap.robot
 Resource          ../../../Lib/computation.robot
-#Resource          ../../../../Api/api_thietlapgia.robot
+Resource          ../../../../Api/api_thietlapgia.robot
 #Resource          ../../../../Api/api_danhmuc_thuoc.robot
 
 *** Variables ***

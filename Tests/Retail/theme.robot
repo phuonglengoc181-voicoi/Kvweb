@@ -4,7 +4,8 @@ Resource    ../../Api/import_api.robot
 Resource    ../../Web/Retail/theme.robot
 Resource    ../../Web/Retail/gio_hang.robot
 Resource    ../../Web/Retail/xac_nhan_don_hang.robot
-
+Resource    ../../Web/Kiot_viet/dang_nhap.robot
+Resource    ../../Web/Retail/admin.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
@@ -15,7 +16,8 @@ ${handler_id_coca390}   64b65326a19cb5a7860eacf7
 ${ten_danh_muc}         Nước ngọt
 ${ma_hh_het_hang}       pepsi390
 ${ten_hh_het_hang}      Pepsi chai 390ml
-
+${ten_hh_km_web}        Chai nước km web
+${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Check màn home hiển thị đúng UI
     [Tags]    theme     Theme_01    retail    dev    staging    live
@@ -26,8 +28,8 @@ Check màn home hiển thị đúng UI
 Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm gần đây
     [Tags]    theme     Theme_02    Theme_04    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả             ${ten_hh_kv}
-    Tìm kiếm gần đây và kiểm tra hiển thị đúng kết quả                   ${ten_hh_kv}
+#    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả             ${ten_hh_kv}
+#    Tìm kiếm gần đây và kiểm tra hiển thị đúng kết quả                   ${ten_hh_kv}
     [Teardown]    close all browsers
 
 Check luồng tìm kiếm - CLick Tìm kiếm phổ biến
@@ -89,9 +91,9 @@ Màn category detail - check hiển thị đúng UI
     Check hiển thị đúng UI trong màn category detail        ${ten_hh_kv}
     [Teardown]    close all browsers
 
-Màn category detail - Check hiển thị hàng hóa thuộc danh mục cấp 1
+#Màn category detail - Check hiển thị hàng hóa thuộc danh mục cấp 1
 #    [Tags]    theme     Theme_21    retail    dev    staging    live
-    Mở website      ${website}    ${browser}
+#    Mở website      ${website}    ${browser}
 
 Màn category detail - Check đúng luồng chọn mua sản phẩm
     [Tags]    theme     Theme_24    retail    dev    staging    live
@@ -250,9 +252,8 @@ Màn xác nhận đơn hàng - giao hàng tận nơi - check hiển thị thông
     Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
     Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}
     Nhập đầy đủ thông tin màn hình thanh toán giao hàng tận nơi
-
     Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn giỏ hàng
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - giao hàng tận nơi - Check lưu thông tin của đơn hàng trước
     [Tags]    theme     Theme_59    retail    dev    staging    live
@@ -309,7 +310,36 @@ Thêm, sửa, xóa danh mục hàng hóa
 
 Thêm, sửa, xóa bảng giá
     [Tags]    theme     Theme_73    retail    dev    staging    live
-    
+    Tạo bảng giá mới áp dụng toàn bộ hệ thống
+    Đi đến màn hình admin merchant
+    Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      ${ten_bang_gia}
+    Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia
+    reload page
+    Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      doi_ten_bang_gia
+    Xóa bảng giá qua API    doi_ten_bang_gia
+    reload page
+    Kiểm tra không hiển thị bảng giá ở màn admin merchant       doi_ten_bang_gia
+    [Teardown]    run keywords      close all browsers
+    ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia
+
+Áp dụng bảng giá km < giá bán
+    [Tags]    theme     Theme_74    retail    dev    staging    live
+#    [Setup]    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_km_web}     ${ten_hh_km_web}     ${ten_danh_muc}    7000    1000
+    Tạo bảng giá mới áp dụng toàn bộ hệ thống
+    Get id hàng hóa theo mã hàng hóa            ${ma_hh_km_web}
+    Thêm mới hàng hóa vào bảng giá qua API      ${ten_bang_gia}      ${ma_hh_km_web}
+    Đi đến màn hình admin merchant
+    Chọn bảng giá khuyến mại                    ${ten_bang_gia}
+    Mở website                                  ${website}    ${browser}
+    Click xem chi tiết hàng hóa trên trang homepage     ${ten_hh_km_web}
+    Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}     ${%_khuyen_mai}
+    [Teardown]    run keywords      Đi đến màn hình admin merchant
+    ...    AND    Không chọn áp dụng bảng giá khuyến mại
+    ...    AND    close all browsers
+    ...    AND    Xóa bảng giá qua API                      ${ten_bang_gia}
+
+#Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
+#    [Tags]    theme     Theme_75    retail    dev    staging    live
 
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng

@@ -1,7 +1,6 @@
 *** Settings ***
-Resource          api_access.robot
+Resource          import_api.robot
 Resource          ../Common/Lib/computation.robot
-Resource          api_danh_muc_hang_hoa.robot
 
 *** Variables ***
 ${endpoint_addproduct}    /products/addmany
@@ -289,3 +288,19 @@ Kiểm tra hàng hóa tồn tại bảo hành bảo trì
     ...     Update product thr API    none  ${ma_hh_kv}  none  none   none  IsWarranty=1
     ...     AND
     ...     Tạo thông tin bảo hành bảo trì cho hàng hóa     ${product_id}
+
+Get thông tin hàng hóa theo mã hàng hóa
+    [Arguments]    ${input_hang_hoa}
+    ${headers}        Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session    /products/suggest?tearm=${input_hang_hoa}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Get id hàng hóa theo mã hàng hóa
+    [Arguments]    ${input_hang_hoa}
+    ${response}    Get thông tin hàng hóa theo mã hàng hóa    ${input_hang_hoa}
+    ${id_hang_hoa}    get value from json   ${response.json()}    $..Id
+    ${id_hang_hoa}    set variable    ${id_hang_hoa}[0]
+    [Return]    ${id_hang_hoa}

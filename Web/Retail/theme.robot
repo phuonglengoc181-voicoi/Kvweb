@@ -11,6 +11,7 @@ Mở website
     go to   ${website}
     wait until page finish loading
 
+
 Kiểm tra giao diện hiển thị đúng UI
     Kiểm tra banner top hiển thị đúng UI
     Kiểm tra header hiển thị đúng UI
@@ -274,6 +275,25 @@ Kiểm tra danh mục sản phẩm không có trên website
     [Arguments]    ${ten_danh_muc}
     scroll down on page
     page should not contain element   (//p[text()="${ten_danh_muc}"])[1]
+
+Click xem chi tiết hàng hóa trên trang homepage
+    [Arguments]    ${ten_sp}
+    scroll element into view    //p[text()="${ten_sp}"]
+    wait element and click      //p[text()="${ten_sp}"]
+    wait until page finish loading
+
+Kiểm tra hiển thị giá khuyến mại, gạch giá bán
+    [Arguments]    ${ten_sp}        ${%_giam_gia}
+    ${info}    Lấy thông tin hàng hóa KV    ${ten_sp}
+    ${gia_sp}    get value from json        ${info}    $..BasePrice
+    ${gia_sp}    set variable    ${gia_sp}[0]
+    ${gia_km}    evaluate    ${gia_sp}-(${gia_sp}*${%_giam_gia}/100)
+    ${text_gia_sp}    wait element and get text    (//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p/span)[1]
+    ${text_gia_sp}    remove string    ${text_gia_sp}    .    đ
+    should be equal as numbers    ${gia_km}    ${text_gia_sp}
+#    ${attribute}    Get Element Attribute   (//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p)[3]    text-decoration-line
+#    should be equal    ${attribute}     line-through
+
 *** Variables ***
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${text_ket_qua_tim_kiem}                (//p[text()="Kết quả tìm kiếm"]/following-sibling::div)[1]/p[1]
@@ -309,4 +329,3 @@ ${button_xem_tat_ca_nuoc_ngot}          //p[text()="Nước ngọt"]/following-s
 ${category_trang_chu_nuoc_ngot}         //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="Nước ngọt"]
 ${tim_kiem_pho_bien_nuoc_ngot}          //p[text()="Tìm kiếm phổ biến"]/following-sibling::div/p[text()="Nước ngọt"]
 ${button_chon_mua_item_dau_tien}        (//p[text()="Trang chủ"]/ancestor::nav/following-sibling::div//div[contains(@class,"MuiGrid-item")])[1]//button[text()="Chọn mua"]
-
