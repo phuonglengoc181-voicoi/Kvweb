@@ -1,0 +1,111 @@
+*** Settings ***
+Resource    ../../Common/Lib/import.robot
+Resource    ../../Api/import_api.robot
+Resource    ../../Web/Retail/theme.robot
+Resource    ../../Web/Retail/gio_hang.robot
+Resource    ../../Web/Retail/xac_nhan_don_hang.robot
+Resource    ../../Web/Kiot_viet/dang_nhap.robot
+Resource    ../../Web/Retail/admin.robot
+Suite Setup        run keywords    Get BearerToken as suite variable    admin
+...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
+...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
+*** Variables ***
+${ma_hh_kv}             coca390
+${ten_hh_kv}            Coca chai 390ml
+${handler_id_coca390}   64b65326a19cb5a7860eacf7
+${ten_danh_muc}         Nước ngọt
+${ma_hh_het_hang}       pepsi390
+${ten_hh_het_hang}      Pepsi chai 390ml
+${ten_hh_km_web}        Chai nước km web
+${ma_hh_km_web}         chaikmweb
+*** Test Cases ***
+Thêm, sửa, xóa thông tin hàng hóa
+    [Tags]    theme     Theme_70    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}
+    Thay đổi giá sản phẩm KV                                                ${ma_hh_kv}
+    Kiểm tra giá hàng hóa đã update                                         ${ten_hh_kv}        ${gia_ban}
+    [Teardown]    close all browsers
+
+Sửa trạng thái hàng hóa
+    [Tags]    theme     Theme_71    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
+    Sửa trạng thái hàng hóa                                                 ${ma_hh_kv}     false
+    Đi đến trang chủ
+    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị     ${ten_hh_kv}
+    [Teardown]    run keywords      close all browsers
+    ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
+
+Thêm, sửa, xóa danh mục hàng hóa
+    [Tags]    theme     Theme_72    retail    dev    staging    live
+    Tạo nhóm hàng
+    Kiểm tra hàng hóa KV đã được tạo     mahhrandom123     hhkv add category     ${ten_nhom_hang}
+    Mở website      ${website}    ${browser}
+    Xem tất cả danh mục sản phẩm
+    Kiểm tra danh mục sản phẩm hiển thị trên website        ${ten_nhom_hang}
+    Sửa nhóm hàng       ${ten_nhom_hang}      ten_nhom_hang_moi
+    reload page
+    Kiểm tra danh mục sản phẩm hiển thị trên website        ten_nhom_hang_moi
+    Delete product thr API    mahhrandom123
+    Xóa nhóm hàng       ten_nhom_hang_moi
+    reload page
+    Kiểm tra danh mục sản phẩm không có trên website        ten_nhom_hang_moi
+    [Teardown]    run keywords      close all browsers
+    ...    AND    Kiểm tra hàng hóa KV đã xóa    mahhrandom123
+    ...    AND    Kiểm tra nhóm hàng đã được xóa      ${ten_nhom_hang}
+    ...    AND    Kiểm tra nhóm hàng đã được xóa      ten_nhom_hang_moi
+
+Thêm, sửa, xóa bảng giá
+    [Tags]    theme     Theme_73    retail    dev    staging    live
+    Tạo bảng giá mới áp dụng toàn bộ hệ thống
+    Đi đến màn hình admin merchant
+    Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      ${ten_bang_gia}
+    Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia
+    reload page
+    Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      doi_ten_bang_gia
+    Xóa bảng giá qua API    doi_ten_bang_gia
+    reload page
+    Kiểm tra không hiển thị bảng giá ở màn admin merchant       doi_ten_bang_gia
+    [Teardown]    run keywords      close all browsers
+    ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia
+
+Áp dụng bảng giá km < giá bán
+    [Tags]    theme     Theme_74    retail    dev    staging    live
+#    [Setup]    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_km_web}     ${ten_hh_km_web}     ${ten_danh_muc}    7000    1000
+    Tạo bảng giá mới áp dụng toàn bộ hệ thống
+    Get id hàng hóa theo mã hàng hóa            ${ma_hh_km_web}
+    Thêm mới hàng hóa vào bảng giá qua API      ${ten_bang_gia}      ${ma_hh_km_web}
+    Đi đến màn hình admin merchant
+    Chọn bảng giá khuyến mại                    ${ten_bang_gia}
+    Mở website                                  ${website}    ${browser}
+    Click xem chi tiết hàng hóa trên trang homepage     ${ten_hh_km_web}
+    Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}     ${%_khuyen_mai}
+    [Teardown]    run keywords      Đi đến màn hình admin merchant
+    ...    AND    Không chọn áp dụng bảng giá khuyến mại
+    ...    AND    close all browsers
+    ...    AND    Xóa bảng giá qua API                      ${ten_bang_gia}
+
+#Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
+#    [Tags]    theme     Theme_75    retail    dev    staging    live
+
+*** Keywords ***
+Lấy thông tin địa chỉ và sdt của gian hàng
+    ${response}    Get thông tin cửa hàng
+    ${address}    get value from json    ${response.json()}     $.branch.address
+    ${phone}    get value from json    ${response.json()}     $.branch.phone
+    set test variable   ${address}    ${address}[0]
+    set test variable    ${phone}       ${phone}[0]
+
+Thay đổi giá sản phẩm KV
+    [Arguments]     ${ma_sp_kv}     ${gia_ban}=random
+    ${price}                  generate random string      2    12345
+    ${gia_ban}    set variable if     '${gia_ban}'!='random'     ${gia_ban}    ${price}
+    set test variable           ${gia_ban}     ${gia_ban}000
+    Update product thr API      none  ${ma_sp_kv}  none  ${gia_ban}   none
+
+Sửa trạng thái hàng hóa
+    [Documentation]    ${status}=false : không tích chọn bán trực tiếp
+    [Arguments]    ${ma_sp_kv}    ${status}
+    Update product thr API      none  ${ma_sp_kv}  none  none   none      ban_truc_tiep=${status}

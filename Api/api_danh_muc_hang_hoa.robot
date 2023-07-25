@@ -143,3 +143,32 @@ Kiểm tra nhóm hàng đã được xóa
     ${category_id}    set variable if    '${check}'=='True'     ${category_id}[0]    0
     run keyword if    '${category_id}'!='0'    Xóa nhóm hàng    ${ten_nhom_hang}
 
+Tạo hàng hoá dịch vụ trên trang Danh mục qua API
+    [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${giavon}    ${ton}     ${is_reward_point}=false     ${diem_quy_doi}=10000
+    ${cat_id}    api_danh_muc_hang_hoa.Get category ID    ${ten_nhom}
+    log    ${cat_id}
+    ${format_data}    StringFormat.Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":{3},"LatestPurchasePrice":0,"OnHand":{4},"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareUnit":"","Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":${is_reward_point},"ProductFormulas":[],"Name":"{5}","RewardPoint": ${tich_diem},"ListPriceBookDetail":[],"ProductImages":[]    ${cat_id}    ${ui_product_code}    ${gia_ban}    ${giavon}
+    ...    ${ton}    ${ten_sp}
+    log    ${format_data}
+    ${data}    Evaluate    (None, '[{${format_data}}]')
+    ${branch_pr_cost}   Set Variable    "Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"
+    ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
+    ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
+    Log    ${payload}
+    ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}  headers=${header}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log to Console    ${resp1.json()}
+
+Tạo hàng hoá dịch vụ trên trang Danh mục qua API
+    [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${giavon}    ${ton}     ${is_reward_point}=false     ${diem_quy_doi}=10000
+    ${cat_id}    api_danh_muc_hang_hoa.Get category ID    ${ten_nhom}
+    log    ${cat_id}
+    ${format_data}      StringFormat.Format String    [{"Id":0,"ProductType":3,"CategoryId":1002062159,"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"chaihhdv","BasePrice":9000,"Cost":1000,"LatestPurchasePrice":0,"OnHand":0,"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareBarcode":"","CompareUnit":"","Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"FormulaCount":0,"Barcode":"","oldBaseUnit":"","Description":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":0,"RetailerId":1451256,"Description":"Toàn bộ sản phẩm"},"ProductFormulas":[],"Name":"Chai hàng hóa dịch vụ","ListPriceBookDetail":[{"__type":"<>f__AnonymousType269`10[[System.Int32, mscorlib],[System.Int64, mscorlib],[System.String, mscorlib],[System.Nullable`1[[System.Int32, mscorlib]], mscorlib],[System.Boolean, mscorlib],[System.Collections.Generic.List`1[[System.Object, mscorlib]], mscorlib],[System.Object, mscorlib],[System.Object, mscorlib],[System.Object, mscorlib],[System.Object, mscorlib]], KiotViet.Web.Api","Id":0,"PriceBookId":1001716500,"PriceBookName":"7hZPbxRdf7","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":0,"ValueRatio":-20,"Price":-1},{"Id":0,"PriceBookId":1718412,"PriceBookName":"AutoPricebook","ProductId":0,"IsAuto":false,"ListDependencies":[],"ParentId":-2,"Value":5000,"Price":-1},{"Id":0,"PriceBookId":1001715864,"PriceBookName":"bảng giá nhóm 1","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":1001715565,"ValueRatio":0,"Price":-1},{"Id":0,"PriceBookId":1001715848,"PriceBookName":"bảng giá test livestream","ProductId":0,"IsAuto":false,"ListDependencies":[],"Price":-1},{"Id":0,"PriceBookId":1001716473,"PriceBookName":"C1uioS6aXJ","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":0,"ValueRatio":-20,"Price":-1},{"Id":0,"PriceBookId":1718751,"PriceBookName":"lazada-quan","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":0,"ValueRatio":-10,"Price":-1},{"Id":0,"PriceBookId":1001716451,"PriceBookName":"quan_change","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":0,"ValueRatio":-20,"Price":-1},{"Id":0,"PriceBookId":1001716458,"PriceBookName":"quan_test11","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":0,"ValueRatio":20,"Price":-1},{"Id":0,"PriceBookId":1001716492,"PriceBookName":"sendo","ProductId":0,"IsAuto":false,"ListDependencies":[],"Price":-1},{"Id":0,"PriceBookId":1001715559,"PriceBookName":"test","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":0,"ValueRatio":10,"Price":-1},{"Id":0,"PriceBookId":1001716467,"PriceBookName":"test lai bang gia","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":0,"ValueRatio":-20,"Price":-1},{"Id":0,"PriceBookId":1001716454,"PriceBookName":"testttttt","ProductId":0,"IsAuto":true,"ListDependencies":[],"ParentId":0,"ValueRatio":-20,"Price":-1}],"ProductFormulasOld":[],"ProductImages":[]}]
+    log    ${format_data}
+    ${data}    evaluate
