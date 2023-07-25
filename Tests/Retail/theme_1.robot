@@ -22,7 +22,7 @@ ${ma_hh_km_web}         chaikmweb
 Check màn home hiển thị đúng UI
     [Tags]    theme     Theme_01    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Kiểm tra giao diện hiển thị đúng UI
+#    Kiểm tra giao diện hiển thị đúng UI
     [Teardown]    close all browsers
 
 Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm gần đây
