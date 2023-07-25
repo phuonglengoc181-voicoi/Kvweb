@@ -28,7 +28,8 @@ API thêm hàng hóa dịch vụ
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    ${resp}    Post request     /products/addmany    ${payload}
+    Create Session    ali    ${API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}    Post request     ali     /products/addmany    ${payload}
     log    ${resp.json()}
     log    ${resp.status_code}
     ${jsonpath_product_id}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ui_product_code}

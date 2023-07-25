@@ -18,6 +18,8 @@ ${ma_hh_het_hang}       pepsi390
 ${ten_hh_het_hang}      Pepsi chai 390ml
 ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
+${ma_hh_dich_vu}        chaihhdv
+${ten_hh_dich_vu}       Chai hàng hóa dịch vụ
 *** Test Cases ***
 Thêm, sửa, xóa thông tin hàng hóa
     [Tags]    theme     Theme_70    retail    dev    staging    live
@@ -73,7 +75,6 @@ Thêm, sửa, xóa bảng giá
 
 Áp dụng bảng giá km < giá bán
     [Tags]    theme     Theme_74    retail    dev    staging    live
-#    [Setup]    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_km_web}     ${ten_hh_km_web}     ${ten_danh_muc}    7000    1000
     Tạo bảng giá mới áp dụng toàn bộ hệ thống
     Get id hàng hóa theo mã hàng hóa            ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API      ${ten_bang_gia}      ${ma_hh_km_web}

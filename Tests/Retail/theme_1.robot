@@ -33,12 +33,6 @@ Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm g�
     CLick Tìm kiếm phổ biến và kiểm tra hiển thị danh sách hàng hóa thuộc danh mục đã chọn
     [Teardown]    close all browsers
 
-#Check luồng tìm kiếm - CLick Tìm kiếm phổ biến
-#    [Tags]    theme     Theme_03    retail    dev    staging    live
-#    Mở website      ${website}    ${browser}
-#    CLick Tìm kiếm phổ biến và kiểm tra hiển thị danh sách hàng hóa thuộc danh mục đã chọn
-#    [Teardown]    close all browsers
-
 Check mua hàng từ luồng tìm kiếm > Click btn chọn mua hàng hóa đơn
     [Tags]    theme     Theme_05    retail    dev    staging    live
     Mở website      ${website}    ${browser}

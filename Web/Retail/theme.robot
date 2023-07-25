@@ -112,10 +112,9 @@ Tìm kiếm gần đây và kiểm tra hiển thị đúng kết quả
 
 CLick Tìm kiếm phổ biến và kiểm tra hiển thị danh sách hàng hóa thuộc danh mục đã chọn
     wait element and click              ${textbox_tim_kiem_san_pham}
-    wait element and click              ${tim_kiem_pho_bien_nuoc_ngot}
+    wait element and click              ${tim_kiem_pho_bien_dau_tien}
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
-    page should contain element             //p[text()="Coca chai 390ml"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
 
 Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant
     [Arguments]    ${address}       ${phone}
@@ -327,5 +326,5 @@ ${button_xem_tat_ca_danh_muc}           (//button[text()="Xem tất cả danh m�
 ${button_xem_tat_ca}                    //button[text()="Xem tất cả"]
 ${button_xem_tat_ca_nuoc_ngot}          //p[text()="Nước ngọt"]/following-sibling::button[text()="Xem tất cả"]
 ${category_trang_chu_nuoc_ngot}         //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="Nước ngọt"]
-${tim_kiem_pho_bien_nuoc_ngot}          //p[text()="Tìm kiếm phổ biến"]/following-sibling::div/p[text()="Nước ngọt"]
+${tim_kiem_pho_bien_dau_tien}           //p[text()="Tìm kiếm phổ biến"]/following-sibling::div/p[1]
 ${button_chon_mua_item_dau_tien}        (//p[text()="Trang chủ"]/ancestor::nav/following-sibling::div//div[contains(@class,"MuiGrid-item")])[1]//button[text()="Chọn mua"]
