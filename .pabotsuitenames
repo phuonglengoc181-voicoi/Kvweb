@@ -1,0 +1,9 @@
+datasources:46e06d2430ff7fea271857336bb5db927ba47e7e
+commandlineoptions:c41ce5bec4a5447384a629261a55a06c8d7637d2
+suitesfrom:no-suites-from-option
+file:db69c96ef259c579b8db0cdec8da2e10dd3a7621
+--suite Retail.Theme 1
+--suite Retail.Theme 2
+--suite Retail.Theme 3
+--suite Retail.Theme 4
+--suite Retail.Theme 5
