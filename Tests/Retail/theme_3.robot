@@ -47,7 +47,7 @@ Xóa hàng hóa
     [Teardown]    close all browsers
 
 Mua hàng khi khi có thay đổi thông tin sản phẩm
-    [Tags]    theme     Theme_43    retail    dev    staging    live
+    [Tags]    theme     Theme_43    retail    dev    staging    live        test
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}

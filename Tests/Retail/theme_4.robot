@@ -20,7 +20,7 @@ ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng thành công
-    [Tags]    theme     Theme_48    retail    dev    staging    live
+    [Tags]    theme     Theme_48    retail    dev    staging    live    test
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}

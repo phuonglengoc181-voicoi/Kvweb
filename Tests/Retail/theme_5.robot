@@ -18,11 +18,9 @@ ${ma_hh_het_hang}       pepsi390
 ${ten_hh_het_hang}      Pepsi chai 390ml
 ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
-${ma_hh_dich_vu}        chaihhdv
-${ten_hh_dich_vu}       Chai hàng hóa dịch vụ
 *** Test Cases ***
 Thêm, sửa, xóa thông tin hàng hóa
-    [Tags]    theme     Theme_70    retail    dev    staging    live
+    [Tags]    theme     Theme_70    retail    dev    staging    live    test
     Mở website      ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
     Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}
@@ -87,9 +85,6 @@ Thêm, sửa, xóa bảng giá
     ...    AND    Không chọn áp dụng bảng giá khuyến mại
     ...    AND    close all browsers
     ...    AND    Xóa bảng giá qua API                      ${ten_bang_gia}
-
-#Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
-#    [Tags]    theme     Theme_75    retail    dev    staging    live
 
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng

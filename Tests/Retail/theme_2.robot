@@ -51,7 +51,7 @@ Màn category detail - check hiển thị đúng UI
 #    Mở website      ${website}    ${browser}
 
 Màn category detail - Check đúng luồng chọn mua sản phẩm
-    [Tags]    theme     Theme_24    retail    dev    staging    live
+    [Tags]    theme     Theme_24    retail    dev    staging    live        test
     Mở website      ${website}    ${browser}
     Đi đến màn category theo tên danh mục       ${ten_danh_muc}
     Check đúng luồng chọn mua sản phẩm          ${ten_hh_kv}

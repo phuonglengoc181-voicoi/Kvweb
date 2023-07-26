@@ -20,7 +20,7 @@ ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Check màn home hiển thị đúng UI
-    [Tags]    theme     Theme_01    retail    dev    staging    live
+    [Tags]    theme     Theme_01    retail    dev    staging    live        test
     Mở website      ${website}    ${browser}
 #    Kiểm tra giao diện hiển thị đúng UI
     [Teardown]    close all browsers
