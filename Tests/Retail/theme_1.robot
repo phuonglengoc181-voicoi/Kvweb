@@ -22,7 +22,7 @@ ${ma_hh_km_web}         chaikmweb
 Check màn home hiển thị đúng UI
     [Tags]    theme     Theme_01    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-#    Kiểm tra giao diện hiển thị đúng UI
+    Kiểm tra giao diện hiển thị đúng UI
     [Teardown]    close all browsers
 
 Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm gần đây
@@ -50,13 +50,14 @@ Check hiển thị thông tin gian hàng
     [Tags]    theme     Theme_08    retail    dev    staging    live
     Lấy thông tin địa chỉ và sdt của gian hàng
     Mở website      ${website}    ${browser}
-    Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant
+    Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant    ${address}    ${phone}
     [Teardown]    close all browsers
 
 Check list danh mục - CLick tên danh mục
     [Tags]    theme     Theme_09    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Click xem tất cả trong danh mục sản phẩm "nước ngọt"
+    Click xem tất cả trong danh mục sản phẩm
+    Kiểm tra click danh mục nào scroll list sản phẩm đến danh mục đó
     [Teardown]    close all browsers
 
 *** Keywords ***

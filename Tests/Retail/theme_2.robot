@@ -43,7 +43,7 @@ Màn category detail - check hiển thị đúng UI
     [Tags]    theme     Theme_20    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Đi đến màn category theo tên danh mục                   ${ten_danh_muc}
-    Check hiển thị đúng UI trong màn category detail        ${ten_hh_kv}
+    Check hiển thị đúng UI trong màn category detail        ${ten_danh_muc}
     [Teardown]    close all browsers
 
 #Màn category detail - Check hiển thị hàng hóa thuộc danh mục cấp 1
@@ -54,7 +54,7 @@ Màn category detail - Check đúng luồng chọn mua sản phẩm
     [Tags]    theme     Theme_24    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Đi đến màn category theo tên danh mục       ${ten_danh_muc}
-    Check đúng luồng chọn mua sản phẩm          ${ten_hh_kv}
+    Check đúng luồng chọn mua sản phẩm
     [Teardown]    close all browsers
 
 Màn category detail - Hiển thị màn detail sản phẩm được chọn

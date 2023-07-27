@@ -44,7 +44,7 @@ Xóa hàng hóa
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_het_hang}
     Xóa sản phẩm trong giỏ hàng     ${ten_hh_kv}
     Xóa tất cả sản phẩm trong giỏ hàng
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 
 Mua hàng khi khi có thay đổi thông tin sản phẩm
     [Tags]    theme     Theme_43    retail    dev    staging    live

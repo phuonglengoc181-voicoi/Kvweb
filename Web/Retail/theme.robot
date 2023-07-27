@@ -24,8 +24,8 @@ Kiểm tra giao diện hiển thị đúng UI
 Kiểm tra banner top hiển thị đúng UI
     page should contain element     ${muibox_root_banner_top}
     ${width}	${height}    Get Element Size        ${muibox_root_banner_top}
-    should be equal as strings    ${width}    333
-    should be equal as strings    ${height}    36
+    should be equal as strings    ${width}    1120
+    should be equal as strings    ${height}    40
 
 Kiểm tra header hiển thị đúng UI
     page should contain element     ${muibox_root_header}
@@ -64,11 +64,21 @@ Kiểm tra footer hiển thị đúng UI
     should be equal as strings    ${width}    1903
     should be equal as strings    ${height}    190
 
-Click xem tất cả trong danh mục sản phẩm "nước ngọt"
+Click xem tất cả trong danh mục sản phẩm
     mouse over                      ${button_danh_muc_san_pham}
-    mouse over                      ${danh_muc_sp_nuoc_ngot}
-    wait element and click          ${button_xem_tat_ca_nuoc_ngot}
-    Wait for element to appear on page     ${category_trang_chu_nuoc_ngot}
+    mouse over                      ${danh_muc_san_pham_dau_tien}
+    ${ten_danh_muc_dau_tien}        get text     ${danh_muc_san_pham_dau_tien}
+    wait element and click          ${button_xem_tat_ca_danh_muc_dau_tien}
+    Wait for element to appear on page     //p[text()="Trang chủ"]/ancestor::li//following-sibling::li//p[text()="${ten_danh_muc_dau_tien}"]
+
+Kiểm tra click danh mục nào scroll list sản phẩm đến danh mục đó
+    mouse over                      ${button_danh_muc_san_pham}
+    mouse over                      ${danh_muc_san_pham_dau_tien}
+    ${ten_danh_muc_dau_tien}        get text     ${danh_muc_san_pham_dau_tien}
+    page should contain element    //p[text()="${ten_danh_muc_dau_tien}" and @texttype="text18S"]
+    mouse over                      ${danh_muc_san_pham_thu_2}
+    ${ten_danh_muc_thu_2}        get text     ${danh_muc_san_pham_thu_2}
+    page should contain element    //p[text()="${ten_danh_muc_thu_2}" and @texttype="text18S"]
 
 Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     [Arguments]    ${ten_sp}
@@ -140,9 +150,9 @@ Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng 
 
 Kiểm tra hiển thị màn detail khi click card sản phẩm còn hàng ở màn home
     [Arguments]    ${ten_sp}
-    ${title_retailer_name}    Convert To Title Case    ${RETAILER_NAME}
-    Wait Element And Click    //img[@alt="${title_retailer_name}"]
-    wait until page finish loading
+#    ${title_retailer_name}    Convert To Title Case    ${RETAILER_NAME}
+#    Wait Element And Click    //img[@alt="${title_retailer_name}"]
+    Đi đến trang chủ
     wait element and click                  //p[text()="${ten_sp}"]/preceding-sibling::div
     Wait for element to appear on page      //p[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//p[text()="Trang chủ"]
     Wait for element to appear on page      //p[text()="${ten_sp}"]/parent::div/following-sibling::div//button[text()="Thêm giỏ hàng"]
@@ -167,7 +177,7 @@ Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản 
     wait element and click    ${menu_gio_hang}
     Wait for element to appear on page      //p[text()="${ten_sp}"]
     ${so_luong}     Lấy số lượng của sản phẩm trong giỏ hàng theo tên sản phẩm     ${ten_sp}
-    should be equal as numbers    ${so_luong}    2
+    should be equal as numbers    ${so_luong}    3
     ${thanh_tien}    Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản phẩm    ${ten_sp}
     ${thanh_tien}    remove string    ${thanh_tien}    .    đ
     ${info}    Lấy thông tin hàng hóa KV    ${ten_sp}
@@ -177,11 +187,11 @@ Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản 
     should be equal as numbers    ${thanh_tien}    ${tong_tien}
 
 Đi đến màn category theo tên danh mục
-    [Arguments]    ${ten_danh_muc_sp}
+    [Arguments]    ${ten_danh_muc}
     mouse over                      ${button_danh_muc_san_pham}
-    mouse over                      (//button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="${ten_danh_muc_sp}"])[1]
-    wait element and click          ${button_xem_tat_ca}
+    wait element and click          ${button_xem_tat_ca_danh_muc}
     wait until page finish loading
+    wait element and click          (//p[text()="Tất cả nhóm hàng"]/following-sibling::div/div)[2]//p[text()="${ten_danh_muc}"]
 
 Check hiển thị đúng UI trong màn category detail
     [Arguments]    ${ten_danh_muc_sp}
@@ -224,7 +234,8 @@ Nhập số lượng mua và thêm vào giỏ hàng trong màn detail sản ph�
 
 Click "Mua ngay" trong màn detail và kiểm tra hiển thị màn xác nhận đơn hàng
     wait element and click         ${button_mua_ngay}
-    Wait for element to appear on page      ${title_xac_nhan_don_hang}
+    wait until page finish loading
+   page should contain element     ${title_xac_nhan_don_hang}
 
 Tìm kiếm sản phẩm theo tên sản phẩm
     [Arguments]    ${ten_sp}
@@ -329,6 +340,9 @@ ${muibox_root_footer}                   //p[contains(text(),"Bản quyền thu�
 ${title_nuoc_ngot}                      //p[text()="Nước ngọt"]
 ${danh_muc_sp_nuoc_ngot}                //button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="Nước ngọt" and @texttype="text16R"]
 ${button_xem_them_sp_dien_cong_nghiep}      //div[@aria-label="Điện công nghiệp"]/parent::div/parent::div/following-sibling::div/button[text()="Xem thêm "]
+${danh_muc_san_pham_dau_tien}           //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[1]/p
+${danh_muc_san_pham_thu_2}              //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[2]/p
+${button_xem_tat_ca_danh_muc_dau_tien}  (//button[text()="Xem tất cả"])[1]
 ${button_danh_muc_san_pham}             //button[text()="Danh mục sản phẩm"]
 ${button_xem_tat_ca_danh_muc}           (//button[text()="Xem tất cả danh mục"])[1]
 ${button_xem_tat_ca}                    //button[text()="Xem tất cả"]
