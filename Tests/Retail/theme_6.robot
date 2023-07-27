@@ -22,9 +22,15 @@ ${ma_hh_dich_vu}        chaihhdv
 ${ten_hh_dich_vu}       Chai hàng hóa dịch vụ
 *** Test Cases ***
 Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
-#    [Tags]    theme     Theme_75    retail    dev    staging    live
+    [Tags]    theme     Theme_75      Theme_76     retail    dev    staging    live
     #Kiểm tra hh dịch vụ đã được tạo
-
+    Cài đặt hiển thị : tích chọn hàng hóa dịch vụ
+    Mở website      ${website}    ${browser}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả             ${ten_hh_kv}
+    Cài đặt hiển thị : không tích chọn hàng hóa dịch vụ
+    Đi đến trang chủ
+    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị             ${ten_hh_kv}
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
@@ -45,3 +51,11 @@ Sửa trạng thái hàng hóa
     [Documentation]    ${status}=false : không tích chọn bán trực tiếp
     [Arguments]    ${ma_sp_kv}    ${status}
     Update product thr API      none  ${ma_sp_kv}  none  none   none      ban_truc_tiep=${status}
+
+Cài đặt hiển thị : tích chọn hàng hóa dịch vụ
+    [Arguments]    ${chi_hien_thi_sp_con_hang_trong_kho}=false         ${dat_hang_khi_het_ton_kho}=true        ${product_type_displayed}=2,3
+    Thiết lập hiển thị hàng hóa và đặt hàng    ${chi_hien_thi_sp_con_hang_trong_kho}         ${dat_hang_khi_het_ton_kho}       ${product_type_displayed}
+
+Cài đặt hiển thị : không tích chọn hàng hóa dịch vụ
+    [Arguments]    ${chi_hien_thi_sp_con_hang_trong_kho}=false         ${dat_hang_khi_het_ton_kho}=true        ${product_type_displayed}=2
+    Thiết lập hiển thị hàng hóa và đặt hàng    ${chi_hien_thi_sp_con_hang_trong_kho}         ${dat_hang_khi_het_ton_kho}       ${product_type_displayed}

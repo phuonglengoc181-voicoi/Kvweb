@@ -11,7 +11,6 @@ Mở website
     go to   ${website}
     wait until page finish loading
 
-
 Kiểm tra giao diện hiển thị đúng UI
     Kiểm tra banner top hiển thị đúng UI
     Kiểm tra header hiển thị đúng UI
@@ -292,6 +291,15 @@ Kiểm tra hiển thị giá khuyến mại, gạch giá bán
     should be equal as numbers    ${gia_km}    ${text_gia_sp}
 #    ${attribute}    Get Element Attribute   (//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p)[3]    text-decoration-line
 #    should be equal    ${attribute}     line-through
+
+Kiểm tra hiển thị giá bán, không hiển thị giá khuyến mại
+    [Arguments]    ${ten_sp}
+    ${info}    Lấy thông tin hàng hóa KV    ${ten_sp}
+    ${gia_sp}    get value from json        ${info}    $..BasePrice
+    ${gia_sp}    set variable    ${gia_sp}[0]
+    ${text_gia_sp}    wait element and get text    (//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p/span)[1]
+    ${text_gia_sp}    remove string    ${text_gia_sp}    .    đ
+    should be equal as numbers    ${gia_sp}    ${text_gia_sp}
 
 *** Variables ***
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]

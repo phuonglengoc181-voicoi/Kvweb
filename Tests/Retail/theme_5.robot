@@ -73,7 +73,7 @@ Thêm, sửa, xóa bảng giá
 
 Áp dụng bảng giá km < giá bán
     [Tags]    theme     Theme_74    retail    dev    staging    live
-    Tạo bảng giá mới áp dụng toàn bộ hệ thống
+    Tạo bảng giá áp dụng toàn bộ hệ thống
     Get id hàng hóa theo mã hàng hóa            ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API      ${ten_bang_gia}      ${ma_hh_km_web}
     Đi đến màn hình admin merchant
@@ -81,12 +81,23 @@ Thêm, sửa, xóa bảng giá
     Mở website                                  ${website}    ${browser}
     Click xem chi tiết hàng hóa trên trang homepage     ${ten_hh_km_web}
     Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}     ${%_khuyen_mai}
+    Sửa bảng giá       ${ten_bang_gia}      ${ten_bang_gia}     ${compare_start_date}   ${compare_end_date}
+    reload page
+    Kiểm tra hiển thị giá bán, không hiển thị giá khuyến mại
     [Teardown]    run keywords      Đi đến màn hình admin merchant
     ...    AND    Không chọn áp dụng bảng giá khuyến mại
     ...    AND    close all browsers
     ...    AND    Xóa bảng giá qua API                      ${ten_bang_gia}
 
 *** Keywords ***
+Tạo bảng giá áp dụng toàn bộ hệ thống
+    [Arguments]    ${ten_bang_gia}=random      ${oparation}=-      ${%_giam_gia}=-20     ${IsPlusSign}=false
+    ${response}    Tạo bảng giá mới áp dụng toàn bộ hệ thống    ${ten_bang_gia}     ${oparation}      ${%_giam_gia}     ${IsPlusSign}
+    ${compare_start_date}    get value from json    ${response.json()}    $..CompareStartDate
+    ${compare_end_date}    get value from json    ${response.json()}    $..CompareEndDate
+    set test variable    ${compare_start_date}    ${compare_start_date}[0]
+    set test variable    ${compare_end_date}      ${compare_end_date}[0]
+
 Lấy thông tin địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng
     ${address}    get value from json    ${response.json()}     $.branch.address

@@ -443,6 +443,7 @@ Tạo bảng giá mới áp dụng toàn bộ hệ thống
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
+    [Return]    ${resp1}
 
 Kiểm tra bảng giá đã được xóa
     [Arguments]     ${ten_bang_gia}
@@ -451,10 +452,11 @@ Kiểm tra bảng giá đã được xóa
 
 Sửa bảng giá
     [Documentation]    sửa tên, số % và + - %
-    [Arguments]    ${ten_bang_gia}      ${ten_thay_doi}     ${oparation}=-      ${CalcValue}=-20     ${IsPlusSign}=false
+    ...     chạy key "Tạo bảng giá áp dụng toàn bộ hệ thống" để lấy ${compare_start_date}   ${compare_end_date}
+    [Arguments]    ${ten_bang_gia}      ${ten_thay_doi}     ${compare_start_date}   ${compare_end_date}   ${%value_old}=-20     ${%value_new}=20     ${oparation}=+
     ${pricebook_id}    Lấy id bảng giá     ${ten_bang_gia}
-    ${calc_value}    remove string    ${CalcValue}  -
-    ${request_payload}    set variable    {"PriceBook":{"IdOld":0,"CompareName":"${ten_bang_gia}","CompareIsActive":true,"CompareStartDate":"2023-07-20T11:03:46.8070000+07:00","CompareEndDate":"2028-07-19T11:03:46.8070000+07:00","CompareCommodityDisplayType":1,"TotalPriceBookDetail":0,"Id":${pricebook_id},"Name":"${ten_thay_doi}","IsActive":true,"IsGlobal":true,"CreatedDate":"2023-07-20T15:18:31.0670000+07:00","CreatedBy":1384234,"RetailerId":${retailer_id},"StartDate":"2023-07-20T11:03:46.8070000+07:00","EndDate":"2028-07-19T11:03:46.8070000+07:00","ForAllUser":true,"ForAllCusGroup":true,"CommodityDisplayType":1,"PriceBookBranches":[],"PriceBookDetails":[],"PriceBookCustomerGroups":[],"PriceBookUsers":[],"Invoices":[],"AdrApplications":[],"PriceBookDependency":{"PriceBookId":${pricebook_id},"RetailerId":${retailer_id},"ParentId":0,"IsAuto":true,"ValueRatio":${calc_value},"IsPlusSign":${IsPlusSign}},"Returns":[],"discountTypes":{"money":"VND","percent":"%"},"CalcValueType":"%","CalcValue":${calc_value},"CalcZone":true,"CalcPriceType":0,"oparationTypes":{"plus":"+","sub":"-"},"oparation":"${oparation}","UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"PriceBookDependencyDto":{"ParentId":0,"Value":null,"ValueRatio":${CalcValue},"IsAuto":true,"UseAutoRoundValue":null,"IsPlusSign":false,"UseAutoCreateProducts":false}},"IsUpdateProduct":false}
+    ${time}    get current date
+    ${request_payload}    set variable    { "PriceBook": { "IdOld": 0, "CompareName": "${ten_bang_gia}", "CompareIsActive": true, "CompareStartDate": "${compare_start_date}", "CompareEndDate": "${compare_end_date}", "CompareCommodityDisplayType": 1, "TotalPriceBookDetail": 0, "Id": ${pricebook_id}, "Name": "${ten_thay_doi}", "IsActive": true, "IsGlobal": true, "CreatedDate": "${time}", "CreatedBy": 1384234, "ModifiedDate": "${time}", "ModifiedBy": 1384234, "RetailerId": ${retailer_id}, "StartDate": "${compare_start_date}", "EndDate": "${compare_end_date}", "ForAllUser": true, "ForAllCusGroup": true, "CommodityDisplayType": 1, "PriceBookBranches": [], "PriceBookDetails": [], "PriceBookCustomerGroups": [], "PriceBookUsers": [], "Invoices": [], "AdrApplications": [], "PriceBookDependency": { "PriceBookId": ${pricebook_id}, "RetailerId": ${retailer_id}, "ParentId": 0, "IsAuto": true, "ValueRatio": ${%value_old}, "IsPlusSign": false }, "Returns": [], "discountTypes": { "money": "VND", "percent": "%" }, "CalcValueType": "%", "CalcValue": ${%value_new}, "CalcZone": true, "CalcPriceType": 0, "oparationTypes": { "plus": "+", "sub": "-" }, "oparation": "${oparation}", "UseAutoCreateProducts": false, "UseAutoRound": false, "UseAutoRoundValue": 0, "selectedUser": [], "selectedBranch": [], "selectedCustomerGroup": [], "defaultCalcPriceType": -999999, "PriceBookDependencyDto": { "ParentId": 0, "Value": null, "ValueRatio": ${%value_new}, "IsAuto": true, "UseAutoRoundValue": null, "IsPlusSign": true, "UseAutoCreateProducts": false } }, "IsUpdateProduct": false }
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
