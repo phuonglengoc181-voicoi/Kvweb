@@ -5,6 +5,8 @@ Resource    xac_nhan_don_hang.robot
 *** Keywords ***
 Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng
     [Arguments]    ${ten_sp}
+    wait element and click         ${menu_gio_hang}
+    wait until page finish loading
     page should contain element    ${title_san_pham_khong_co_san}
     page should contain element    //p[text()="Sản phẩm không có sẵn"]/following-sibling::div//p[text()="${ten_sp}"]
 
@@ -44,6 +46,7 @@ Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn 
     should be equal as numbers    ${gia_update}    ${text_gia_sp}
 
 *** Variables ***
+${menu_gio_hang}                        //span/following-sibling::p[text()="Giỏ hàng"]
 ${button_mua_hang}                      //p[contains(text(),"Mua hàng")]
 ${title_san_pham_khong_co_san}          //p[text()="Sản phẩm không có sẵn"]
 ${title_column_san_pham}                //p[contains(text(),"Sản phẩm")]

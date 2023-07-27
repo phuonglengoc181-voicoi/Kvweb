@@ -28,7 +28,7 @@ Check sản phẩm ở màn home - hàng hóa còn hàng
     [Teardown]    close all browsers
 
 Check sản phẩm ở màn home - hàng hóa hết hàng
-#    [Tags]    theme     Theme_09    retail    dev    staging    live
+#    [Tags]    theme     Theme_16    retail    dev    staging    live
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho
     [Teardown]    close all browsers
@@ -51,7 +51,7 @@ Màn category detail - check hiển thị đúng UI
 #    Mở website      ${website}    ${browser}
 
 Màn category detail - Check đúng luồng chọn mua sản phẩm
-    [Tags]    theme     Theme_24    retail    dev    staging    live        test
+    [Tags]    theme     Theme_24    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Đi đến màn category theo tên danh mục       ${ten_danh_muc}
     Check đúng luồng chọn mua sản phẩm          ${ten_hh_kv}

@@ -32,6 +32,18 @@ Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị             ${ten_hh_kv}
     [Teardown]    close all browsers
 
+Cài đặt hiển thị hàng hóa và đặt hàng - trạng thái hàng hóa
+    [Tags]    theme     Theme_77      Theme_78      Theme_79      Theme_80     retail    dev    staging    live
+    Thiết lập hiển thị hàng hóa và đặt hàng
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng           ${ten_hh_het_hang}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng           ${ten_hh_kv}
+    Thiết lập hiển thị hàng hóa và đặt hàng    true    false
+    Đi đến trang chủ
+    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_het_hang}
+    Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng      ${ten_hh_het_hang}
+    [Teardown]    close all browsers
+
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng

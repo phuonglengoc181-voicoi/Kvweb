@@ -20,7 +20,7 @@ ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Thêm, sửa, xóa thông tin hàng hóa
-    [Tags]    theme     Theme_70    retail    dev    staging    live    test
+    [Tags]    theme     Theme_70    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
     Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}

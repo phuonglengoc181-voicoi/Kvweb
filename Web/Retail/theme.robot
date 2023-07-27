@@ -84,7 +84,7 @@ Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm
     wait element and click                  ${button_tim_kiem}
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
-    page should not contain element         //p[text()="${ten_sp}"]
+    page should not contain element         //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
 
 Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm
     [Arguments]    ${ten_sp}
