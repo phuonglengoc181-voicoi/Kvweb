@@ -24,7 +24,7 @@ Màn giỏ hàng - Check hiển thị
     Thiết lập hiển thị hàng hóa và đặt hàng
     Mở website      ${website}    ${browser}
     Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_kv}
-    Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}
+    Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}       3
     Đi đến trang chủ
     Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_het_hang}
     Thiết lập hiển thị hàng hóa và đặt hàng    false    false

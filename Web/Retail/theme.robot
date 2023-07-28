@@ -131,7 +131,9 @@ Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua g
     [Arguments]    ${address}       ${phone}
     scroll element into view    ${muibox_root_footer}
     page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="1A yet kieu, Phường Cửa Đông, Hà Nội - Quận Hoàn Kiếm"]/parent::div/following-sibling::div/p
+    ${sdt}    wait element and get text      //p[text()="${address}"]/parent::div/following-sibling::div/p
+    ${sdt}      replace string    ${sdt}    ${space}   ${empty}
+    should be equal as numbers    ${sdt}    ${phone}
 
 Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home
     [Arguments]    ${ten_sp}
@@ -170,7 +172,7 @@ Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản ph
     [Return]    ${thanh_tien}
 
 Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào
-    [Arguments]    ${ten_sp}
+    [Arguments]    ${ten_sp}    ${sl_sp_trong_gio_hang}
     wait element and click                  //p[text()="${ten_sp}"]/preceding-sibling::div
     wait until page finish loading
     wait element and click    ${button_+}
@@ -179,7 +181,7 @@ Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản 
     wait element and click    ${menu_gio_hang}
     Wait for element to appear on page      //p[text()="${ten_sp}"]
     ${so_luong}     Lấy số lượng của sản phẩm trong giỏ hàng theo tên sản phẩm     ${ten_sp}
-    should be equal as numbers    ${so_luong}    3
+    should be equal as numbers    ${so_luong}    ${sl_sp_trong_gio_hang}
     ${thanh_tien}    Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản phẩm    ${ten_sp}
     ${thanh_tien}    remove string    ${thanh_tien}    .    đ
     ${info}    Lấy thông tin hàng hóa KV    ${ten_sp}

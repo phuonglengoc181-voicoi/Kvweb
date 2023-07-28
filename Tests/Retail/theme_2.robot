@@ -36,7 +36,7 @@ Check sản phẩm ở màn home - hàng hóa hết hàng
 Hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào
     [Tags]    theme     Theme_18    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}
+    Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}   2
     [Teardown]    close all browsers
 
 Màn category detail - check hiển thị đúng UI
