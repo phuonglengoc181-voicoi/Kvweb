@@ -18,18 +18,18 @@ ${ma_hh_het_hang}       pepsi390
 ${ten_hh_het_hang}      Pepsi chai 390ml
 ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
-${ma_hh_dich_vu}        chaihhdv
-${ten_hh_dich_vu}       Chai hàng hóa dịch vụ
+${ma_hh_dich_vu}        cocadichvu
+${ten_hh_dich_vu}       Coca dịch vụ
 *** Test Cases ***
 Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
     [Tags]    theme     Theme_75      Theme_76     retail    dev    staging    live
     #Kiểm tra hh dịch vụ đã được tạo
     Cài đặt hiển thị : tích chọn hàng hóa dịch vụ
     Mở website      ${website}    ${browser}
-    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả             ${ten_hh_kv}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả             ${ten_hh_dich_vu}
     Cài đặt hiển thị : không tích chọn hàng hóa dịch vụ
     Đi đến trang chủ
-    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị             ${ten_hh_kv}
+    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị             ${ten_hh_dich_vu}
     [Teardown]    close all browsers
 
 Cài đặt hiển thị hàng hóa và đặt hàng - trạng thái hàng hóa
