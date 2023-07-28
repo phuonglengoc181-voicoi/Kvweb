@@ -62,7 +62,7 @@ Màn category detail - Hiển thị màn detail sản phẩm được chọn
     Mở website      ${website}    ${browser}
     Đi đến màn category theo tên danh mục               ${ten_danh_muc}
     Click sản phẩm theo tên sản phẩm                    ${ten_hh_kv}
-    Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
+    Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}    1234
     [Teardown]    close all browsers
 
 Màn detail sản phẩm - Check hiển thị đúng UI và thông tin sản phẩm
