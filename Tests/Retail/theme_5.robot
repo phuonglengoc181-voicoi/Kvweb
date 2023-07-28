@@ -34,6 +34,7 @@ Sửa trạng thái hàng hóa
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
     Sửa trạng thái hàng hóa                                                 ${ma_hh_kv}     false
     Đi đến trang chủ
+    Chờ hệ thống đồng bộ
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị     ${ten_hh_kv}
     [Teardown]    run keywords      close all browsers
     ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true

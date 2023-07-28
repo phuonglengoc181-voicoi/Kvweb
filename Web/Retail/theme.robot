@@ -11,6 +11,8 @@ Mở website
     go to   ${website}
     wait until page finish loading
 
+Chờ hệ thống đồng bộ
+    sleep    10s
 Kiểm tra giao diện hiển thị đúng UI
     Kiểm tra banner top hiển thị đúng UI
     Kiểm tra header hiển thị đúng UI
