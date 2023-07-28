@@ -58,7 +58,7 @@ Màn category detail - Check đúng luồng chọn mua sản phẩm
     [Teardown]    close all browsers
 
 Màn category detail - Hiển thị màn detail sản phẩm được chọn
-    [Tags]    theme     Theme_25    retail    dev    staging    live
+    [Tags]    theme     Theme_25    retail    dev    staging    live    test
     Mở website      ${website}    ${browser}
     Đi đến màn category theo tên danh mục               ${ten_danh_muc}
     Click sản phẩm theo tên sản phẩm                    ${ten_hh_kv}
