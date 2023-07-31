@@ -85,9 +85,7 @@ Thêm, sửa, xóa bảng giá
     Sửa bảng giá       ${ten_bang_gia}      ${ten_bang_gia}     ${compare_start_date}   ${compare_end_date}
     reload page
     Kiểm tra hiển thị giá bán, không hiển thị giá khuyến mại
-    [Teardown]    run keywords      Đi đến màn hình admin merchant
-    ...    AND    Không chọn áp dụng bảng giá khuyến mại
-    ...    AND    close all browsers
+    [Teardown]    run keywords    close all browsers
     ...    AND    Xóa bảng giá qua API                      ${ten_bang_gia}
 
 *** Keywords ***

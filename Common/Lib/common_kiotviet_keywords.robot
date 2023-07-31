@@ -8,7 +8,7 @@ Wait until page finish loading
     Run Keyword If    ${count}!=0   reload page
     run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${loading_pannel}                    ${timeout}
     run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${loading_mask}                      ${timeout}
-    run keyword and ignore error    SeleniumLibrary.Wait Until Page Contains Element            ${loading_pannel_display_none}       ${timeout}
+#    run keyword and ignore error    SeleniumLibrary.Wait Until Page Contains Element            ${loading_pannel_display_none}       ${timeout}
     run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${item_loading}                      30s
 
 Wait until table finish loading

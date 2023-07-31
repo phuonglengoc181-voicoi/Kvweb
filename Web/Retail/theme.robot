@@ -1,6 +1,7 @@
 *** Settings ***
 Resource    ../../Common/Lib/import.robot
 Resource    ../../Api/import_api.robot
+
 *** Keywords ***
 Mở website
     [Arguments]    ${url}    ${browser}
@@ -13,6 +14,7 @@ Mở website
 
 Chờ hệ thống đồng bộ
     sleep    10s
+
 Kiểm tra giao diện hiển thị đúng UI
     Kiểm tra banner top hiển thị đúng UI
     Kiểm tra header hiển thị đúng UI

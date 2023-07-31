@@ -3,6 +3,10 @@ Resource    ../../Common/Lib/import.robot
 Resource    ../../Api/import_api.robot
 Resource    xac_nhan_don_hang.robot
 *** Keywords ***
+Click vào menu giỏ hàng
+    wait element and click         ${menu_gio_hang}
+    wait until page finish loading
+
 Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng
     [Arguments]    ${ten_sp}
     wait element and click         ${menu_gio_hang}
