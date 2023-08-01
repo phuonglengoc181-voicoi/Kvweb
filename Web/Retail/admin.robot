@@ -7,10 +7,6 @@ ${ten_dang_nhap}        admin
 ${mat_khau}             123
 
 *** Keywords ***
-Đi đến màn hình admin merchant
-    Open browser url       ${admin_merchant_url}    ${browser}
-    wait until page finish loading
-
 Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant
     [Arguments]    ${ten_bang_gia}
     wait element and click              ${menu_thiet_lap_hang_hoa}
@@ -56,7 +52,10 @@ Kiểm tra đúng luồng chia sẻ website
     page should contain element    ${button_sao_chep}
     page should contain element    ${button_tai_xuong_pdf}
 
+Kiểm tra hiển thị màn hình chợ giao diện
+    page should contain element    ${title_cho_giao_dien}
 *** Variables ***
+${title_cho_giao_dien}                  //p[text()="Chợ giao diện"]
 ${button_website}                       //button[normalize-space(.) ="Website"]
 ${button_thiet_lap_website}             //button[text()="Thiết lập website"]
 ${button_thiet_lap_mo_rong}             //button[text()="Thiết lập mở rộng"]

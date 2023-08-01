@@ -1,11 +1,11 @@
 *** Settings ***
-Resource    ../../Common/Lib/import.robot
-Resource    ../../Api/import_api.robot
-Resource    ../../Web/Retail/theme.robot
-Resource    ../../Web/Retail/gio_hang.robot
-Resource    ../../Web/Retail/xac_nhan_don_hang.robot
-Resource    ../../Web/Kiot_viet/dang_nhap.robot
-Resource    ../../Web/Retail/admin.robot
+Resource    ../../../Common/Lib/import.robot
+Resource    ../../../Api/import_api.robot
+Resource    ../../../Web/Retail/theme.robot
+Resource    ../../../Web/Retail/gio_hang.robot
+Resource    ../../../Web/Retail/xac_nhan_don_hang.robot
+Resource    ../../../Web/Kiot_viet/dang_nhap.robot
+Resource    ../../../Web/Retail/admin.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
@@ -23,7 +23,7 @@ Check màn home hiển thị đúng UI
     [Tags]    theme     Theme_01    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Kiểm tra giao diện hiển thị đúng UI
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 
 Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm gần đây
     [Tags]    theme     Theme_02    Theme_03    Theme_04    retail    dev    staging    live

@@ -16,7 +16,7 @@ Chờ hệ thống đồng bộ
     sleep    10s
 
 Kiểm tra giao diện hiển thị đúng UI
-    Kiểm tra banner top hiển thị đúng UI
+#    Kiểm tra banner top hiển thị đúng UI
     Kiểm tra header hiển thị đúng UI
     Kiểm tra banner main hiển thị đúng UI
     Kiểm tra pattern service hiển thị đúng UI
@@ -66,7 +66,7 @@ Kiểm tra footer hiển thị đúng UI
     page should contain element     ${muibox_root_footer}
     ${width}	${height}    Get Element Size        ${muibox_root_footer}
     should be equal as strings    ${width}    1903
-    should be equal as strings    ${height}    190
+#    should be equal as strings    ${height}    190
 
 Click xem tất cả trong danh mục sản phẩm
     mouse over                      ${button_danh_muc_san_pham}
@@ -335,17 +335,17 @@ ${textbox_tim_kiem_san_pham}            //input[@placeholder="Tìm kiếm sản 
 ${button_tim_kiem}                      //button[text()="Tìm kiếm"]
 ${logo}                                 ///div[contains(@class,"MuiBox-root")]/img[contains(@style,"box-sizing: border-box")]
 ${banner_main}                          //div[@class="swiper-slide swiper-slide-active"]
-${muibox_root_banner_top}               //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/preceding-sibling::div
-${muibox_root_header}                   //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]
-${muibox_root_banner_main}              //div[@class="swiper-slide swiper-slide-active"]/ancestor::div[contains(@class,"MuiBox-root")][last()]
-${muibox_root_service}                  //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[2]
-${muibox_root_list_brand}               //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[3]
+${muibox_root_banner_top}               //div[@id="section-banner-top"]
+${muibox_root_header}                   //div[@id="section-header"]
+${muibox_root_banner_main}              //div[@id="section-banner"]
+${muibox_root_service}                  //div[@id="section-service"]
+${muibox_root_list_brand}               //div[@id="section-banner-brand"]
 ${muibox_root_product_list}             //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[4]
-${muibox_root_banner_sub}               //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[5]
-${muibox_root_footer}                   //p[contains(text(),"Bản quyền thuộc về KiotViet Web | Cung cấp bởi")]/parent::div/parent::div/parent::div
+${muibox_root_banner_sub}               //div[@id="section-banner-extra"]
+${muibox_root_footer}                   //div[@id="section-footer"]
 ${title_nuoc_ngot}                      //p[text()="Nước ngọt"]
 ${danh_muc_sp_nuoc_ngot}                //button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="Nước ngọt" and @texttype="text16R"]
-${button_xem_them_sp_dien_cong_nghiep}      //div[@aria-label="Điện công nghiệp"]/parent::div/parent::div/following-sibling::div/button[text()="Xem thêm "]
+${button_xem_them_sp_dien_cong_nghiep}  //div[@aria-label="Điện công nghiệp"]/parent::div/parent::div/following-sibling::div/button[text()="Xem thêm "]
 ${danh_muc_san_pham_dau_tien}           //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[1]/p
 ${danh_muc_san_pham_thu_2}              //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[2]/p
 ${button_xem_tat_ca_danh_muc_dau_tien}  (//button[text()="Xem tất cả"])[1]

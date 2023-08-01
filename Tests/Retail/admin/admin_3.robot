@@ -1,11 +1,10 @@
 *** Settings ***
-Resource    ../../Common/Lib/import.robot
-Resource    ../../Api/import_api.robot
-Resource    ../../Web/Retail/admin.robot
-Resource    ../../Web/Kiot_viet/dang_nhap.robot
-Resource    ../../Web/Kiot_viet/thiet_lap_website.robot
-Resource    ../../Web/Retail/kvpos.robot
-Resource    ../../Web/Retail/gio_hang.robot
+Resource    ../../../Common/Lib/import.robot
+Resource    ../../../Api/import_api.robot
+Resource    ../../../Web/Retail/admin.robot
+Resource    ../../../Web/Kiot_viet/dang_nhap.robot
+Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
+Resource    ../../../Web/Retail/gio_hang.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
