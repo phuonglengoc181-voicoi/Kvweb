@@ -52,9 +52,18 @@ Check gian hàng đã xuất bản - Chọn bảng giá
     Get id hàng hóa theo mã hàng hóa                    ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API              ${ten_bang_gia}      ${ma_hh_km_web}
     Đi đến iframe 'Thiết lập website'                   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    Chọn bảng giá khuyến mại                            ${ten_bang_gia}
+    Chọn bảng giá khuyến mại trong iframe               ${ten_bang_gia}
     Mở website                                          ${website}    ${browser}
     Click xem chi tiết hàng hóa trên trang homepage     ${ten_hh_km_web}
     Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}     ${%_khuyen_mai}
     [Teardown]    run keywords    close all browsers
     ...    AND    Xóa bảng giá qua API                  ${ten_bang_gia}
+
+*** Keywords ***
+Chọn bảng giá khuyến mại trong iframe
+    [Arguments]    ${ten_bang_gia}
+    click element                       ${dropdown_list_chon_bang_gia_km}
+    scroll element into view            //li[text()="${ten_bang_gia}"]
+    wait element and click              //li[text()="${ten_bang_gia}"]
+    wait element and click              ${button_luu_thay_doi}
+    Capture Page Screenshot

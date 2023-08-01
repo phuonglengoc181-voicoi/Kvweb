@@ -45,9 +45,8 @@ Check gian hàng đã xuất bản - Checkbox/uncheck hàng hóa dịch vụ
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                            ${ten_hh_dich_vu}
     @{windows}                          get window handles
     switch window                       ${windows}[0]
-    Capture Page Screenshot
+    Select iframe       ${iframe}
     Bỏ tick checkbox hàng hóa dịch vụ
-    switch window                       ${windows}[1]
     Đi đến trang chủ
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_dich_vu}
     [Teardown]    close all browsers

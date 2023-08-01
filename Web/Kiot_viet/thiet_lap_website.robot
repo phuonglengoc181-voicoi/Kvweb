@@ -75,7 +75,7 @@ Tick checkbox hàng hóa dịch vụ
 
 Bỏ tick checkbox hàng hóa dịch vụ
     ${check}    run keyword and return status    page should contain element    ${checkbox_hang_hoa_dich_vu_checked}
-    run keyword if    ${check}      wait element and click    ${checkbox_hang_hoa_dich_vu_checked}
+    run keyword if    ${check}      click element    ${checkbox_hang_hoa_dich_vu_checked}
     run keyword if    ${check}      wait element and click    ${button_luu_thay_doi}
 
 Tắt thiết lập cho phép đặt hàng khi hết tồn kho
