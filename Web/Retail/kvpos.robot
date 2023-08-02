@@ -30,8 +30,34 @@ Click đồng bộ sản phẩm và kiểm tra đang đồng bộ lên website
     wait element and click         ${button_dong_bo_san_pham}
     page should contain element    ${button_dang_dong_bo}
 
+Click button đồng bộ và kiểm tra đang đồng bộ lên website
+    wait element and click         ${button_dong_bo}
+    wait until element is visible  ${text_dang_dong_bo}
+
 Click menu thông tin cửa hàng
     wait element and click          ${menu_thong_tin_cua_hang}
+    wait until page finish loading
+
+Click menu thiết lập hàng hóa
+    wait element and click          ${menu_thiet_lap_hang_hoa}
+    wait until page finish loading
+
+Click menu tên miền
+    wait element and click          ${menu_ten_mien}
+    wait until page finish loading
+
+Click menu chợ giao diện
+    wait element and click          ${menu_cho_giao_dien}
+    wait until page finish loading
+
+Check hiển thị đúng UI tên miền
+    page should contain element     ${title_gioi_thieu_ten_mien}
+    page should contain element     ${title_ten_mien_tuy_chinh}
+    page should contain element     ${input_nhap_ten_mien_cua_ban}
+
+Kiểm tra hiển thị đúng tên miền mặc định
+    ${domain}       get text    ${link_ten_mien}
+    should be equal as strings    ${domain}    ${RETAILER_NAME}.kiotvietweb.vn
 
 Lấy thông tin tên, địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng
@@ -52,12 +78,16 @@ Kiểm tra thông tin được đồng bộ từ retail sang khi kích hoạt we
     should be equal as strings    ${sdt}    ${phone}
 
 Thay đổi thông tin cửa hàng
-    [Arguments]  ${locator}    ${value}
+    [Arguments]  ${locator}    ${value}=random
+    ${random}     generate random string     10     [LETTERS][NUMBERS]
+    ${value}     set variable if        '${value}'=='random'    ${random}       ${value}
+    set test variable    ${value}    ${value}
     Press Keys      ${locator}      CTRL+a
     sleep    1s
     press keys    None    BACKSPACE
     input text      ${locator}    ${value}
     wait element and click     ${button_luu_thay_doi}
+    wait until element is visible    ${popup_luu_thay_doi_thanh_cong}
 
 Kiểm tra hiển thị tên mới ở góc bên trái KVpos
     [Arguments]    ${ten_cua_hang}
@@ -88,7 +118,9 @@ ${textbox_tim_kiem_san_pham}            //input[@placeholder="Tìm kiếm sản 
 ${title_cho_giao_dien}                  //p[text()="Chợ giao diện"]
 ${menu_giao_dien_cua_hang}              //p[text()="Giao diện cửa hàng"]
 ${menu_thiet_lap_hang_hoa}              //p[text()="Thiết lập hàng hóa"]
+${menu_ten_mien}                        //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Tên miền"]
 ${menu_thong_tin_cua_hang}              //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Thông tin cửa hàng"]
+${menu_cho_giao_dien}                   //div[text()="Chợ giao diện"]
 ${dropdown_list_chon_bang_gia_km}       //p[text()="Bảng giá khuyến mại"]/following-sibling::div
 ${option_chua_chon_bang_gia}            //li[text()="Chưa chọn bảng giá"]
 ${button_luu_thay_doi}                  //button[text()="Lưu thay đổi"]
@@ -99,4 +131,11 @@ ${button_sao_chep}                      //button[text()="Sao chép"]
 ${button_tai_xuong_pdf}                 //button[text()="Tải xuống (PDF)"]
 ${button_chia_se_website}               //button[text()="Chia sẻ website"]
 ${button_dong_bo_san_pham}              //button[text()="Đồng bộ sản phẩm "]
-${button_dang_dong_bo}                   //button[text()="Đang đồng bộ..."]
+${button_dong_bo}                       //button[text()="Đồng bộ"]
+${button_dang_dong_bo}                  //button[text()="Đang đồng bộ..."]
+${text_dang_dong_bo}                    //p[text()="Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau"]
+${title_gioi_thieu_ten_mien}            //p[text()="Tăng khả năng hiển thị trang website của bạn"]
+${title_ten_mien_tuy_chinh}             //p[text()="Tên miền tùy chỉnh"]
+${input_nhap_ten_mien_cua_ban}          (//span[text()="Nhập tên miền của bạn"]/ancestor::div)[last()]/input
+${link_ten_mien}                        //p[text()="Tên miền mặc định"]/parent::div/parent::div/following-sibling::div//a
+${popup_luu_thay_doi_thanh_cong}        //p[text()="Lưu thay đổi thành công"]
