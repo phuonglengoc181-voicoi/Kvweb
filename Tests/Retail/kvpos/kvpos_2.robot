@@ -130,7 +130,20 @@ Tên miền - Check tên miền mặc định - Đúng tên miền mặc định
     Kiểm tra hiển thị đúng tên miền mặc định
     [Teardown]    close all browsers
 
-Giao diện cửa hàng - Chợ giao diện - Theme đã áp dụng
+Giao diện cửa hàng - Chợ giao diện - Theme đã áp dụng - Đúng ui, đúng luồng Xem thử từ theme detail
     [Tags]    kvpos     Pos_24    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
+    Click menu chợ giao diện
+    Kiểm tra đúng luồng theme đã áp dụng
+    [Teardown]    close all browsers
 
+Giao diện cửa hàng - Chợ giao diện - Theme chưa áp dụng - Đúng ui, đúng luồng xem thử
+    [Tags]    kvpos     Pos_25    retail    dev    staging    live
+    Đi đến màn hình admin merchant    ${bearertoken}
+    Click menu chợ giao diện
+    Kiểm tra đúng luồng theme chưa áp dụng
+    [Teardown]    close all browsers
+
+Giao diện cửa hàng - Chợ giao diện - Theme chưa áp dụng - Theme detail
+    [Tags]    kvpos     Pos_26    retail    dev    staging    live
+    Đi đến màn hình admin merchant    ${bearertoken}
