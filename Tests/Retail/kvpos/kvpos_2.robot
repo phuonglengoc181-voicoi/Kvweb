@@ -137,13 +137,40 @@ Giao diện cửa hàng - Chợ giao diện - Theme đã áp dụng - Đúng ui,
     Kiểm tra đúng luồng theme đã áp dụng
     [Teardown]    close all browsers
 
-Giao diện cửa hàng - Chợ giao diện - Theme chưa áp dụng - Đúng ui, đúng luồng xem thử
-    [Tags]    kvpos     Pos_25    retail    dev    staging    live
+Giao diện cửa hàng - Chợ giao diện - Theme chưa áp dụng
+    [Tags]    kvpos     Pos_25    Pos_26    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
     Click menu chợ giao diện
     Kiểm tra đúng luồng theme chưa áp dụng
+    Kiểm tra đúng luồng áp dụng giao diện
     [Teardown]    close all browsers
 
-Giao diện cửa hàng - Chợ giao diện - Theme chưa áp dụng - Theme detail
-    [Tags]    kvpos     Pos_26    retail    dev    staging    live
+Giao diện cửa hàng - Giao diện của tôi - Đúng ui, click Khám phá ngay về chợ giao diện
+    [Tags]    kvpos     Pos_27    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
+    Click menu giao diện của tôi
+    Kiểm tra hiển thị và click btn khám phá thêm về chợ giao diện
+    [Teardown]    close all browsers
+
+Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
+    [Tags]    kvpos     Pos_28      Pos_30     retail    dev    staging    live
+    Đi đến màn hình admin merchant                          ${bearertoken}
+    Click menu danh sách sản phẩm
+    Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     coca            ${ten_hh_kv}
+    Ẩn hàng hóa lên website        ${ten_hh_kv}
+    wait element and click         ${button_xem_website_admin_merchant}
+    @{windows}        get window handles
+    switch window     ${windows}[1]
+    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_kv}
+    [Teardown]    run keywords    close all browsers
+    ...    AND    Ẩn/hiện sản phẩm lên website         coca     ${ten_hh_kv}      true
+
+Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
+    [Tags]    kvpos     Pos_29      Pos_31     retail    dev    staging    live
+    Đi đến màn hình admin merchant                          ${bearertoken}
+    Click menu danh sách sản phẩm
+    Chọn bộ lọc theo trạng thái             Đang hiển thị trên website
+    Kiểm tra đúng luồng chọn hàng hóa
+    Chọn bộ lọc theo trạng thái             Bị ẩn khỏi website
+    Chọn bộ lọc theo trạng thái             Tất cả
+    [Teardown]    close all browsers

@@ -87,7 +87,7 @@ Kiểm tra click danh mục nào scroll list sản phẩm đến danh mục đó
 Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     [Arguments]    ${ten_sp}
     wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}
-    wait element and click                  ${button_tim_kiem}
+    press keys                              ${textbox_tim_kiem_san_pham}     ENTER
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
     page should contain element             //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
@@ -95,7 +95,7 @@ Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
 Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị
     [Arguments]    ${ten_sp}
     wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}
-    wait element and click                  ${button_tim_kiem}
+    press keys                              ${textbox_tim_kiem_san_pham}     ENTER
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
     page should not contain element         //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
@@ -246,7 +246,7 @@ Click "Mua ngay" trong màn detail và kiểm tra hiển thị màn xác nhận 
 Tìm kiếm sản phẩm theo tên sản phẩm
     [Arguments]    ${ten_sp}
     wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}
-    wait element and click                  ${button_tim_kiem}
+    press keys                              ${textbox_tim_kiem_san_pham}     ENTER
     wait until page finish loading
 
 Kiểm tra màn hình tìm kiếm đúng UI khi không có kết quả tìm kiếm phù hợp

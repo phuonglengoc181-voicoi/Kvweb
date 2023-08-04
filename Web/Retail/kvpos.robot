@@ -50,6 +50,20 @@ Click menu chợ giao diện
     wait element and click          ${menu_cho_giao_dien}
     wait until page finish loading
 
+Click menu giao diện của tôi
+    wait element and click          ${menu_giao_dien_cua_toi}
+    wait until page finish loading
+
+Click menu danh sách sản phẩm
+    wait element and click          ${menu_danh_sach_san_pham}
+    wait until page finish loading
+
+Kiểm tra hiển thị và click btn khám phá thêm về chợ giao diện
+    page should contain element    ${button_tuy_chinh_giao_dien}
+    page should contain element    ${title_giao_dien_dang_su_dung}
+    wait element and click         ${button_kham_pha_them}
+    wait until element is visible  ${title_cho_giao_dien}
+
 Check hiển thị đúng UI tên miền
     page should contain element     ${title_gioi_thieu_ten_mien}
     page should contain element     ${title_ten_mien_tuy_chinh}
@@ -125,47 +139,95 @@ Kiểm tra đúng luồng áp dụng giao diện
     wait element and click         ${button_ap_dung_giao_dien}
     wait until element is visible  ${popup_ap_dung_giao_dien_thanh_cong}
 
+Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
+    [Arguments]    ${keyword_tim_kiem}     ${ten_hang_hoa}
+    wait element and input text         ${textbox_nhap_ten_ma_san_pham}     ${keyword_tim_kiem}
+    press keys                          ${textbox_nhap_ten_ma_san_pham}     ENTER
+    wait until page finish loading
+    page should contain element         //p[text()="${ten_hang_hoa}"]
+
+Ẩn hàng hóa lên website
+    [Arguments]    ${ten_hang_hoa}
+    #kiểm tra trạng thái sản phẩm
+    ${check}    run keyword and return status    page should contain element    //p[text()="${ten_hang_hoa}"]/ancestor::tr//p[text()="Hiển thị"]
+    #click btn ẩn sản phẩm trên website
+    run keyword if    ${check}    wait element and click           //p[text()="${ten_hang_hoa}"]/ancestor::tr//button
+    run keyword if    ${check}    wait until element is visible    ${popup_da_an_khoi_website}
+
+Chọn bộ lọc theo trạng thái
+    [Documentation]    có 3 trạng thái : Tất cả, Đang hiển thị trên website, Bị ẩn khỏi website
+    [Arguments]    ${trang_thai}=Đang hiển thị trên website
+    wait element and click          ${button_bo_loc}
+    wait element and click          ${dropdown_list_trang_thai_bo_loc}
+    wait element and click          //p[text()="${trang_thai}"]
+    wait element and click          ${button_ap_dung_bo_loc}
+    page should contain element     //span[text()="Trạng thái: ${trang_thai}"]
+    wait until page finish loading
+
+Kiểm tra đúng luồng chọn hàng hóa
+    page should not contain element    ${button_hien_thi}
+    page should not contain element    ${button_an}
+    wait element and click             ${checkbox_sp_dau_tien_trong_ds_sp}
+    page should contain element        ${button_hien_thi}
+    page should contain element        ${button_an}
+
 
 *** Variables ***
-${zalo_website}                         (//p[text()="Kết nối"]/following-sibling::div)[last()]/p
-${muibox_root_footer}                   //div[@id="section-footer"]
-${title_ten_cua_hang}                   //p[contains(text(),"Cửa hàng:")]/following-sibling::p
-${input_textbox_ten_cua_hang}           //input[@placeholder="Nhập tên cửa hàng"]
-${input_textbox_so_dien_thoai}          //input[@placeholder="Nhập số điện thoại"]
-${input_textbox_dia_chi_cua_hang}       //input[@placeholder="Nhập địa chỉ cửa hàng"]
-${input_textbox_zalo}                   //input[@placeholder="Nhập số zalo"]
-${menu_gio_hang}                        //span/following-sibling::p[text()="Giỏ hàng"]
-${textbox_tim_kiem_san_pham}            //input[@placeholder="Tìm kiếm sản phẩm"]
-${title_cho_giao_dien}                  //p[text()="Chợ giao diện"]
-${menu_giao_dien_cua_hang}              //p[text()="Giao diện cửa hàng"]
-${menu_thiet_lap_hang_hoa}              //p[text()="Thiết lập hàng hóa"]
-${menu_ten_mien}                        //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Tên miền"]
-${menu_thong_tin_cua_hang}              //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Thông tin cửa hàng"]
-${menu_cho_giao_dien}                   //div[text()="Chợ giao diện"]
-${dropdown_list_chon_bang_gia_km}       //p[text()="Bảng giá khuyến mại"]/following-sibling::div
-${option_chua_chon_bang_gia}            //li[text()="Chưa chọn bảng giá"]
-${button_luu_thay_doi}                  //button[text()="Lưu thay đổi"]
-${button_xem_website_admin_merchant}    //button[text()="Xem website"]
-${title_chia_se_website_ban_hang}       //h4[text()="CHIA SẺ WEBSITE BÁN HÀNG"]
-${title_copy_link_website_ban_hang}     //p[text()="Copy link website bán hàng"]
-${button_sao_chep}                      //button[text()="Sao chép"]
-${button_tai_xuong_pdf}                 //button[text()="Tải xuống (PDF)"]
-${button_chia_se_website}               //button[text()="Chia sẻ website"]
-${button_dong_bo_san_pham}              //button[text()="Đồng bộ sản phẩm "]
-${button_dong_bo}                       //button[text()="Đồng bộ"]
-${button_dang_dong_bo}                  //button[text()="Đang đồng bộ..."]
-${text_dang_dong_bo}                    //p[text()="Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau"]
-${title_gioi_thieu_ten_mien}            //p[text()="Tăng khả năng hiển thị trang website của bạn"]
-${title_ten_mien_tuy_chinh}             //p[text()="Tên miền tùy chỉnh"]
-${input_nhap_ten_mien_cua_ban}          (//span[text()="Nhập tên miền của bạn"]/ancestor::div)[last()]/input
-${link_ten_mien}                        //p[text()="Tên miền mặc định"]/parent::div/parent::div/following-sibling::div//a
-${popup_luu_thay_doi_thanh_cong}        //p[text()="Lưu thay đổi thành công"]
-${button_dang_ap_dung}                  //button[text()="Đang áp dụng"]
-${theme_dang_ap_dung}                   //button[text()="Đang áp dụng"]/parent::div/preceding-sibling::div
-${text_thong_tin_chi_tiet}              //p[text()="Thông tin chi tiết"]
-${button_tuy_chinh_giao_dien}           //button[text()="Tuỳ chỉnh giao diện"]
-${button_xem_thu_dau_tien}              (//button[text()="Xem thử"])[1]
-${button_ap_dung_giao_dien}             //button[text()="Áp dụng giao diện"]
-${button_may_tinh}                      //button[text()="Máy tính"]
-${button_dien_thoai}                    //button[text()="Điện thoại"]
-${popup_ap_dung_giao_dien_thanh_cong}   //p[text()="Áp dụng giao diện thành công”"]
+${zalo_website}                             (//p[text()="Kết nối"]/following-sibling::div)[last()]/p
+${muibox_root_footer}                       //div[@id="section-footer"]
+${title_ten_cua_hang}                       //p[contains(text(),"Cửa hàng:")]/following-sibling::p
+${input_textbox_ten_cua_hang}               //input[@placeholder="Nhập tên cửa hàng"]
+${input_textbox_so_dien_thoai}              //input[@placeholder="Nhập số điện thoại"]
+${input_textbox_dia_chi_cua_hang}           //input[@placeholder="Nhập địa chỉ cửa hàng"]
+${input_textbox_zalo}                       //input[@placeholder="Nhập số zalo"]
+${menu_gio_hang}                            //span/following-sibling::p[text()="Giỏ hàng"]
+${textbox_tim_kiem_san_pham}                //input[@placeholder="Tìm kiếm sản phẩm"]
+${title_cho_giao_dien}                      //p[text()="Chợ giao diện"]
+${menu_giao_dien_cua_hang}                  //p[text()="Giao diện cửa hàng"]
+${menu_thiet_lap_hang_hoa}                  //p[text()="Thiết lập hàng hóa"]
+${menu_ten_mien}                            //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Tên miền"]
+${menu_thong_tin_cua_hang}                  //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Thông tin cửa hàng"]
+${menu_cho_giao_dien}                       //div[text()="Chợ giao diện"]
+${menu_giao_dien_cua_toi}                   //div[text()="Giao diện của tôi"]
+${menu_danh_sach_san_pham}                  //p[text()="Danh sách sản phẩm"]
+${dropdown_list_chon_bang_gia_km}           //p[text()="Bảng giá khuyến mại"]/following-sibling::div
+${option_chua_chon_bang_gia}                //li[text()="Chưa chọn bảng giá"]
+${button_luu_thay_doi}                      //button[text()="Lưu thay đổi"]
+${button_xem_website_admin_merchant}        //button[text()="Xem website"]
+${title_chia_se_website_ban_hang}           //h4[text()="CHIA SẺ WEBSITE BÁN HÀNG"]
+${title_copy_link_website_ban_hang}         //p[text()="Copy link website bán hàng"]
+${button_sao_chep}                          //button[text()="Sao chép"]
+${button_tai_xuong_pdf}                     //button[text()="Tải xuống (PDF)"]
+${button_chia_se_website}                   //button[text()="Chia sẻ website"]
+${button_dong_bo_san_pham}                  //button[text()="Đồng bộ sản phẩm "]
+${button_dong_bo}                           //button[text()="Đồng bộ"]
+${button_dang_dong_bo}                      //button[text()="Đang đồng bộ..."]
+${text_dang_dong_bo}                        //p[text()="Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau"]
+${title_gioi_thieu_ten_mien}                //p[text()="Tăng khả năng hiển thị trang website của bạn"]
+${title_ten_mien_tuy_chinh}                 //p[text()="Tên miền tùy chỉnh"]
+${input_nhap_ten_mien_cua_ban}              (//span[text()="Nhập tên miền của bạn"]/ancestor::div)[last()]/input
+${link_ten_mien}                            //p[text()="Tên miền mặc định"]/parent::div/parent::div/following-sibling::div//a
+${popup_luu_thay_doi_thanh_cong}            //p[text()="Lưu thay đổi thành công"]
+${button_dang_ap_dung}                      //button[text()="Đang áp dụng"]
+${theme_dang_ap_dung}                       //button[text()="Đang áp dụng"]/parent::div/preceding-sibling::div
+${text_thong_tin_chi_tiet}                  //p[text()="Thông tin chi tiết"]
+${button_tuy_chinh_giao_dien}               //button[text()="Tuỳ chỉnh giao diện"]
+${button_xem_thu_dau_tien}                  (//button[text()="Xem thử"])[1]
+${button_ap_dung_giao_dien}                 //button[text()="Áp dụng giao diện"]
+${button_may_tinh}                          //button[text()="Máy tính"]
+${button_dien_thoai}                        //button[text()="Điện thoại"]
+${popup_ap_dung_giao_dien_thanh_cong}       //p[text()="Áp dụng giao diện thành công”"]
+${button_kham_pha_them}                     //button[text()="Khám phá thêm"]
+${title_giao_dien_dang_su_dung}             //p[text()="Giao diện đang sử dụng"]
+${textbox_nhap_ten_ma_san_pham}             //input[@placeholder="Nhập tên, mã sản phẩm"]
+${popup_da_hien_thi_len_website}            //p[contains(text(),'đã hiển thị trên website')]
+${popup_da_an_khoi_website}                 //p[contains(text(),'đã ẩn khỏi website')]
+${button_bo_loc}                            //button[text()="Bộ lọc"]
+${button_ap_dung_bo_loc}                    //button[text()="Áp dụng bộ lọc"]
+${box_trang_thai_bi_an_khoi_website}        //span[text()="Trạng thái: Bị ẩn khỏi website"]
+${box_trang_thai_hien_thi_tren_website}     //span[text()="Trạng thái: Đang hiển thị trên website"]
+${box_trang_thai_tat_ca}                    //span[text()="Trạng thái: Tất cả"]
+${dropdown_list_trang_thai_bo_loc}          //p[text()="Bộ lọc"]/parent::div/following-sibling::div//p[text()="Trạng thái"]/following-sibling::div
+${checkbox_sp_dau_tien_trong_ds_sp}         (//td[contains(@class,"MuiTableCell-paddingCheckbox")])[1]
+${button_hien_thi}                          //button[text()="Hiển thị"]
+${button_an}                                //button[text()="Ẩn"]

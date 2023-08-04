@@ -20,4 +20,4 @@ ${loading_pannel}                   //div[@id='LoadingPanel' and @style='display
 ${loading_pannel_display_none}      //div[@id='LoadingPanel' and @style='display: none;']
 ${loading_mask}                     //div[@class='k-loading-mask']
 ${popup_content}                    //div[@class='popover-content']
-${item_loading}                     //*[contains(@class,"MuiCircularProgress-svg")]
+${item_loading}                     (//*[contains(@class,"MuiCircularProgress-svg")])[last()]
