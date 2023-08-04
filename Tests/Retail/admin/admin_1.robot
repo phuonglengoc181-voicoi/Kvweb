@@ -30,9 +30,10 @@ Check gian hàng đã xuất bản - click btn Ngừng xuất bản
     ...           AND       close all browsers
 
 Check gian hàng đã xuất bản - click kết nối tên miền
-    [Tags]    admin     AD_20    retail    dev    staging    live
+    [Tags]    admin     AD_20    retail    dev    staging    live    test
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Kết nối tên miền và kiểm tra hiển thị màn kvpos tên miền
+    capture page screenshot
     [Teardown]    close all browsers
 
 Check gian hàng đã xuất bản - click Chỉnh sửa thông tin
