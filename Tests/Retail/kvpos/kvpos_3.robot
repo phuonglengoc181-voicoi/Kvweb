@@ -36,6 +36,7 @@ Thiết lập hiển thị - Checkbox/uncheck hàng hóa dịch vụ - Hiển th
 Thiết lập hiển thị - On/off btn còn hàng trong kho - Hiển thị hàng hóa thỏa màn điều kiện tồn kho trên website bán hàng
     [Tags]    kvpos     Pos_17    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
+    Click menu thiết lập hàng hóa
     Tắt thiết lập cho phép đặt hàng khi hết tồn kho
     Bật thiết lập trạng thái hàng hóa còn hàng trong kho
     Mở website                                                                          ${website}    ${browser}
@@ -61,6 +62,7 @@ Thiết lập hiển thị - On/off btn Cho phép đặt hàng khi hết tồn -
 Thiết lập hiển thị - Đồng bộ thủ công - Đồng bộ hàng hóa còn thiếu lên website
     [Tags]    kvpos     Pos_19    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
+    Click menu thiết lập hàng hóa
     Click button đồng bộ và kiểm tra đang đồng bộ lên website
     [Teardown]    close all browsers
 
