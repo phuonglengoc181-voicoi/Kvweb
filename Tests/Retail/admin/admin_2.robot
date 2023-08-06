@@ -15,7 +15,7 @@ ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Check gian hàng đã xuất bản - click Xem website
-    [Tags]    admin     AD_22    retail    dev    staging    live       test
+    [Tags]    admin     AD_22    retail    dev    staging    live
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Click xem website và kiểm tra hiển thị website bán hàng
     [Teardown]    close all browsers
