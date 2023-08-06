@@ -16,7 +16,13 @@ Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng
 
 Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm
     [Arguments]    ${ten_sp}
-    wait element and click          //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div/span
+    FOR    ${i}    IN RANGE    ${retry}
+        wait element and click          //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div/span
+        ${check}    run keyword and return status    page should contain element    //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div//input[@checked]
+        exit for loop if    ${check}
+        reload page
+        wait until page finish loading
+    END
 
 Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
     wait element and click      ${button_mua_hang}
