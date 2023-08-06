@@ -15,7 +15,7 @@ ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Check gian hàng đã xuất bản - On/off btn còn hàng trong kho
-    [Tags]    admin     AD_26    retail    dev    staging    live
+    [Tags]    admin     AD_26    retail    dev    staging    live    test
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Tắt thiết lập cho phép đặt hàng khi hết tồn kho
     Bật thiết lập trạng thái hàng hóa còn hàng trong kho
