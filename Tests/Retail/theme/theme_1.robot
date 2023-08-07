@@ -24,8 +24,8 @@ Check màn home hiển thị đúng UI
     [Tags]    theme     Theme_01    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Kiểm tra giao diện hiển thị đúng UI
-    [Teardown]  run keyword if test failed    capture page screenshot
-    [Teardown]  close all browsers
+    [Teardown]  run keywords    capture page screenshot
+    ...    AND    close all browsers
 
 Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm gần đây
     [Tags]    theme     Theme_02    Theme_03    Theme_04    retail    dev    staging    live

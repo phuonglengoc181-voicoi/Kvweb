@@ -19,8 +19,8 @@ Check gian hàng đã xuất bản - Check hiển thị
     [Tags]    admin     AD_18    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Kiểm tra giao diện hiển thị đúng UI
-    [Teardown]  run keyword if test failed    capture page screenshot
-    [Teardown]  close all browsers
+    [Teardown]  run keywords    capture page screenshot
+    ...    AND    close all browsers
 
 Check gian hàng đã xuất bản - click btn Ngừng xuất bản
 #    [Tags]    admin     AD_19    retail    dev    staging    live

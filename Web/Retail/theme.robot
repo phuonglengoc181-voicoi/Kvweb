@@ -86,7 +86,7 @@ Kiểm tra UI pattern service
 Kiểm tra pattern list brand hiển thị đúng UI
     page should contain element     ${muibox_root_list_brand}
     ${width}	${height}    Get Element Size        ${muibox_root_list_brand}
-    should be equal as strings    ${height}    110
+    should be equal as strings    ${width}    1903
 
 Kiểm tra UI pattern list brand
     FOR    ${i}    IN RANGE    ${retry}

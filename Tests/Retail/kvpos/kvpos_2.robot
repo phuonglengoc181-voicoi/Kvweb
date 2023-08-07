@@ -57,5 +57,5 @@ Thiết lập hiển thị - Check hiển thị - Đúng UI
     [Tags]    kvpos     Pos_15    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Kiểm tra giao diện hiển thị đúng UI
-    [Teardown]  run keyword if test failed    capture page screenshot
-    [Teardown]  close all browsers
+    [Teardown]  run keywords    capture page screenshot
+    ...    AND    close all browsers

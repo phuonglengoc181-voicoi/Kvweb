@@ -21,8 +21,8 @@ Check phần chung - check gian hàng đã xuất bản - check hiển thị
     [Tags]    kvpos     Pos_05    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Kiểm tra giao diện hiển thị đúng UI
-    [Teardown]  run keyword if test failed    capture page screenshot
-    [Teardown]  close all browsers
+    [Teardown]  run keywords    capture page screenshot
+    ...    AND    close all browsers
 
 
 
