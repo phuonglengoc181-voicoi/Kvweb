@@ -71,22 +71,26 @@ Click đồng bộ và kiểm tra đồng bộ đang xử lý
 Tick checkbox hàng hóa dịch vụ
     ${check}    run keyword and return status    page should contain element    ${checkbox_hang_hoa_dich_vu_unchecked}
     run keyword if    ${check}      wait element and click    ${checkbox_hang_hoa_dich_vu_unchecked}
-    run keyword if    ${check}      wait element and click    ${button_luu_thay_doi}
+    run keyword if    ${check}      Click button Lưu thay đổi
 
 Bỏ tick checkbox hàng hóa dịch vụ
     ${check}    run keyword and return status    page should contain element    ${checkbox_hang_hoa_dich_vu_checked}
     run keyword if    ${check}      click element    ${checkbox_hang_hoa_dich_vu_checked}
-    run keyword if    ${check}      wait element and click    ${button_luu_thay_doi}
+    run keyword if    ${check}      Click button Lưu thay đổi
 
 Tắt thiết lập cho phép đặt hàng khi hết tồn kho
     ${check}    run keyword and return status    page should contain element    ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}
     run keyword if    ${check}      wait element and click    ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}
-    run keyword if    ${check}      wait element and click    ${button_luu_thay_doi}
+    run keyword if    ${check}      Click button Lưu thay đổi
 
 Bật thiết lập trạng thái hàng hóa còn hàng trong kho
     ${check}    run keyword and return status    page should contain element    ${radio_btn_con_hang_trong_kho_uncheck}
     run keyword if    ${check}      wait element and click    ${radio_btn_con_hang_trong_kho_uncheck}
-    run keyword if    ${check}      wait element and click    ${button_luu_thay_doi}
+    run keyword if    ${check}      Click button Lưu thay đổi
+
+Click button Lưu thay đổi
+    scroll element into view    ${button_luu_thay_doi}
+    wait element and click    ${button_luu_thay_doi}
 
 *** Variables ***
 ${button_dung_thu_ngay}                     //button[text()="Dùng thử ngay"]

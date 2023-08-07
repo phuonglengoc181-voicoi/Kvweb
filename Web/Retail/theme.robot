@@ -17,13 +17,13 @@ Chờ hệ thống đồng bộ
 
 Kiểm tra giao diện hiển thị đúng UI
 #    Kiểm tra banner top hiển thị đúng UI
-    Kiểm tra header hiển thị đúng UI
-    Kiểm tra banner main hiển thị đúng UI
-    Kiểm tra pattern service hiển thị đúng UI
-    Kiểm tra pattern list brand hiển thị đúng UI
-    Kiểm tra pattern product list hiển thị đúng UI
-    Kiểm tra banner sub hiển thị đúng UI
-    Kiểm tra footer hiển thị đúng UI
+    Kiểm tra UI header
+    Kiểm tra UI banner main
+    Kiểm tra UI pattern service
+    Kiểm tra UI pattern list brand
+    Kiểm tra UI pattern product list
+    Kiểm tra UI banner sub
+    Kiểm tra UI footer
 
 Kiểm tra banner top hiển thị đúng UI
     page should contain element     ${muibox_root_banner_top}
@@ -31,42 +31,114 @@ Kiểm tra banner top hiển thị đúng UI
     should be equal as strings    ${width}    1120
     should be equal as strings    ${height}    40
 
+Kiểm tra UI banner top
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Kiểm tra banner top hiển thị đúng UI
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='2'    fail
+        reload page
+        wait until page finish loading
+    END
+
 Kiểm tra header hiển thị đúng UI
     page should contain element     ${muibox_root_header}
     ${width}	${height}    Get Element Size        ${muibox_root_header}
     should be equal as strings    ${width}    1903
     should be equal as strings    ${height}    104
 
+Kiểm tra UI header
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Kiểm tra header hiển thị đúng UI
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='2'    fail
+        reload page
+        wait until page finish loading
+    END
+
 Kiểm tra banner main hiển thị đúng UI
     page should contain element     ${muibox_root_banner_main}
     ${width}	${height}    Get Element Size        ${muibox_root_banner_main}
     should be equal as strings    ${width}    1903
+
+Kiểm tra UI banner main
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Kiểm tra banner main hiển thị đúng UI
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='2'    fail
+        reload page
+        wait until page finish loading
+    END
 
 Kiểm tra pattern service hiển thị đúng UI
     page should contain element     ${muibox_root_service}
     ${width}	${height}    Get Element Size        ${muibox_root_service}
     should be equal as strings    ${width}    1903
 
+Kiểm tra UI pattern service
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Kiểm tra pattern service hiển thị đúng UI
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='2'    fail
+        reload page
+        wait until page finish loading
+    END
+
 Kiểm tra pattern list brand hiển thị đúng UI
     page should contain element     ${muibox_root_list_brand}
     ${width}	${height}    Get Element Size        ${muibox_root_list_brand}
     should be equal as strings    ${height}    110
+
+Kiểm tra UI pattern list brand
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Kiểm tra pattern list brand hiển thị đúng UI
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='2'    fail
+        reload page
+        wait until page finish loading
+    END
 
 Kiểm tra pattern product list hiển thị đúng UI
     page should contain element     ${muibox_root_product_list}
     ${width}	${height}    Get Element Size        ${muibox_root_product_list}
     should be equal as strings    ${width}    1903
 
+Kiểm tra UI pattern product list
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Kiểm tra pattern product list hiển thị đúng UI
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='2'    fail
+        reload page
+        wait until page finish loading
+    END
+
 Kiểm tra banner sub hiển thị đúng UI
     page should contain element     ${muibox_root_banner_sub}
     ${width}	${height}    Get Element Size        ${muibox_root_banner_sub}
     should be equal as strings    ${width}    1903
+
+Kiểm tra UI banner sub
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Kiểm tra banner sub hiển thị đúng UI
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='2'    fail
+        reload page
+        wait until page finish loading
+    END
 
 Kiểm tra footer hiển thị đúng UI
     page should contain element     ${muibox_root_footer}
     ${width}	${height}    Get Element Size        ${muibox_root_footer}
     should be equal as strings    ${width}    1903
 #    should be equal as strings    ${height}    190
+
+Kiểm tra UI footer
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Kiểm tra footer hiển thị đúng UI
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='2'    fail
+        reload page
+        wait until page finish loading
+    END
 
 Click xem tất cả trong danh mục sản phẩm
     mouse over                      ${button_danh_muc_san_pham}

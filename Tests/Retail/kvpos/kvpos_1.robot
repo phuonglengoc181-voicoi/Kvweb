@@ -4,7 +4,7 @@ Resource    ../../../Api/import_api.robot
 Resource    ../../../Web/Retail/kvpos.robot
 Resource    ../../../Web/Retail/theme.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Mỹ phẩm chính hãng Saki
+...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
@@ -21,7 +21,10 @@ Check phần chung - check gian hàng đã xuất bản - check hiển thị
     [Tags]    kvpos     Pos_05    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Kiểm tra giao diện hiển thị đúng UI
-    [Teardown]    close all browsers
+    [Teardown]  run keyword if test failed    capture page screenshot
+    [Teardown]  close all browsers
+
+
 
 Check phần chung - check gian hàng đã xuất bản - click btn chia sẻ website
     [Tags]    kvpos     Pos_06    retail    dev    staging    live

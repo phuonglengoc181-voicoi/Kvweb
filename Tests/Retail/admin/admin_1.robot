@@ -6,7 +6,7 @@ Resource    ../../../Web/Kiot_viet/dang_nhap.robot
 Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 Resource    ../../../Web/Retail/gio_hang.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Mỹ phẩm chính hãng Saki
+...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
 ${ten_hh_dich_vu}       Coca dịch vụ
@@ -19,7 +19,8 @@ Check gian hàng đã xuất bản - Check hiển thị
     [Tags]    admin     AD_18    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Kiểm tra giao diện hiển thị đúng UI
-    [Teardown]    close all browsers
+    [Teardown]  run keyword if test failed    capture page screenshot
+    [Teardown]  close all browsers
 
 Check gian hàng đã xuất bản - click btn Ngừng xuất bản
 #    [Tags]    admin     AD_19    retail    dev    staging    live

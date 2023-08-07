@@ -6,7 +6,7 @@ Resource    ../../../Web/Retail/theme.robot
 Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 Resource    ../../../Web/Retail/gio_hang.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Mỹ phẩm chính hãng Saki
+...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
@@ -47,4 +47,5 @@ Giao diện cửa hàng - Chợ giao diện - Theme chưa áp dụng
     Click menu chợ giao diện
     Kiểm tra đúng luồng theme chưa áp dụng
     Kiểm tra đúng luồng áp dụng giao diện
-    [Teardown]    close all browsers
+    [Teardown]      run keywords    close all browsers
+    ...    AND      Áp dụng giao diện Tạp hóa MINIMARK
