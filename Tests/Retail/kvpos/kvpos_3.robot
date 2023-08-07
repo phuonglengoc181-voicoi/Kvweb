@@ -6,6 +6,7 @@ Resource    ../../../Web/Retail/theme.robot
 Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 Resource    ../../../Web/Retail/gio_hang.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
+...                AND    Áp dụng giao diện Mỹ phẩm chính hãng Saki
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
@@ -77,6 +78,5 @@ Thiết lập hiển thị - Chọn bảng giá - Đúng luồng chọn bảng g
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_km_web}
     Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_km_web}
     Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}    ${%_khuyen_mai}
-#    [Teardown]    run keywords    close all browsers
-#    ...    AND    Xóa bảng giá qua API                  ${ten_bang_gia}
-    [Teardown]    Xóa bảng giá qua API                  ${ten_bang_gia}
+    [Teardown]    run keywords    close all browsers
+    ...    AND    Xóa bảng giá qua API                  ${ten_bang_gia}

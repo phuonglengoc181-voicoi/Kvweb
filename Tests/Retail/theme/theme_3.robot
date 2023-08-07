@@ -7,6 +7,7 @@ Resource    ../../../Web/Retail/xac_nhan_don_hang.robot
 Resource    ../../../Web/Kiot_viet/dang_nhap.robot
 Resource    ../../../Web/Retail/admin.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
+...                AND    Áp dụng giao diện Mỹ phẩm chính hãng Saki
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***

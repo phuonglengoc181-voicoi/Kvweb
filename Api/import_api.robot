@@ -6,3 +6,4 @@ Resource    api_thietlap.robot
 Resource    api_thiet_lap_web_ban_hang.robot
 Resource    api_hanghoa.robot
 Resource    api_thietlapgia.robot
+Resource    api_theme.robot
