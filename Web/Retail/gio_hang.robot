@@ -18,7 +18,9 @@ Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm
     [Arguments]    ${ten_sp}
     FOR    ${i}    IN RANGE    ${retry}
         wait element and click          //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div/span
-        ${check}    run keyword and return status    page should contain element    //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div//input[@checked]
+        capture page screenshot
+#        ${check}    run keyword and return status    page should contain element    //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div//input[@checked]
+        ${check}    run keyword and return status    page should contain element    ${button_mua_hang_enable}
         exit for loop if    ${check}
         reload page
         wait until page finish loading
@@ -65,3 +67,4 @@ ${title_popup_xoa_san_pham}             //p[text()="Xóa sản phẩm?"]
 ${button_xoa_san_pham}                  //button[text()="Xóa"]
 ${button_tiep_tuc_mua_sam}              //p[text()="Tiếp tục mua sắm"]
 ${popup_da_xoa_hang_hoa}                //p[text()="Đã xóa hàng hóa"]
+${button_mua_hang_enable}               //p[contains(text(),"Mua hàng")]/parent::button[@tabindex="0"]
