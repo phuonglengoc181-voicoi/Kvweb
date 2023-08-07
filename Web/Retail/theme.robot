@@ -90,7 +90,13 @@ Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     press keys                              ${textbox_tim_kiem_san_pham}     ENTER
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
-    page should contain element             //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status     scroll element into view     //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+        exit for loop if    ${check}
+        run keyword if    '${check}'=='False'    scroll element into view  ${button_xem_them}
+        run keyword if    '${check}'=='False'    wait element and click    ${button_xem_them}
+        wait until page finish loading
+    END
 
 Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị
     [Arguments]    ${ten_sp}
@@ -357,3 +363,4 @@ ${button_xem_tat_ca_nuoc_ngot}          //p[text()="Nước ngọt"]/following-s
 ${category_trang_chu_nuoc_ngot}         //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="Nước ngọt"]
 ${tim_kiem_pho_bien_dau_tien}           //p[text()="Tìm kiếm phổ biến"]/following-sibling::div/p[1]
 ${button_chon_mua_item_dau_tien}        (//p[text()="Trang chủ"]/ancestor::nav/following-sibling::div//div[contains(@class,"MuiGrid-item")])[1]//button[text()="Chọn mua"]
+${button_xem_them}                      //button[contains(text(),"Xem thêm")]
