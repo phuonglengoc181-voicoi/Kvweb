@@ -39,6 +39,7 @@ Xóa tất cả sản phẩm trong giỏ hàng
 
 Xóa sản phẩm trong giỏ hàng
     [Arguments]    ${ten_sp}
+    sleep  5s
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm     ${ten_sp}
     wait element and click      ${button_xoa_all_san_pham}
     wait for element to appear on page    ${title_popup_xoa_san_pham}
