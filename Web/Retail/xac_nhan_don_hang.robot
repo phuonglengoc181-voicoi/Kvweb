@@ -94,6 +94,7 @@ Nhập ghi chú cho hàng hóa và đơn hàng
 
 Click đặt hàng và kiểm tra đặt hàng thành công
     wait element and click         ${button_dat_hang}
+    wait until page finish loading
     wait until page contains element    ${title_don_hang_dang_duoc_xu_ly}
 
 Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn giỏ hàng
@@ -101,6 +102,7 @@ Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn 
     wait element and click         ${button_dat_hang}
     wait until page contains element    ${popup_cap_nhat_san_pham}
     wait element and click         ${button_cap_nhat_ngay}
+    wait until page finish loading
     page should contain element    ${title_gio_hang}
 
 Kiểm tra hiển thị đúng ui hình thức giao hàng tận nơi, đúng thông tin sản phẩm chọn mua và hiển thị thông tin địa chỉ cửa hàng
@@ -130,11 +132,11 @@ Nhập đầy đủ thông tin màn hình thanh toán giao hàng tận nơi
 
 Kiểm tra thông tin đặt hàng sau được tự động fill lại ở màn hình xác nhận đơn hàng
     [Arguments]    ${ten_kh}    ${sdt}    ${tinh_tp}    ${phuong_xa}    ${dia_chi}
-    ${get_ten_kh}       wait element and get text    ${textbox_ten_khach_hang}
-    ${get_sdt}          wait element and get text    ${textbox_so_dien_thoai}
-    ${get_tinh_tp}      wait element and get text    ${dropdown_list_tinh_tp_quan_huyen}
-    ${get_phuong_xa}    wait element and get text    ${dropdown_list_phuong_xa}
-    ${get_dia_chi}      wait element and get text    ${textbox_dia_chi_nhan_hang}
+    ${get_ten_kh}       get value    ${textbox_ten_khach_hang}
+    ${get_sdt}          get value    ${textbox_so_dien_thoai}
+    ${get_tinh_tp}      get value    ${dropdown_list_tinh_tp_quan_huyen}
+    ${get_phuong_xa}    get value    ${dropdown_list_phuong_xa}
+    ${get_dia_chi}      get value    ${textbox_dia_chi_nhan_hang}
     should be equal as strings    ${get_ten_kh}    ${ten_kh}
     should be equal as strings    ${get_sdt}    ${sdt}
     should be equal as strings    ${get_tinh_tp}    ${tinh_tp}
@@ -151,7 +153,7 @@ ${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]
 ${radio_button_nhan_tai_cua_hang}       //p[text()="Nhận tại cửa hàng"]/parent::span/preceding-sibling::div/span
 ${radio_button_giao_hang_tan_noi}       //p[text()="Giao hàng tận nơi"]/parent::span/preceding-sibling::div/span
 ${title_chon_hinh_thuc_nhan_hang}       //p[text()="Chọn hình thức nhận hàng"]
-${dia_chi_nhan_tai_cua_hang}            (//p[text()="Chọn hình thức nhận hàng"]/parent::div/div/div)[last()]//p
+${dia_chi_nhan_tai_cua_hang}            (//p[text()="Hình thức nhận hàng"]/parent::div/div/div)[last()]//p
 ${sp_dau_tien_trong_don_hang}           ((//p[text()="Sản phẩm"]/parent::div/following-sibling::div/div)[1]//p)[1]
 ${title_phuong_thuc_thanh_toan}         //p[text()="Phương thức thanh toán"]
 ${radio_button_thanh_toan_tien_mat}     (//p[text()="Thanh toán bằng tiền mặt khi nhận hàng"]/parent::div/preceding-sibling::div)[1]

@@ -95,7 +95,7 @@ Màn xác nhận đơn hàng - giao hàng tận nơi - Check lưu thông tin c�
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
     Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
-    Kiểm tra thông tin đặt hàng sau được tự động fill lại ở màn hình xác nhận đơn hàng    anh quan nguyen   0901231234      1A yet kieu     An Giang - Huyện An Phú     Thị trấn An Phú
+    Kiểm tra thông tin đặt hàng sau được tự động fill lại ở màn hình xác nhận đơn hàng    anh quan nguyen   0901231234      An Giang - Huyện An Phú     Thị trấn An Phú     1A yet kieu
     [Teardown]    close all browsers
 
 *** Keywords ***

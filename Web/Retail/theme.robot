@@ -230,7 +230,8 @@ Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng 
     wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
     Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
     wait element and click    ${menu_gio_hang}
-    Wait for element to appear on page      //p[text()="${ten_sp}"]
+    wait until page finish loading
+    page should contain element      //p[text()="${ten_sp}"]
 
 Kiểm tra hiển thị màn detail khi click card sản phẩm còn hàng ở màn home
     [Arguments]    ${ten_sp}

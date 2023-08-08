@@ -63,7 +63,7 @@ Thêm, sửa, xóa danh mục hàng hóa
 Thêm, sửa, xóa bảng giá
     [Tags]    theme     Theme_73    retail    dev    staging    live
     Tạo bảng giá mới áp dụng toàn bộ hệ thống
-    Đi đến màn hình admin merchant
+    Đi đến màn hình admin merchant      ${bearertoken}
     Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      ${ten_bang_gia}
     Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia
     reload page
@@ -79,7 +79,7 @@ Thêm, sửa, xóa bảng giá
     Tạo bảng giá áp dụng toàn bộ hệ thống
     Get id hàng hóa theo mã hàng hóa            ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API      ${ten_bang_gia}      ${ma_hh_km_web}
-    Đi đến màn hình admin merchant
+    Đi đến màn hình admin merchant              ${bearertoken}
     Chọn bảng giá khuyến mại                    ${ten_bang_gia}
     Mở website                                  ${website}    ${browser}
     Click xem chi tiết hàng hóa trên trang homepage     ${ten_hh_km_web}
