@@ -68,33 +68,6 @@ Màn category detail - Hiển thị màn detail sản phẩm được chọn
     Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
     [Teardown]    close all browsers
 
-Màn detail sản phẩm - Check hiển thị đúng UI và thông tin sản phẩm
-    [Tags]    theme     Theme_26    Theme_27    Theme_28    Theme_29    Theme_30    retail    dev    staging    live
-    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
-    Mở website      ${website}    ${browser}
-    Click sản phẩm theo tên sản phẩm                    ${ten_hh_kv}
-    Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
-    Kiểm tra tăng giảm hoặc nhập số lượng sản phẩm trong màn detail
-    Nhập số lượng mua và thêm vào giỏ hàng trong màn detail sản phẩm        1
-    Click "Mua ngay" trong màn detail và kiểm tra hiển thị màn xác nhận đơn hàng
-    [Teardown]    close all browsers
-
-Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả phù hợp
-    [Tags]    theme     Theme_35    retail    dev    staging    live
-    Mở website      ${website}    ${browser}
-    Tìm kiếm sản phẩm theo tên sản phẩm     fgsdagag
-    Kiểm tra màn hình tìm kiếm đúng UI khi không có kết quả tìm kiếm phù hợp
-    [Teardown]    close all browsers
-
-Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả phù hợp
-    [Tags]    theme     Theme_36    Theme_37    Theme_38    retail    dev    staging    live
-    Mở website      ${website}    ${browser}
-    Tìm kiếm sản phẩm theo tên sản phẩm                                             ${ten_hh_kv}
-    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm            ${ten_hh_kv}
-    go back
-    Kiểm tra hiển thị đúng luồng chọn mua khi click chọn mua ở màn hình tìm kiếm    ${ten_hh_kv}
-    [Teardown]    close all browsers
-
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng

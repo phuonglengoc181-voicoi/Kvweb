@@ -20,22 +20,32 @@ ${ten_hh_het_hang}      Pepsi chai 390ml
 ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
-Màn giỏ hàng - Check hiển thị
-    [Tags]    theme     Theme_39    Theme_40    retail    dev    staging    live
+Màn detail sản phẩm - Check hiển thị đúng UI và thông tin sản phẩm
+    [Tags]    theme     Theme_26    Theme_27    Theme_28    Theme_29    Theme_30    retail    dev    staging    live
     Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
-    Thiết lập hiển thị hàng hóa và đặt hàng
     Mở website      ${website}    ${browser}
-    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_kv}
-#    Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}       3
-    Đi đến trang chủ
-    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_het_hang}
-    Thiết lập hiển thị hàng hóa và đặt hàng    false    false
-    reload page
-    Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng                               ${ten_hh_het_hang}
-    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                              ${ten_hh_kv}
-    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
-    [Teardown]    run keywords    close all browsers
-    ...    AND    Thiết lập hiển thị hàng hóa và đặt hàng    false    true
+    Click sản phẩm theo tên sản phẩm                    ${ten_hh_kv}
+    Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}
+    Kiểm tra tăng giảm hoặc nhập số lượng sản phẩm trong màn detail
+    Nhập số lượng mua và thêm vào giỏ hàng trong màn detail sản phẩm        1
+    Click "Mua ngay" trong màn detail và kiểm tra hiển thị màn xác nhận đơn hàng
+    [Teardown]    close all browsers
+
+Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả phù hợp
+    [Tags]    theme     Theme_35    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Tìm kiếm sản phẩm theo tên sản phẩm     fgsdagag
+    Kiểm tra màn hình tìm kiếm đúng UI khi không có kết quả tìm kiếm phù hợp
+    [Teardown]    close all browsers
+
+Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả phù hợp
+    [Tags]    theme     Theme_36    Theme_37    Theme_38    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Tìm kiếm sản phẩm theo tên sản phẩm                                             ${ten_hh_kv}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm            ${ten_hh_kv}
+    go back
+    Kiểm tra hiển thị đúng luồng chọn mua khi click chọn mua ở màn hình tìm kiếm    ${ten_hh_kv}
+    [Teardown]    close all browsers
 
 Xóa hàng hóa
     [Tags]    theme     Theme_42    retail    dev    staging    live
@@ -46,7 +56,7 @@ Xóa hàng hóa
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_het_hang}
     Xóa sản phẩm trong giỏ hàng     ${ten_hh_kv}
 #    Xóa tất cả sản phẩm trong giỏ hàng
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 Mua hàng khi khi có thay đổi thông tin sản phẩm
     [Tags]    theme     Theme_43    retail    dev    staging    live
@@ -57,26 +67,6 @@ Mua hàng khi khi có thay đổi thông tin sản phẩm
     Lấy đơn giá của sản phẩm trong giỏ hàng                                               ${ten_hh_kv}
     Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_ban}   ${gia_sp_trong_gio_hang}
     [Teardown]    close all browsers
-
-Màn xác nhận đơn hàng - nhận tại cửa hàng - check hiển thị
-    [Tags]    theme     Theme_44    retail    dev    staging    live
-    Mở website      ${website}    ${browser}
-    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
-    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
-    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
-    Kiểm tra hiển thị đúng ui hình thức nhận tại cửa hàng, đúng thông tin sản phẩm chọn mua và hiển thị thông tin địa chỉ cửa hàng    ${ten_hh_kv}
-    [Teardown]    close all browsers
-
-Màn xác nhận đơn hàng - nhận tại cửa hàng - check nhập tên khách hàng, sdt và ghi chú
-    [Tags]    theme     Theme_45    Theme_46    Theme_47   retail    dev    staging    live
-    Mở website      ${website}    ${browser}
-    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
-    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
-    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
-    Kiểm tra hiển thị validate khi không nhập hoặc nhập sai tên khách hàng và sdt
-    Kiểm tra hiển thị khi nhập đúng tên khách hàng và sdt, ghi chú
-    [Teardown]    close all browsers
-
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng

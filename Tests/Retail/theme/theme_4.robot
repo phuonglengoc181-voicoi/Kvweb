@@ -20,6 +20,42 @@ ${ten_hh_het_hang}      Pepsi chai 390ml
 ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
+Màn giỏ hàng - Check hiển thị
+    [Tags]    theme     Theme_39    Theme_40    retail    dev    staging    live
+    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Thiết lập hiển thị hàng hóa và đặt hàng
+    Mở website      ${website}    ${browser}
+    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_kv}
+#    Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}       3
+    Đi đến trang chủ
+    Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_het_hang}
+    Thiết lập hiển thị hàng hóa và đặt hàng    false    false
+    reload page
+    Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng                               ${ten_hh_het_hang}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                              ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    [Teardown]    run keywords    close all browsers
+    ...    AND    Thiết lập hiển thị hàng hóa và đặt hàng    false    true
+
+Màn xác nhận đơn hàng - nhận tại cửa hàng - check hiển thị
+    [Tags]    theme     Theme_44    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Kiểm tra hiển thị đúng ui hình thức nhận tại cửa hàng, đúng thông tin sản phẩm chọn mua và hiển thị thông tin địa chỉ cửa hàng    ${ten_hh_kv}
+    [Teardown]    close all browsers
+
+Màn xác nhận đơn hàng - nhận tại cửa hàng - check nhập tên khách hàng, sdt và ghi chú
+    [Tags]    theme     Theme_45    Theme_46    Theme_47   retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
+    Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
+    Kiểm tra hiển thị validate khi không nhập hoặc nhập sai tên khách hàng và sdt
+    Kiểm tra hiển thị khi nhập đúng tên khách hàng và sdt, ghi chú
+    [Teardown]    close all browsers
+
 Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng thành công
     [Tags]    theme     Theme_48    retail    dev    staging    live
     Mở website      ${website}    ${browser}

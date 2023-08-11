@@ -13,7 +13,8 @@ Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở m
     scroll down on page
     wait element and click              ${dropdown_list_chon_bang_gia_km}
     mouse over                          ${option_chua_chon_bang_gia}
-    page should contain element         //li[text()="${ten_bang_gia}"]
+    scroll element into view            //li[text()="${ten_bang_gia}"]
+    wait element and click              //li[text()="${ten_bang_gia}"]
 
 Kiểm tra không hiển thị bảng giá ở màn admin merchant
     [Arguments]    ${ten_bang_gia}

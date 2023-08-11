@@ -62,17 +62,22 @@ Thêm, sửa, xóa danh mục hàng hóa
 
 Thêm, sửa, xóa bảng giá
     [Tags]    theme     Theme_73    retail    dev    staging    live
-    Tạo bảng giá mới áp dụng toàn bộ hệ thống
+    Tạo bảng giá áp dụng toàn bộ hệ thống
     Đi đến màn hình admin merchant      ${bearertoken}
     Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      ${ten_bang_gia}
-    Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia
+    Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia    ${compare_start_date}   ${compare_end_date}
     reload page
     Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      doi_ten_bang_gia
     Xóa bảng giá qua API    doi_ten_bang_gia
     reload page
     Kiểm tra không hiển thị bảng giá ở màn admin merchant       doi_ten_bang_gia
     [Teardown]    run keywords      close all browsers
+    ...    AND    Kiểm tra bảng giá đã được xóa    ${ten_bang_gia}
     ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia
+test
+    [Tags]    111
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      doi_ten_bang_gia
 
 Áp dụng bảng giá km < giá bán
     [Tags]    theme     Theme_74    retail    dev    staging    live

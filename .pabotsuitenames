@@ -1,6 +1,7 @@
-datasources:8f6cd8112672dd6ebcbcdad350dcfa4aa040e32a
-commandlineoptions:5e953324ae9747c14701df6c747f977c1ffc1540
+datasources:f4f7bc6af20ec243517d75201356b8c655f075de
+commandlineoptions:f2fde3513358f55c669290102e78d7c6a131c268
 suitesfrom:no-suites-from-option
-file:56c54082859f082892a250c0c630ca146442a582
---suite Retail.Kvpos.Kvpos 1
---suite Retail.Kvpos.Kvpos 2
+file:9d68c243f7b8352275d090054373f7a3f7348e6f
+--suite Retail.Admin.Admin 1
+--suite Retail.Admin.Admin 2
+--suite Retail.Admin.Admin 3
