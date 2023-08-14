@@ -38,8 +38,9 @@ Sửa trạng thái hàng hóa
     Đi đến trang chủ
     Chờ hệ thống đồng bộ
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị     ${ten_hh_kv}
-    [Teardown]    run keywords      close all browsers
-    ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
+#    [Teardown]    run keywords      close all browsers
+#    ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
+    [Teardown]    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
 
 Thêm, sửa, xóa danh mục hàng hóa
     [Tags]    theme     Theme_72    retail    dev    staging    live
@@ -74,10 +75,6 @@ Thêm, sửa, xóa bảng giá
     [Teardown]    run keywords      close all browsers
     ...    AND    Kiểm tra bảng giá đã được xóa    ${ten_bang_gia}
     ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia
-test
-    [Tags]    111
-    Đi đến màn hình admin merchant      ${bearertoken}
-    Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      doi_ten_bang_gia
 
 Áp dụng bảng giá km < giá bán
     [Tags]    theme     Theme_74    retail    dev    staging    live
@@ -91,7 +88,7 @@ test
     Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}     ${%_khuyen_mai}
     Sửa bảng giá       ${ten_bang_gia}      ${ten_bang_gia}     ${compare_start_date}   ${compare_end_date}
     reload page
-    Kiểm tra hiển thị giá bán, không hiển thị giá khuyến mại
+    Kiểm tra hiển thị giá bán, không hiển thị giá khuyến mại    ${ten_hh_km_web}
     [Teardown]    run keywords    close all browsers
     ...    AND    Xóa bảng giá qua API                      ${ten_bang_gia}
 
