@@ -16,6 +16,8 @@ ${iframe}                   //iframe[contains(@src,"newadmin")]
 ${API_URL}                  https://api-man2.kiotviet.vn/api
 ${BRANCH_ID}                1240903
 ${URL}                      https://api-man2.kiotviet.vn
+${URL_ADMIN_MERCHANT}       https://newadmin.kiotvietweb.vn
+${ENV_SRC}
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123

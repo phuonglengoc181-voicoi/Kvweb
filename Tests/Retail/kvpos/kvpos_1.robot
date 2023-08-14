@@ -5,8 +5,10 @@ Resource    ../../../Web/Retail/kvpos.robot
 Resource    ../../../Web/Retail/theme.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Áp dụng giao diện Tạp hóa MINIMARK
-...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
-...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
+...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}         ${ten_hh_kv}         Nước ngọt    7000    6500
+...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}   ${ten_hh_het_hang}   Nước ngọt    7000    1000    0
+...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_km_web}     ${ten_hh_km_web}     Nước ngọt    7000    1000    0
+
 *** Variables ***
 ${ma_hh_kv}             coca390
 ${ten_hh_kv}            Coca chai 390ml
@@ -23,8 +25,6 @@ Check phần chung - check gian hàng đã xuất bản - check hiển thị
     Kiểm tra giao diện hiển thị đúng UI
     [Teardown]  run keywords    capture page screenshot
     ...    AND    close all browsers
-
-
 
 Check phần chung - check gian hàng đã xuất bản - click btn chia sẻ website
     [Tags]    kvpos     Pos_06    retail    dev    staging    live

@@ -5,7 +5,7 @@ Resource    ../../Api/import_api.robot
 Đi đến màn hình admin merchant
     [Arguments]    ${bearertoken}
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
-    Open browser url       https://newadmin.kiotvietweb.vn/retail/sso?code=${token}&website_url=admin-merchant/theme/store    ${browser}
+    Open browser url       ${URL_ADMIN_MERCHANT}/retail/sso?code=${token}&website_url=admin-merchant/theme/store    ${browser}
     wait until page finish loading
 
 Click chia sẻ website

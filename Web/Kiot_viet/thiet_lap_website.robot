@@ -6,7 +6,7 @@ Resource    ../Retail/admin.robot
 Đi đến iframe 'Thiết lập website'
     [Arguments]    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}       ${browser}=chrome
     ${token_kv}    remove string    ${bearertoken}    Bearer    ${SPACE}
-    Open browser url       https://www.mykiot.vn/iframe/index?retailer_code=${RETAILER_NAME}&retailer_id=${retailer_id}&tokenKV=${token_kv}    ${browser}
+    Open browser url       https://www.mykiot.vn/iframe/index?retailer_code=${RETAILER_NAME}&retailer_id=${retailer_id}&tokenKV=${token_kv}&${ENV_SRC}    ${browser}
     wait until page finish loading
     Select iframe       ${iframe}
 

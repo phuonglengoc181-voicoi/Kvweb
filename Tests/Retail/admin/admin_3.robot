@@ -65,5 +65,6 @@ Chọn bảng giá khuyến mại trong iframe
     click element                       ${dropdown_list_chon_bang_gia_km}
     scroll element into view            //li[text()="${ten_bang_gia}"]
     wait element and click              //li[text()="${ten_bang_gia}"]
+    Maximize Browser Window
     wait element and click              ${button_luu_thay_doi}
     Capture Page Screenshot
