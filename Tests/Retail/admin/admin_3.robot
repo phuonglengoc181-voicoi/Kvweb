@@ -54,7 +54,8 @@ Check gian hàng đã xuất bản - Chọn bảng giá
     Đi đến iframe 'Thiết lập website'                   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Chọn bảng giá khuyến mại trong iframe               ${ten_bang_gia}
     Mở website                                          ${website}    ${browser}
-    Click xem chi tiết hàng hóa trên trang homepage     ${ten_hh_km_web}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_km_web}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_km_web}
     Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}     ${%_khuyen_mai}
     [Teardown]    run keywords    close all browsers
     ...    AND    Xóa bảng giá qua API                  ${ten_bang_gia}
