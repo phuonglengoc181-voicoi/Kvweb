@@ -29,9 +29,11 @@ Tên miền - Check hiển thị - Đúng UI
 
 Tên miền - Check tên miền mặc định - Đúng tên miền mặc định
     [Tags]    kvpos     Pos_22    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    Lấy current URL
     Đi đến màn hình admin merchant    ${bearertoken}
     Click menu tên miền
-    Kiểm tra hiển thị đúng tên miền mặc định
+    Kiểm tra hiển thị đúng tên miền mặc định        ${current_url}
     [Teardown]    close all browsers
 
 Giao diện cửa hàng - Chợ giao diện - Theme đã áp dụng - Đúng ui, đúng luồng Xem thử từ theme detail

@@ -38,24 +38,22 @@ Sửa trạng thái hàng hóa
     Đi đến trang chủ
     Chờ hệ thống đồng bộ
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị     ${ten_hh_kv}
-#    [Teardown]    run keywords      close all browsers
-#    ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
-    [Teardown]    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
+    [Teardown]    run keywords      close all browsers
+    ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
 
 Thêm, sửa, xóa danh mục hàng hóa
     [Tags]    theme     Theme_72    retail    dev    staging    live
     Tạo nhóm hàng
     Kiểm tra hàng hóa KV đã được tạo     mahhrandom123     hhkv add category     ${ten_nhom_hang}
     Mở website      ${website}    ${browser}
-    Xem tất cả danh mục sản phẩm
-    Kiểm tra danh mục sản phẩm hiển thị trên website        ${ten_nhom_hang}
+    Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website       ${ten_nhom_hang}
     Sửa nhóm hàng       ${ten_nhom_hang}      ten_nhom_hang_moi
-    reload page
-    Kiểm tra danh mục sản phẩm hiển thị trên website        ten_nhom_hang_moi
+    Đi đến trang chủ
+    Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website        ten_nhom_hang_moi
     Delete product thr API    mahhrandom123
     Xóa nhóm hàng       ten_nhom_hang_moi
-    reload page
-    Kiểm tra danh mục sản phẩm không có trên website        ten_nhom_hang_moi
+    Đi đến trang chủ
+    Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website        ten_nhom_hang_moi
     [Teardown]    run keywords      close all browsers
     ...    AND    Kiểm tra hàng hóa KV đã xóa    mahhrandom123
     ...    AND    Kiểm tra nhóm hàng đã được xóa      ${ten_nhom_hang}

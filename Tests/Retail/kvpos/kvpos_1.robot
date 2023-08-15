@@ -7,7 +7,7 @@ Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}         ${ten_hh_kv}         Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}   ${ten_hh_het_hang}   Nước ngọt    7000    1000    0
-...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_km_web}     ${ten_hh_km_web}     Nước ngọt    7000    1000    0
+...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_km_web}     ${ten_hh_km_web}     Nước ngọt    7000    1000    1000
 
 *** Variables ***
 ${ma_hh_kv}             coca390

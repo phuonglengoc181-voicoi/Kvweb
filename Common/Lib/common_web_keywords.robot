@@ -441,3 +441,7 @@ Get CSS Property Value
     ${css}=         Get WebElement    ${locator}
     ${property_value}=    Call Method       ${css}    value_of_css_property    ${attribute_name}
     [Return]     ${property_value}
+
+Get current URL
+    ${current_url}   Get Location
+    [Return]       ${current_url}

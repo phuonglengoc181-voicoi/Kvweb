@@ -17,7 +17,7 @@ Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng
 Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm
     [Arguments]    ${ten_sp}
     FOR    ${i}    IN RANGE    ${retry}
-        wait element and click          //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div/span
+        Click element using JS          //p[text()='${ten_sp}']/parent::div/parent::div/parent::div/preceding-sibling::div/span
         capture page screenshot
 #        ${check}    run keyword and return status    page should contain element    //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div//input[@checked]
         ${check}    run keyword and return status    page should contain element    ${button_mua_hang_enable}

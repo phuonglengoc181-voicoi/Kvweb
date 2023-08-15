@@ -31,7 +31,7 @@ Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
     [Tags]    kvpos     Pos_28      Pos_30     retail    dev    staging    live
     Đi đến màn hình admin merchant                          ${bearertoken}
     Click menu danh sách sản phẩm
-    Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     coca            ${ten_hh_kv}
+    Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     ${ma_hh_kv}            ${ten_hh_kv}
     Ẩn hàng hóa lên website        ${ten_hh_kv}
     wait element and click         ${button_xem_website_admin_merchant}
     @{windows}        get window handles

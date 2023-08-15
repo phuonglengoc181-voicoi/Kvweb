@@ -126,6 +126,7 @@ Nhập đầy đủ thông tin màn hình thanh toán giao hàng tận nơi
     wait element and click      ${dropdown_list_tinh_tp_quan_huyen}
     wait element and click      ${button_an_giang_huyen_an_phu}
     wait element and click      ${button_xac_nhan}
+    wait until element is not visible    ${button_xac_nhan}
     wait element and click      ${dropdown_list_phuong_xa}
     wait element and click      ${button_thi_tran_an_phu}
     wait element and click      ${button_xac_nhan}

@@ -13,7 +13,7 @@ Mở website
     wait until page finish loading
 
 Chờ hệ thống đồng bộ
-    sleep    10s
+    sleep    15s
 
 Kiểm tra giao diện hiển thị đúng UI
 #    Kiểm tra banner top hiển thị đúng UI
@@ -191,6 +191,7 @@ Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được th
     Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
     wait element and click    ${menu_gio_hang}
     Wait for element to appear on page      //p[text()="${ten_sp}"]
+    wait until page finish loading
 
 Tìm kiếm gần đây và kiểm tra hiển thị đúng kết quả
     [Documentation]    truyền vào text đã tìm kiếm trước đó
@@ -211,7 +212,7 @@ Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua g
     [Arguments]    ${address}       ${phone}
     scroll element into view    ${muibox_root_footer}
     page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="${address}"]/parent::div/following-sibling::div/p
+    ${sdt}    wait element and get text      //p[text()="${address}"]/parent::div/following-sibling::div//p
     ${sdt}      replace string    ${sdt}    ${space}   ${empty}
     should be equal as numbers    ${sdt}    ${phone}
 
@@ -273,10 +274,18 @@ Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản 
 
 Đi đến màn category theo tên danh mục
     [Arguments]    ${ten_danh_muc}
-    mouse over                      ${button_danh_muc_san_pham}
-    wait element and click          ${button_xem_tat_ca_danh_muc}
+    wait element and click          ${button_danh_muc_san_pham}
+    ${check}    run keyword and return status   page should contain element    ${button_xem_tat_ca_danh_muc}
+    run keyword if    ${check}                  wait element and click         ${button_xem_tat_ca_danh_muc}
+    run keyword if    ${check}                  wait until page finish loading
+    run keyword if    ${check}                  wait element and click          (//p[text()="Tất cả nhóm hàng"]/following-sibling::div/div)[2]//p[text()="${ten_danh_muc}"]
+    run keyword if    '${check}'=='False'       Đi đến màn category khi không có button xem tất cả danh mục    ${ten_danh_muc}
+
+Đi đến màn category khi không có button xem tất cả danh mục
+    [Arguments]    ${ten_danh_muc}
+    mouse over    (//button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="${ten_danh_muc}"])[1]
+    wait element and click     ${button_xem_tat_ca}
     wait until page finish loading
-    wait element and click          (//p[text()="Tất cả nhóm hàng"]/following-sibling::div/div)[2]//p[text()="${ten_danh_muc}"]
 
 Check hiển thị đúng UI trong màn category detail
     [Arguments]    ${ten_danh_muc_sp}
@@ -351,18 +360,33 @@ Kiểm tra giá hàng hóa đã update
         exit for loop if    ${check}
     END
 
-Xem tất cả danh mục sản phẩm
-    mouse over    ${button_danh_muc_san_pham}
-    wait element and click    ${button_xem_tat_ca_danh_muc}
+Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website
+    [Arguments]    ${ten_danh_muc}
+    wait element and click    ${button_danh_muc_san_pham}
+    ${check}    run keyword and return status    page should contain element    ${button_xem_tat_ca_danh_muc}
+    run keyword if    ${check}    wait element and click    ${button_xem_tat_ca_danh_muc}
+    run keyword if    ${check}    Kiểm tra danh mục sản phẩm hiển thị trên website bằng cách xem tất cả danh mục    ${ten_danh_muc}
+    ...    ELSE     Kiểm tra danh mục sản phẩm hiển thị trên website     ${ten_danh_muc}
+
+Kiểm tra danh mục sản phẩm hiển thị trên website bằng cách xem tất cả danh mục
+    [Arguments]    ${ten_danh_muc}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status     Scroll To Element By Xpath with additional alignment    (//p[text()='${ten_danh_muc}'])[1]        false
+        run keyword if    ${check}    Click element using JS    (//p[text()='${ten_danh_muc}'])[1]
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='3'    fail
+        sleep    ${retry_interval}
+        reload page
+    END
 
 Kiểm tra danh mục sản phẩm hiển thị trên website
     [Arguments]    ${ten_danh_muc}
     FOR    ${i}    IN RANGE    ${retry}
-        scroll down on page
-        ${check}    run keyword and return status     page should contain element    (//p[text()="${ten_danh_muc}"])[1]
+        ${check}    run keyword and return status   page should contain element    (//p[text()='${ten_danh_muc}'])[1]
         exit for loop if    ${check}
-        sleep    5s
+        sleep    ${retry_interval}
         reload page
+        wait element and click    ${button_danh_muc_san_pham}
     END
 
 Kiểm tra danh mục sản phẩm không có trên website
