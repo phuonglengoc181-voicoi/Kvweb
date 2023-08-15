@@ -12,7 +12,7 @@ ${account}                  admin
 ${password}                 Autotest123
 ${iframe}                   //iframe[contains(@src,"admin.stg")]
 
-#Api
+#Apie
 ${API_URL}                  https://api-man.kvpos.com/api
 ${BRANCH_ID}                996
 ${URL}                      https://api-man.kvpos.com
