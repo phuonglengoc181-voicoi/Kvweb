@@ -12,6 +12,10 @@ ${account}                  admin
 ${password}                 123
 ${iframe}                   //iframe[contains(@src,"newadmin")]
 
+#GA
+${account_GA}               kvwebanalytics@gmail.com
+${password_GA}              Citigo@123
+
 #Api
 ${API_URL}                  https://api-man2.kiotviet.vn/api
 ${BRANCH_ID}                1240903

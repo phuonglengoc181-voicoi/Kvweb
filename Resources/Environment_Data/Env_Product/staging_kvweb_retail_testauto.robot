@@ -12,6 +12,10 @@ ${account}                  admin
 ${password}                 Autotest123
 ${iframe}                   //iframe[contains(@src,"admin.stg")]
 
+#GA
+${account_GA}               kvwebanalytics@gmail.com
+${password_GA}              Citigo@123
+
 #Api
 ${API_URL}                  https://api-man.kvpos.com/api
 ${BRANCH_ID}                996
