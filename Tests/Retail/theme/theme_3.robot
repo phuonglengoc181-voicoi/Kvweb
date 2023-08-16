@@ -67,6 +67,7 @@ Mua hàng khi khi có thay đổi thông tin sản phẩm
     Lấy đơn giá của sản phẩm trong giỏ hàng                                               ${ten_hh_kv}
     Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_ban}   ${gia_sp_trong_gio_hang}
     [Teardown]    close all browsers
+
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng

@@ -4,28 +4,48 @@ Resource        ../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Variables ***
-${URL_GA}                   https://analytics.google.com/analytics/web
-${textbox_email}            //input[@type="email"]
-${textbox_password}         //input[@type="password"]
-${button_next}              //span[text()="Next"]
-${btn_close_kham_pha_GA}    //a[@aria-label="Đóng"]
+${menu_realtime}                    //span[text()="Realtime"]
+${Event count by Event name}        //card-title-concept[@aria-label="Event count"]//following-sibling::card-title-concept[@aria-label="Event name"]
+${menu_left_hidden}                 //ga-primary-nav
+${menu_report}                     //span[text()="Reports"]
+${default_account_for_firebase}     //gmp-universal-picker[@class="ng-star-inserted"]
+#${event count}                      (//*[text()="kvw_setting_product_save"]/parent::*/parent::*/following-sibling::*)[1]/*
+#${event name}                       //*[text()="kvw_setting_product_save"]
 *** Keywords ***
-Nhập 'email'
-    [Arguments]     ${email}
-    wait element and input text     ${textbox_email}        ${email}
-    wait element and click          ${button_next}
-    Wait until page Google Analytics finish loading
+Kiểm tra đang ở màn hình analytics theo Properties & App
+    [Arguments]    ${project_name}
+    ${check}    run keyword and return status    page should contain element    //span[text()="${project_name}"]
+    run keyword if    '${check}'=='False'    Select Properties & Apps    ${project_name}
 
-Nhập 'password'
-    [Arguments]     ${password}
-    SeleniumLibrary.input text      ${textbox_password}      ${password}
-    wait element and click          ${button_next}
-    Wait until page Google Analytics finish loading
+Select Properties & Apps
+    [Arguments]    ${project_name}
+    wait element and click    ${default_account_for_firebase}
+    wait element and click    //span[text()="${project_name}"]
 
-Đăng nhập vào Google Analytics
-    [Arguments]     ${email}    ${password}
-    Open browser url        ${URL_GA}       ${browser}
-    Nhập 'email'            ${email}
-    Nhập 'password'         ${password}
-    #    Tắt quảng cáo
-    run keyword and ignore error    wait element and click  ${btn_close_kham_pha_GA}
+Vào menu Realtime
+    ${check}    run keyword and return status    wait element and click    ${menu_realtime}
+    run keyword if    ${check}      Wait until Google Analytics page finish loading
+    run keyword if    '${check}'=='False'    Vào menu Realtime khi menu bị ẩn
+
+Vào menu Realtime khi menu bị ẩn
+    mouse over                ${menu_left_hidden}
+    wait element and click    ${menu_report}
+    wait element and click    ${menu_realtime}
+    Wait until Google Analytics page finish loading
+
+Get event count by event name
+    [Arguments]    ${event_name}
+    ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]
+    run keyword if     ${check}                  Get event count with short name    ${event_name}
+    ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]/parent::*
+    run keyword if     ${check}                  Get event count with long name     ${event_name}
+
+Get event count with short name
+    [Arguments]    ${event_name}
+    wait element and click    //*[text()="${event_name}"]
+    ${count}    wait element and get text    //*[text()="${event_name}"]/following-sibling::span
+
+Get event count with long name
+    [Arguments]    ${event_name}
+    wait element and click    //*[text()="${event_name}"]/parent::*
+    ${count}    wait element and get text    //*[text()="${event_name}"]/following-sibling::span

@@ -16,12 +16,11 @@ Wait until table finish loading
     run keyword and ignore error    SeleniumLibrary.wait until page contains element            ${loading_mask}
     run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${loading_mask}
 
-Wait until page Google Analytics finish loading
-    [Arguments]      ${timeout}=15s
+Wait until Google Analytics page finish loading
+    [Arguments]      ${timeout}=30s
     ${count}  get element count     ${popup_content}
     Run Keyword If    ${count}!=0   reload page
-    run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${progressbar}                       ${timeout}
-    run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${loader_message}                    ${timeout}
+#    run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${loader_message}                    ${timeout}
     run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${linear_progress}                   ${timeout}
 
 *** Variables ***
@@ -32,4 +31,4 @@ ${popup_content}                    //div[@class='popover-content']
 ${item_loading}                     (//*[contains(@class,"MuiCircularProgress-svg")])[last()]
 ${loader_message}                   //div[@class="loader-message"]
 ${linear_progress}                  //div[@class="mdc-linear-progress__bar mdc-linear-progress__secondary-bar"]
-${progressbar}                      //div[@role="progressbar"]
+#${progressbar}                      //div[@role="progressbar"]
