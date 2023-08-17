@@ -7,8 +7,9 @@ Resource        ../../Resources/Environment_Data/Env_Product/${env}.robot
 ${menu_realtime}                    //span[text()="Realtime"]
 ${Event count by Event name}        //card-title-concept[@aria-label="Event count"]//following-sibling::card-title-concept[@aria-label="Event name"]
 ${menu_left_hidden}                 //ga-primary-nav
-${menu_report}                     //span[text()="Reports"]
+${menu_report}                      //span[text()="Reports"]
 ${default_account_for_firebase}     //gmp-universal-picker[@class="ng-star-inserted"]
+${btn_next_table_event_count}       //div[@ng-repeat="columnSetting in $ctrl.columnSettings track by $index" and contains(text(),"Event count")]/ancestor::div[@class="table-header"]/following-sibling::div//*[@class="ga-viz-table-pagenext ga-viz-table-button"]
 #${event count}                      (//*[text()="kvw_setting_product_save"]/parent::*/parent::*/following-sibling::*)[1]/*
 #${event name}                       //*[text()="kvw_setting_product_save"]
 *** Keywords ***
@@ -35,17 +36,29 @@ Vào menu Realtime khi menu bị ẩn
 
 Get event count by event name
     [Arguments]    ${event_name}
-    ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]
-    run keyword if     ${check}                  Get event count with short name    ${event_name}
-    ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]/parent::*
-    run keyword if     ${check}                  Get event count with long name     ${event_name}
+    FOR    ${i}    IN RANGE    10
+        ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]
+        run keyword if     ${check}                  Get event count with short name    ${event_name}
+        exit for loop if    ${check}
+        ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]/parent::*
+        run keyword if     ${check}                  Get event count with long name     ${event_name}
+        exit for loop if    ${check}
+        ${status}    run keyword if     '${check}'=='False'     run keyword and return status       wait element and click             ${btn_next_table_event_count}
+        ${event_count}    set variable
+        run keyword if    '${status}'=='False'    set test variable    ${event_count}     0
+        exit for loop if    '${status}'=='False'
+    END
 
 Get event count with short name
     [Arguments]    ${event_name}
     wait element and click    //*[text()="${event_name}"]
     ${count}    wait element and get text    //*[text()="${event_name}"]/following-sibling::span
+    log to console  ${event_name} = ${count}
+    set test variable    ${event_count}     ${count}
 
 Get event count with long name
     [Arguments]    ${event_name}
     wait element and click    //*[text()="${event_name}"]/parent::*
     ${count}    wait element and get text    //*[text()="${event_name}"]/following-sibling::span
+    log to console  ${event_name} = ${count}
+    set test variable    ${event_count}     ${count}

@@ -8,6 +8,7 @@ ${URL_GA}                           https://analytics.google.com/analytics/web
 ${textbox_email}                    //input[@type="email"]
 ${textbox_password}                 //input[@type="password"]
 ${button_next}                      //span[text()="Next"]
+${button_not_now}                   //span[text()="Not now"]
 ${btn_close_kham_pha_GA}            //a[@aria-label="Đóng"]
 ${logo_text_analytics_brand}        //span[@class="gmp-product-lockup-brand"]
 *** Keywords ***
@@ -27,4 +28,6 @@ Nhập 'password'
     Open browser url        ${URL_GA}       ${browser}
     Nhập 'email'            ${email}
     Nhập 'password'         ${password}
+    ${check}    run keyword and return status    page should contain element    ${button_not_now}
+    run keyword if    ${check}    wait element and click    ${button_not_now}
     Wait for element to appear on page    ${logo_text_analytics_brand}

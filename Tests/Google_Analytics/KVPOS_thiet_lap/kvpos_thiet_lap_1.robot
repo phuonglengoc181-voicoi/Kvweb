@@ -7,8 +7,8 @@ Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 Resource    ../../../Web/Retail/gio_hang.robot
 Resource    ../../../Web/Google_Analytics/realtime_report.robot
 Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
-#Suite Setup        run keywords    Get BearerToken as suite variable    admin
-#...                AND    Áp dụng giao diện Tạp hóa MINIMARK
+Suite Setup       Get BearerToken as suite variable    admin
+
 
 *** Variables ***
 ${FnB_production}           Fnb [Production]
@@ -17,10 +17,36 @@ ${Retail_production}        Retail [Production]
 *** Test Cases ***
 kv_mk_setting_public
     [Tags]    GA    live     kvpos_thiet_lap    kv_mk_setting_public
-#    Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-#    Ngừng xuất bản website
-#    Xuất bản website
+#Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
     Vào menu Realtime
-    Get event count by event name       page_view
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       kv_mk_setting_public
+    Tạo biến thứ tự cho event count     ${event_count}      1
+#thao tác trên KV
+    Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
+    Ngừng xuất bản website
+    Xuất bản website
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Vào menu Realtime
+    sleep    25s
+    Get event count by event name       kv_mk_setting_public
+    Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count tăng        ${event_count_1}    ${event_count_2}
+
+Test
+    [Tags]    111
+    Đi đến màn hình admin merchant    ${bearertoken}
+
+*** Keywords ***
+Tạo biến thứ tự cho event count
+    [Documentation]    gán biến thứ tự cho event count
+    [Arguments]    ${event_count}       ${number}
+    set test variable    ${event_count_${number}}      ${event_count}
+
+Kiểm tra số event count tăng
+    [Arguments]    ${event_count_1}     ${event_count_2}
+    should be true    ${event_count_2} > ${event_count_1}
