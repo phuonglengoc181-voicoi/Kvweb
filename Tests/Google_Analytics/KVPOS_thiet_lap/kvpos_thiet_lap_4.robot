@@ -77,13 +77,3 @@ kv_mk_setting_product_type _ producttypeId: "Hanghoadichvu"
     Get event count by event name       kv_mk_setting_product_type
     Tạo biến thứ tự cho event count     ${event_count}      2
     [Teardown]    close all browsers
-
-*** Keywords ***
-Tạo biến thứ tự cho event count
-    [Documentation]    gán biến thứ tự cho event count
-    [Arguments]    ${event_count}       ${number}
-    set test variable    ${event_count_${number}}      ${event_count}
-
-Kiểm tra số event count thay đổi
-    [Arguments]    ${event_count_1}     ${event_count_2}
-    should be true    ${event_count_1} =! ${event_count_2}
