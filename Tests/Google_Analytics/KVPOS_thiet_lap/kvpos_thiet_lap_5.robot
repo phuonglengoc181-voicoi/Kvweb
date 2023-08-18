@@ -16,7 +16,7 @@ ${Retail_production}        Retail [Production]
 
 *** Test Cases ***
 kv_mk_setting_product_type _ producttypeId: "Hanghoacombo"
-    [Tags]    GA    live     kvpos_thiet_lap    kv_mk_setting_product_type    producttypeId: "Hanghoacombo"
+    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_product_type    producttypeId: "Hanghoacombo"
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
@@ -37,7 +37,7 @@ kv_mk_setting_product_type _ producttypeId: "Hanghoacombo"
     [Teardown]    close all browsers
 
 kv_mk_setting_product
-    [Tags]    GA    live     kvpos_thiet_lap    kv_mk_setting_product
+    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_product
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
@@ -59,7 +59,7 @@ kv_mk_setting_product
     [Teardown]    close all browsers
 
 kv_mk_setting_quality
-    [Tags]    GA    live     kvpos_thiet_lap    kv_mk_setting_quality
+    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_quality
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}

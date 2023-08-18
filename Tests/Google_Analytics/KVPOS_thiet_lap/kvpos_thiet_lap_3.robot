@@ -16,7 +16,7 @@ ${Retail_production}        Retail [Production]
 
 *** Test Cases ***
 kv_mk_setting_share_copy
-    [Tags]    GA    live     kvpos_thiet_lap    kv_mk_setting_share_copy
+    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_share_copy
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
@@ -38,7 +38,7 @@ kv_mk_setting_share_copy
     [Teardown]    close all browsers
 
 kv_mk_setting_share_download
-    [Tags]    GA    live     kvpos_thiet_lap    kv_mk_setting_share_download
+    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_share_download
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
@@ -60,7 +60,7 @@ kv_mk_setting_share_download
     [Teardown]    close all browsers
 
 kv_mk_setting_share_close
-    [Tags]    GA    live     kvpos_thiet_lap    kv_mk_setting_share_close
+    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_share_close
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}

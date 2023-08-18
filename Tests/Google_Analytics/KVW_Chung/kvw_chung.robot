@@ -15,7 +15,7 @@ ${Retail_production}        Retail [Production]
 
 *** Test Cases ***
 kvw_setting_viewweb
-    [Tags]    GA    live     kvw_chung    kvw_setting_viewweb
+    [Tags]    GA    merchant    live     kvw_chung    kvw_setting_viewweb
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
@@ -37,7 +37,7 @@ kvw_setting_viewweb
     [Teardown]    close all browsers
 
 kvw_setting_sync
-    [Tags]    GA    live     kvw_chung    kvw_setting_sync
+    [Tags]    GA    merchant    live     kvw_chung    kvw_setting_sync
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
@@ -59,7 +59,7 @@ kvw_setting_sync
     [Teardown]    close all browsers
 
 kvw_setting_share
-    [Tags]    GA    live     kvw_chung    kvw_setting_share
+    [Tags]    GA    merchant    live     kvw_chung    kvw_setting_share
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
@@ -81,7 +81,7 @@ kvw_setting_share
     [Teardown]    close all browsers
 
 kvw_setting_public
-    [Tags]    GA    live     kvw_chung    kvw_setting_public
+    [Tags]    GA    merchant    merchant    live     kvw_chung    kvw_setting_public
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
