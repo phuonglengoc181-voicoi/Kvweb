@@ -7,7 +7,8 @@ Resource        ../../Resources/Environment_Data/Env_Product/${env}.robot
 ${URL_GA}                           https://analytics.google.com/analytics/web
 ${textbox_email}                    //input[@type="email"]
 ${textbox_password}                 //input[@type="password"]
-${button_next}                      //span[text()="Next"]
+${button_next}                      //*[text()="Next"]
+${btn_next}                         //button[@id="identifierNext"]
 ${button_not_now}                   //span[text()="Not now"]
 ${btn_close_kham_pha_GA}            //a[@aria-label="Đóng"]
 ${logo_text_analytics_brand}        //span[@class="gmp-product-lockup-brand"]
