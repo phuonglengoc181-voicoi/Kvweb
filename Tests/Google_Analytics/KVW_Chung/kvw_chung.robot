@@ -81,7 +81,7 @@ kvw_setting_share
     [Teardown]    close all browsers
 
 kvw_setting_public
-    [Tags]    GA    merchant    merchant    live     kvw_chung    kvw_setting_public
+    [Tags]    GA    merchant    live     kvw_chung    kvw_setting_public
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
