@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  headlesschrome
+${browser}                  chrome
 ${web_url}                  https://testz14.kiotviet.vn/man/#
 ${website}                  https://testz14.kiotvietweb.vn/
 ${retry}                    5
@@ -15,6 +15,7 @@ ${iframe}                   //iframe[contains(@src,"newadmin")]
 #GA
 ${account_GA}               kvwebanalytics@gmail.com
 ${password_GA}              Citigo@123
+${time_wait_GA}             25s
 
 #Api
 ${API_URL}                  https://api-man2.kiotviet.vn/api

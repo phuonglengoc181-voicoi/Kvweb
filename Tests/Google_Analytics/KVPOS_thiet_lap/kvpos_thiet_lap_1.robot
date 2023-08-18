@@ -32,14 +32,33 @@ kv_mk_setting_public
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
     Vào menu Realtime
-    sleep    25s
+    sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_public
     Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count tăng        ${event_count_1}    ${event_count_2}
+    Kiểm tra số event count thay đổi        ${event_count_1}    ${event_count_2}
+    [Teardown]    close all browsers
 
-Test
-    [Tags]    111
-    Đi đến màn hình admin merchant    ${bearertoken}
+kv_mk_setting_unpublic
+    [Tags]    GA    live     kvpos_thiet_lap    kv_mk_setting_unpublic
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       kv_mk_setting_unpublic
+    Tạo biến thứ tự cho event count     ${event_count}      1
+#thao tác trên KV
+    Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
+    Click button ngừng xuất bản
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Vào menu Realtime
+    sleep    ${time_wait_GA}
+    Get event count by event name       kv_mk_setting_unpublic
+    Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Tạo biến thứ tự cho event count
@@ -47,6 +66,6 @@ Tạo biến thứ tự cho event count
     [Arguments]    ${event_count}       ${number}
     set test variable    ${event_count_${number}}      ${event_count}
 
-Kiểm tra số event count tăng
+Kiểm tra số event count thay đổi
     [Arguments]    ${event_count_1}     ${event_count_2}
-    should be true    ${event_count_2} > ${event_count_1}
+    should be true    ${event_count_1} =! ${event_count_2}

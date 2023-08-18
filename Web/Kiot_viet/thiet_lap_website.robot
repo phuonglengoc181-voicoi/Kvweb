@@ -29,6 +29,13 @@ Ngừng xuất bản website
     wait element and click      ${button_xac_nhan_ngung_xuat_ban}
     wait until page finish loading
 
+Click button ngừng xuất bản
+    wait element and click      ${button_ngung_xuat_ban}
+
+Click button ngừng xuất bản và click hủy
+    wait element and click      ${button_ngung_xuat_ban}
+    wait element and click      ${button_huy}
+
 Xuất bản website
     wait element and click      ${button_xuat_ban_website}
     wait until page finish loading
@@ -109,12 +116,17 @@ ${url_thiet_lap_cua_hang}                   ${web_url}/PosParameter#tab-product
 ${button_xuat_ban_website}                  //button[text()="Xuất bản website"]
 ${button_ngung_xuat_ban}                    //button[text()="Ngừng xuất bản"]
 ${button_xac_nhan_ngung_xuat_ban}           (//button[text()="Ngừng xuất bản"])[last()]
+${button_huy}                               //button[text()="Hủy"]
 ${button_xong}                              //button[text()="Xong"]
 ${button_chia_se_website}                   //button[text()="Chia sẻ website"]
+${checkbox_hang_hoa_combo}                  //p[text()="Hàng hóa combo"]/preceding-sibling::span/input
+${checkbox_hang_hoa_dich_vu}                //p[text()="Hàng hóa dịch vụ"]/preceding-sibling::span/input
 ${checkbox_hang_hoa_dich_vu_checked}        //p[text()="Hàng hóa dịch vụ"]/preceding-sibling::span/input[@checked]
 ${checkbox_hang_hoa_dich_vu_unchecked}      //p[text()="Hàng hóa dịch vụ"]/preceding-sibling::span/input[not(@checked)]
+${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}              //p[text()="Cho phép đặt hàng khi hết tồn kho"]/preceding-sibling::span/span[1]
 ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}      //p[text()="Cho phép đặt hàng khi hết tồn kho"]/preceding-sibling::span/span[contains(@class,"Mui-checked")]
 ${radio_btn_con_hang_trong_kho_uncheck}     //p[text()="Còn hàng trong kho"]/preceding-sibling::span/span[1][not(contains(@class,"Mui-checked"))]
+${radio_btn_con_hang_trong_kho}             //p[text()="Còn hàng trong kho"]/preceding-sibling::span/span[1]
 ${button_luu_thay_doi}                      //button[text()="Lưu thay đổi"]
 ${status_ten_mien_da_ket_noi}               //p[text()="Đã kết nối"]
 
