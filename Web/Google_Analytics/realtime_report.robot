@@ -44,7 +44,7 @@ Get event count by event name
         run keyword if     ${check}                  Get event count with long name     ${event_name}
         exit for loop if    ${check}
         ${status}    run keyword if     '${check}'=='False'     run keyword and return status       wait element and click             ${btn_next_table_event_count}
-        capture page screenshot
+        run keyword if    '${status}'=='False'    capture page screenshot
         ${event_count}    set variable
         run keyword if    '${status}'=='False'    set test variable    ${event_count}     0
         exit for loop if    '${status}'=='False'
