@@ -26,7 +26,7 @@ kv_mk_setting_share_copy
     Tạo biến thứ tự cho event count     ${event_count}      1
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    Click chia sẻ website
+    thiet_lap_website.Click chia sẻ website
     wait element and click    ${button_sao_chep}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -48,7 +48,7 @@ kv_mk_setting_share_download
     Tạo biến thứ tự cho event count     ${event_count}      1
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    Click chia sẻ website
+    thiet_lap_website.Click chia sẻ website
     wait element and click    ${button_tai_xuong_pdf}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -70,7 +70,7 @@ kv_mk_setting_share_close
     Tạo biến thứ tự cho event count     ${event_count}      1
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    Click chia sẻ website
+    thiet_lap_website.Click chia sẻ website
     wait element and click    ${button_close_share}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
