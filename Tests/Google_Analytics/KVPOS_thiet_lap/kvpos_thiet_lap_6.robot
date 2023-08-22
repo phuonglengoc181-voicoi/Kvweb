@@ -21,7 +21,7 @@ kv_mk_setting_sync
     Tạo biến thứ tự cho event count     ${event_count}      1
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    wait element and click              ${button_dong_bo}
+    Click đồng bộ và kiểm tra đồng bộ đang xử lý
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

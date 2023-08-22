@@ -21,7 +21,7 @@ kvw_setting_inf _ action:inf_facebook
     Tạo biến thứ tự cho event count     ${event_count}      1
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    wait element and click    ${menu_thong_tin_cua_hang}
+    Click menu thông tin cửa hàng
     wait element and click    ${input_textbox_facebook}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -41,7 +41,7 @@ kvw_setting_inf _ action:inf_avt
     Tạo biến thứ tự cho event count     ${event_count}      1
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    wait element and click    ${menu_thong_tin_cua_hang}
+    Click menu thông tin cửa hàng
     wait element and click    ${button_thay_anh_dai_dien}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -61,7 +61,7 @@ kvw_setting_inf _ action:inf_banner
     Tạo biến thứ tự cho event count     ${event_count}      1
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    wait element and click    ${menu_thong_tin_cua_hang}
+    Click menu thông tin cửa hàng
     wait element and click    ${button_thay_anh_bia}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -81,7 +81,7 @@ kvw_setting_inf_save
     Tạo biến thứ tự cho event count     ${event_count}      1
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    wait element and click    ${menu_thong_tin_cua_hang}
+    Click menu thông tin cửa hàng
     Random số điện thoại
     Thay đổi thông tin cửa hàng         ${input_textbox_zalo}       ${sdt}
 #Lấy số event count trên Realtime report Google Analytics lần 2
