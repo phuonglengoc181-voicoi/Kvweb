@@ -16,6 +16,8 @@ ${iframe}                   //iframe[contains(@src,"newadmin")]
 ${account_GA}               kvwebanalytics@gmail.com
 ${password_GA}              Citigo@123
 ${time_wait_GA}             25s
+${properties&app_retail}    Retail [Production]
+${properties&app_fnb}       Fnb [Production]
 
 #Api
 ${API_URL}                  https://api-man2.kiotviet.vn/api

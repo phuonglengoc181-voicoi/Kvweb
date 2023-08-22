@@ -9,17 +9,12 @@ Resource    ../../../Web/Google_Analytics/realtime_report.robot
 Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
-
-*** Variables ***
-${FnB_production}           Fnb [Production]
-${Retail_production}        Retail [Production]
-
 *** Test Cases ***
 kv_mk_setting_share_copy
     [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_share_copy
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_share_copy
@@ -30,7 +25,7 @@ kv_mk_setting_share_copy
     wait element and click    ${button_sao_chep}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_share_copy
@@ -41,7 +36,7 @@ kv_mk_setting_share_download
     [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_share_download
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_share_download
@@ -52,7 +47,7 @@ kv_mk_setting_share_download
     wait element and click    ${button_tai_xuong_pdf}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_share_download
@@ -63,7 +58,7 @@ kv_mk_setting_share_close
     [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_share_close
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_share_close
@@ -74,7 +69,7 @@ kv_mk_setting_share_close
     wait element and click    ${button_close_share}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_share_close

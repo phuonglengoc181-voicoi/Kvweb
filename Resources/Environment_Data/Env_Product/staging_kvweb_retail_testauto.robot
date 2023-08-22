@@ -15,6 +15,9 @@ ${iframe}                   //iframe[contains(@src,"admin.stg")]
 #GA
 ${account_GA}               kvwebanalytics@gmail.com
 ${password_GA}              Citigo@123
+${time_wait_GA}             25s
+${properties&app_retail}    [Retail - Fnb] Staging (staging-mykiot)
+${properties&app_fnb}       [Retail - Fnb] Staging (staging-mykiot)
 
 #Api
 ${API_URL}                  https://api-man.kvpos.com/api

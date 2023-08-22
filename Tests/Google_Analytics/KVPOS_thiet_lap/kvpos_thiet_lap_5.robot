@@ -9,17 +9,12 @@ Resource    ../../../Web/Google_Analytics/realtime_report.robot
 Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
-
-*** Variables ***
-${FnB_production}           Fnb [Production]
-${Retail_production}        Retail [Production]
-
 *** Test Cases ***
 kv_mk_setting_product_type _ producttypeId: "Hanghoacombo"
     [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_product_type    producttypeId: "Hanghoacombo"
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_product_type
@@ -29,7 +24,7 @@ kv_mk_setting_product_type _ producttypeId: "Hanghoacombo"
     wait element and click              ${checkbox_hang_hoa_combo}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_product_type
@@ -40,7 +35,7 @@ kv_mk_setting_product
     [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_product
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_product
@@ -51,7 +46,7 @@ kv_mk_setting_product
     wait element and click              ${radio_btn_con_hang_trong_kho}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_product
@@ -62,7 +57,7 @@ kv_mk_setting_quality
     [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_quality
     #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_quality
@@ -72,7 +67,7 @@ kv_mk_setting_quality
     wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_quality

@@ -9,16 +9,12 @@ Resource    ../../../Web/Google_Analytics/realtime_report.robot
 Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
-*** Variables ***
-${FnB_production}           Fnb [Production]
-${Retail_production}        Retail [Production]
-
 *** Test Cases ***
 kvw_setting_viewweb
     [Tags]    GA    merchant    live     kvw_chung    kvw_setting_viewweb
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_viewweb
@@ -28,7 +24,7 @@ kvw_setting_viewweb
     Click button xem website
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kvw_setting_viewweb
@@ -40,7 +36,7 @@ kvw_setting_sync
     [Tags]    GA    merchant    live     kvw_chung    kvw_setting_sync
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_sync
@@ -50,7 +46,7 @@ kvw_setting_sync
     wait element and click         ${button_dong_bo_san_pham}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kvw_setting_sync
@@ -62,7 +58,7 @@ kvw_setting_share
     [Tags]    GA    merchant    live     kvw_chung    kvw_setting_share
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_share
@@ -72,7 +68,7 @@ kvw_setting_share
     wait element and click              ${button_chia_se_website}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kvw_setting_share
@@ -84,7 +80,7 @@ kvw_setting_public
     [Tags]    GA    merchant    live     kvw_chung    kvw_setting_public
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_public
@@ -96,7 +92,7 @@ kvw_setting_public
     Xuất bản website
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${Retail_production}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     sleep    ${time_wait_GA}
     Get event count by event name       kvw_setting_public
