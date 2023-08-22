@@ -95,6 +95,10 @@ Kiểm tra thông tin được đồng bộ từ retail sang khi kích hoạt we
     should be equal as strings    ${dia_chi}    ${address}
     should be equal as strings    ${sdt}    ${phone}
 
+Random số điện thoại
+    ${code}    Generate Mobile number
+    set test variable    ${sdt}    ${code}
+
 Thay đổi thông tin cửa hàng
     [Arguments]  ${locator}    ${value}=random
     ${random}     generate random string     10     [LETTERS][NUMBERS]
@@ -184,6 +188,9 @@ ${input_textbox_ten_cua_hang}               //input[@placeholder="Nhập tên c�
 ${input_textbox_so_dien_thoai}              //input[@placeholder="Nhập số điện thoại"]
 ${input_textbox_dia_chi_cua_hang}           //input[@placeholder="Nhập địa chỉ cửa hàng"]
 ${input_textbox_zalo}                       //input[@placeholder="Nhập số zalo"]
+${input_textbox_facebook}                   //input[@placeholder="Nhập link Facebook"]
+${button_thay_anh_dai_dien}                 //p[text()="Ảnh đại diện"]/following-sibling::button
+${button_thay_anh_bia}                      //p[text()="Ảnh bìa"]/following-sibling::button
 ${menu_gio_hang}                            //span/following-sibling::p[text()="Giỏ hàng"]
 ${textbox_tim_kiem_san_pham}                //input[@placeholder="Tìm kiếm sản phẩm"]
 ${title_cho_giao_dien}                      //p[text()="Chợ giao diện"]
