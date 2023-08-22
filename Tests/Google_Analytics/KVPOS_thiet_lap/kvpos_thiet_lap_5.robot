@@ -29,6 +29,7 @@ kv_mk_setting_product_type _ producttypeId: "Hanghoacombo"
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_product_type
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
 
 kv_mk_setting_product
@@ -51,6 +52,7 @@ kv_mk_setting_product
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_product
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
 
 kv_mk_setting_quality
@@ -72,4 +74,5 @@ kv_mk_setting_quality
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_quality
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers

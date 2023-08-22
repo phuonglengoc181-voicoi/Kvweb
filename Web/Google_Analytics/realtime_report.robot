@@ -9,7 +9,8 @@ ${Event count by Event name}        //card-title-concept[@aria-label="Event coun
 ${menu_left_hidden}                 //ga-primary-nav
 ${menu_report}                      //span[text()="Reports"]
 ${default_account_for_firebase}     //gmp-universal-picker[@class="ng-star-inserted"]
-${btn_next_table_event_count}       //div[@ng-repeat="columnSetting in $ctrl.columnSettings track by $index" and contains(text(),"Event count")]/ancestor::div[@class="table-header"]/following-sibling::div//*[@class="ga-viz-table-pagenext ga-viz-table-button"]
+#${btn_next_table_event_count}       //div[@ng-repeat="columnSetting in $ctrl.columnSettings track by $index" and contains(text(),"Event count")]/ancestor::div[@class="table-header"]/following-sibling::div//*[@class="ga-viz-table-pagenext ga-viz-table-button"]
+${btn_next_table_event_count}       //*[text()=" Event count "]/ancestor::table/following-sibling::*[1]//button[@aria-label="Next page"]
 #${event count}                      (//*[text()="kvw_setting_product_save"]/parent::*/parent::*/following-sibling::*)[1]/*
 #${event name}                       //*[text()="kvw_setting_product_save"]
 *** Keywords ***
@@ -34,14 +35,29 @@ Vào menu Realtime khi menu bị ẩn
     wait element and click    ${menu_realtime}
     Wait until Google Analytics page finish loading
 
+#Get event count by event name
+#    [Arguments]    ${event_name}
+#    FOR    ${i}    IN RANGE    10
+#        scroll down on page
+#        ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]
+#        run keyword if     ${check}                  Get event count with short name    ${event_name}
+#        exit for loop if    ${check}
+#        ${check}    run keyword and return status    page should contain element        //*[text()=" ${event_name} "]/parent::*
+#        run keyword if     ${check}                  Get event count with long name     ${event_name}
+#        exit for loop if    ${check}
+#        ${status}    run keyword if     '${check}'=='False'     run keyword and return status       wait element and click             ${btn_next_table_event_count}
+#        run keyword if    '${status}'=='False'    capture page screenshot
+#        ${event_count}    set variable
+#        run keyword if    '${status}'=='False'    set test variable    ${event_count}     0
+#        exit for loop if    '${status}'=='False'
+#    END
+
 Get event count by event name
     [Arguments]    ${event_name}
     FOR    ${i}    IN RANGE    10
-        ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]
-        run keyword if     ${check}                  Get event count with short name    ${event_name}
-        exit for loop if    ${check}
-        ${check}    run keyword and return status    page should contain element        //*[text()="${event_name}"]/parent::*
-        run keyword if     ${check}                  Get event count with long name     ${event_name}
+        scroll element into view            ${btn_next_table_event_count}
+        ${check}    run keyword and return status    page should contain element        (//*[text()=" ${event_name} "])[last()]
+        run keyword if     ${check}                  Get event count by click event name    ${event_name}
         exit for loop if    ${check}
         ${status}    run keyword if     '${check}'=='False'     run keyword and return status       wait element and click             ${btn_next_table_event_count}
         run keyword if    '${status}'=='False'    capture page screenshot
@@ -49,6 +65,13 @@ Get event count by event name
         run keyword if    '${status}'=='False'    set test variable    ${event_count}     0
         exit for loop if    '${status}'=='False'
     END
+
+Get event count by click event name
+    [Arguments]    ${event_name}
+    wait element and click    (//*[text()=" ${event_name} "])[last()]
+    ${count}    wait element and get text    //*[text()="${event_name}"]/following-sibling::span
+    log to console  ${event_name} = ${count}
+    set test variable    ${event_count}     ${count}
 
 Get event count with short name
     [Arguments]    ${event_name}
@@ -71,4 +94,4 @@ Tạo biến thứ tự cho event count
 
 Kiểm tra số event count thay đổi
     [Arguments]    ${event_count_1}     ${event_count_2}
-    should be true    ${event_count_1} =! ${event_count_2}
+    should be true    ${event_count_1}!=${event_count_2}

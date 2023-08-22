@@ -30,6 +30,7 @@ kv_mk_setting_share_copy
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_share_copy
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
 
 kv_mk_setting_share_download
@@ -52,6 +53,7 @@ kv_mk_setting_share_download
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_share_download
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
 
 kv_mk_setting_share_close
@@ -74,4 +76,5 @@ kv_mk_setting_share_close
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_share_close
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers

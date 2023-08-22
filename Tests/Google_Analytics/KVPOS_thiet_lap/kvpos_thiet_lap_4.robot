@@ -29,6 +29,7 @@ kv_mk_setting_inf
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_inf
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
 
 kv_mk_setting_more
@@ -50,6 +51,7 @@ kv_mk_setting_more
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_more
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
 
 kv_mk_setting_product_type _ producttypeId: "Hanghoadichvu"
@@ -71,4 +73,5 @@ kv_mk_setting_product_type _ producttypeId: "Hanghoadichvu"
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_product_type
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers

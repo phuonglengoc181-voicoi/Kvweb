@@ -29,6 +29,7 @@ kv_mk_setting_sync
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_sync
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
 
 kv_mk_setting_price_promo
@@ -51,6 +52,7 @@ kv_mk_setting_price_promo
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_price_promo
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
 
 kv_mk_setting_save
@@ -73,4 +75,5 @@ kv_mk_setting_save
     sleep    ${time_wait_GA}
     Get event count by event name       kv_mk_setting_save
     Tạo biến thứ tự cho event count     ${event_count}      2
+    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
     [Teardown]    close all browsers
