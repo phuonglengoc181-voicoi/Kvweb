@@ -27,10 +27,7 @@ kv_mk_setting_share_copy
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_share_copy
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_share_copy        ${event_count_1}
     [Teardown]    close all browsers
 
 kv_mk_setting_share_download
@@ -50,10 +47,7 @@ kv_mk_setting_share_download
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_share_download
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_share_download        ${event_count_1}
     [Teardown]    close all browsers
 
 kv_mk_setting_share_close
@@ -73,8 +67,5 @@ kv_mk_setting_share_close
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_share_close
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_share_close        ${event_count_1}
     [Teardown]    close all browsers

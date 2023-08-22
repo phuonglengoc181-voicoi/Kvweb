@@ -26,10 +26,7 @@ kv_mk_setting_inf
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_inf
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_inf        ${event_count_1}
     [Teardown]    close all browsers
 
 kv_mk_setting_more
@@ -48,10 +45,7 @@ kv_mk_setting_more
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_more
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_more        ${event_count_1}
     [Teardown]    close all browsers
 
 kv_mk_setting_product_type _ producttypeId: "Hanghoadichvu"
@@ -70,8 +64,5 @@ kv_mk_setting_product_type _ producttypeId: "Hanghoadichvu"
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_product_type
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_product_type        ${event_count_1}
     [Teardown]    close all browsers

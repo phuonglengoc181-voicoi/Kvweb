@@ -95,3 +95,15 @@ Tạo biến thứ tự cho event count
 Kiểm tra số event count thay đổi
     [Arguments]    ${event_count_1}     ${event_count_2}
     should be true    ${event_count_1}!=${event_count_2}
+
+Get event count và kiểm tra số event count thay đổi
+    [Arguments]    ${event_name}    ${event_count_1}
+    FOR    ${i}    IN RANGE    ${retry}
+        Get event count by event name       ${event_name}
+        Tạo biến thứ tự cho event count     ${event_count}      2
+        ${check}    run keyword and return status    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail
+        reload page
+        wait until google analytics page finish loading
+    END

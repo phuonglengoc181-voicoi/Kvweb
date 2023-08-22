@@ -26,10 +26,7 @@ kv_mk_setting_sync
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_sync
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_sync        ${event_count_1}
     [Teardown]    close all browsers
 
 kv_mk_setting_price_promo
@@ -49,10 +46,7 @@ kv_mk_setting_price_promo
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_price_promo
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_price_promo        ${event_count_1}
     [Teardown]    close all browsers
 
 kv_mk_setting_save
@@ -72,8 +66,5 @@ kv_mk_setting_save
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_save
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_save        ${event_count_1}
     [Teardown]    close all browsers

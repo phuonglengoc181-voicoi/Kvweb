@@ -27,10 +27,7 @@ kv_mk_setting_public
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_public
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi        ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_public        ${event_count_1}
     [Teardown]    close all browsers
 
 kv_mk_setting_unpublic
@@ -49,8 +46,5 @@ kv_mk_setting_unpublic
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    sleep    ${time_wait_GA}
-    Get event count by event name       kv_mk_setting_unpublic
-    Tạo biến thứ tự cho event count     ${event_count}      2
-    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
+    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_unpublic        ${event_count_1}
     [Teardown]    close all browsers
