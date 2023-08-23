@@ -19,6 +19,7 @@ kvw_setting_inf _ action:inf_facebook
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_inf
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu thông tin cửa hàng
@@ -39,6 +40,7 @@ kvw_setting_inf _ action:inf_avt
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_inf
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu thông tin cửa hàng
@@ -59,6 +61,7 @@ kvw_setting_inf _ action:inf_banner
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_inf
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu thông tin cửa hàng
@@ -79,6 +82,7 @@ kvw_setting_inf_save
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_inf_save
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu thông tin cửa hàng

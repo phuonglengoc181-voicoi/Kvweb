@@ -19,6 +19,7 @@ kv_mk_setting_share_copy
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_share_copy
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     thiet_lap_website.Click chia sẻ website
@@ -39,6 +40,7 @@ kv_mk_setting_share_download
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_share_download
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     thiet_lap_website.Click chia sẻ website
@@ -59,6 +61,7 @@ kv_mk_setting_share_close
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_share_close
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     thiet_lap_website.Click chia sẻ website

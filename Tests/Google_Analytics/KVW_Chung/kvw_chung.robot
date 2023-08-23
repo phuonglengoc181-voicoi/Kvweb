@@ -19,6 +19,7 @@ kvw_setting_viewweb
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_viewweb
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Click button xem website
@@ -38,6 +39,7 @@ kvw_setting_sync
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_sync
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click         ${button_dong_bo_san_pham}
@@ -57,6 +59,7 @@ kvw_setting_share
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_share
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click              ${button_chia_se_website}
@@ -76,6 +79,7 @@ kvw_setting_public
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kvw_setting_public
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Ngừng xuất bản website

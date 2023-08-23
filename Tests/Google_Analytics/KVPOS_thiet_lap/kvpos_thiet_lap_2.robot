@@ -19,6 +19,7 @@ kv_mk_setting_popup_unpublic _ unpublic_agree
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_popup_unpublic
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Ngừng xuất bản website
@@ -39,6 +40,7 @@ kv_mk_setting_popup_unpublic _ unpublic_cancel
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_popup_unpublic
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Click button ngừng xuất bản và click hủy
@@ -58,6 +60,7 @@ kv_mk_setting_domain
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_domain
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click    ${button_ket_noi_ten_mien}

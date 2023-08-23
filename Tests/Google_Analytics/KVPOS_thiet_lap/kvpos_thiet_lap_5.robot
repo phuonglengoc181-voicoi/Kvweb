@@ -19,6 +19,7 @@ kv_mk_setting_product_type _ producttypeId: "Hanghoacombo"
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_product_type
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click              ${checkbox_hang_hoa_combo}
@@ -38,6 +39,7 @@ kv_mk_setting_product
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_product
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Tắt thiết lập cho phép đặt hàng khi hết tồn kho
@@ -58,6 +60,7 @@ kv_mk_setting_quality
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_quality
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}

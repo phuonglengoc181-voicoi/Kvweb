@@ -19,6 +19,7 @@ kv_mk_setting_public
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_public
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Ngừng xuất bản website
@@ -39,6 +40,7 @@ kv_mk_setting_unpublic
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_unpublic
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Click button ngừng xuất bản

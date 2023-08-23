@@ -74,6 +74,19 @@ Kiểm tra hiển thị đúng tên miền mặc định
     ${domain}       get text    ${link_ten_mien}
     should contain    ${default_domain}    ${domain}
 
+Random tên miền
+    ${random}  generate random string    10    [LETTERS]
+    ${ten_mien}    catenate    ${random}.tami.vn
+    [Return]    ${ten_mien}
+
+Thay đổi tên miền
+    [Arguments]    ${domain}=random
+    run keyword and ignore error    wait element and click    ${button_thay_doi_ten_mien}
+    ${ten_mien}    Random tên miền
+    ${ten_mien_moi}    set variable if     '${gia_ban}'!='random'     ${domain}    ${ten_mien}
+    wait element and input text         ${input_nhap_ten_mien_cua_ban}      ${ten_mien_moi}
+    wait element and click              ${button_tiep_tuc}
+
 Lấy current URL
     ${current_url}    Get current URL
     set test variable    ${current_url}    ${current_url}
@@ -218,7 +231,7 @@ ${button_dang_dong_bo}                      //button[text()="Đang đồng bộ.
 ${text_dang_dong_bo}                        //p[text()="Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau"]
 ${title_gioi_thieu_ten_mien}                //p[text()="Tăng khả năng hiển thị trang website của bạn"]
 ${title_ten_mien_tuy_chinh}                 //p[text()="Tên miền tùy chỉnh"]
-${input_nhap_ten_mien_cua_ban}              (//span[text()="Nhập tên miền của bạn"]/ancestor::div)[last()]/input
+${input_nhap_ten_mien_cua_ban}              //input[@placeholder="Ví dụ là: tenmienabc.com"]
 ${link_ten_mien}                            //p[text()="Tên miền mặc định"]/parent::div/parent::div/following-sibling::div//a
 ${popup_luu_thay_doi_thanh_cong}            //p[text()="Lưu thay đổi thành công"]
 ${button_dang_ap_dung}                      //button[text()="Đang áp dụng"]
@@ -244,3 +257,8 @@ ${dropdown_list_trang_thai_bo_loc}          //p[text()="Bộ lọc"]/parent::div
 ${checkbox_sp_dau_tien_trong_ds_sp}         (//td[contains(@class,"MuiTableCell-paddingCheckbox")])[1]
 ${button_hien_thi}                          //button[text()="Hiển thị"]
 ${button_an}                                //button[text()="Ẩn"]
+${button_tiep_tuc}                          //button[text()="Tiếp tục"]
+${button_thay_doi_ten_mien}                 //button[text()="Thay đổi tên miền"]
+${button_sao_chep}                          //button[text()="Sao chép"]
+${popup_sao_chep_ip_thanh_cong}             //p[text()="Sao chép địa chỉ IP thành công"]
+${hdsd_xem_chi_tiet_matbao.vn}              (//a[text()="xem chi tiết"])[1]

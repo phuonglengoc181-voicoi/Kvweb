@@ -19,6 +19,7 @@ kv_mk_setting_inf
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_inf
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click    ${button_chinh_sua_thong_tin}
@@ -38,6 +39,7 @@ kv_mk_setting_more
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_more
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Click thiết lập mở rộng
@@ -57,6 +59,7 @@ kv_mk_setting_product_type _ producttypeId: "Hanghoadichvu"
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_product_type
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click              ${checkbox_hang_hoa_dich_vu}

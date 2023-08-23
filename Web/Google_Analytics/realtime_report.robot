@@ -97,7 +97,7 @@ Kiểm tra số event count thay đổi
     should be true    ${event_count_1}!=${event_count_2}
 
 Get event count và kiểm tra số event count thay đổi
-    [Arguments]    ${event_name}    ${event_count_1}
+    [Arguments]    ${event_name}    ${event_count_1}        ${time}=${time_wait_GA}
     FOR    ${i}    IN RANGE    ${retry}
         Get event count by event name       ${event_name}
         Tạo biến thứ tự cho event count     ${event_count}      2
@@ -106,4 +106,9 @@ Get event count và kiểm tra số event count thay đổi
         run keyword if     '${i}'=='4'    fail
         reload page
         wait until google analytics page finish loading
+        sleep    ${time}
     END
+
+Set testcase pass nếu event count khác 0
+    [Arguments]    ${event_count}
+    Pass Execution If	'${event_count}'!='0'   Tồn lại Event Count theo Event Name

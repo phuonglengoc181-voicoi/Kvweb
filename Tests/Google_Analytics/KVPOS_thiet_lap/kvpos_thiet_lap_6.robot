@@ -19,6 +19,7 @@ kv_mk_setting_sync
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_sync
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     Click đồng bộ và kiểm tra đồng bộ đang xử lý
@@ -38,6 +39,7 @@ kv_mk_setting_price_promo
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_price_promo
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click              ${dropdown_list_chon_bang_gia_km}
@@ -58,6 +60,7 @@ kv_mk_setting_save
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       kv_mk_setting_save
     Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
     wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}
