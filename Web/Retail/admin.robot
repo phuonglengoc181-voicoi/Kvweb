@@ -54,6 +54,12 @@ Kiểm tra đúng luồng chia sẻ website
 
 Kiểm tra hiển thị màn hình chợ giao diện
     page should contain element    ${title_cho_giao_dien}
+
+Kiểm tra tắt cho phép đặt hàng khi hết tồn kho
+    ${response}    Get thông tin thiết lập web bán hàng
+    ${allow_order_when_out_stock}    get value from json    ${response.json()}     $..allow_order_when_out_stock
+    run keyword if    '${allow_order_when_out_stock}[0]'=='true'    Thiết lập hiển thị hàng hóa và đặt hàng    true    false
+
 *** Variables ***
 ${title_cho_giao_dien}                  //p[text()="Chợ giao diện"]
 ${button_website}                       //button[normalize-space(.) ="Website"]

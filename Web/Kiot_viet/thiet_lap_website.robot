@@ -38,6 +38,7 @@ Click button ngừng xuất bản và click hủy
 
 Xuất bản website
     wait element and click      ${button_xuat_ban_website}
+    page should contain element    ${text_website_da_xuat_ban}
     wait until page finish loading
 
 Kết nối tên miền và kiểm tra hiển thị màn kvpos tên miền
@@ -99,6 +100,7 @@ Click button Lưu thay đổi
     scroll element into view    ${button_luu_thay_doi}
     wait element and click    ${button_luu_thay_doi}
 
+
 *** Variables ***
 ${button_dung_thu_ngay}                     //button[text()="Dùng thử ngay"]
 ${url_thiet_lap_website}                    ${web_url}/PosParameter#tab-mykiot
@@ -114,6 +116,7 @@ ${button_menu_website}                      //button[@class="mk-create-btn"]
 ${button_thiet_lap_website}                 //button[text()="Thiết lập website"]
 ${url_thiet_lap_cua_hang}                   ${web_url}/PosParameter#tab-product
 ${button_xuat_ban_website}                  //button[text()="Xuất bản website"]
+${text_website_da_xuat_ban}                 //p[text()="Website của bạn đã được xuất bản và đang hoạt động Online"]
 ${button_ngung_xuat_ban}                    //button[text()="Ngừng xuất bản"]
 ${button_xac_nhan_ngung_xuat_ban}           (//button[text()="Ngừng xuất bản"])[last()]
 ${button_huy}                               //button[text()="Hủy"]

@@ -365,6 +365,7 @@ Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hi
     wait element and click    ${button_danh_muc_san_pham}
     ${check}    run keyword and return status    page should contain element    ${button_xem_tat_ca_danh_muc}
     run keyword if    ${check}    wait element and click    ${button_xem_tat_ca_danh_muc}
+    wait until page finish loading
     run keyword if    ${check}    Kiểm tra danh mục sản phẩm hiển thị trên website bằng cách xem tất cả danh mục    ${ten_danh_muc}
     ...    ELSE     Kiểm tra danh mục sản phẩm hiển thị trên website     ${ten_danh_muc}
 

@@ -41,6 +41,7 @@ Cài đặt hiển thị hàng hóa và đặt hàng - trạng thái hàng hóa
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng           ${ten_hh_kv}
     Thiết lập hiển thị hàng hóa và đặt hàng    true    false
     Đi đến trang chủ
+    Kiểm tra tắt cho phép đặt hàng khi hết tồn kho
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_het_hang}
     Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng      ${ten_hh_het_hang}
     [Teardown]    close all browsers
