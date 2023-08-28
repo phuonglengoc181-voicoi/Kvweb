@@ -31,6 +31,7 @@ ${USER_PASSWORD}            Autotest123
 ${RETAILER_NAME}            stagingkvwebretailtestauto
 ${retailer_id}              2737
 ${api_gateway_url}          https://gateway-staging.mykiot.vn/api
+${api_gateway_kvw}          https://gateway.stg-kiotvietweb.fun/api
 
 #Data
-${category_order}           "48884cfe40db89cb5ff45f269a6c9556","4738152ad9b6152473cbe7fd25746b78","13292d61612de6c47f23c5e76e5740f3","12f48d3c3ee75ff8dd228e12c243da89","e816243432bd76339953a2a9bf574592","81b41904c59ad6028f50361a2f681983","a1a10ae30e6b0c289e33007e46309ff5"
+${id_category_nuoc_ngot}    48884cfe40db89cb5ff45f269a6c9556

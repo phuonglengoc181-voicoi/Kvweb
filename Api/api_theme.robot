@@ -17,10 +17,25 @@ Resource    api_access.robot
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
-Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+Get danh sách nhóm hàng
     ${headers}     Create Dictionary    Authorization=${bearer_token}    Accept=application/json, text/plain, */*   Content-Type=application/json
-    ${body}    set variable    {"category_order":[${category_order}]}
-    Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
+    ${body}    set variable    {"perPage":500,"page":1}
+    Create Session    API     ${api_gateway_kvw}     headers=${headers}    verify=True
+    ${response}=     Post Request    API    /v1/retail/merchant/categories   data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    ${resp}     Get danh sách nhóm hàng
+    ${list_category}     get value from json    ${resp.json()}      $.._id
+    ${list_category}    convert to string    ${list_category}
+    ${list_category}     remove string    ${list_category}    '${id_category_nuoc_ngot}',
+    ${list_category}    replace string    ${list_category}     [    ['${id_category_nuoc_ngot}',
+    ${list_category}    replace string    ${list_category}    '    "
+    ${headers}     Create Dictionary    Authorization=${bearer_token}    Accept=application/json, text/plain, */*   Content-Type=application/json
+    ${body}    set variable    {"category_order":${list_category}}
+    Create Session    API     ${api_gateway_kvw}     headers=${headers}    verify=True
     ${response}=     Put Request    API    /v1/retail/merchant/categories/reorder-category   data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
