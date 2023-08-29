@@ -22,7 +22,7 @@ ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Màn giỏ hàng - Check hiển thị
-    [Tags]    theme     Theme_39    Theme_40    retail    dev    staging    live
+    [Tags]    theme     Theme_39    Theme_40    retail    dev    staging    live    cart
     Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
     Thiết lập hiển thị hàng hóa và đặt hàng
     Mở website      ${website}    ${browser}
@@ -39,7 +39,7 @@ Màn giỏ hàng - Check hiển thị
     ...    AND    Thiết lập hiển thị hàng hóa và đặt hàng    false    true
 
 Màn xác nhận đơn hàng - nhận tại cửa hàng - check hiển thị
-    [Tags]    theme     Theme_44    retail    dev    staging    live
+    [Tags]    theme     Theme_44    retail    dev    staging    live    order_confirmation
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
@@ -48,7 +48,7 @@ Màn xác nhận đơn hàng - nhận tại cửa hàng - check hiển thị
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - nhận tại cửa hàng - check nhập tên khách hàng, sdt và ghi chú
-    [Tags]    theme     Theme_45    Theme_46    Theme_47   retail    dev    staging    live
+    [Tags]    theme     Theme_45    Theme_46    Theme_47   retail    dev    staging    live     order_confirmation
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
@@ -58,7 +58,7 @@ Màn xác nhận đơn hàng - nhận tại cửa hàng - check nhập tên khá
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng thành công
-    [Tags]    theme     Theme_48    retail    dev    staging    live
+    [Tags]    theme     Theme_48    retail    dev    staging    live    order_confirmation
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
@@ -68,7 +68,7 @@ Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng th�
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng khi thay đổi thông tin hàng hóa
-    [Tags]    theme     Theme_49    retail    dev    staging    live
+    [Tags]    theme     Theme_49    retail    dev    staging    live   order_confirmation
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
@@ -79,7 +79,7 @@ Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng khi
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - giao hàng tận nơi - check hiển thị và nhập ghi chú, tên, sdt khách hàng
-    [Tags]    theme     Theme_50    Theme_51      Theme_52      Theme_56    retail    dev    staging    live
+    [Tags]    theme     Theme_50    Theme_51      Theme_52      Theme_56    retail    dev    staging    sync    live   order_confirmation
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
@@ -90,7 +90,7 @@ Màn xác nhận đơn hàng - giao hàng tận nơi - check hiển thị và nh
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - giao hàng tận nơi - check nhập địa chỉ nhận hàng
-    [Tags]    theme     Theme_53    Theme_54    Theme_55    retail    dev    staging    live
+    [Tags]    theme     Theme_53    Theme_54    Theme_55    retail    dev    staging    live    order_confirmation
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
@@ -100,7 +100,7 @@ Màn xác nhận đơn hàng - giao hàng tận nơi - check nhập địa chỉ
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - giao hàng tận nơi - click đặt hàng
-    [Tags]    theme     Theme_57    retail    dev    staging    live
+    [Tags]    theme     Theme_57    retail    dev    staging    live    order_confirmation    order
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
@@ -110,7 +110,7 @@ Màn xác nhận đơn hàng - giao hàng tận nơi - click đặt hàng
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - giao hàng tận nơi - check hiển thị thông báo khi thông tin hàng hóa thay đổi
-    [Tags]    theme     Theme_58    retail    dev    staging    live
+    [Tags]    theme     Theme_58    retail    dev    staging    live    order_confirmation
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
@@ -121,7 +121,7 @@ Màn xác nhận đơn hàng - giao hàng tận nơi - check hiển thị thông
     [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - giao hàng tận nơi - Check lưu thông tin của đơn hàng trước
-    [Tags]    theme     Theme_59    retail    dev    staging    live
+    [Tags]    theme     Theme_59    retail    dev    staging    live    order_confirmation
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}

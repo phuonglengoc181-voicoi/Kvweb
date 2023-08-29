@@ -22,7 +22,7 @@ ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Thêm, sửa, xóa thông tin hàng hóa
-    [Tags]    theme     Theme_70    retail    dev    staging    live
+    [Tags]    theme     Theme_70    retail    dev    staging    live    sync    price
     Mở website      ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
     Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}
@@ -31,7 +31,7 @@ Thêm, sửa, xóa thông tin hàng hóa
     [Teardown]    close all browsers
 
 Sửa trạng thái hàng hóa
-    [Tags]    theme     Theme_71    retail    dev    staging    live
+    [Tags]    theme     Theme_71    retail    dev    staging    live    sync
     Mở website      ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
     Sửa trạng thái hàng hóa                                                 ${ma_hh_kv}     false
@@ -42,7 +42,7 @@ Sửa trạng thái hàng hóa
     ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
 
 Thêm, sửa, xóa danh mục hàng hóa
-    [Tags]    theme     Theme_72    retail    dev    staging    live
+    [Tags]    theme     Theme_72    retail    dev    staging    live    sync    category
     Tạo nhóm hàng
     Kiểm tra hàng hóa KV đã được tạo     mahhrandom123     hhkv add category     ${ten_nhom_hang}
     Mở website      ${website}    ${browser}
@@ -60,7 +60,7 @@ Thêm, sửa, xóa danh mục hàng hóa
     ...    AND    Kiểm tra nhóm hàng đã được xóa      ten_nhom_hang_moi
 
 Thêm, sửa, xóa bảng giá
-    [Tags]    theme     Theme_73    retail    dev    staging    live
+    [Tags]    theme     Theme_73    retail    dev    staging    live    sync    pricebook
     Tạo bảng giá áp dụng toàn bộ hệ thống
     Đi đến màn hình admin merchant      ${bearertoken}
     Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      ${ten_bang_gia}
@@ -75,7 +75,7 @@ Thêm, sửa, xóa bảng giá
     ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia
 
 Áp dụng bảng giá km < giá bán
-    [Tags]    theme     Theme_74    retail    dev    staging    live
+    [Tags]    theme     Theme_74    retail    dev    staging    live    sync    pricebook
     Tạo bảng giá áp dụng toàn bộ hệ thống
     Get id hàng hóa theo mã hàng hóa            ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API      ${ten_bang_gia}      ${ma_hh_km_web}

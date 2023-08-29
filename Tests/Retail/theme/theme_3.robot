@@ -48,7 +48,7 @@ Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả ph
     [Teardown]    close all browsers
 
 Xóa hàng hóa
-    [Tags]    theme     Theme_42    retail    dev    staging    live
+    [Tags]    theme     Theme_42    retail    dev    staging    live    cart
     Thiết lập hiển thị hàng hóa và đặt hàng    false    true
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
@@ -59,7 +59,7 @@ Xóa hàng hóa
     [Teardown]    close all browsers
 
 Mua hàng khi khi có thay đổi thông tin sản phẩm
-    [Tags]    theme     Theme_43    retail    dev    staging    live
+    [Tags]    theme     Theme_43    retail    dev    staging    live    price    sync
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}

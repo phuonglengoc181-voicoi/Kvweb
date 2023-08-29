@@ -23,7 +23,7 @@ ${ma_hh_dich_vu}        cocadichvu
 ${ten_hh_dich_vu}       Coca dịch vụ
 *** Test Cases ***
 Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
-    [Tags]    theme     Theme_75      Theme_76     retail    dev    staging    live
+    [Tags]    theme     Theme_75      Theme_76     retail    dev    staging    live     sync
     #Kiểm tra hh dịch vụ đã được tạo
     Cài đặt hiển thị : tích chọn hàng hóa dịch vụ
     Mở website      ${website}    ${browser}
@@ -34,7 +34,7 @@ Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
     [Teardown]    close all browsers
 
 Cài đặt hiển thị hàng hóa và đặt hàng - trạng thái hàng hóa
-    [Tags]    theme     Theme_77      Theme_78      Theme_79      Theme_80     retail    dev    staging    live
+    [Tags]    theme     Theme_77      Theme_78      Theme_79      Theme_80     retail    dev    staging    live     sync
     Thiết lập hiển thị hàng hóa và đặt hàng
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng           ${ten_hh_het_hang}
