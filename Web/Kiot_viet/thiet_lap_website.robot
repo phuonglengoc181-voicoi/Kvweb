@@ -78,7 +78,7 @@ Click đồng bộ và kiểm tra đồng bộ đang xử lý
 
 Tick checkbox hàng hóa dịch vụ
     ${check}    run keyword and return status    page should contain element    ${checkbox_hang_hoa_dich_vu_unchecked}
-    run keyword if    ${check}      wait element and click    ${checkbox_hang_hoa_dich_vu_unchecked}
+    run keyword if    ${check}      click element    ${checkbox_hang_hoa_dich_vu_unchecked}
     run keyword if    ${check}      Click button Lưu thay đổi
 
 Bỏ tick checkbox hàng hóa dịch vụ
@@ -99,7 +99,7 @@ Bật thiết lập trạng thái hàng hóa còn hàng trong kho
 Click button Lưu thay đổi
     scroll element into view    ${button_luu_thay_doi}
     wait element and click    ${button_luu_thay_doi}
-
+    wait until page finish loading
 
 *** Variables ***
 ${button_dung_thu_ngay}                     //button[text()="Dùng thử ngay"]
