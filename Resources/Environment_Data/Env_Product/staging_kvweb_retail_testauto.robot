@@ -30,7 +30,7 @@ ${USER_ND}                  admin
 ${USER_PASSWORD}            Autotest123
 ${RETAILER_NAME}            stagingkvwebretailtestauto
 ${retailer_id}              2737
-${api_gateway_url}          https://gateway-staging.mykiot.vn/api
+${api_gateway_url}          https://gateway.stg-kiotvietweb.fun/api
 ${api_gateway_kvw}          https://gateway.stg-kiotvietweb.fun/api
 
 #Data
