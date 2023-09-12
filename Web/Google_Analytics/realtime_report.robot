@@ -22,7 +22,7 @@ Kiểm tra đang ở màn hình analytics theo Properties & App
 Select Properties & Apps
     [Arguments]    ${project_name}
     wait element and click    ${default_account_for_firebase}
-    wait element and click    //span[text()="${project_name}"]
+    wait element and click    (//span[text()="${project_name}"])[last()]
 
 Vào menu Realtime
     ${check}    run keyword and return status    wait element and click    ${menu_realtime}
@@ -54,7 +54,7 @@ Vào menu Realtime khi menu bị ẩn
 
 Get event count by event name
     [Arguments]    ${event_name}
-    FOR    ${i}    IN RANGE    10
+    FOR    ${i}    IN RANGE    100
         scroll element into view            ${btn_next_table_event_count}
         ${check}    run keyword and return status    page should contain element        (//*[text()=" ${event_name} "])[last()]
         run keyword if     ${check}                  Get event count by click event name    ${event_name}
@@ -63,6 +63,7 @@ Get event count by event name
         run keyword if    '${status}'=='False'    capture page screenshot
         ${event_count}    set variable
         run keyword if    '${status}'=='False'    set test variable    ${event_count}     0
+        log    ${event_count}
         exit for loop if    '${status}'=='False'
     END
 
