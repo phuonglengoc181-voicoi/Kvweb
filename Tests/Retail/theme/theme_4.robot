@@ -11,6 +11,7 @@ Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 ...                AND    Thay đổi config trong thiết lập cửa hàng       SellAllowOrder       ${True}    # Bật tính năng đặt hàng trong Thiết lập cửa hàng
+...                AND    Bật/tắt tính năng nhận tại cửa hàng
 *** Variables ***
 ${ma_hh_kv}             coca390
 ${ten_hh_kv}            Coca chai 390ml
