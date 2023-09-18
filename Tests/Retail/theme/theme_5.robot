@@ -81,7 +81,7 @@ Thêm, sửa, xóa bảng giá
     Get id hàng hóa theo mã hàng hóa            ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API      ${ten_bang_gia}      ${ma_hh_km_web}
     Đi đến màn hình admin merchant              ${bearertoken}
-    Chọn bảng giá khuyến mại                    ${ten_bang_gia}
+    Chọn bảng giá khuyến mại trong thiết lập hàng hóa                ${ten_bang_gia}
     Mở website                                  ${website}    ${browser}
     Click xem chi tiết hàng hóa trên trang homepage     ${ten_hh_km_web}
     Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}     ${%_khuyen_mai}
