@@ -58,6 +58,11 @@ Click menu danh sách sản phẩm
     wait element and click          ${menu_danh_sach_san_pham}
     wait until page finish loading
 
+Click menu danh mục sản phẩm nổi bật
+    wait element and click          ${menu_danh_muc_san_pham_noi_bat}
+#    run keyword and ignore error    wait element and click    ${button_kham_pha_ngay}
+    wait until page finish loading
+
 Kiểm tra hiển thị và click btn khám phá thêm về chợ giao diện
     page should contain element    ${button_tuy_chinh_giao_dien}
     page should contain element    ${title_giao_dien_dang_su_dung}
@@ -214,6 +219,8 @@ ${menu_thong_tin_cua_hang}                  //p[text()="Thiết lập Hiển th�
 ${menu_cho_giao_dien}                       //*[text()="QUẢN LÝ CỬA HÀNG"]/following-sibling::div//*[text()="Chợ giao diện"]
 ${menu_giao_dien_cua_toi}                   //div[text()="Giao diện của tôi"]
 ${menu_danh_sach_san_pham}                  (//p[text()="Danh sách sản phẩm"])[1]
+${menu_danh_muc_san_pham_noi_bat}           (//p[text()="Danh mục sản phẩm nổi bật"])[1]
+${button_kham_pha_ngay}                     //button[text()="Khám phá ngay"]
 ${dropdown_list_chon_bang_gia_km}           //p[text()='Bảng giá khuyến mại']/following-sibling::div
 ${option_chua_chon_bang_gia}                //li[text()="Chưa chọn bảng giá"]
 ${bang_gia_thu_2_trong_dropdown_list}       (//li[text()="Chưa chọn bảng giá"]/following-sibling::li)[1]

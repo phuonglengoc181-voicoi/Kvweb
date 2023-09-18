@@ -23,7 +23,7 @@ mc_prodlist
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách nhóm hàng
+    Click menu danh sách sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
