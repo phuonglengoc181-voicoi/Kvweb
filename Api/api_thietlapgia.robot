@@ -467,3 +467,8 @@ Sửa bảng giá
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
+
+Lấy ID bảng giá theo tên bảng giá
+    [Arguments]    ${ten_bang_gia}
+    ${id_bang_gia}    get id của bảng giá qua api     ${ten_bang_gia}
+    set test variable     ${id_bang_gia}     ${id_bang_gia}

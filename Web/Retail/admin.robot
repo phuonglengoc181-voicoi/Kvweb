@@ -26,8 +26,8 @@ Kiểm tra không hiển thị bảng giá ở màn admin merchant
 Chọn bảng giá khuyến mại
     [Arguments]    ${ten_bang_gia}
     wait element and click              ${menu_thiet_lap_hang_hoa}
-    scroll down on page
-    wait element and click              ${dropdown_list_chon_bang_gia_km}
+    scroll element into view            ${dropdown_list_chon_bang_gia_km}
+    Click element using JS              ${dropdown_list_chon_bang_gia_km}
     scroll element into view            //li[text()="${ten_bang_gia}"]
     wait element and click              //li[text()="${ten_bang_gia}"]
     wait element and click              ${button_luu_thay_doi}
@@ -68,7 +68,7 @@ ${button_thiet_lap_mo_rong}             //button[text()="Thiết lập mở rộ
 ${menu_giao_dien_cua_hang}              //p[text()="Giao diện cửa hàng"]
 ${menu_thiet_lap_hang_hoa}              //p[text()="Thiết lập hàng hóa"]
 ${menu_thong_tin_cua_hang}              //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Thông tin cửa hàng"]
-${dropdown_list_chon_bang_gia_km}       //p[text()="Bảng giá khuyến mại"]/following-sibling::div/div
+${dropdown_list_chon_bang_gia_km}       //p[text()='Bảng giá khuyến mại']/following-sibling::div
 ${option_chua_chon_bang_gia}            //li[text()="Chưa chọn bảng giá"]
 ${button_luu_thay_doi}                  //button[text()="Lưu thay đổi"]
 ${text_trang_khong_hoat_dong}           //p[text()="Trang không hoạt động"]

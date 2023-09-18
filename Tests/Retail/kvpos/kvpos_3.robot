@@ -73,10 +73,11 @@ Thiết lập hiển thị - Chọn bảng giá - Đúng luồng chọn bảng g
     Get id hàng hóa theo mã hàng hóa                    ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API              ${ten_bang_gia}     ${ma_hh_km_web}
     Đi đến màn hình admin merchant                      ${bearertoken}
-    Chọn bảng giá khuyến mại                            ${ten_bang_gia}
+    Chọn bảng giá khuyến mại trong thiết lập hàng hóa   ${ten_bang_gia}
     Mở website                                          ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_km_web}
     Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_km_web}
     Kiểm tra hiển thị giá khuyến mại, gạch giá bán      ${ten_hh_km_web}    ${%_khuyen_mai}
     [Teardown]    run keywords    close all browsers
     ...    AND    Xóa bảng giá qua API                  ${ten_bang_gia}
+

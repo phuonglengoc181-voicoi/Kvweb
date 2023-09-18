@@ -34,3 +34,25 @@ Tìm kiếm sản phẩm trong menu danh sách sản phẩm
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+get pricebook info trong thiết lập hàng hóa
+    ${headers}     Create Dictionary    Authorization=${bearer_token}    content-type=application/json;charset=utf-8
+    Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
+    ${response}=     Get Request    API    /v1/retail/merchant/price-book/info
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Chọn bảng giá khuyến mại trong thiết lập hàng hóa
+    [Arguments]     ${ten_bang_gia}
+    ${response}    get pricebook info trong thiết lập hàng hóa
+    ${promotion_formula_id}    get value from json       ${response.json()}    $..response[?(@.name=="${ten_bang_gia}")].id
+    ${promotion_formula_id}    set variable    ${promotion_formula_id}[0]
+    ${headers}     Create Dictionary    Authorization=${bearer_token}    content-type=application/json;charset=utf-8
+    ${body}    catenate    {"is_stocked":false,"price_formula_id":"","promotion_formula_id":"${promotion_formula_id}","amount_sale":"tonkho_dathang","product_type_displayed":[2,3],"allow_order_when_out_stock":true}
+    log    ${body}
+    Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
+    ${response}=     Put Request    API    /v1/retail/branch/setting     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
