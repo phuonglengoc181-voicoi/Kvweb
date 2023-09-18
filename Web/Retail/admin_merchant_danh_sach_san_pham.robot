@@ -2,10 +2,6 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../../Api/import_api.robot
 *** Keywords ***
-Click menu danh sách sản phẩm
-    wait element and click          ${menu_danh_sach_san_pham}
-    wait until page finish loading
-
 Click icon sort tên sản phẩm
     wait element and click          ${icon_sort_ten_san_pham}
     wait until page finish loading
@@ -17,11 +13,25 @@ Click textbox search tên sản phẩm
 Click button bộ lọc
     wait element and click          ${button_bo_loc}
     wait until page finish loading
-#
-#Click button điều chỉnh thứ tự
-#    wait element and click          ${button_dieu_chinh_thu_tu}
-#    wait until page finish loading
-#
+
+Click chọn dropdown-list chọn nhóm hàng
+    wait element and click    ${dropdown_list_nhom_hang}
+
+Click chọn dropdown-list chọn trạng thái
+    wait element and click    ${dropdown_list_chon_trang_thai}
+
+Click button close tắt popup bộ lọc
+    wait element and click          ${button_close_popup_bo_loc}
+
+Click button hủy trong popup bộ lọc
+    wait element and click          ${button_huy_popup_bo_loc}
+
+Click button đặt lại trong popup bộ lọc
+    wait element and click          ${button_dat_lai}
+
+Click button áp dụng bộ lọc trong popup bộ lọc
+    wait element and click          ${button_ap_dung_bo_loc}
+
 Click button trạng thái của sản phẩm đầu tiên trong bảng danh sách sản phẩm
     wait element and click          ${icon_trang_thai_cua_san_pham_dau_tien}
     wait until page finish loading
@@ -30,39 +40,37 @@ Chọn trạng thái Đang hiển thị trên website và click áp dụng bộ 
     wait element and click    ${dropdown_list_chon_trang_thai}
     wait element and click    ${option_dang_hien_thi_tren_website}
     wait element and click    ${button_ap_dung_bo_loc}
+    wait until page finish loading
 
 Tắt bộ lọc đang áp dụng
     wait element and click    ${button_close_filter}
 
-#Click button thao tác xem sản phẩm của sản phẩm đầu tiên
-#    wait element and click          ${thao_tac_xem_san_pham_cua_san_pham_dau_tien}
-#    wait until page finish loading
-#
-#Click checkbox chọn của sản phẩm đầu tiên
-#    wait element and click          ${checkbox_chon_san_pham_dau_tien}
-#    wait until page finish loading
-#
-#Click button hiển thị sản phẩm được chọn
-#    wait element and click          ${button_hien_thi}
-#    wait until element is visible   ${toast_san_pham_da_hien_thi_tren_website}
-#
-#Click button ẩn sản phẩm được chọn
-#    wait element and click          ${button_an}
-#    wait until element is visible   ${toast_san_pham_da_an_tren_website}
+Click checkbox chọn của nhóm hàng đầu tiên
+    click element          ${checkbox_chon_nhom_hang_dau_tien}
+
+Click button hiển thị nhóm hàng được chọn
+    wait element and click          ${button_hien_thi}
+    wait until element is visible   ${toast_da_hien_thi_1_san_pham}
+
+Click button ẩn nhóm hàng được chọn
+    wait element and click          ${button_an}
+    wait until element is visible   ${toast_da_an_1_san_pham}
+
 *** Variables ***
-${menu_danh_sach_san_pham}                          (//p[text()="Danh sách sản phẩm"])[1]
 ${icon_sort_ten_san_pham}                           (//*[text()="Tên sản phẩm"]/following-sibling::div)[1]
 ${textbox_search_ten_san_pham}                      //*[@placeholder="Nhập tên, mã sản phẩm"]
 ${button_bo_loc}                                    //button[text()="Bộ lọc"]
-${dropdown_list_chon_trang_thai}                    //*[text()="Chọn trạng thái"]
+${button_dat_lai}                                   //button[text()="Đặt lại"]
+${button_close_popup_bo_loc}                        //p[text()="Bộ lọc"]/following-sibling::button
+${dropdown_list_nhom_hang}                          //*[@placeholder="Chọn nhóm hàng"]
+${dropdown_list_chon_trang_thai}                    //*[@placeholder="Chọn trạng thái"]
 ${option_dang_hien_thi_tren_website}                //*[text()="Đang hiển thị trên website"]
 ${button_ap_dung_bo_loc}                            //button[text()="Áp dụng bộ lọc"]
 ${button_close_filter}                              //*[contains(@class,"MuiChip-deleteIcon")]
-#${button_dieu_chinh_thu_tu}                         //*[text()="Điều chỉnh thứ tự"]
+${button_huy_popup_bo_loc}                          //button[text()="Hủy"]
 ${icon_trang_thai_cua_san_pham_dau_tien}            (//tbody/tr[1]/td[5]//div)[last()]
-#${thao_tac_xem_san_pham_cua_san_pham_dau_tien}     //tbody/tr[1]/td[4]//p
-#${checkbox_chon_san_pham_dau_tien}                 //tbody/tr[1]/td[1]//*[@type="checkbox"]
-#${button_hien_thi}                                  //button[text()="Hiển thị"]
-#${button_an}                                        //button[text()="Ẩn"]
-#${toast_san_pham_da_an_tren_website}               //*[contains(text(),"đã ẩn trên website")]
-#${toast_san_pham_da_hien_thi_tren_website}         //*[contains(text(),"đã hiển thị trên website")]
+${button_hien_thi}                                  //button[text()="Hiển thị"]
+${button_an}                                        //button[text()="Ẩn"]
+${toast_da_an}                                      //*[contains(text(),"Đã ẩn")]
+${toast_da_hien_thi}                                //*[contains(text(),"Đã hiển thị")]
+${checkbox_chon_nhom_hang_dau_tien}                 //tbody/tr[1]/td[1]//*[@type="checkbox"]

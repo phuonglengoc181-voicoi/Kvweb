@@ -137,3 +137,179 @@ mc_prodlist_sort_cate_del
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     mc_prodlist_sort_cate_del         ${event_count_1}
     [Teardown]    close all browsers
+
+mc_prodlist_filter_close
+    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_prodlist_filter_close
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_prodlist_filter_close
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách sản phẩm
+    Click button bộ lọc
+    Click button close tắt popup bộ lọc
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_prodlist_filter_close         ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_prodlist_filter_cate
+    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_prodlist_filter_cate
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_prodlist_filter_cate
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách sản phẩm
+    Click button bộ lọc
+    Click chọn dropdown-list chọn nhóm hàng
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_prodlist_filter_cate         ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_prodlist_filter_status
+    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_prodlist_filter_status
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_prodlist_filter_status
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách sản phẩm
+    Click button bộ lọc
+    Click chọn dropdown-list chọn trạng thái
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_prodlist_filter_status         ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_prodlist_filter_cancel
+    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_prodlist_filter_cancel
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_prodlist_filter_cancel
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách sản phẩm
+    Click button bộ lọc
+    Click button hủy trong popup bộ lọc
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_prodlist_filter_cancel         ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_prodlist_filter_apply
+    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_prodlist_filter_apply
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_prodlist_filter_apply
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách sản phẩm
+    Click button bộ lọc
+    Click button áp dụng bộ lọc trong popup bộ lọc
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_prodlist_filter_apply         ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_prodlist_filter_reset
+    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_prodlist_filter_reset
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_prodlist_filter_reset
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách sản phẩm
+    Click button bộ lọc
+    Click button đặt lại trong popup bộ lọc
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_prodlist_filter_reset         ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_prodlist_hide
+    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_prodlist_hide
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_prodlist_hide
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách sản phẩm
+    Click checkbox chọn của nhóm hàng đầu tiên
+    Click button hiển thị nhóm hàng được chọn
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_prodlist_hide         ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_prodlist_unhide
+    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_prodlist_unhide
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_prodlist_unhide
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách sản phẩm
+    Click checkbox chọn của nhóm hàng đầu tiên
+    Click button ẩn nhóm hàng được chọn
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_prodlist_unhide         ${event_count_1}
+    [Teardown]    close all browsers

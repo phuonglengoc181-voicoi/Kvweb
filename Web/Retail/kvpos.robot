@@ -213,7 +213,7 @@ ${menu_ten_mien}                            //p[text()="Thiết lập Hiển th�
 ${menu_thong_tin_cua_hang}                  //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Thông tin cửa hàng"]
 ${menu_cho_giao_dien}                       //*[text()="QUẢN LÝ CỬA HÀNG"]/following-sibling::div//*[text()="Chợ giao diện"]
 ${menu_giao_dien_cua_toi}                   //div[text()="Giao diện của tôi"]
-${menu_danh_sach_san_pham}                  //p[text()="Danh sách sản phẩm"]
+${menu_danh_sach_san_pham}                  (//p[text()="Danh sách sản phẩm"])[1]
 ${dropdown_list_chon_bang_gia_km}           //p[text()='Bảng giá khuyến mại']/following-sibling::div
 ${option_chua_chon_bang_gia}                //li[text()="Chưa chọn bảng giá"]
 ${bang_gia_thu_2_trong_dropdown_list}       (//li[text()="Chưa chọn bảng giá"]/following-sibling::li)[1]

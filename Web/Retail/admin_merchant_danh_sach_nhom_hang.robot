@@ -27,8 +27,7 @@ Click button thao tác xem sản phẩm của nhóm hàng đầu tiên
     wait until page finish loading
 
 Click checkbox chọn của nhóm hàng đầu tiên
-    wait element and click          ${checkbox_chon_nhom_hang_dau_tien}
-    wait until page finish loading
+    click element          ${checkbox_chon_nhom_hang_dau_tien}
 
 Click button hiển thị nhóm hàng được chọn
     wait element and click          ${button_hien_thi}
