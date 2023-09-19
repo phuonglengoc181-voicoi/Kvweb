@@ -21,4 +21,4 @@ ${USER_ND}                  admin
 ${USER_PASSWORD}            123
 ${RETAILER_NAME}            trackingga
 ${retailer_id}              1451256
-${api_gateway_url}          https://gateway.mykiot.vn/api
+${api_gateway_url}          https://gateway.kiotvietweb.vn/api

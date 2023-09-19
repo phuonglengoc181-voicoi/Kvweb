@@ -20,4 +20,4 @@ ${USER_ND}                  admin
 ${USER_PASSWORD}            123
 ${RETAILER_NAME}            devkvwebretailtestauto
 ${retailer_id}              2735
-${api_gateway_url}          https://gateway-dev.mykiot.vn/api
+${api_gateway_url}          https://gateway-dev.kiotvietweb.vn/api

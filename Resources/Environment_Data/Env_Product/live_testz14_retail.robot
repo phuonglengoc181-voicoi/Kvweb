@@ -30,7 +30,6 @@ ${USER_ND}                  admin
 ${USER_PASSWORD}            123
 ${RETAILER_NAME}            testz14
 ${retailer_id}              1451256
-#${api_gateway_url}          https://gateway.mykiot.vn/api
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${location_id_chi_nhanh_trung_tam}              637edc45189d847eb109dd13

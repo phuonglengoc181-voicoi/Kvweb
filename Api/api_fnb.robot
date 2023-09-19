@@ -32,7 +32,7 @@ Gửi yêu cầu gọi món
     ${headers}     Create Dictionary    Authorization=${bearer_token}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
     ${body}    catenate    {"refMerchantId":"${merchant_id}","refBranchId":"${BRANCH_ID}","refTableId":"${table_id}","items":[{"productId":321756,"price":24000,"Quantity":1,"toppings":[]}],"code":"faef4a65-646a-4c64-9df2-6d9b6674e565"}
     log    ${body}
-    Create Session    API     https://gateway.mykiot.vn     headers=${headers}    verify=True
+    Create Session    API     https://gateway.kiotvietweb.vn     headers=${headers}    verify=True
     ${response}=     Post Request    API    /api/v1/fnb/consumer/create/order     data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200

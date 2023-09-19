@@ -1,7 +1,7 @@
 *** Variables ***
 ${browser}                  chrome
 ${web_url}                  https://staging.kvfnb.vip/stagingkvwebfnbtestauto
-${website}                  https://theme-staging.mykiot.vn/weborder/stagingkvwebfnbtestauto-484078-9624
+${website}                  https://theme-staging.kiotvietweb.vn/weborder/stagingkvwebfnbtestauto-484078-9624
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
