@@ -12,7 +12,7 @@ Suite Setup       Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 mc_media
-    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_media
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -32,7 +32,7 @@ mc_media
     [Teardown]    close all browsers
 
 mc_media_design
-    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_media_design
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -53,7 +53,7 @@ mc_media_design
     [Teardown]    close all browsers
 
 mc_media_design_name
-    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_media_design_name
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design_name
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -74,7 +74,7 @@ mc_media_design_name
     [Teardown]    close all browsers
 
 mc_media_design_new
-    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_media_design_new
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design_new
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -95,7 +95,7 @@ mc_media_design_new
     [Teardown]    close all browsers
 
 mc_media_design_save
-    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_media_design_save
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design_save
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -116,7 +116,7 @@ mc_media_design_save
     [Teardown]    close all browsers
 
 mc_media_design_myimage
-    [Tags]    GA    merchant    live     kvw_danh_sach_nhom_hang    mc_media_design_myimage
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design_myimage
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -128,10 +128,79 @@ mc_media_design_myimage
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
     Đi đến màn hình thiết kế hình ảnh
-    Click button lưu vào thư viện
+    Vào menu ảnh của tôi trong popup thiết kế hình ảnh
+    Click textbox tìm kiếm từ khóa
+    Click button thêm hình ảnh
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     mc_media_design_myimage        ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_media_design_illus
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design_illus
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_media_design_illus
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình thiết kế hình ảnh
+    Vào menu hình minh họa trong popup thiết kế hình ảnh
+    Click textbox tìm kiếm từ khóa
+    Click tab hình họa trang trí
+    Click tab hình nền
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_media_design_illus        ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_media_design_pattern
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design_pattern
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_media_design_pattern
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình thiết kế hình ảnh
+    Vào menu mẫu thiết kế trong popup thiết kế hình ảnh
+    Click textbox tìm kiếm từ khóa
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_media_design_pattern        ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_media_addimage
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_addimage
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_media_addimage
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu kho hình ảnh
+    Click button thêm hình ảnh
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_media_addimage        ${event_count_1}
     [Teardown]    close all browsers
