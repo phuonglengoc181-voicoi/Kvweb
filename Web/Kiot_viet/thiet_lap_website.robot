@@ -6,8 +6,7 @@ Resource    ../Retail/admin.robot
 Đi đến iframe 'Thiết lập website'
     [Arguments]    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}       ${browser}=${browser}
     ${token_kv}    remove string    ${bearertoken}    Bearer    ${SPACE}
-#    Open browser url       https://www.mykiot.vn/iframe/index?retailer_code=${RETAILER_NAME}&retailer_id=${retailer_id}&tokenKV=${token_kv}&${ENV_SRC}    ${browser}
-    Open browser url       https://www.kiotvietweb.vn/iframe/index?retailer_code=${RETAILER_NAME}&retailer_id=${retailer_id}&tokenKV=${token_kv}&${ENV_SRC}    ${browser}
+    Open browser url       https://www.mykiot.vn/iframe/index?retailer_code=${RETAILER_NAME}&retailer_id=${retailer_id}&tokenKV=${token_kv}&${ENV_SRC}    ${browser}
     wait until page finish loading
     Select iframe       ${iframe}
 
@@ -89,11 +88,14 @@ Bỏ tick checkbox hàng hóa dịch vụ
 
 Tắt thiết lập cho phép đặt hàng khi hết tồn kho
     ${check}    run keyword and return status    page should contain element    ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}
+    run keyword if    ${check}      scroll element into view    ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}
+    scroll element into view            ${dropdown_list_chon_bang_gia_km}
     run keyword if    ${check}      wait element and click    ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}
     run keyword if    ${check}      Click button Lưu thay đổi
 
 Bật thiết lập trạng thái hàng hóa còn hàng trong kho
     ${check}    run keyword and return status    page should contain element    ${radio_btn_con_hang_trong_kho_uncheck}
+    run keyword if    ${check}      scroll element into view    ${radio_btn_con_hang_trong_kho_uncheck}
     run keyword if    ${check}      wait element and click    ${radio_btn_con_hang_trong_kho_uncheck}
     run keyword if    ${check}      Click button Lưu thay đổi
 

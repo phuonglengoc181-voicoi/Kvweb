@@ -221,7 +221,7 @@ ${menu_thiet_lap_hang_hoa}                  //p[text()="Thiết lập hàng hóa
 ${menu_ten_mien}                            //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Tên miền"]
 ${menu_thong_tin_cua_hang}                  //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Thông tin cửa hàng"]
 ${menu_cho_giao_dien}                       //*[text()="QUẢN LÝ CỬA HÀNG"]/following-sibling::div//*[text()="Chợ giao diện"]
-${menu_giao_dien_cua_toi}                   //div[text()="Giao diện của tôi"]
+${menu_giao_dien_cua_toi}                   //*[text()="Giao diện của tôi"]
 ${menu_danh_sach_san_pham}                  (//p[text()="Danh sách sản phẩm"])[1]
 ${menu_kho_hinh_anh}                        (//p[text()="Kho hình ảnh"])[1]
 ${menu_danh_muc_san_pham_noi_bat}           (//p[text()="Danh mục sản phẩm nổi bật"])[1]
