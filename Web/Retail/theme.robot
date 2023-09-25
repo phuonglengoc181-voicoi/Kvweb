@@ -140,6 +140,9 @@ Kiểm tra UI footer
         wait until page finish loading
     END
 
+Hover button danh mục sản phẩm
+    mouse over                      ${button_danh_muc_san_pham}
+
 Click xem tất cả trong danh mục sản phẩm
     mouse over                      ${button_danh_muc_san_pham}
     mouse over                      ${danh_muc_san_pham_dau_tien}
@@ -422,6 +425,26 @@ Kiểm tra hiển thị giá bán, không hiển thị giá khuyến mại
     ${text_gia_sp}    remove string    ${text_gia_sp}    .    đ
     should be equal as numbers    ${gia_sp}    ${text_gia_sp}
 
+Click số điện thoại homepage
+    scroll element into view    ${sdt_homepage}
+    wait element and click    ${sdt_homepage}
+
+Click link facebook homepage
+    scroll element into view    ${link_fb_homepage}
+    wait element and click    ${link_fb_homepage}
+
+Click button chọn mua đầu tiên trên trang homepage
+    scroll element into view    ${button_chon_mua_dau_tien}
+    wait element and click    ${button_chon_mua_dau_tien}
+
+Click sản phẩm đầu tiên trên trang homepage
+    scroll element into view    ${detail_san_pham_dau_tien_homepage}
+    wait element and click    ${detail_san_pham_dau_tien_homepage}
+
+Click button xem thêm sản phẩm đầu tiên trên trang homepage
+    scroll element into view    ${button_xem_them_san_pham_dau_tien_homepage}
+    wait element and click    ${button_xem_them_san_pham_dau_tien_homepage}
+
 *** Variables ***
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${text_ket_qua_tim_kiem}                (//p[text()="Kết quả tìm kiếm"]/following-sibling::div)[1]/p[1]
@@ -462,3 +485,8 @@ ${category_trang_chu_nuoc_ngot}         //p[text()="Trang chủ"]/ancestor::li/f
 ${tim_kiem_pho_bien_dau_tien}           //p[text()="Tìm kiếm phổ biến"]/following-sibling::div/p[1]
 ${button_chon_mua_item_dau_tien}        (//p[text()="Trang chủ"]/ancestor::nav/following-sibling::div//div[contains(@class,"MuiGrid-item")])[1]//button[text()="Chọn mua"]
 ${button_xem_them}                      //button[contains(text(),"Xem thêm")]
+${sdt_homepage}                         (//*[contains(@href,"tel:")])[1]
+${link_fb_homepage}                     (//*[contains(text(),'facebook')])[1]
+${button_chon_mua_dau_tien}             (//button[text()="Chọn mua"])[1]
+${detail_san_pham_dau_tien_homepage}    ((//button[text()="Chọn mua"])[1]/ancestor::div)[last()]/parent::*/preceding-sibling::*
+${button_xem_them_san_pham_dau_tien_homepage}   (//button[contains(text(),'Xem thêm')])[1]
