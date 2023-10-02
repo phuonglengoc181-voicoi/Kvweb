@@ -11,7 +11,8 @@ Resource    ../../../Web/Retail/admin_merchant_danh_muc_san_pham_noi_bat.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
 *** Variables ***
-${ten_hh_kv}            Coca chai 390ml
+${ten_hh_kv}                Coca chai 390ml
+${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 home_search
     [Tags]    GA    merchant    live     cons_trang_chu    home_search
@@ -173,22 +174,46 @@ home_viewmore_cate
     Get event count và kiểm tra số event count thay đổi     home_viewmore_cate        ${event_count_1}
     [Teardown]    close all browsers
 
-#home_sheetb_buynow
-#    [Tags]    GA    merchant    live     cons_trang_chu    home_sheetb_buynow
-##Đăng nhập email và vào Realtime report Google Analytics
-#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-#    Vào menu Realtime
-##Lấy số event count trên Realtime report Google Analytics
-#    Get event count by event name       home_sheetb_buynow
-#    Tạo biến thứ tự cho event count     ${event_count}      1
-#    Set testcase pass nếu event count khác 0    ${event_count_1}
-##thao tác trên KV
-#    Mở website      ${website}    ${browser}
-#    Click button xem thêm sản phẩm đầu tiên trên trang homepage
-##Lấy số event count trên Realtime report Google Analytics lần 2
-#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-#    Vào menu Realtime
-#    Get event count và kiểm tra số event count thay đổi     home_sheetb_buynow        ${event_count_1}
-#    [Teardown]    close all browsers
+home_sheetb_buynow
+    [Tags]    GA    merchant    live     cons_trang_chu    home_sheetb_buynow
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       home_sheetb_buynow
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Mở website      ${website}    ${browser}
+    Click chọn mua sản phẩm ngoài trang chủ     ${ten_hh_GA_thuoc_tinh}
+    Click button mua ngay
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     home_sheetb_buynow        ${event_count_1}
+    [Teardown]    close all browsers
+
+home_sheetb_add_to_cart
+    [Tags]    GA    merchant    live     cons_trang_chu    home_sheetb_add_to_cart
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       home_sheetb_add_to_cart
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Mở website      ${website}    ${browser}
+    Click chọn mua sản phẩm ngoài trang chủ     ${ten_hh_GA_thuoc_tinh}
+    Click button thêm giỏ hàng
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     home_sheetb_add_to_cart        ${event_count_1}
+    [Teardown]    close all browsers

@@ -237,6 +237,11 @@ Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng 
     wait until page finish loading
     page should contain element      //p[text()="${ten_sp}"]
 
+Click chọn mua sản phẩm ngoài trang chủ
+    [Arguments]    ${ten_sp}
+    scroll element into view    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+
 Kiểm tra hiển thị màn detail khi click card sản phẩm còn hàng ở màn home
     [Arguments]    ${ten_sp}
 #    ${title_retailer_name}    Convert To Title Case    ${RETAILER_NAME}
@@ -332,7 +337,7 @@ Nhập số lượng mua và thêm vào giỏ hàng trong màn detail sản ph�
 Click "Mua ngay" trong màn detail và kiểm tra hiển thị màn xác nhận đơn hàng
     wait element and click         ${button_mua_ngay}
     wait until page finish loading
-   page should contain element     ${title_xac_nhan_don_hang}
+    page should contain element     ${title_xac_nhan_don_hang}
 
 Tìm kiếm sản phẩm theo tên sản phẩm
     [Arguments]    ${ten_sp}
@@ -445,6 +450,15 @@ Click button xem thêm sản phẩm đầu tiên trên trang homepage
     scroll element into view    ${button_xem_them_san_pham_dau_tien_homepage}
     wait element and click    ${button_xem_them_san_pham_dau_tien_homepage}
 
+Click button mua ngay
+    wait element and click    ${button_mua_ngay}
+
+Click button thêm giỏ hàng
+    wait element and click    ${button_them_gio_hang}
+
+Click button đọc thêm nội dung
+    wait element and click    ${button_doc_them_noi_dung}
+
 *** Variables ***
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${text_ket_qua_tim_kiem}                (//p[text()="Kết quả tìm kiếm"]/following-sibling::div)[1]/p[1]
@@ -490,3 +504,4 @@ ${link_fb_homepage}                     (//*[contains(text(),'facebook')])[1]
 ${button_chon_mua_dau_tien}             (//button[text()="Chọn mua"])[1]
 ${detail_san_pham_dau_tien_homepage}    ((//button[text()="Chọn mua"])[1]/ancestor::div)[last()]/parent::*/preceding-sibling::*
 ${button_xem_them_san_pham_dau_tien_homepage}   (//button[contains(text(),'Xem thêm')])[1]
+${button_doc_them_noi_dung}             //*[text()="Đọc thêm nội dung"]
