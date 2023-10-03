@@ -57,6 +57,8 @@ Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn 
     ${text_gia_sp}    remove string    ${gia_sp_trong_gio_hang}    .    đ
     should be equal as numbers    ${gia_update}    ${text_gia_sp}
 
+Click button mua thêm trong giỏ hàng
+    wait element and click      ${button_mua_them}
 *** Variables ***
 ${menu_gio_hang}                        //span/following-sibling::p[text()="Giỏ hàng"]
 ${button_mua_hang}                      //p[contains(text(),"Mua hàng")]
@@ -69,3 +71,4 @@ ${button_xoa_san_pham}                  //button[text()="Xóa"]
 ${button_tiep_tuc_mua_sam}              //p[text()="Tiếp tục mua sắm"]
 ${popup_da_xoa_hang_hoa}                //p[text()="Đã xóa hàng hóa"]
 ${button_mua_hang_enable}               //p[contains(text(),"Mua hàng")]/parent::button[@tabindex="0"]
+${button_mua_them}                      //button[text()="Mua thêm"]
