@@ -144,14 +144,14 @@ Hover button danh mục sản phẩm
     mouse over                      ${button_danh_muc_san_pham}
 
 Click xem tất cả trong danh mục sản phẩm
-    mouse over                      ${button_danh_muc_san_pham}
+    wait element and click          ${button_danh_muc_san_pham}
     mouse over                      ${danh_muc_san_pham_dau_tien}
     ${ten_danh_muc_dau_tien}        get text     ${danh_muc_san_pham_dau_tien}
     wait element and click          ${button_xem_tat_ca_danh_muc_dau_tien}
     Wait for element to appear on page     //p[text()="Trang chủ"]/ancestor::li//following-sibling::li//p[text()="${ten_danh_muc_dau_tien}"]
 
 Kiểm tra click danh mục nào scroll list sản phẩm đến danh mục đó
-    mouse over                      ${button_danh_muc_san_pham}
+    wait element and click                      ${button_danh_muc_san_pham}
     mouse over                      ${danh_muc_san_pham_dau_tien}
     ${ten_danh_muc_dau_tien}        get text     ${danh_muc_san_pham_dau_tien}
     page should contain element    //p[text()="${ten_danh_muc_dau_tien}" and @texttype="text18S"]

@@ -185,7 +185,7 @@ home_sheetb_buynow
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Điều chỉnh thứ tự cho nhóm hàng Nước ngọt lên đầu trang
     Mở website      ${website}    ${browser}
     Click chọn mua sản phẩm ngoài trang chủ     ${ten_hh_GA_thuoc_tinh}
     Click button mua ngay
@@ -207,7 +207,7 @@ home_sheetb_add_to_cart
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Điều chỉnh thứ tự cho nhóm hàng Nước ngọt lên đầu trang
     Mở website      ${website}    ${browser}
     Click chọn mua sản phẩm ngoài trang chủ     ${ten_hh_GA_thuoc_tinh}
     Click button thêm giỏ hàng

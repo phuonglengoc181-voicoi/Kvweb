@@ -24,7 +24,7 @@ ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Màn giỏ hàng - Check hiển thị
     [Tags]    theme     Theme_39    Theme_40    retail    dev    staging    live    cart
-    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Điều chỉnh thứ tự cho nhóm hàng Nước ngọt lên đầu trang
     Thiết lập hiển thị hàng hóa và đặt hàng
     Mở website      ${website}    ${browser}
     Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home         ${ten_hh_kv}

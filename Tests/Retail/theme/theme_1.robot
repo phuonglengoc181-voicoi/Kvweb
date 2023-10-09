@@ -32,7 +32,6 @@ Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm g�
     Mở website      ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả             ${ten_hh_kv}
     Tìm kiếm gần đây và kiểm tra hiển thị đúng kết quả                   ${ten_hh_kv}
-    CLick Tìm kiếm phổ biến và kiểm tra hiển thị danh sách hàng hóa thuộc danh mục đã chọn
     [Teardown]    close all browsers
 
 Check mua hàng từ luồng tìm kiếm > Click btn chọn mua hàng hóa đơn

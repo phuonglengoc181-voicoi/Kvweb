@@ -26,7 +26,7 @@ Get danh sách nhóm hàng
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
-Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+Điều chỉnh thứ tự cho nhóm hàng Nước ngọt lên đầu trang
     ${resp}     Get danh sách nhóm hàng
     ${list_category}     get value from json    ${resp.json()}      $.._id
     ${list_category}    convert to string    ${list_category}

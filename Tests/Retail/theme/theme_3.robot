@@ -22,7 +22,7 @@ ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Màn detail sản phẩm - Check hiển thị đúng UI và thông tin sản phẩm
     [Tags]    theme     Theme_26    Theme_27    Theme_28    Theme_29    Theme_30    retail    dev    staging    live
-    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Điều chỉnh thứ tự cho nhóm hàng Nước ngọt lên đầu trang
     Mở website      ${website}    ${browser}
     Click sản phẩm theo tên sản phẩm                    ${ten_hh_kv}
     Check hiển thị màn detail sản phẩm được chọn        ${ten_hh_kv}

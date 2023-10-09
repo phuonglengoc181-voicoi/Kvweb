@@ -22,7 +22,7 @@ ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
 Check sản phẩm ở màn home - hàng hóa còn hàng
     [Tags]    theme     Theme_13    Theme_14    Theme_15        retail    dev    staging    live
-    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Điều chỉnh thứ tự cho nhóm hàng Nước ngọt lên đầu trang
     Mở website      ${website}    ${browser}
     Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home                       ${ten_hh_kv}
     Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home    ${ten_hh_kv}
@@ -37,7 +37,7 @@ Check sản phẩm ở màn home - hàng hóa hết hàng
 
 Hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào
     [Tags]    theme     Theme_18    retail    dev    staging    live
-    Điều chỉnh thứ tự cho bảng giá Nước ngọt lên đầu trang
+    Điều chỉnh thứ tự cho nhóm hàng Nước ngọt lên đầu trang
     Mở website      ${website}    ${browser}
     Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào    ${ten_hh_kv}   2
     [Teardown]    close all browsers
