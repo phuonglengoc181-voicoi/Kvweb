@@ -43,6 +43,34 @@ get pricebook info trong thiết lập hàng hóa
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
+Get promotion_formula_id theo tên bảng giá khuyến mại
+    [Arguments]    ${ten_bang_gia}
+    ${response}    get pricebook info trong thiết lập hàng hóa
+    ${promotion_formula_id}     get value from json    ${response.json()}    $..[?(@.name=="${ten_bang_gia}")].id
+    ${promotion_formula_id}     set variable        ${promotion_formula_id}[0]
+    [Return]    ${promotion_formula_id}
+
+Kiểm tra bảng giá khuyến mại đang áp dụng trong thiết lập hàng hóa theo tên bảng giá
+    [Arguments]    ${ten_bang_gia}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${id_bang_gia_km}    Get promotion_formula_id theo tên bảng giá khuyến mại    ${ten_bang_gia}
+        ${response}    Get thông tin cửa hàng
+        ${promotion_formula_id}    get value from json      ${response.json()}    $..promotion_formula_id
+        ${promotion_formula_id}    set variable    ${promotion_formula_id}[0]
+        ${check}    run keyword and return status    should be equal    ${promotion_formula_id}    ${id_bang_gia_km}
+        exit for loop if   ${check}
+        sleep    5s
+    END
+
+Kiểm tra chưa chọn bảng giá khuyến mại trong thiết lập hàng hóa
+    FOR    ${i}    IN RANGE    ${retry}
+        ${response}    Get thông tin cửa hàng
+        ${promotion_formula_id}    get value from json      ${response.json()}    $..promotion_formula_id
+        ${promotion_formula_id}    set variable    ${promotion_formula_id}[0]
+        ${check}    run keyword and return status    should be empty    ${promotion_formula_id}
+        exit for loop if   ${check}
+        sleep    5s
+    END
 Chọn bảng giá khuyến mại trong thiết lập hàng hóa
     [Arguments]     ${ten_bang_gia}
     ${response}    get pricebook info trong thiết lập hàng hóa

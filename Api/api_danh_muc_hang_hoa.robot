@@ -90,6 +90,7 @@ Tạo nhóm hàng
     [Arguments]    ${ten_nhom_hang}=random
     ${random}     generate random string     10     [LETTERS][NUMBERS]
     ${ten_nhom_hang}     set variable if        '${ten_nhom_hang}'=='random'    ${random}       ${ten_nhom_hang}
+    ${ten_nhom_hang}    run keyword if    '${ten_nhom_hang}'=='${random}'    catenate    A${random}
     ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
     ${body}           set variable         {"Category":{"Id":0,"Name":"${ten_nhom_hang}","ParentId":0},"CompareCateName":""}
     log               ${body}

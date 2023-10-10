@@ -372,6 +372,7 @@ Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hi
     [Arguments]    ${ten_danh_muc}
     wait element and click    ${button_danh_muc_san_pham}
     ${check}    run keyword and return status    page should contain element    ${button_xem_tat_ca_danh_muc}
+    Capture Page Screenshot
     run keyword if    ${check}    wait element and click    ${button_xem_tat_ca_danh_muc}
     wait until page finish loading
     run keyword if    ${check}    Kiểm tra danh mục sản phẩm hiển thị trên website bằng cách xem tất cả danh mục    ${ten_danh_muc}
@@ -380,8 +381,8 @@ Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hi
 Kiểm tra danh mục sản phẩm hiển thị trên website bằng cách xem tất cả danh mục
     [Arguments]    ${ten_danh_muc}
     FOR    ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status     Scroll To Element By Xpath with additional alignment    (//p[text()='${ten_danh_muc}'])[1]        false
-        run keyword if    ${check}    Click element using JS    (//p[text()='${ten_danh_muc}'])[1]
+        Capture Page Screenshot
+        ${check}    run keyword and return status   page should contain element    (//p[text()='${ten_danh_muc}'])[1]
         exit for loop if    ${check}
         run keyword if     '${i}'=='3'    fail
         sleep    ${retry_interval}
@@ -393,15 +394,45 @@ Kiểm tra danh mục sản phẩm hiển thị trên website
     FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status   page should contain element    (//p[text()='${ten_danh_muc}'])[1]
         exit for loop if    ${check}
+        run keyword if     '${i}'=='3'    fail
         sleep    ${retry_interval}
         reload page
         wait element and click    ${button_danh_muc_san_pham}
     END
 
+Xem tất cả danh mục sản phẩm và kiểm tra không có danh mục sản phẩm hiển thị trên website
+    [Arguments]    ${ten_danh_muc}
+    wait element and click    ${button_danh_muc_san_pham}
+    ${check}    run keyword and return status    page should contain element    ${button_xem_tat_ca_danh_muc}
+    Capture Page Screenshot
+    run keyword if    ${check}    wait element and click    ${button_xem_tat_ca_danh_muc}
+    wait until page finish loading
+    run keyword if    ${check}    Kiểm tra danh mục sản phẩm không có trên website    ${ten_danh_muc}
+    ...    ELSE     Kiểm tra danh mục sản phẩm trong dropdown-list danh mục sản phẩm không có trên website     ${ten_danh_muc}
+
 Kiểm tra danh mục sản phẩm không có trên website
     [Arguments]    ${ten_danh_muc}
-    scroll down on page
-    page should not contain element   (//p[text()="${ten_danh_muc}"])[1]
+    FOR    ${i}    IN RANGE    ${retry}
+        scroll down on page
+        Capture Page Screenshot
+        ${check}    run keyword and return status     page should not contain element   (//p[text()="${ten_danh_muc}"])[1]
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='3'    fail
+        sleep    ${retry_interval}
+        reload page
+    END
+
+Kiểm tra danh mục sản phẩm trong dropdown-list danh mục sản phẩm không có trên website
+    [Arguments]    ${ten_danh_muc}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status   page should not contain element   (//p[text()="${ten_danh_muc}"])[1]
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='3'    fail
+        sleep    ${retry_interval}
+        reload page
+        wait element and click    ${button_danh_muc_san_pham}
+        Capture Page Screenshot
+    END
 
 Click xem chi tiết hàng hóa trên trang homepage
     [Arguments]    ${ten_sp}

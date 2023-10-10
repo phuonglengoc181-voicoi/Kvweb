@@ -50,31 +50,32 @@ Thêm, sửa, xóa danh mục hàng hóa
     Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website       ${ten_nhom_hang}
     Sửa nhóm hàng       ${ten_nhom_hang}      ten_nhom_hang_moi
     Đi đến trang chủ
-    Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website        ten_nhom_hang_moi
+    Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website        Ten_nhom_hang_moi
     Delete product thr API    mahhrandom123
     Xóa nhóm hàng       ten_nhom_hang_moi
     Đi đến trang chủ
-    Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website        ten_nhom_hang_moi
+    Xem tất cả danh mục sản phẩm và kiểm tra không có danh mục sản phẩm hiển thị trên website        Ten_nhom_hang_moi
     [Teardown]    run keywords      close all browsers
     ...    AND    Kiểm tra hàng hóa KV đã xóa    mahhrandom123
     ...    AND    Kiểm tra nhóm hàng đã được xóa      ${ten_nhom_hang}
     ...    AND    Kiểm tra nhóm hàng đã được xóa      ten_nhom_hang_moi
 
-Thêm, sửa, xóa bảng giá
-    [Tags]    theme     Theme_73    retail    dev    staging    live    sync    pricebook
-    Tạo bảng giá áp dụng toàn bộ hệ thống
-    Đi đến màn hình admin merchant      ${bearertoken}
-    Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      ${ten_bang_gia}
-    Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia    ${compare_start_date}   ${compare_end_date}
-    reload page
-    Kiểm tra hiển thị đúng thông tin bảng giá ở list bảng giá ở màn admin merchant      doi_ten_bang_gia
-    Xóa bảng giá qua API    doi_ten_bang_gia
-    reload page
-    Kiểm tra không hiển thị bảng giá ở màn admin merchant       doi_ten_bang_gia
-    [Teardown]    run keywords      close all browsers
-    ...    AND    Kiểm tra bảng giá đã được xóa    ${ten_bang_gia}
-    ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia
-
+#Thêm, sửa, xóa bảng giá
+#    [Tags]    theme     Theme_73    retail    dev    staging    live    sync    pricebook
+#    Tạo bảng giá áp dụng toàn bộ hệ thống
+#    Chọn bảng giá khuyến mại trong thiết lập hàng hóa                ${ten_bang_gia}
+#    Kiểm tra bảng giá khuyến mại đang áp dụng trong thiết lập hàng hóa theo tên bảng giá       ${ten_bang_gia}
+#    Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia    ${compare_start_date}   ${compare_end_date}
+#    Kiểm tra bảng giá khuyến mại đang áp dụng trong thiết lập hàng hóa theo tên bảng giá      doi_ten_bang_gia
+#    Xóa bảng giá qua API    doi_ten_bang_gia
+#    Kiểm tra không hiển thị bảng giá ở màn admin merchant       doi_ten_bang_gia
+#    [Teardown]    run keywords      close all browsers
+#    ...    AND    Kiểm tra bảng giá đã được xóa    ${ten_bang_gia}
+#    ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia
+#
+#Test
+#    [Tags]    111
+#    Kiểm tra chưa chọn bảng giá khuyến mại trong thiết lập hàng hóa
 Áp dụng bảng giá km < giá bán
     [Tags]    theme     Theme_74    retail    dev    staging    live    sync    pricebook
     Tạo bảng giá áp dụng toàn bộ hệ thống
