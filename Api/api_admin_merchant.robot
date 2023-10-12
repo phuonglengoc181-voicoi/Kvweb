@@ -46,7 +46,7 @@ get pricebook info trong thiết lập hàng hóa
 Get promotion_formula_id theo tên bảng giá khuyến mại
     [Arguments]    ${ten_bang_gia}
     ${response}    get pricebook info trong thiết lập hàng hóa
-    ${promotion_formula_id}     get value from json    ${response.json()}    $..[?(@.name=="${ten_bang_gia}")].id
+    ${promotion_formula_id}     get value from json    ${response.json()}    $.response[?(@.name=="${ten_bang_gia}")].id
     ${promotion_formula_id}     set variable        ${promotion_formula_id}[0]
     [Return]    ${promotion_formula_id}
 
@@ -71,7 +71,8 @@ Kiểm tra chưa chọn bảng giá khuyến mại trong thiết lập hàng hó
         exit for loop if   ${check}
         sleep    5s
     END
-Chọn bảng giá khuyến mại trong thiết lập hàng hóa
+
+API Chọn bảng giá khuyến mại trong thiết lập hàng hóa
     [Arguments]     ${ten_bang_gia}
     ${response}    get pricebook info trong thiết lập hàng hóa
     ${promotion_formula_id}    get value from json       ${response.json()}    $..response[?(@.name=="${ten_bang_gia}")].id
@@ -84,3 +85,11 @@ Chọn bảng giá khuyến mại trong thiết lập hàng hóa
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Chọn bảng giá khuyến mại trong thiết lập hàng hóa
+    [Arguments]     ${ten_bang_gia}
+    FOR  ${i}  IN RANGE    ${retry}
+        ${check}    run keyword and return status    API Chọn bảng giá khuyến mại trong thiết lập hàng hóa    ${ten_bang_gia}
+        exit for loop if    ${check}
+        sleep    ${retry_interval}
+    END
