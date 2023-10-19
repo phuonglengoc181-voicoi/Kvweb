@@ -71,7 +71,7 @@ Kiểm tra hiển thị và click btn khám phá thêm về chợ giao diện
     page should contain element    ${button_tuy_chinh_giao_dien}
     page should contain element    ${title_giao_dien_dang_su_dung}
     wait element and click         ${button_kham_pha_them}
-    wait until element is visible  ${title_cho_giao_dien}
+    wait until element is visible  ${title_kho_giao_dien}
 
 Check hiển thị đúng UI tên miền
     page should contain element     ${title_gioi_thieu_ten_mien}
@@ -215,7 +215,7 @@ ${button_thay_anh_dai_dien}                 //p[text()="Ảnh đại diện"]/fo
 ${button_thay_anh_bia}                      //p[text()="Ảnh bìa"]/following-sibling::button
 ${menu_gio_hang}                            //span/following-sibling::p[text()="Giỏ hàng"]
 ${textbox_tim_kiem_san_pham}                //input[@placeholder="Tìm kiếm sản phẩm"]
-${title_cho_giao_dien}                      //p[text()="Chợ giao diện"]
+${title_kho_giao_dien}                      //p[text()="Kho giao diện"]
 ${menu_giao_dien_cua_hang}                  //p[text()="Giao diện cửa hàng"]
 ${menu_thiet_lap_hang_hoa}                  //p[text()="Thiết lập hàng hóa"]
 ${menu_ten_mien}                            //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Tên miền"]

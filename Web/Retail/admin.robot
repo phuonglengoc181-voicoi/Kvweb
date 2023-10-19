@@ -53,7 +53,7 @@ Kiểm tra đúng luồng chia sẻ website
     page should contain element    ${button_tai_xuong_pdf}
 
 Kiểm tra hiển thị màn hình chợ giao diện
-    page should contain element    ${title_cho_giao_dien}
+    page should contain element    ${title_kho_giao_dien}
 
 Kiểm tra tắt cho phép đặt hàng khi hết tồn kho
     ${response}    Get thông tin thiết lập web bán hàng
@@ -61,7 +61,7 @@ Kiểm tra tắt cho phép đặt hàng khi hết tồn kho
     run keyword if    '${allow_order_when_out_stock}[0]'=='true'    Thiết lập hiển thị hàng hóa và đặt hàng    true    false
 
 *** Variables ***
-${title_cho_giao_dien}                  //p[text()="Chợ giao diện"]
+${title_kho_giao_dien}                  //p[text()="Kho giao diện"]
 ${button_website}                       //button[normalize-space(.) ="Website"]
 ${button_thiet_lap_website}             //button[text()="Thiết lập website"]
 ${button_thiet_lap_mo_rong}             //button[text()="Thiết lập mở rộng"]

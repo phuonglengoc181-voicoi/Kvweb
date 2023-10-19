@@ -86,7 +86,7 @@ mc_catetop_display
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu danh mục sản phẩm nổi bật
-    Click togle tắt/bật danh mục sản phẩm đầu tiên
+    Click toggle tắt/bật danh mục sản phẩm đầu tiên
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

@@ -148,6 +148,17 @@ Kiểm tra giá hàng hóa đã thay đổi
     [Arguments]    ${ten_sp}
     ${resp}    Lấy thông tin trên web bán hàng
 
+Click textbox tên người nhận
+    wait element and click    ${textbox_ten_khach_hang}
+
+Click textbox số điện thoại
+    wait element and click    ${textbox_so_dien_thoai}
+
+Click radio button nhận tại cửa hàng
+    wait element and click    ${radio_button_nhan_tai_cua_hang}
+
+Click radio button giao hàng tận nơi
+    wait element and click    ${radio_button_giao_hang_tan_noi}
 *** Variables ***
 ${title_don_hang_dang_duoc_xu_ly}       //p[text()="Đơn hàng đang được xử lý"]
 ${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]

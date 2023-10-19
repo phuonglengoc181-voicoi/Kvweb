@@ -8,8 +8,8 @@ Click button điều chỉnh thứ tự
 Click button tạo danh mục
     wait element and click    ${button_tao_danh_muc}
 
-Click togle tắt/bật danh mục sản phẩm đầu tiên
-    wait element and click    ${togle_tat_bat_danh_muc_sp_dau_tien}
+Click toggle tắt/bật danh mục sản phẩm đầu tiên
+    wait element and click    ${toggle_tat_bat_danh_muc_sp_dau_tien}
 
 Click thao tác xóa danh mục nổi bật đầu tiên và ấn nút hủy
     wait element and click      ${button_xoa_danh_muc_dau_tien}
@@ -38,7 +38,7 @@ Click button xác nhận
 *** Variables ***
 ${button_dieu_chinh_thu_tu}                                 //*[text()="Điều chỉnh thứ tự"]
 ${button_tao_danh_muc}                                      //*[text()="Tạo danh mục"]
-${togle_tat_bat_danh_muc_sp_dau_tien}                       //tbody/tr[1]/td[3]//span[contains(@class,'PrivateSwitchBase')]
+${toggle_tat_bat_danh_muc_sp_dau_tien}                       //tbody/tr[1]/td[3]//span[contains(@class,'PrivateSwitchBase')]
 ${button_xoa_danh_muc_dau_tien}                             //tbody/tr[1]/td[4]//*[text()="Xóa"]
 ${button_confirm_delete}                                    //button[text()="Xóa"]
 ${button_huy}                                               //button[text()="Hủy"]
