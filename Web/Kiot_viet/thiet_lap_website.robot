@@ -53,7 +53,7 @@ Click chỉnh sửa thông tin website và kiểm tra hiển thị màn kvpos th
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     wait until page finish loading
-    page should contain element         ${menu_thong_tin_cua_hang}
+    page should contain element         ${title_thong_tin_lien_he}
 
 Click xem website và kiểm tra hiển thị website bán hàng
     wait element and click    ${button_xem_website}
