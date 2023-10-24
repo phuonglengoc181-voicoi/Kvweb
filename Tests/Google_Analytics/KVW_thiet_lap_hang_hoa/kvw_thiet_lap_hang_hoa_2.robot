@@ -22,7 +22,7 @@ kvw_setting_sync
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     Click đồng bộ và kiểm tra đồng bộ đang xử lý
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -43,7 +43,7 @@ kvw_setting_price_promo
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     wait element and click              ${dropdown_list_chon_bang_gia_km}
     wait element and click              ${bang_gia_thu_2_trong_dropdown_list}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -65,7 +65,7 @@ kvw_setting_product_save
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}
     wait element and click              ${button_luu_thay_doi}
 #Lấy số event count trên Realtime report Google Analytics lần 2

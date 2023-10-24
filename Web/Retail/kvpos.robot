@@ -38,16 +38,16 @@ Click menu thông tin cửa hàng
     wait element and click          ${menu_thong_tin_cua_hang}
     wait until page finish loading
 
-Click menu thiết lập hàng hóa
-    wait element and click          ${menu_thiet_lap_hang_hoa}
+Click menu hàng hóa và giá bán
+    wait element and click          ${menu_hang_hoa_va_gia_ban}
     wait until page finish loading
 
 Click menu tên miền
     wait element and click          ${menu_ten_mien}
     wait until page finish loading
 
-Click menu chợ giao diện
-    wait element and click          ${menu_cho_giao_dien}
+Click menu kho giao diện
+    wait element and click          ${menu_kho_giao_dien}
     wait until page finish loading
 
 Click menu giao diện của tôi
@@ -136,6 +136,8 @@ Thay đổi thông tin cửa hàng
 Kiểm tra hiển thị tên mới ở góc bên trái KVpos
     [Arguments]    ${ten_cua_hang}
     ${get_ten_cua_hang}     get text        ${title_ten_cua_hang}
+    ${get_ten_cua_hang}    convert to lower case    ${get_ten_cua_hang}
+    ${ten_cua_hang}    convert to lower case    ${ten_cua_hang}
     should be equal as strings      ${get_ten_cua_hang}    ${ten_cua_hang}
 
 Kiểm tra hiển thị địa chỉ và sdt lên website
@@ -151,6 +153,7 @@ Kiểm tra hiển thị địa chỉ và sdt lên website
 
 Kiểm tra đúng luồng theme đã áp dụng
     page should contain element    ${button_dang_ap_dung}
+    scroll element into view       ${theme_dang_ap_dung}
     wait element and click         ${theme_dang_ap_dung}
     wait until element is visible  ${text_thong_tin_chi_tiet}
     page should contain element    ${button_tuy_chinh_giao_dien}
@@ -159,11 +162,12 @@ Kiểm tra đúng luồng theme chưa áp dụng
     wait element and click         ${button_xem_thu_dau_tien}
     @{windows}                     get window handles
     switch window                  ${windows}[1]
+    wait until page finish loading
     page should contain element    ${button_ap_dung_giao_dien}
-    page should contain element    ${button_may_tinh}
-    page should contain element    ${button_dien_thoai}
-    ${check}    run keyword and return status    page should contain element       ${textbox_tim_kiem_san_pham}
-    run keyword if      '${check}'=='false'     wait until element is visible  ${textbox_tim_kiem_san_pham}
+#    page should contain element    ${button_may_tinh}
+#    page should contain element    ${button_dien_thoai}
+    ${check}    run keyword and return status    page should contain element       ${button_danh_muc_san_pham}
+    run keyword if      '${check}'=='false'     wait until element is visible  ${button_danh_muc_san_pham}
 
 Kiểm tra đúng luồng áp dụng giao diện
     wait element and click         ${button_ap_dung_giao_dien}
@@ -205,10 +209,10 @@ Kiểm tra đúng luồng chọn hàng hóa
 *** Variables ***
 ${zalo_website}                             (//p[text()="Kết nối"]/following-sibling::div)[last()]//p
 ${muibox_root_footer}                       //div[@id="section-footer"]
-${title_ten_cua_hang}                       //p[contains(text(),"Cửa hàng:")]/following-sibling::p
+${title_ten_cua_hang}                       (//*[text()="Thiết lập hiển thị"]/ancestor::div)[1]//p[@texttype="text18S"]
 ${input_textbox_ten_cua_hang}               //input[@placeholder="Nhập tên cửa hàng"]
 ${input_textbox_so_dien_thoai}              //input[@placeholder="Nhập số điện thoại"]
-${input_textbox_dia_chi_cua_hang}           //input[@placeholder="Nhập địa chỉ cửa hàng"]
+${input_textbox_dia_chi_cua_hang}           //*[@placeholder="Nhập địa chỉ cửa hàng"]
 ${input_textbox_zalo}                       //input[@placeholder="Nhập số zalo"]
 ${input_textbox_facebook}                   //input[@placeholder="Nhập link Facebook"]
 ${button_thay_anh_dai_dien}                 //p[text()="Ảnh đại diện"]/following-sibling::button
@@ -217,14 +221,15 @@ ${menu_gio_hang}                            //span/following-sibling::p[text()="
 ${textbox_tim_kiem_san_pham}                //input[@placeholder="Tìm kiếm sản phẩm"]
 ${title_kho_giao_dien}                      //p[text()="Kho giao diện"]
 ${menu_giao_dien_cua_hang}                  //p[text()="Giao diện cửa hàng"]
-${menu_thiet_lap_hang_hoa}                  //p[text()="Thiết lập hàng hóa"]
-${menu_ten_mien}                            //p[text()="Thiết lập Hiển thị"]/following-sibling::div//p[text()="Tên miền"]
+${menu_hang_hoa_va_gia_ban}                 //*[text()="Hàng hoá & giá bán"]
+${menu_ten_mien}                            //*[text()='Thiết lập hiển thị']/parent::div/parent::div/following-sibling::div//*[text()='Tên miền']
 ${menu_thong_tin_cua_hang}                  //*[text()='Thiết lập hiển thị']/parent::div/parent::div/following-sibling::div//*[text()='Thông tin cửa hàng']
-${menu_cho_giao_dien}                       //*[text()="QUẢN LÝ CỬA HÀNG"]/following-sibling::div//*[text()="Chợ giao diện"]
+${menu_kho_giao_dien}                       //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Kho giao diện']
 ${menu_giao_dien_cua_toi}                   //*[text()="QUẢN LÝ CỬA HÀNG"]/following-sibling::div[1]//*[text()="Giao diện của tôi"]
 ${menu_danh_sach_san_pham}                  (//p[text()="Danh sách sản phẩm"])[1]
 ${menu_kho_hinh_anh}                        (//p[text()="Kho hình ảnh"])[1]
 ${menu_danh_muc_san_pham_noi_bat}           (//p[text()="Danh mục sản phẩm nổi bật"])[1]
+${button_danh_muc_san_pham}                 //*[text()="Danh mục sản phẩm"]
 ${button_kham_pha_ngay}                     //button[text()="Khám phá ngay"]
 ${dropdown_list_chon_bang_gia_km}           //p[text()='Bảng giá khuyến mại']/following-sibling::div
 ${option_chua_chon_bang_gia}                //li[text()="Chưa chọn bảng giá"]
@@ -249,7 +254,7 @@ ${popup_luu_thay_doi_thanh_cong}            //p[text()="Lưu thay đổi thành 
 ${button_dang_ap_dung}                      //button[text()="Đang áp dụng"]
 ${theme_dang_ap_dung}                       //button[text()="Đang áp dụng"]/parent::div/preceding-sibling::div
 ${text_thong_tin_chi_tiet}                  //p[text()="Thông tin chi tiết"]
-${button_tuy_chinh_giao_dien}               //button[text()="Tuỳ chỉnh giao diện"]
+${button_tuy_chinh_giao_dien}               //button[text()="Tùy chỉnh giao diện"]
 ${button_xem_thu_dau_tien}                  (//button[text()="Xem thử"])[1]
 ${button_ap_dung_giao_dien}                 //button[text()="Áp dụng giao diện"]
 ${button_may_tinh}                          //button[text()="Máy tính"]

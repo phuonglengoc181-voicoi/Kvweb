@@ -42,8 +42,9 @@ Check phần chung - check gian hàng đã xuất bản - click btn xem website
     Kiểm tra hiển thị website bán hàng
     [Teardown]    close all browsers
 
-Check phần chung - check gian hàng đã xuất bản - đồng bộ thủ công
-    [Tags]    kvpos     Pos_08    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
-    Click đồng bộ sản phẩm và kiểm tra đang đồng bộ lên website
-    [Teardown]    close all browsers
+#Check phần chung - check gian hàng đã xuất bản - đồng bộ thủ công
+#    [Documentation]    bỏ case này vì iframe bỏ nút đồng bộ thủ công
+#    [Tags]    kvpos     Pos_08    retail    dev    staging    live
+#    Đi đến màn hình admin merchant    ${bearertoken}
+#    Click đồng bộ sản phẩm và kiểm tra đang đồng bộ lên website
+#    [Teardown]    close all browsers

@@ -22,7 +22,7 @@ kvw_setting_product_type _ producttypeId: "Hanghoadichvu"
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     wait element and click              ${checkbox_hang_hoa_dich_vu}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -43,7 +43,7 @@ kvw_setting_product_type _ producttypeId: "Hanghoacombo"
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     wait element and click              ${checkbox_hang_hoa_combo}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -64,7 +64,7 @@ kvw_setting_product
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     Tắt thiết lập cho phép đặt hàng khi hết tồn kho
     wait element and click              ${radio_btn_con_hang_trong_kho}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -86,7 +86,7 @@ kvw_setting_quality
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}

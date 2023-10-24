@@ -23,7 +23,7 @@ ${ten_hh_dich_vu}       Coca dịch vụ
 Thiết lập hiển thị - Checkbox/uncheck hàng hóa dịch vụ - Hiển thị/không hiển thị hàng dịch vụ trên website bán hàng
     [Tags]    kvpos     Pos_16    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     Tick checkbox hàng hóa dịch vụ
     Click xem website và kiểm tra hiển thị website bán hàng
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                            ${ten_hh_dich_vu}
@@ -37,7 +37,7 @@ Thiết lập hiển thị - Checkbox/uncheck hàng hóa dịch vụ - Hiển th
 Thiết lập hiển thị - On/off btn còn hàng trong kho - Hiển thị hàng hóa thỏa màn điều kiện tồn kho trên website bán hàng
     [Tags]    kvpos     Pos_17    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu thiết lập hàng hóa
+    Click menu hàng hóa và giá bán
     Tắt thiết lập cho phép đặt hàng khi hết tồn kho
     Bật thiết lập trạng thái hàng hóa còn hàng trong kho
     Mở website                                                                          ${website}    ${browser}
@@ -60,12 +60,13 @@ Thiết lập hiển thị - On/off btn Cho phép đặt hàng khi hết tồn -
     Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng                                ${ten_hh_het_hang}
     [Teardown]    close all browsers
 
-Thiết lập hiển thị - Đồng bộ thủ công - Đồng bộ hàng hóa còn thiếu lên website
-    [Tags]    kvpos     Pos_19    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu thiết lập hàng hóa
-    Click button đồng bộ và kiểm tra đang đồng bộ lên website
-    [Teardown]    close all browsers
+#Thiết lập hiển thị - Đồng bộ thủ công - Đồng bộ hàng hóa còn thiếu lên website
+#    [Documentation]    Bỏ case này do bỏ nút đồng bộ
+#    [Tags]    kvpos     Pos_19    retail    dev    staging    live
+#    Đi đến màn hình admin merchant    ${bearertoken}
+#    Click menu hàng hóa và giá bán
+#    Click button đồng bộ và kiểm tra đang đồng bộ lên website
+#    [Teardown]    close all browsers
 
 Thiết lập hiển thị - Chọn bảng giá - Đúng luồng chọn bảng giá
     [Tags]    kvpos     Pos_20    retail    dev    staging    live

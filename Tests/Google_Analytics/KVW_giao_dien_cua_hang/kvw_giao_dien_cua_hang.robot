@@ -23,7 +23,7 @@ mc_theme
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -43,7 +43,7 @@ mc_theme_preview
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click button xem thử đầu tiên trong chợ giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -64,7 +64,7 @@ mc_theme_detail
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click theme đầu tiên trong chợ giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -85,7 +85,7 @@ mc_theme_detail_preview
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click theme chưa áp dụng đầu tiên trong chợ giao diện
     Click button xem thử
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -107,7 +107,7 @@ mc_theme_detail_apply
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click theme chưa áp dụng đầu tiên trong chợ giao diện
     Click button áp dụng giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -129,7 +129,7 @@ mc_theme_detail_breadcrum
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click theme chưa áp dụng đầu tiên trong chợ giao diện
     Click link breadcrum chợ giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -151,7 +151,7 @@ mc_theme_detail_edit
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click theme đang áp dụng
     Click button tùy chỉnh giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -173,7 +173,7 @@ mc_theme_detail_edit
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click theme đang áp dụng
     Click button tùy chỉnh giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -195,7 +195,7 @@ mc_theme_preview_apply
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click button xem thử đầu tiên trong chợ giao diện
     @{windows}                          get window handles
     switch window                       ${windows}[1]
@@ -219,7 +219,7 @@ mc_theme_preview_device
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Click button xem thử đầu tiên trong chợ giao diện
     @{windows}                          get window handles
     switch window                       ${windows}[1]

@@ -39,14 +39,14 @@ Tên miền - Check tên miền mặc định - Đúng tên miền mặc định
 Giao diện cửa hàng - Chợ giao diện - Theme đã áp dụng - Đúng ui, đúng luồng Xem thử từ theme detail
     [Tags]    kvpos     Pos_24    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Kiểm tra đúng luồng theme đã áp dụng
     [Teardown]    close all browsers
 
 Giao diện cửa hàng - Chợ giao diện - Theme chưa áp dụng
     [Tags]    kvpos     Pos_25    Pos_26    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu chợ giao diện
+    Click menu kho giao diện
     Kiểm tra đúng luồng theme chưa áp dụng
     Kiểm tra đúng luồng áp dụng giao diện
     [Teardown]      run keywords    close all browsers
