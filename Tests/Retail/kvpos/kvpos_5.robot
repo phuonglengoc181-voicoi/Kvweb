@@ -23,14 +23,14 @@ ${ten_hh_dich_vu}       Coca dịch vụ
 Giao diện cửa hàng - Giao diện của tôi - Đúng ui, click Khám phá ngay về chợ giao diện
     [Tags]    kvpos     Pos_27    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu giao diện của tôi
-    Kiểm tra hiển thị và click btn khám phá thêm về chợ giao diện
+    Click menu chỉnh sửa giao diện
+    Kiểm tra hiển thị và click btn khám phá thêm về kho giao diện
     [Teardown]    close all browsers
 
 Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
     [Tags]    kvpos     Pos_28      Pos_30     retail    dev    staging    live
     Đi đến màn hình admin merchant                          ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     ${ma_hh_kv}            ${ten_hh_kv}
     Ẩn hàng hóa lên website        ${ten_hh_kv}
     wait element and click         ${button_xem_website_admin_merchant}
@@ -43,7 +43,7 @@ Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
 Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
     [Tags]    kvpos     Pos_29      Pos_31     retail    dev    staging    live
     Đi đến màn hình admin merchant                          ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Chọn bộ lọc theo trạng thái             Đang hiển thị trên website
     Kiểm tra đúng luồng chọn hàng hóa
     Chọn bộ lọc theo trạng thái             Bị ẩn khỏi website

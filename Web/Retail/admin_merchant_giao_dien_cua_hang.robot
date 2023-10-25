@@ -23,8 +23,8 @@ Click link breadcrum chợ giao diện
 Click theme đang áp dụng
     wait element and click                  ${theme_dang_ap_dung}
 
-Click button tùy chỉnh giao diện
-    wait element and click                  ${button_tuy_chinh_giao_dien}
+Click button chỉnh sửa giao diện
+    wait element and click                  ${button_chinh_sua_giao_dien}
 
 Click button preview máy tính
     wait element and click                  ${button_preview_may_tinh}
@@ -44,7 +44,7 @@ ${theme_dau_tien_trong_cho_giao_dien}       (//*[@alt="theme item"])[1]
 ${button_ap_dung_giao_dien}                 //button[text()="Áp dụng giao diện"]
 ${breadcrum_cho_giao_dien}                  //a[text()="Chợ giao diện"]
 ${theme_dang_ap_dung}                       (//button[text()="Đang áp dụng"])[1]/parent::*/preceding-sibling::*
-${button_tuy_chinh_giao_dien}               //button[text()="Tuỳ chỉnh giao diện"]
+${button_chinh_sua_giao_dien}               //button[text()="Chỉnh sửa giao diện"]
 ${button_preview_may_tinh}                  //button[text()="Máy tính"]
 ${button_preview_dien_thoai}                //button[text()="Máy tính"]
 ${button_kham_pha_them}                     //button[text()="Khám phá thêm"]

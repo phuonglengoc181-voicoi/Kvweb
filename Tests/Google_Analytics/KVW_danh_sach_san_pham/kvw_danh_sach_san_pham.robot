@@ -23,7 +23,7 @@ mc_prodlist
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -43,7 +43,7 @@ mc_prodlist_sort
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click icon sort tên sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -64,7 +64,7 @@ mc_prodlist_search
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click textbox search tên sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -85,7 +85,7 @@ mc_prodlist_filter
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click button bộ lọc
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -106,7 +106,7 @@ mc_prodlist_status
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click button trạng thái của sản phẩm đầu tiên trong bảng danh sách sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -127,7 +127,7 @@ mc_prodlist_sort_cate_del
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+   Click menu danh sách hàng hóa
     Click button bộ lọc
     Chọn trạng thái Đang hiển thị trên website và click áp dụng bộ lọc
     Tắt bộ lọc đang áp dụng
@@ -150,7 +150,7 @@ mc_prodlist_filter_close
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click button bộ lọc
     Click button close tắt popup bộ lọc
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -172,7 +172,7 @@ mc_prodlist_filter_cate
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click button bộ lọc
     Click chọn dropdown-list chọn nhóm hàng
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -194,7 +194,7 @@ mc_prodlist_filter_status
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click button bộ lọc
     Click chọn dropdown-list chọn trạng thái
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -216,7 +216,7 @@ mc_prodlist_filter_cancel
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click button bộ lọc
     Click button hủy trong popup bộ lọc
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -238,7 +238,7 @@ mc_prodlist_filter_apply
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click button bộ lọc
     Click button áp dụng bộ lọc trong popup bộ lọc
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -260,7 +260,7 @@ mc_prodlist_filter_reset
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click button bộ lọc
     Click button đặt lại trong popup bộ lọc
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -282,7 +282,7 @@ mc_prodlist_hide
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click checkbox chọn của nhóm hàng đầu tiên
     Click button hiển thị nhóm hàng được chọn
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -304,7 +304,7 @@ mc_prodlist_unhide
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu danh sách sản phẩm
+    Click menu danh sách hàng hóa
     Click checkbox chọn của nhóm hàng đầu tiên
     Click button ẩn nhóm hàng được chọn
 #Lấy số event count trên Realtime report Google Analytics lần 2

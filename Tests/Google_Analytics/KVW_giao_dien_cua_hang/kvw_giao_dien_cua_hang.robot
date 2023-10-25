@@ -153,7 +153,7 @@ mc_theme_detail_edit
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu kho giao diện
     Click theme đang áp dụng
-    Click button tùy chỉnh giao diện
+    Click button chỉnh sửa giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -175,7 +175,7 @@ mc_theme_detail_edit
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu kho giao diện
     Click theme đang áp dụng
-    Click button tùy chỉnh giao diện
+    Click button chỉnh sửa giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -244,7 +244,7 @@ mc_mystore
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu giao diện của tôi
+    Click menu chỉnh sửa giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -264,8 +264,8 @@ mc_mystore_edit
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu giao diện của tôi
-    Click button tùy chỉnh giao diện
+    Click menu chỉnh sửa giao diện
+    Click button chỉnh sửa giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -285,7 +285,7 @@ mc_mystore_discover
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu giao diện của tôi
+    Click menu chỉnh sửa giao diện
     Click button khám phá thêm
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}

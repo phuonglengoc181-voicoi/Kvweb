@@ -15,6 +15,7 @@ Wait until page finish loading
 Wait until table finish loading
     run keyword and ignore error    SeleniumLibrary.wait until page contains element            ${loading_mask}
     run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${loading_mask}
+    run keyword and ignore error    SeleniumLibrary.wait until page does not contain element    ${icon_loading_progress}
 
 Wait until Google Analytics page finish loading
     [Arguments]      ${timeout}=30s
@@ -32,3 +33,4 @@ ${item_loading}                     (//*[contains(@class,"MuiCircularProgress-sv
 ${loader_message}                   //div[@class="loader-message"]
 ${linear_progress}                  //div[@class="mdc-linear-progress__bar mdc-linear-progress__secondary-bar"]
 #${progressbar}                      //div[@role="progressbar"]
+${icon_loading_progress}            (//*[contains(@class,"MuiCircularProgress-svg")])[1]
