@@ -202,11 +202,36 @@ pb_topbanner_save
 #thao tác trên KV
     Đi đến màn hình page builder
     Click menu banner top
-    Chọn bố cục hiển thị là banner văn bản
-    Click button đổi màu nền
+    Click toggle top banner display
+    Click button lưu
+    Click menu banner top
+    Click toggle top banner display
+    Click button lưu
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     pb_topbanner_save        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_topbanner_turnon
+    [Tags]    GA    merchant    live     pb_topbanner_turnon    pb_topbanner
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_topbanner_turnon
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner top
+    Kiểm tra banner top đang tắt và click togger để tắt banner top
+    Click button bật nội dung
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_topbanner_turnon        ${event_count_1}
     [Teardown]    close all browsers

@@ -13,6 +13,8 @@ ${button_doi_mau_nen}                   (//button[text()='Đổi màu'])[1]
 ${button_doi_mau_van_ban}               (//button[text()='Đổi màu'])[last()]
 ${bo_cuc_banner_hinh_ảnh}               //*[text()='Banner hình ảnh']
 ${bo_cuc_banner_van_ban}                //*[text()='Banner văn bản']
+${button_luu}                           //*[text()='Lưu']/parent::button
+${button_bat_noi_dung}                  //button[text()='Bật nội dung']
 *** Keywords ***
 Click button top banner back
     wait element and click    ${button_pb_topbanner_back}
@@ -42,4 +44,12 @@ Chọn bố cục hiển thị là banner văn bản
 Click button đổi màu nền
     wait element and click    ${button_doi_mau_nen}
 
+Click button lưu
+    wait element and click    ${button_luu}
 
+Kiểm tra banner top đang tắt và click togger để tắt banner top
+    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    run keyword if    '${check}'=='False'    Click toggle top banner display
+
+Click button bật nội dung
+    wait element and click    ${button_bat_noi_dung}
