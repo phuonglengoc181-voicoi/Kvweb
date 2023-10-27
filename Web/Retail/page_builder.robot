@@ -37,3 +37,6 @@ Click button xuất bản
 
 Click menu banner top
     wait element and click    ${menu_banner_top}
+
+Click menu đầu trang
+    wait element and click    ${menu_dau_trang}
