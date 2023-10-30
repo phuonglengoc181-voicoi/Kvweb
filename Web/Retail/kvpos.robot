@@ -155,7 +155,7 @@ Kiểm tra đúng luồng theme đã áp dụng
     scroll element into view       ${theme_dang_ap_dung}
     wait element and click         ${theme_dang_ap_dung}
     wait until element is visible  ${text_thong_tin_chi_tiet}
-    page should contain element    ${button_chinh_sua_giao_dien}
+    page should contain element    ${button_tuy_chinh_giao_dien}
 
 Kiểm tra đúng luồng theme chưa áp dụng
     wait element and click         ${button_xem_thu_dau_tien}
@@ -252,6 +252,7 @@ ${popup_luu_thay_doi_thanh_cong}            //p[text()="Lưu thay đổi thành 
 ${button_dang_ap_dung}                      //button[text()="Đang áp dụng"]
 ${theme_dang_ap_dung}                       //button[text()="Đang áp dụng"]/parent::div/preceding-sibling::div
 ${text_thong_tin_chi_tiet}                  //p[text()="Thông tin chi tiết"]
+${button_tuy_chinh_giao_dien}               //button[text()="Tùy chỉnh giao diện"]
 ${button_chinh_sua_giao_dien}               //button[text()="Chỉnh sửa giao diện"]
 ${button_xem_thu_dau_tien}                  (//button[text()="Xem thử"])[1]
 ${button_ap_dung_giao_dien}                 //button[text()="Áp dụng giao diện"]
