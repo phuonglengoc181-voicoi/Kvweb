@@ -493,7 +493,7 @@ Click button đọc thêm nội dung
 *** Variables ***
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${text_ket_qua_tim_kiem}                (//p[text()="Kết quả tìm kiếm"]/following-sibling::div)[1]/p[1]
-${title_ket_qua_tim_kiem}               //p[text()="Kết quả tìm kiếm"]
+${title_ket_qua_tim_kiem}               //*[contains(text(),'Tìm kiếm:')]
 ${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]
 ${input_sl_man_hinh_detail}             //p[text()="Số lượng:"]/following-sibling::div//input
 ${button_them_gio_hang}                 //button[text()="Thêm giỏ hàng"]
