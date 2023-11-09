@@ -1,7 +1,7 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://testz14.kiotviet.vn/man/#
-${website}                  https://testz14.kiotvietweb.vn/
+${web_url}                  https://kvweb.kiotviet.vn/man/#
+${website}                  https://kvweb.kiotvietweb.vn/
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123
+${password}                 12345678
 ${iframe}                   //iframe[contains(@src,"newadmin")]
 
 #GA
@@ -21,15 +21,15 @@ ${properties&app_fnb}       Fnb [Production]
 
 #Api
 ${API_URL}                  https://api-man2.kiotviet.vn/api
-${BRANCH_ID}                1240903
+${BRANCH_ID}                149658
 ${URL}                      https://api-man2.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://newadmin.kiotvietweb.vn
 ${ENV_SRC}
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123
-${RETAILER_NAME}            testz14
-${retailer_id}              1451256
+${USER_PASSWORD}            12345678
+${RETAILER_NAME}            kvweb
+${retailer_id}              500379569
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${location_id_chi_nhanh_trung_tam}              637edc45189d847eb109dd13
