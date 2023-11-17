@@ -14,7 +14,6 @@ Click chia sẻ website
 
 Kiểm tra đúng luồng chia sẻ website
     page should contain element    ${title_chia_se_website_ban_hang}
-    page should contain element    ${title_copy_link_website_ban_hang}
     page should contain element    ${button_sao_chep}
     page should contain element    ${button_tai_xuong_pdf}
 
@@ -143,7 +142,7 @@ Kiểm tra hiển thị địa chỉ và sdt lên website
     [Arguments]    ${address}    ${phone}    ${zalo}
     scroll element into view    ${muibox_root_footer}
     page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="${address}"]/parent::div/following-sibling::div//p
+    ${sdt}    wait element and get text      //p[text()="${address}"]/ancestor::a/following-sibling::div//p
     ${sdt}      replace string    ${sdt}    ${space}   ${empty}
     should be equal as numbers    ${sdt}    ${phone}
     ${get_zalo}    wait element and get text      ${zalo_website}
@@ -234,7 +233,7 @@ ${option_chua_chon_bang_gia}                //li[text()="Chưa chọn bảng gi�
 ${bang_gia_thu_2_trong_dropdown_list}       (//li[text()="Chưa chọn bảng giá"]/following-sibling::li)[1]
 ${button_luu_thay_doi}                      //button[text()="Lưu thay đổi"]
 ${button_xem_website_admin_merchant}        //button[text()="Xem website"]
-${title_chia_se_website_ban_hang}           //h4[text()="CHIA SẺ WEBSITE BÁN HÀNG"]
+${title_chia_se_website_ban_hang}           //p[text()="Chia sẻ website"]
 ${title_copy_link_website_ban_hang}         //p[text()="Copy link website bán hàng"]
 ${button_sao_chep}                          //button[text()="Sao chép"]
 ${button_tai_xuong_pdf}                     //button[text()="Tải xuống (PDF)"]
