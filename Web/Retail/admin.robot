@@ -58,7 +58,7 @@ Kiểm tra hiển thị màn hình chợ giao diện
 Kiểm tra tắt cho phép đặt hàng khi hết tồn kho
     ${response}    Get thông tin thiết lập web bán hàng
     ${allow_order_when_out_stock}    get value from json    ${response.json()}     $..allow_order_when_out_stock
-    run keyword if    '${allow_order_when_out_stock}[0]'=='true'    Thiết lập hiển thị hàng hóa và đặt hàng    true    false
+    run keyword if    '${allow_order_when_out_stock}[0]'=='True'    Thiết lập hiển thị hàng hóa và đặt hàng    true    false
 
 *** Variables ***
 ${title_kho_giao_dien}                  //p[text()="Kho giao diện"]

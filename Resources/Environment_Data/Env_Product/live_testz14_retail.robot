@@ -35,4 +35,4 @@ ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${location_id_chi_nhanh_trung_tam}              637edc45189d847eb109dd13
 
 #Data
-${id_category_nuoc_ngot}    9b46d4098f2c73ca6bcca6cd1db47e6e
+${id_category_nuoc_ngot}    be801e6ac06f6c716fe77da18f47269b

@@ -215,7 +215,7 @@ Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua g
     [Arguments]    ${address}       ${phone}
     scroll element into view    ${muibox_root_footer}
     page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="${address}"]/parent::div/following-sibling::div//p
+    ${sdt}    wait element and get text      //p[text()="${address}"]/ancestor::a/following-sibling::div//p
     ${sdt}      replace string    ${sdt}    ${space}   ${empty}
     should be equal as numbers    ${sdt}    ${phone}
 
