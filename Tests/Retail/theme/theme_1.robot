@@ -57,8 +57,7 @@ Check hiển thị thông tin gian hàng
 Check list danh mục - CLick tên danh mục
     [Tags]    theme     Theme_09    retail    dev    staging    live
     Mở website      ${website}    ${browser}
-    Click xem tất cả trong danh mục sản phẩm
-    Kiểm tra click danh mục nào scroll list sản phẩm đến danh mục đó
+    Đi đến trang danh mục sản phẩm bằng việc click vào tên danh mục trong danh mục sản phẩm    ${ten_danh_muc}
     [Teardown]    close all browsers
 
 *** Keywords ***

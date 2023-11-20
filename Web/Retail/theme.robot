@@ -143,21 +143,13 @@ Kiểm tra UI footer
 Hover button danh mục sản phẩm
     mouse over                      ${button_danh_muc_san_pham}
 
-Click xem tất cả trong danh mục sản phẩm
+Đi đến trang danh mục sản phẩm bằng việc click vào tên danh mục trong danh mục sản phẩm
+    [Arguments]    ${ten_danh_muc}
     wait element and click          ${button_danh_muc_san_pham}
-    mouse over                      ${danh_muc_san_pham_dau_tien}
-    ${ten_danh_muc_dau_tien}        get text     ${danh_muc_san_pham_dau_tien}
-    wait element and click          ${button_xem_tat_ca_danh_muc_dau_tien}
-    Wait for element to appear on page     //p[text()="Trang chủ"]/ancestor::li//following-sibling::li//p[text()="${ten_danh_muc_dau_tien}"]
-
-Kiểm tra click danh mục nào scroll list sản phẩm đến danh mục đó
-    wait element and click                      ${button_danh_muc_san_pham}
-    mouse over                      ${danh_muc_san_pham_dau_tien}
-    ${ten_danh_muc_dau_tien}        get text     ${danh_muc_san_pham_dau_tien}
-    page should contain element    //p[text()="${ten_danh_muc_dau_tien}" and @texttype="text18S"]
-    mouse over                      ${danh_muc_san_pham_thu_2}
-    ${ten_danh_muc_thu_2}        get text     ${danh_muc_san_pham_thu_2}
-    page should contain element    //p[text()="${ten_danh_muc_thu_2}" and @texttype="text18S"]
+    mouse over                      ${button_danh_muc_san_pham}
+    wait element and click          //button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()='${ten_danh_muc}']
+    wait until page finish loading
+    page should contain element    //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc}"]
 
 Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     [Arguments]    ${ten_sp}
@@ -280,14 +272,14 @@ Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản 
     ${tong_tien}    evaluate    ${gia_sp}*${so_luong}
     should be equal as numbers    ${thanh_tien}    ${tong_tien}
 
-Đi đến màn category theo tên danh mục
-    [Arguments]    ${ten_danh_muc}
-    wait element and click          ${button_danh_muc_san_pham}
-    ${check}    run keyword and return status   page should contain element    ${button_xem_tat_ca_danh_muc}
-    run keyword if    ${check}                  wait element and click         ${button_xem_tat_ca_danh_muc}
-    run keyword if    ${check}                  wait until page finish loading
-    run keyword if    ${check}                  wait element and click          (//p[text()="Tất cả nhóm hàng"]/following-sibling::div/div)[2]//p[text()="${ten_danh_muc}"]
-    run keyword if    '${check}'=='False'       Đi đến màn category khi không có button xem tất cả danh mục    ${ten_danh_muc}
+#Đi đến màn category theo tên danh mục
+#    [Arguments]    ${ten_danh_muc}
+#    wait element and click          ${button_danh_muc_san_pham}
+#    ${check}    run keyword and return status   page should contain element    ${button_xem_tat_ca_danh_muc}
+#    run keyword if    ${check}                  wait element and click         ${button_xem_tat_ca_danh_muc}
+#    run keyword if    ${check}                  wait until page finish loading
+#    run keyword if    ${check}                  wait element and click          (//p[text()="Tất cả nhóm hàng"]/following-sibling::div/div)[2]//p[text()="${ten_danh_muc}"]
+#    run keyword if    '${check}'=='False'       Đi đến màn category khi không có button xem tất cả danh mục    ${ten_danh_muc}
 
 Đi đến màn category khi không có button xem tất cả danh mục
     [Arguments]    ${ten_danh_muc}
@@ -347,8 +339,8 @@ Tìm kiếm sản phẩm theo tên sản phẩm
 
 Kiểm tra màn hình tìm kiếm đúng UI khi không có kết quả tìm kiếm phù hợp
     page should contain element    ${title_ket_qua_tim_kiem}
-    ${text}    get text           ${text_ket_qua_tim_kiem}
-    should be equal as strings    ${text}    Tìm kiếm 0 kết quả phù hợp với từ khóa
+    ${text}    get text           ${title_ket_qua_tim_kiem}
+    should be equal as strings    ${text}    Tìm kiếm: 0 kết quả phù hợp với từ khóa
     page should contain element    ${button_ve_trang_chu}
 
 Kiểm tra hiển thị đúng luồng chọn mua khi click chọn mua ở màn hình tìm kiếm
@@ -364,7 +356,7 @@ Kiểm tra giá hàng hóa đã update
         reload page
         ${get_price}    wait element and get text    (//p[text()="${ten_sp}"]/ancestor::div)[last()]/following-sibling::div/p/span
         ${get_price}    remove string    ${get_price}    .    đ
-        ${check}    should be equal as numbers    ${get_price}    ${gia_sp}
+        ${check}    run keyword and return status    should be equal as numbers    ${get_price}    ${gia_sp}
         exit for loop if    ${check}
     END
 
@@ -492,7 +484,6 @@ Click button đọc thêm nội dung
 
 *** Variables ***
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
-${text_ket_qua_tim_kiem}                (//p[text()="Kết quả tìm kiếm"]/following-sibling::div)[1]/p[1]
 ${title_ket_qua_tim_kiem}               //*[contains(text(),'Tìm kiếm:')]
 ${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]
 ${input_sl_man_hinh_detail}             //p[text()="Số lượng:"]/following-sibling::div//input

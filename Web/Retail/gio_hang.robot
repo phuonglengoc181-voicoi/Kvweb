@@ -77,7 +77,7 @@ ${button_mua_hang}                      //p[contains(text(),"Mua hàng")]
 ${title_san_pham_khong_co_san}          //p[text()="Sản phẩm không có sẵn"]
 ${title_column_san_pham}                //p[contains(text(),"Sản phẩm")]
 ${checkbox_all_san_pham}                //p[contains(text(),"Sản phẩm")]/preceding-sibling::div//input
-${button_xoa_all_san_pham}              (//p[contains(text(),"Sản phẩm")]/preceding-sibling::div/parent::div/div)[last()]/button
+${button_xoa_all_san_pham}              (//p[contains(text(),"Sản phẩm")]/preceding-sibling::div/parent::div/div)[last()]//button
 ${title_popup_xoa_san_pham}             //p[text()="Xóa sản phẩm?"]
 ${button_xoa_san_pham}                  //button[text()="Xóa"]
 ${button_tiep_tuc_mua_sam}              //p[text()="Tiếp tục mua sắm"]

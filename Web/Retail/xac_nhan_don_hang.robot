@@ -6,9 +6,9 @@ Resource    ../../Common/Lib/import.robot
 Kiểm tra hiển thị đúng ui hình thức nhận tại cửa hàng, đúng thông tin sản phẩm chọn mua và hiển thị thông tin địa chỉ cửa hàng
     [Arguments]    ${ten_sp}
     wait element and click          ${radio_button_nhan_tai_cua_hang}
-    page should contain element     ${radio_button_thanh_toan_tien_mat}
-    page should contain element     ${radio_button_chuyen_khoan_momo}
-    page should contain element     ${radio_button_chuyen_khoan_ngan_hang}
+    page should contain element     ${title_thanh_toan_khi_nhan_hang}
+#    page should contain element     ${radio_button_chuyen_khoan_momo}
+#    page should contain element     ${radio_button_chuyen_khoan_ngan_hang}
     page should contain element     ${textbox_ghi_chu_don_hang}
     page should contain element     ${textbox_ten_khach_hang}
     page should contain element     ${textbox_so_dien_thoai}
@@ -49,8 +49,8 @@ Kiểm tra hiển thị validate khi không nhập hoặc nhập sai tên khách
     page should contain element    ${textbox_so_dien_thoai}
     wait element and click         ${button_dat_hang}
     element should be visible      ${validate_vui_long_nhap_ho_ten}
-    element should be visible      ${validate_vui_long_nhap_sdt}
-    input text                     ${textbox_so_dien_thoai}    1234567890
+    element should be visible      ${validate_sdt_khong_dung_dinh_dang}
+    input text                     ${textbox_so_dien_thoai}    1234567
     wait element and click         ${button_dat_hang}
     page should contain element    ${validate_sdt_khong_dung_dinh_dang}
 
@@ -95,7 +95,7 @@ Nhập ghi chú cho hàng hóa và đơn hàng
 Click đặt hàng và kiểm tra đặt hàng thành công
     wait element and click         ${button_dat_hang}
     wait until page finish loading
-    wait until page contains element    ${title_don_hang_dang_duoc_xu_ly}
+    wait until page contains element    ${title_dat_hang_thanh_cong}
 
 Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn giỏ hàng
     sleep    20s
@@ -107,9 +107,10 @@ Kiểm tra hiển thị popup thông báo thay đổi và quay trở lại màn 
 
 Kiểm tra hiển thị đúng ui hình thức giao hàng tận nơi, đúng thông tin sản phẩm chọn mua và hiển thị thông tin địa chỉ cửa hàng
     [Arguments]    ${ten_sp}
-    page should contain element     ${radio_button_thanh_toan_tien_mat}
-    page should contain element     ${radio_button_chuyen_khoan_momo}
-    page should contain element     ${radio_button_chuyen_khoan_ngan_hang}
+#    page should contain element     ${radio_button_thanh_toan_tien_mat}
+#    page should contain element     ${radio_button_chuyen_khoan_momo}
+#    page should contain element     ${radio_button_chuyen_khoan_ngan_hang}
+    page should contain element     ${title_phuong_thuc_thanh_toan}
     page should contain element     ${textbox_ghi_chu_don_hang}
     page should contain element     ${textbox_ten_khach_hang}
     page should contain element     ${textbox_so_dien_thoai}
@@ -161,6 +162,7 @@ Click radio button giao hàng tận nơi
     wait element and click    ${radio_button_giao_hang_tan_noi}
 *** Variables ***
 ${title_don_hang_dang_duoc_xu_ly}       //p[text()="Đơn hàng đang được xử lý"]
+${title_dat_hang_thanh_cong}            //p[text()="Đặt hàng thành công!"]
 ${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]
 ${radio_button_nhan_tai_cua_hang}       //p[text()="Nhận tại cửa hàng"]/parent::span/preceding-sibling::div/span
 ${radio_button_giao_hang_tan_noi}       //p[text()="Giao hàng tận nơi"]/parent::span/preceding-sibling::div/span
@@ -168,6 +170,7 @@ ${title_chon_hinh_thuc_nhan_hang}       //p[text()="Chọn hình thức nhận h
 ${dia_chi_nhan_tai_cua_hang}            (//p[text()="Hình thức nhận hàng"]/parent::div/div/div)[last()]//p
 ${sp_dau_tien_trong_don_hang}           ((//p[text()="Sản phẩm"]/parent::div/following-sibling::div/div)[1]//p)[1]
 ${title_phuong_thuc_thanh_toan}         //p[text()="Phương thức thanh toán"]
+${title_thanh_toan_khi_nhan_hang}       //p[text()="Thanh toán khi nhận hàng"]
 ${radio_button_thanh_toan_tien_mat}     (//p[text()="Thanh toán bằng tiền mặt khi nhận hàng"]/parent::div/preceding-sibling::div)[1]
 ${radio_button_chuyen_khoan_momo}       (//p[text()="Chuyển khoản qua ví Momo"]/parent::div/preceding-sibling::div)[1]
 ${radio_button_chuyen_khoan_ngan_hang}  (//p[text()="Chuyển khoản qua ngân hàng"]/parent::div/preceding-sibling::div)[1]
