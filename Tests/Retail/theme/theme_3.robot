@@ -38,7 +38,7 @@ Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả ph
     Kiểm tra màn hình tìm kiếm đúng UI khi không có kết quả tìm kiếm phù hợp
     [Teardown]    close all browsers
 
-Màn tìm kiếm sản phẩm - Check hiển thị khi không có kết quả phù hợp
+Màn tìm kiếm sản phẩm - Check hiển thị khi có kết quả phù hợp
     [Tags]    theme     Theme_36    Theme_37    Theme_38    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Tìm kiếm sản phẩm theo tên sản phẩm                                             ${ten_hh_kv}
@@ -64,8 +64,9 @@ Mua hàng khi khi có thay đổi thông tin sản phẩm
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}
     reload page
-    Lấy đơn giá của sản phẩm trong giỏ hàng                                               ${ten_hh_kv}
-    Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_ban}   ${gia_sp_trong_gio_hang}
+    Lấy đơn giá của sản phẩm trong giỏ hàng và kiểm tra giá sản phẩm đã update            ${ten_hh_kv}      ${gia_ban}
+#    Lấy đơn giá của sản phẩm trong giỏ hàng                                               ${ten_hh_kv}
+#    Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_ban}   ${gia_sp_trong_gio_hang}
     [Teardown]    close all browsers
 
 *** Keywords ***

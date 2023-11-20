@@ -47,6 +47,18 @@ Xóa sản phẩm trong giỏ hàng
     ${check}    run keyword and return status     wait for element to appear on page    ${popup_da_xoa_hang_hoa}
     run keyword if    '${check}'=='false'    page should contain element    ${button_tiep_tuc_mua_sam}
 
+Lấy đơn giá của sản phẩm trong giỏ hàng và kiểm tra giá sản phẩm đã update
+    [Arguments]    ${ten_sp}    ${gia_update}
+    FOR    ${i}    IN RANGE    ${retry}
+        Lấy đơn giá của sản phẩm trong giỏ hàng    ${ten_sp}
+        ${check}    run keyword and return status     Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_update}    ${gia_sp_trong_gio_hang}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail      Giá sản phẩm không được đồng bộ
+        sleep    ${retry_interval}
+        reload page
+        wait until page finish loading
+    END
+
 Lấy đơn giá của sản phẩm trong giỏ hàng
     [Arguments]    ${ten_sp}
     ${text}    get text    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[3]//span
