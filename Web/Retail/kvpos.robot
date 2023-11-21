@@ -185,6 +185,7 @@ Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
     #click btn ẩn sản phẩm trên website
     run keyword if    ${check}    wait element and click           //p[text()="${ten_hang_hoa}"]/ancestor::tr//button
     run keyword if    ${check}    wait until element is visible    ${popup_da_an_khoi_website}
+    run keyword if    ${check}    page should contain element      //p[text()="${ten_hang_hoa}"]/ancestor::tr//p[text()="Ẩn"]
 
 Chọn bộ lọc theo trạng thái
     [Documentation]    có 3 trạng thái : Tất cả, Đang hiển thị trên website, Bị ẩn khỏi website

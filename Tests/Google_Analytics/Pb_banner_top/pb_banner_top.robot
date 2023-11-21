@@ -8,8 +8,8 @@ Resource    ../../../Web/Retail/gio_hang.robot
 Resource    ../../../Web/Google_Analytics/realtime_report.robot
 Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
 Resource    ../../../Web/Retail/admin_merchant_danh_muc_san_pham_noi_bat.robot
-Resource    ../../../Web/Retail/page_builder.robot
-Resource    ../../../Web/Retail/page_builder_banner_top.robot
+Resource    ../../../Web/Page_builder/page_builder.robot
+Resource    ../../../Web/Page_builder/banner_top.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
 *** Variables ***

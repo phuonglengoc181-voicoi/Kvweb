@@ -1,7 +1,7 @@
 *** Settings ***
 Resource    ../../Common/Lib/import.robot
-Resource    theme.robot
-Resource    kvpos.robot
+Resource    ../Retail/theme.robot
+Resource    ../Retail/kvpos.robot
 *** Variables ***
 ${url}                  https://liveretaildeactive.kiotviet.vn/man/#/login
 ${ten_dang_nhap}        admin
@@ -40,3 +40,6 @@ Click menu banner top
 
 Click menu đầu trang
     wait element and click    ${menu_dau_trang}
+
+Click menu banner chính
+    wait element and click    ${menu_banner_chinh}

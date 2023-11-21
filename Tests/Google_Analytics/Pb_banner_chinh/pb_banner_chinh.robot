@@ -8,30 +8,208 @@ Resource    ../../../Web/Retail/gio_hang.robot
 Resource    ../../../Web/Google_Analytics/realtime_report.robot
 Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
 Resource    ../../../Web/Retail/admin_merchant_danh_muc_san_pham_noi_bat.robot
-Resource    ../../../Web/Retail/page_builder.robot
-Resource    ../../../Web/Retail/page_builder_banner_top.robot
+Resource    ../../../Web/Page_builder/page_builder.robot
+Resource    ../../../Web/Page_builder/banner_chinh.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
 *** Variables ***
 ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
-pb_topbanner
+pb_mainbanner
     [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       pb_topbanner
+    Get event count by event name       pb_mainbanner
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình page builder
-    Click menu banner top
+    Click menu banner chính
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     pb_topbanner        ${event_count_1}
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_mainbanner_back
+    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_back
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_mainbanner_back
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner chính
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_back        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_mainbanner_back_close
+    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_back_close
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_mainbanner_back_close
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner chính
+    Click button back banner chính
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_back_close        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_mainbanner_layout
+    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_mainbanner_layout
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner chính
+    Click button thay đổi bố cục hiển thị
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_layout        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_mainbanner_layout_type1
+    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout_type1
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_mainbanner_layout_type1
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner chính
+    Chọn bố cục hiển thị là banner tổng hợp 1
+    Click button back chọn bố cục
+    Click button chọn ảnh banner slide 1/6
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_layout_type1        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_mainbanner_layout_type2
+    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout_type2
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_mainbanner_layout_type2
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner chính
+    Chọn bố cục hiển thị là banner tổng hợp 2
+    Click button back chọn bố cục
+    Click button chọn ảnh banner slide 1/6
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_layout_type2        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_mainbanner_layout_type3
+    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout_type3
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_mainbanner_layout_type3
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner chính
+    Chọn bố cục hiển thị là banner tổng hợp 3
+    Click button back chọn bố cục
+    Click button chọn ảnh banner slide 1/6
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_layout_type3        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_mainbanner_layout_type4
+    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout_type4
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_mainbanner_layout_type4
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner chính
+    Chọn bố cục hiển thị là banner 1 hình ảnh
+    Click button back chọn bố cục
+    Click button chọn ảnh banner slide 1/6
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_layout_type4        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_mainbanner_save
+    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_save
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_mainbanner_save
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder
+    Click menu banner chính
+    Click button thay đổi bố cục hiển thị
+    Chọn 1 bố cục khác với bố cục đang sử dụng
+    Click button back chọn bố cục
+    Click button lưu nháp
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_save        ${event_count_1}
     [Teardown]    close all browsers

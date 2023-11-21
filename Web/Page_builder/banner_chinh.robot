@@ -1,4 +1,52 @@
 *** Settings ***
 Resource    ../../Common/Lib/import.robot
-*** Keywords ***
+Resource    ../Retail/theme.robot
+Resource    ../Retail/kvpos.robot
 *** Variables ***
+${button_pb_banner_chinh_back}          //*[text()='Banner chính']/preceding-sibling::button
+${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
+${button_thay_doi_bo_cuc_hien_thi}      //button[text()='Thay đổi']
+${banner_tong_hop_1}                    //*[text()='Banner tổng hợp 1']
+${banner_tong_hop_2}                    //*[text()='Banner tổng hợp 2']
+${banner_tong_hop_3}                    //*[text()='Banner tổng hợp 3']
+${banner_1_hinh_anh}                    //*[text()='Banner 1 hình ảnh']
+${button_chon_anh_banner_slide_1/6}     //*[text()='Banner slide 1/6']/parent::div/following-sibling::div//button[text()='Chọn ảnh']
+${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
+${banner_tong_hop_1_checked}            //*[text()='Banner tổng hợp 1']/parent::div/following-sibling::div//input[@checked]
+
+*** Keywords ***
+Click button back banner chính
+    wait element and click    ${button_pb_banner_chinh_back}
+
+Click button thay đổi bố cục hiển thị
+    wait element and click    ${button_thay_doi_bo_cuc_hien_thi}
+
+Chọn bố cục hiển thị là banner tổng hợp 1
+    run keyword and ignore error    Click button thay đổi bố cục hiển thị
+    wait element and click    ${banner_tong_hop_1}
+
+Chọn bố cục hiển thị là banner tổng hợp 2
+    run keyword and ignore error    Click button thay đổi bố cục hiển thị
+    wait element and click    ${banner_tong_hop_2}
+
+Chọn bố cục hiển thị là banner tổng hợp 3
+    run keyword and ignore error    Click button thay đổi bố cục hiển thị
+    wait element and click    ${banner_tong_hop_3}
+
+Chọn bố cục hiển thị là banner 1 hình ảnh
+    run keyword and ignore error    Click button thay đổi bố cục hiển thị
+    wait element and click    ${banner_1_hinh_anh}
+
+Click button back chọn bố cục
+    wait element and click    ${button_back_chon_bo_cuc}
+
+Click button chọn ảnh banner slide 1/6
+    wait element and click    ${button_chon_anh_banner_slide_1/6}
+
+Chọn 1 bố cục khác với bố cục đang sử dụng
+    ${check}    run keyword and return status     page should contain element      ${banner_tong_hop_1_checked}
+    run keyword if    ${check}    wait element and click    ${banner_tong_hop_2}
+    run keyword if    '${check}'=='false'    wait element and click    ${banner_tong_hop_1}
+
+Click button lưu nháp
+    wait element and click    ${button_luu_nhap}
