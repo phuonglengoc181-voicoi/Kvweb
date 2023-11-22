@@ -27,7 +27,7 @@ pb_topbanner
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -47,7 +47,7 @@ pb_topbanner_back
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Click button top banner back
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -68,7 +68,7 @@ pb_topbanner_display
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Click toggle top banner display
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -89,7 +89,7 @@ pb_topbanner_back_cancle
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Click toggle top banner display
     Click button top banner back
@@ -112,7 +112,7 @@ pb_topbanner_back_close
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Click toggle top banner display
     Click button top banner back
@@ -135,7 +135,7 @@ pb_topbanner_layout
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Click button thay đổi bố cục hiển thị
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -156,7 +156,7 @@ pb_topbanner_layout_image
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Chọn bố cục hiển thị là banner hình ảnh
     Click button đổi màu nền
@@ -178,7 +178,7 @@ pb_topbanner_layout_text
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Chọn bố cục hiển thị là banner văn bản
     Click button đổi màu nền
@@ -200,7 +200,7 @@ pb_topbanner_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Click toggle top banner display
     Click button lưu
@@ -225,7 +225,7 @@ pb_topbanner_turnon
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
     Kiểm tra banner top đang tắt và click togger để tắt banner top
     Click button bật nội dung

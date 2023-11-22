@@ -13,6 +13,9 @@ ${banner_1_hinh_anh}                    //*[text()='Banner 1 hình ảnh']
 ${button_chon_anh_banner_slide_1/6}     //*[text()='Banner slide 1/6']/parent::div/following-sibling::div//button[text()='Chọn ảnh']
 ${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
 ${banner_tong_hop_1_checked}            //*[text()='Banner tổng hợp 1']/parent::div/following-sibling::div//input[@checked]
+${popup_huy_chinh_sua}                  //*[text()='Hủy chỉnh sửa']
+${button_dong}                          //button[text()='Đóng']
+${button_xac_nhan_huy}                  //button[text()='Xác nhận hủy']
 
 *** Keywords ***
 Click button back banner chính
@@ -20,6 +23,14 @@ Click button back banner chính
 
 Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}
+
+Click button đóng trong popup hủy chỉnh sửa
+    ${check}  run keyword and return status    page should contain element    ${popup_huy_chinh_sua}
+    run keyword if    ${check}    wait element and click    ${button_dong}
+
+Click button xác nhận hủy trong popup hủy chỉnh sửa
+    ${check}  run keyword and return status    page should contain element    ${popup_huy_chinh_sua}
+    run keyword if    ${check}    wait element and click    ${button_xac_nhan_huy}
 
 Chọn bố cục hiển thị là banner tổng hợp 1
     run keyword and ignore error    Click button thay đổi bố cục hiển thị
@@ -46,7 +57,7 @@ Click button chọn ảnh banner slide 1/6
 Chọn 1 bố cục khác với bố cục đang sử dụng
     ${check}    run keyword and return status     page should contain element      ${banner_tong_hop_1_checked}
     run keyword if    ${check}    wait element and click    ${banner_tong_hop_2}
-    run keyword if    '${check}'=='false'    wait element and click    ${banner_tong_hop_1}
+    run keyword if    '${check}'=='False'    wait element and click    ${banner_tong_hop_1}
 
 Click button lưu nháp
     wait element and click    ${button_luu_nhap}

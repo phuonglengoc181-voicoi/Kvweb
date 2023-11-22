@@ -27,7 +27,7 @@ pb_header
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu đầu trang
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -47,7 +47,7 @@ pb_header_back
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu đầu trang
     Click button header back
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -68,7 +68,7 @@ pb_header_back_close
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu đầu trang
     Click button header back
     Click button close hủy chỉnh sửa
@@ -90,7 +90,7 @@ pb_header_back_cancle
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu đầu trang
     Click button header back
     Click button close hủy chỉnh sửa
@@ -113,7 +113,7 @@ pb_header_layout
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu đầu trang
     Click button thay đổi bố cục hiển thị
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -134,7 +134,7 @@ pb_header_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu đầu trang
     Click button lưu
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -155,7 +155,7 @@ pb_header_logotext
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu đầu trang
     Click button văn bản
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -176,7 +176,7 @@ pb_header_logoimage
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình page builder
+    Đi đến màn hình page builder    ${bearertoken}
     Click menu đầu trang
     Click button hình ảnh
 #Lấy số event count trên Realtime report Google Analytics lần 2

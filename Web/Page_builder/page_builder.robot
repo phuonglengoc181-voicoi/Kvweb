@@ -43,3 +43,6 @@ Click menu đầu trang
 
 Click menu banner chính
     wait element and click    ${menu_banner_chinh}
+
+Click menu dịch vụ
+    wait element and click    ${menu_dich_vu}
