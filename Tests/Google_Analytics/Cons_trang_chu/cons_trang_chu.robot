@@ -15,7 +15,7 @@ ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 home_search
-    [Tags]    GA    merchant    live     cons_trang_chu    home_search
+    [Tags]    GA    consumer    live     cons_trang_chu    home_search
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -35,7 +35,7 @@ home_search
     [Teardown]    close all browsers
 
 home_call
-    [Tags]    GA    merchant    live     cons_trang_chu    home_call
+    [Tags]    GA    consumer    live     cons_trang_chu    home_call
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -55,7 +55,7 @@ home_call
     [Teardown]    close all browsers
 
 home_fb
-    [Tags]    GA    merchant    live     cons_trang_chu    home_fb
+    [Tags]    GA    consumer    live     cons_trang_chu    home_fb
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -75,7 +75,7 @@ home_fb
     [Teardown]    close all browsers
 
 home_cart
-    [Tags]    GA    merchant    live     cons_trang_chu    home_cart
+    [Tags]    GA    consumer    live     cons_trang_chu    home_cart
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -95,7 +95,7 @@ home_cart
     [Teardown]    close all browsers
 
 home_sheetb_cate
-    [Tags]    GA    merchant    live     cons_trang_chu    home_sheetb_cate
+    [Tags]    GA    consumer    live     cons_trang_chu    home_sheetb_cate
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -115,7 +115,7 @@ home_sheetb_cate
     [Teardown]    close all browsers
 
 add_to_cart
-    [Tags]    GA    merchant    live     cons_trang_chu    add_to_cart
+    [Tags]    GA    consumer    live     cons_trang_chu    add_to_cart
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -135,7 +135,7 @@ add_to_cart
     [Teardown]    close all browsers
 
 home_product_detail
-    [Tags]    GA    merchant    live     cons_trang_chu    home_product_detail
+    [Tags]    GA    consumer    live     cons_trang_chu    home_product_detail
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -155,7 +155,7 @@ home_product_detail
     [Teardown]    close all browsers
 
 home_viewmore_cate
-    [Tags]    GA    merchant    live     cons_trang_chu    home_viewmore_cate
+    [Tags]    GA    consumer    live     cons_trang_chu    home_viewmore_cate
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -175,7 +175,7 @@ home_viewmore_cate
     [Teardown]    close all browsers
 
 home_sheetb_buynow
-    [Tags]    GA    merchant    live     cons_trang_chu    home_sheetb_buynow
+    [Tags]    GA    consumer    live     cons_trang_chu    home_sheetb_buynow
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -197,7 +197,7 @@ home_sheetb_buynow
     [Teardown]    close all browsers
 
 home_sheetb_add_to_cart
-    [Tags]    GA    merchant    live     cons_trang_chu    home_sheetb_add_to_cart
+    [Tags]    GA    consumer    live     cons_trang_chu    home_sheetb_add_to_cart
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}

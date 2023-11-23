@@ -2,6 +2,7 @@
 Resource        ../../Common/Lib/common_web_keywords.robot
 Resource        ../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource        ../../Web/Kiot_viet/thiet_lap_website.robot
 
 *** Variables ***
 ${menu_realtime}                    //span[text()="Realtime"]
@@ -13,6 +14,11 @@ ${default_account_for_firebase}     //gmp-universal-picker[@class="ng-star-inser
 ${btn_next_table_event_count}       //*[text()=" Event count "]/ancestor::table/following-sibling::*[1]//button[@aria-label="Next page"]
 #${event count}                      (//*[text()="kvw_setting_product_save"]/parent::*/parent::*/following-sibling::*)[1]/*
 #${event name}                       //*[text()="kvw_setting_product_save"]
+${menu_left_analytics_firebase}     //div[contains(text(),'Analytics') and contains(@class,'group-title')]
+${menu_realtime_firebase}           //div[contains(text(),'Dashboard')]/ancestor::fire-navbar-item/following-sibling::fire-navbar-item//*[text()='Realtime Analytics']
+${title_user_in_last_30_minutes}    //div[text()='Users in last 30 minutes']
+${popup_5_quick_questions}          //*[text()='Help us improve Google Analytics for Firebase by answering 5 quick questions.']
+${button_no_thanks}                 //*[text()='No thanks']
 *** Keywords ***
 #Kiểm tra đang ở màn hình analytics theo Properties & App
 #    [Arguments]    ${project_name}
@@ -35,9 +41,19 @@ Select Properties & Apps
     wait until page contains element    //*[@class="fire-feature-bar-title" and text()='${project_name}']
 
 Vào menu Realtime
-    ${check}    run keyword and return status    wait element and click    ${menu_realtime}
-    run keyword if    ${check}      Wait until Google Analytics page finish loading
-    run keyword if    '${check}'=='False'    Vào menu Realtime khi menu bị ẩn
+    wait element and click    ${menu_left_analytics_firebase}
+    wait element and click    ${menu_realtime_firebase}
+    Select iframe       ${iframe_GA}
+    Kiểm tra xuất hiện popup và click tắt popup
+
+Kiểm tra xuất hiện popup và click tắt popup
+    run keyword and ignore error    wait until page contains element    ${popup_5_quick_questions}
+    run keyword and ignore error    wait element and click    ${button_no_thanks}
+
+#Vào menu Realtime
+#    ${check}    run keyword and return status    wait element and click    ${menu_realtime}
+#    run keyword if    ${check}      Wait until Google Analytics page finish loading
+#    run keyword if    '${check}'=='False'    Vào menu Realtime khi menu bị ẩn
 
 Vào menu Realtime khi menu bị ẩn
     mouse over                ${menu_left_hidden}

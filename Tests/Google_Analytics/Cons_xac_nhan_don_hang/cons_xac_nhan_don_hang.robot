@@ -15,7 +15,7 @@ ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 cart_cf_info
-    [Tags]    GA    merchant    live     cons_xac_nhan_don_hang    cart_cf_info
+    [Tags]    GA    consumer    live     cons_xac_nhan_don_hang    cart_cf_info
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -39,7 +39,7 @@ cart_cf_info
     [Teardown]    close all browsers
 
 cart_cf_order
-    [Tags]    GA    merchant    live     cons_xac_nhan_don_hang    cart_cf_order
+    [Tags]    GA    consumer    live     cons_xac_nhan_don_hang    cart_cf_order
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -63,7 +63,7 @@ cart_cf_order
     [Teardown]    close all browsers
 
 cart_cf_status
-    [Tags]    GA    merchant    live     cons_xac_nhan_don_hang    cart_cf_status
+    [Tags]    GA    consumer    live     cons_xac_nhan_don_hang    cart_cf_status
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}

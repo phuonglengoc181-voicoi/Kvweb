@@ -16,7 +16,7 @@ ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 ${ten_hh_mo_ta}             Chai nước km web
 *** Test Cases ***
 cons_proddetail_addtocart
-    [Tags]    GA    merchant    live     cons_trang_danh_muc_san_pham    cons_proddetail_addtocart
+    [Tags]    GA    consumer    live     cons_trang_danh_muc_san_pham    cons_proddetail_addtocart
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -38,7 +38,7 @@ cons_proddetail_addtocart
     [Teardown]    close all browsers
 
 cons_proddetail_buynow
-    [Tags]    GA    merchant    live     cons_trang_danh_muc_san_pham    cons_proddetail_buynow
+    [Tags]    GA    consumer    live     cons_trang_danh_muc_san_pham    cons_proddetail_buynow
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
@@ -60,7 +60,7 @@ cons_proddetail_buynow
     [Teardown]    close all browsers
 
 cons_proddetail_Readmore
-    [Tags]    GA    merchant    live     cons_trang_danh_muc_san_pham    cons_proddetail_Readmore
+    [Tags]    GA    consumer    live     cons_trang_danh_muc_san_pham    cons_proddetail_Readmore
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
