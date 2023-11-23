@@ -37,7 +37,7 @@ pb_topbanner
     [Teardown]    close all browsers
 
 pb_topbanner_back
-    [Tags]    GA    merchant    live     pb_topbanner_back    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_back    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -58,7 +58,7 @@ pb_topbanner_back
     [Teardown]    close all browsers
 
 pb_topbanner_display
-    [Tags]    GA    merchant    live     pb_topbanner_display    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_display    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -79,7 +79,7 @@ pb_topbanner_display
     [Teardown]    close all browsers
 
 pb_topbanner_back_cancle
-    [Tags]    GA    merchant    live     pb_topbanner_back_cancle    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_back_cancle    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -102,7 +102,7 @@ pb_topbanner_back_cancle
     [Teardown]    close all browsers
 
 pb_topbanner_back_close
-    [Tags]    GA    merchant    live     pb_topbanner_back_close    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_back_close    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -125,7 +125,7 @@ pb_topbanner_back_close
     [Teardown]    close all browsers
 
 pb_topbanner_layout
-    [Tags]    GA    merchant    live     pb_topbanner_layout    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_layout    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -146,7 +146,7 @@ pb_topbanner_layout
     [Teardown]    close all browsers
 
 pb_topbanner_layout_image
-    [Tags]    GA    merchant    live     pb_topbanner_layout_image    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_layout_image    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -168,7 +168,7 @@ pb_topbanner_layout_image
     [Teardown]    close all browsers
 
 pb_topbanner_layout_text
-    [Tags]    GA    merchant    live     pb_topbanner_layout_image    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_layout_image    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -190,7 +190,7 @@ pb_topbanner_layout_text
     [Teardown]    close all browsers
 
 pb_topbanner_save
-    [Tags]    GA    merchant    live     pb_topbanner_save    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_save    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -215,7 +215,7 @@ pb_topbanner_save
     [Teardown]    close all browsers
 
 pb_topbanner_turnon
-    [Tags]    GA    merchant    live     pb_topbanner_turnon    pb_topbanner
+    [Tags]    GA    merchant    live     pb_topbanner_turnon    pb_banner_top
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

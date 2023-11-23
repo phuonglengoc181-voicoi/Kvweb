@@ -46,3 +46,6 @@ Click menu banner chính
 
 Click menu dịch vụ
     wait element and click    ${menu_dich_vu}
+
+Click menu banner phụ
+    wait element and click    ${menu_banner_phu}
