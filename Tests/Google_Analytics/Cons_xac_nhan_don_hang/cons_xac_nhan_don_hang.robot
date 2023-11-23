@@ -18,7 +18,7 @@ cart_cf_info
     [Tags]    GA    merchant    live     cons_xac_nhan_don_hang    cart_cf_info
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       cart_cf_info
@@ -33,7 +33,7 @@ cart_cf_info
     Click textbox số điện thoại
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     cart_cf_info        ${event_count_1}
     [Teardown]    close all browsers
@@ -42,7 +42,7 @@ cart_cf_order
     [Tags]    GA    merchant    live     cons_xac_nhan_don_hang    cart_cf_order
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       cart_cf_order
@@ -57,7 +57,7 @@ cart_cf_order
     Click radio button giao hàng tận nơi
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     cart_cf_order        ${event_count_1}
     [Teardown]    close all browsers
@@ -66,7 +66,7 @@ cart_cf_status
     [Tags]    GA    merchant    live     cons_xac_nhan_don_hang    cart_cf_status
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       cart_cf_status
@@ -81,7 +81,7 @@ cart_cf_status
     Click đặt hàng và kiểm tra đặt hàng thành công
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     cart_cf_status        ${event_count_1}
     [Teardown]    close all browsers

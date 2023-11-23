@@ -19,7 +19,7 @@ cons_proddetail_addtocart
     [Tags]    GA    merchant    live     cons_trang_danh_muc_san_pham    cons_proddetail_addtocart
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       cons_proddetail_addtocart
@@ -32,7 +32,7 @@ cons_proddetail_addtocart
     Click button thêm giỏ hàng
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     cons_proddetail_addtocart        ${event_count_1}
     [Teardown]    close all browsers
@@ -41,7 +41,7 @@ cons_proddetail_buynow
     [Tags]    GA    merchant    live     cons_trang_danh_muc_san_pham    cons_proddetail_buynow
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       cons_proddetail_buynow
@@ -54,7 +54,7 @@ cons_proddetail_buynow
     Click button mua ngay
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     cons_proddetail_buynow        ${event_count_1}
     [Teardown]    close all browsers
@@ -63,7 +63,7 @@ cons_proddetail_Readmore
     [Tags]    GA    merchant    live     cons_trang_danh_muc_san_pham    cons_proddetail_Readmore
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
     Get event count by event name       cons_proddetail_Readmore
@@ -75,7 +75,7 @@ cons_proddetail_Readmore
     Click button đọc thêm nội dung
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     cons_proddetail_Readmore        ${event_count_1}
     [Teardown]    close all browsers

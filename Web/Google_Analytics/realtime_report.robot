@@ -14,15 +14,25 @@ ${btn_next_table_event_count}       //*[text()=" Event count "]/ancestor::table/
 #${event count}                      (//*[text()="kvw_setting_product_save"]/parent::*/parent::*/following-sibling::*)[1]/*
 #${event name}                       //*[text()="kvw_setting_product_save"]
 *** Keywords ***
+#Kiểm tra đang ở màn hình analytics theo Properties & App
+#    [Arguments]    ${project_name}
+#    ${check}    run keyword and return status    page should contain element    //span[text()="${project_name}"]
+#    run keyword if    '${check}'=='False'    Select Properties & Apps    ${project_name}
+#
+#Select Properties & Apps
+#    [Arguments]    ${project_name}
+#    wait element and click    ${default_account_for_firebase}
+#    wait element and click    (//span[text()="${project_name}"])[last()]
+
 Kiểm tra đang ở màn hình analytics theo Properties & App
     [Arguments]    ${project_name}
-    ${check}    run keyword and return status    page should contain element    //span[text()="${project_name}"]
+    ${check}    run keyword and return status    page should contain element    //*[@class="fire-feature-bar-title" and text()='${project_name}']
     run keyword if    '${check}'=='False'    Select Properties & Apps    ${project_name}
 
 Select Properties & Apps
     [Arguments]    ${project_name}
-    wait element and click    ${default_account_for_firebase}
-    wait element and click    (//span[text()="${project_name}"])[last()]
+    wait element and click    (//*[contains(text(),"${project_name}")])[1]
+    wait until page contains element    //*[@class="fire-feature-bar-title" and text()='${project_name}']
 
 Vào menu Realtime
     ${check}    run keyword and return status    wait element and click    ${menu_realtime}
