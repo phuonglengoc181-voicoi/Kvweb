@@ -82,7 +82,7 @@ Get event count by event name
     [Arguments]    ${event_name}
     FOR    ${i}    IN RANGE    100
         scroll element into view            ${btn_next_table_event_count}
-        ${check}    run keyword and return status    page should contain element        (//*[text()=" ${event_name} "])[last()]
+        ${check}    run keyword and return status    page should contain element        (//*[contains(text(),"${event_name}")])[last()]
         run keyword if     ${check}                  Get event count by click event name    ${event_name}
         exit for loop if    ${check}
         ${status}    run keyword if     '${check}'=='False'     run keyword and return status       wait element and click             ${btn_next_table_event_count}
@@ -95,22 +95,22 @@ Get event count by event name
 
 Get event count by click event name
     [Arguments]    ${event_name}
-    wait element and click    (//*[text()=" ${event_name} "])[last()]
-    ${count}    wait element and get text    //*[text()="${event_name}"]/following-sibling::span
+    wait element and click    (//*[contains(text(),"${event_name}")])[last()]
+    ${count}    wait element and get text    //*[contains(text(),"${event_name}")]/following-sibling::span
     log to console  ${event_name} = ${count}
     set test variable    ${event_count}     ${count}
 
 Get event count with short name
     [Arguments]    ${event_name}
     wait element and click    //*[text()="${event_name}"]
-    ${count}    wait element and get text    //*[text()="${event_name}"]/following-sibling::span
+    ${count}    wait element and get text    //*[contains(text(),"${event_name}")]/following-sibling::span
     log to console  ${event_name} = ${count}
     set test variable    ${event_count}     ${count}
 
 Get event count with long name
     [Arguments]    ${event_name}
     wait element and click    //*[text()="${event_name}"]/parent::*
-    ${count}    wait element and get text    //*[text()="${event_name}"]/following-sibling::span
+    ${count}    wait element and get text    //*[contains(text(),"${event_name}")]/following-sibling::span
     log to console  ${event_name} = ${count}
     set test variable    ${event_count}     ${count}
 

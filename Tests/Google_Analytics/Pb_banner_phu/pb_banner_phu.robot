@@ -216,7 +216,7 @@ pb_subbanner_layout_type3
     [Teardown]    close all browsers
 
 pb_mainbanner_save
-    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_save
+    [Tags]    GA    page_builder    live     pb_banner_phu    pb_mainbanner_save
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

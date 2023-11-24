@@ -49,3 +49,6 @@ Click menu dịch vụ
 
 Click menu banner phụ
     wait element and click    ${menu_banner_phu}
+
+Click menu logo thương hiệu
+    wait element and click    ${menu_logo_thuong_hieu}

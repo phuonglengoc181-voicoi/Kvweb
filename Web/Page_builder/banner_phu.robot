@@ -17,6 +17,7 @@ ${banner_phu_kieu_3}                    //*[text()='Banner phụ kiểu 3']
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_chon_anh_1_banner_4/4}         //*[text()='Ảnh 1']/parent::div/following-sibling::div//button[text()='Chọn ảnh']
 ${banner_phu_kieu_1_checked}            //*[text()='Banner phụ kiểu 1']/parent::div/following-sibling::div//input[@checked]
+${toggle_bat_tat_dich_vu}               //input[contains(@class,"PrivateSwitchBase-input")]/following-sibling::span[1]
 *** Keywords ***
 Click button sub banner back
     wait element and click    ${button_pb_subbanner_back}
@@ -69,7 +70,11 @@ Click button lưu nháp
     wait element and click    ${button_luu_nhap}
 
 Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
+    sleep    3s
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    ${check}    wait element and click    ${button_bat_noi_dung}
     run keyword if   '${check}'=='False'    Click Toggle bật/tắt dịch vụ
     run keyword if   '${check}'=='False'    wait element and click    ${button_bat_noi_dung}
+
+Click Toggle bật/tắt dịch vụ
+    wait element and click    ${toggle_bat_tat_dich_vu}
