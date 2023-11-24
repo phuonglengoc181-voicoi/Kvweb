@@ -17,7 +17,7 @@ ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 pb_service
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_service
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_service
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -37,7 +37,7 @@ pb_service
     [Teardown]    close all browsers
 
 pb_service_back
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_service_back
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_service_back
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -58,7 +58,7 @@ pb_service_back
     [Teardown]    close all browsers
 
 pb_service_display
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_service_display
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_service_display
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -80,7 +80,7 @@ pb_service_display
     [Teardown]    close all browsers
 
 pb_service_back_close
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_service_back_close
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_service_back_close
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -103,7 +103,7 @@ pb_service_back_close
     [Teardown]    close all browsers
 
 pb_service_back_cancle
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_service_back_cancle
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_service_back_cancle
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -126,7 +126,7 @@ pb_service_back_cancle
     [Teardown]    close all browsers
 
 pb_service_layout
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_service_layout
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_service_layout
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -147,7 +147,7 @@ pb_service_layout
     [Teardown]    close all browsers
 
 pb_service_note_display
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_service_note_display
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_service_note_display
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -168,7 +168,7 @@ pb_service_note_display
     [Teardown]    close all browsers
 
 pb_service_turnon
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_service_turnon
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_service_turnon
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

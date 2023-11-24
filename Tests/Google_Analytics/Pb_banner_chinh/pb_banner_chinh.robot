@@ -17,7 +17,7 @@ ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 pb_mainbanner
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -37,7 +37,7 @@ pb_mainbanner
     [Teardown]    close all browsers
 
 pb_mainbanner_back
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_back
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_back
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -58,7 +58,7 @@ pb_mainbanner_back
     [Teardown]    close all browsers
 
 pb_mainbanner_back_close
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_back_close
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_back_close
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -83,7 +83,7 @@ pb_mainbanner_back_close
     [Teardown]    close all browsers
 
 pb_mainbanner_back_cancle
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_back_cancle
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_back_cancle
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -108,7 +108,7 @@ pb_mainbanner_back_cancle
     [Teardown]    close all browsers
 
 pb_mainbanner_layout
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_layout
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -129,7 +129,7 @@ pb_mainbanner_layout
     [Teardown]    close all browsers
 
 pb_mainbanner_layout_type1
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout_type1
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_layout_type1
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -152,7 +152,7 @@ pb_mainbanner_layout_type1
     [Teardown]    close all browsers
 
 pb_mainbanner_layout_type2
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout_type2
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_layout_type2
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -175,7 +175,7 @@ pb_mainbanner_layout_type2
     [Teardown]    close all browsers
 
 pb_mainbanner_layout_type3
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout_type3
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_layout_type3
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -198,7 +198,7 @@ pb_mainbanner_layout_type3
     [Teardown]    close all browsers
 
 pb_mainbanner_layout_type4
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_layout_type4
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_layout_type4
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -221,7 +221,7 @@ pb_mainbanner_layout_type4
     [Teardown]    close all browsers
 
 pb_mainbanner_save
-    [Tags]    GA    merchant    live     pb_banner_chinh    pb_mainbanner_save
+    [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_save
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
