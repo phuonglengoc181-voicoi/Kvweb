@@ -11,7 +11,6 @@ Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 ...                AND    Thay đổi config trong thiết lập cửa hàng       SellAllowOrder       ${True}    # Bật tính năng đặt hàng trong Thiết lập cửa hàng
-...                AND    Bật/tắt tính năng nhận tại cửa hàng
 *** Variables ***
 ${ma_hh_kv}             coca390
 ${ten_hh_kv}            Coca chai 390ml
@@ -69,6 +68,7 @@ Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng th�
 
 Màn xác nhận đơn hàng - nhận tại cửa hàng - check đặt hàng khi thay đổi thông tin hàng hóa
     [Tags]    theme     Theme_49    retail    dev    staging    live   order_confirmation
+    Bật/tắt tính năng nhận tại cửa hàng
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm                               ${ten_hh_kv}
