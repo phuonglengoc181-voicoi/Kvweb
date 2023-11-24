@@ -12,9 +12,6 @@ Mở website
     go to   ${website}
     wait until page finish loading
 
-Chờ hệ thống đồng bộ
-    sleep    15s
-
 Kiểm tra giao diện hiển thị đúng UI
 #    Kiểm tra banner top hiển thị đúng UI
     Kiểm tra UI header
@@ -172,6 +169,14 @@ Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
     page should not contain element         //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+
+Kiểm tra hệ thống đồng bộ và không có sản phẩm muốn tìm kiếm được hiển thị
+    [Arguments]    ${ten_hh_kv}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị     ${ten_hh_kv}
+        exit for loop if    ${check}
+        sleep    ${retry_interval}
+    END
 
 Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm
     [Arguments]    ${ten_sp}

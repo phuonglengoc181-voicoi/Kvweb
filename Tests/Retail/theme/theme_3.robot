@@ -49,9 +49,9 @@ Màn tìm kiếm sản phẩm - Check hiển thị khi có kết quả phù hợ
 
 Xóa hàng hóa
     [Tags]    theme     Theme_42    retail    dev    staging    live    cart
-    Thiết lập hiển thị hàng hóa và đặt hàng    false    true
     Mở website      ${website}    ${browser}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
+    Thiết lập hiển thị hàng hóa và đặt hàng    false    true
     Đi đến trang chủ
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_het_hang}
     Xóa sản phẩm trong giỏ hàng     ${ten_hh_kv}
