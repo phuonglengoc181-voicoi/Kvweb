@@ -11,7 +11,7 @@ ${menu_left_hidden}                 //ga-primary-nav
 ${menu_report}                      //span[text()="Reports"]
 ${default_account_for_firebase}     //gmp-universal-picker[@class="ng-star-inserted"]
 #${btn_next_table_event_count}       //div[@ng-repeat="columnSetting in $ctrl.columnSettings track by $index" and contains(text(),"Event count")]/ancestor::div[@class="table-header"]/following-sibling::div//*[@class="ga-viz-table-pagenext ga-viz-table-button"]
-${btn_next_table_event_count}       //*[text()=" Event count "]/ancestor::table/following-sibling::*[1]//button[@aria-label="Next page"]
+${btn_next_table_event_count}       //*[contains(text(),"Event count")]/ancestor::table/following-sibling::*[1]//button[@aria-label="Next page"]
 #${event count}                      (//*[text()="kvw_setting_product_save"]/parent::*/parent::*/following-sibling::*)[1]/*
 #${event name}                       //*[text()="kvw_setting_product_save"]
 ${menu_left_analytics_firebase}     //div[contains(text(),'Analytics') and contains(@class,'group-title')]
