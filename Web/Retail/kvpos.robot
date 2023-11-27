@@ -45,6 +45,10 @@ Click menu tên miền
     wait element and click          ${menu_ten_mien}
     wait until page finish loading
 
+Click menu liên kết chat
+    wait element and click          ${menu_lien_ket_chat}
+    wait until page finish loading
+
 Click menu kho giao diện
     wait element and click          ${menu_kho_giao_dien}
     wait until page finish loading
@@ -244,6 +248,7 @@ ${menu_ten_mien}                            //*[text()='Thiết lập hiển th�
 ${menu_thong_tin_cua_hang}                  //*[text()='Thiết lập hiển thị']/parent::div/parent::div/following-sibling::div//*[text()='Thông tin cửa hàng']
 ${menu_kho_giao_dien}                       //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Kho giao diện']
 ${menu_chinh_sua_giao_dien}                 //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Chỉnh sửa giao diện']
+${menu_lien_ket_chat}                       //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Liên kết Chat']
 ${menu_danh_sach_hang_hoa}                  //*[text()='Hàng hoá']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách hàng hoá']
 ${menu_kho_hinh_anh}                        (//p[text()="Kho hình ảnh"])[1]
 ${menu_thiet_ke_banner}                     //p[text()="Thiết kế banner"]

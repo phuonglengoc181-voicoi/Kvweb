@@ -26,6 +26,7 @@ cart_buymore
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Mở website      ${website}    ${browser}
+    Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng             ${ten_hh_kv}
     Click vào menu giỏ hàng
     Click button mua thêm trong giỏ hàng
 #Lấy số event count trên Realtime report Google Analytics lần 2
