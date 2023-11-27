@@ -120,7 +120,7 @@ ${button_thiet_lap_website}                 //button[text()="Thiết lập websi
 ${url_thiet_lap_cua_hang}                   ${web_url}/PosParameter#tab-product
 ${button_xuat_ban_website}                  //button[text()="Xuất bản website"]
 ${text_website_da_xuat_ban}                 //p[text()="Website của bạn đã được xuất bản và đang hoạt động Online"]
-${button_ngung_xuat_ban}                    //button[text()="Ngừng xuất bản"]
+${button_ngung_xuat_ban}                    (//button[text()="Ngừng xuất bản"])[1]
 ${button_xac_nhan_ngung_xuat_ban}           (//button[text()="Ngừng xuất bản"])[last()]
 ${button_huy}                               //button[text()="Hủy"]
 ${button_xong}                              //button[text()="Xong"]

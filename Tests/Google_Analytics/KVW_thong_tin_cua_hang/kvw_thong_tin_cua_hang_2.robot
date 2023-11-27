@@ -94,3 +94,65 @@ kvw_setting_inf_save
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     kvw_setting_inf_save        ${event_count_1}
     [Teardown]    close all browsers
+
+mc_inf_favicon _ favicon_image
+    [Tags]    GA    merchant    live     kvw_thong_tin_cua_hang    mc_inf_favicon
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_inf_favicon
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu thông tin cửa hàng
+    Click button thay ảnh tiêu đề trang
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_inf_favicon        ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_inf_favicon _ favicon_titile
+    [Tags]    GA    merchant    live     kvw_thong_tin_cua_hang    mc_inf_favicon
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_inf_favicon
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu thông tin cửa hàng
+    Click textbox tiêu đề trang
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_inf_favicon        ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_inf
+    [Tags]    GA    merchant    live     kvw_thong_tin_cua_hang    mc_inf
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_inf
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu thông tin cửa hàng
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_inf        ${event_count_1}
+    [Teardown]    close all browsers

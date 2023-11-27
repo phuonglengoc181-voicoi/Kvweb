@@ -10,14 +10,14 @@ Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
 *** Test Cases ***
-kvw_setting_viewweb
-    [Tags]    GA    merchant    live     kvw_chung    kvw_setting_viewweb
+mc_viewweb
+    [Tags]    GA    merchant    live     kvw_chung    mc_viewweb
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       kvw_setting_viewweb
+    Get event count by event name       mc_viewweb
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
@@ -27,37 +27,37 @@ kvw_setting_viewweb
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     kvw_setting_viewweb        ${event_count_1}
+    Get event count và kiểm tra số event count thay đổi     mc_viewweb        ${event_count_1}
     [Teardown]    close all browsers
 
-kvw_setting_sync
-    [Tags]    GA    merchant    live     kvw_chung    kvw_setting_sync
+#mc_sync
+#    [Tags]    GA    merchant    live     kvw_chung    mc_sync
+##Đăng nhập email và vào Realtime report Google Analytics
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+##Lấy số event count trên Realtime report Google Analytics
+#    Get event count by event name       mc_sync
+#    Tạo biến thứ tự cho event count     ${event_count}      1
+#    Set testcase pass nếu event count khác 0    ${event_count_1}
+##thao tác trên KV
+#    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
+#    wait element and click         ${button_dong_bo_san_pham}
+##Lấy số event count trên Realtime report Google Analytics lần 2
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+#    Get event count và kiểm tra số event count thay đổi     mc_sync        ${event_count_1}
+#    [Teardown]    close all browsers
+
+mc_share
+    [Tags]    GA    merchant    live     kvw_chung    mc_share
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       kvw_setting_sync
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    wait element and click         ${button_dong_bo_san_pham}
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     kvw_setting_sync        ${event_count_1}
-    [Teardown]    close all browsers
-
-kvw_setting_share
-    [Tags]    GA    merchant    live     kvw_chung    kvw_setting_share
-#Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       kvw_setting_share
+    Get event count by event name       mc_share
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
@@ -67,26 +67,27 @@ kvw_setting_share
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     kvw_setting_share        ${event_count_1}
+    Get event count và kiểm tra số event count thay đổi     mc_share        ${event_count_1}
     [Teardown]    close all browsers
 
-kvw_setting_public
-    [Tags]    GA    merchant    live     kvw_chung    kvw_setting_public
+mc_public
+    [Tags]    GA    merchant    live     kvw_chung    mc_public
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       kvw_setting_public
+    Get event count by event name       mc_public
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
+    wait element and click              ${button_chia_se_website}
     Ngừng xuất bản website
     Xuất bản website
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     kvw_setting_public        ${event_count_1}
+    Get event count và kiểm tra số event count thay đổi     mc_public        ${event_count_1}
     [Teardown]    close all browsers

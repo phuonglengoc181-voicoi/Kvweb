@@ -204,3 +204,23 @@ mc_media_addimage
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     mc_media_addimage        ${event_count_1}
     [Teardown]    close all browsers
+
+mc_banner
+    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_banner
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_banner
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu thiết kế banner
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_banner        ${event_count_1}
+    [Teardown]    close all browsers

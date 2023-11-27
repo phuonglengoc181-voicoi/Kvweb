@@ -162,6 +162,9 @@ Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
         wait until page finish loading
     END
 
+Click textbox tìm kiếm sản phẩm
+    wait element and click    ${textbox_tim_kiem_san_pham}
+
 Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị
     [Arguments]    ${ten_sp}
     wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}

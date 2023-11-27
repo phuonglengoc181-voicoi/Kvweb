@@ -93,7 +93,9 @@ pb_brand_back_close
     Đi đến màn hình page builder    ${bearertoken}
     Click menu logo thương hiệu
     Click Toggle bật/tắt logo thương hiệu
-    Click Toggle bật/tắt logo thương hiệu
+    Chờ trang page-builder logo thương hiệu nhận data trả về
+    Click button back logo thương hiệu
+    Click button đóng trong popup hủy chỉnh sửa
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -101,5 +103,97 @@ pb_brand_back_close
     Get event count và kiểm tra số event count thay đổi     pb_brand_back_close        ${event_count_1}
     [Teardown]    close all browsers
 
+pb_brand_back_cancle
+    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_back_cancle
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_brand_back_cancle
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder    ${bearertoken}
+    Click menu logo thương hiệu
+    Click Toggle bật/tắt logo thương hiệu
+    Chờ trang page-builder logo thương hiệu nhận data trả về
+    Click button back logo thương hiệu
+    Click button xác nhận hủy trong popup hủy chỉnh sửa
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_brand_back_cancle        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_brand_image
+    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_image
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_brand_image
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder    ${bearertoken}
+    Click menu logo thương hiệu
+    Click button chọn ảnh 1
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_brand_image        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_brand_save
+    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_save
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_brand_save
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder    ${bearertoken}
+    Click menu logo thương hiệu
+    Click Toggle bật/tắt logo thương hiệu
+    Chờ trang page-builder logo thương hiệu nhận data trả về
+    Click button lưu nháp
+    Click menu logo thương hiệu
+    Click Toggle bật/tắt logo thương hiệu
+    Chờ trang page-builder logo thương hiệu nhận data trả về
+    Click button lưu nháp
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_brand_save        ${event_count_1}
+    [Teardown]    close all browsers
+
+pb_brand_turnon
+    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_turnon
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       pb_brand_turnon
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình page builder    ${bearertoken}
+    Click menu logo thương hiệu
+    Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     pb_brand_turnon        ${event_count_1}
+    [Teardown]    close all browsers
 
 

@@ -36,8 +36,8 @@ Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
 
 Cài đặt hiển thị hàng hóa và đặt hàng - trạng thái hàng hóa
     [Tags]    theme     Theme_77      Theme_78      Theme_79      Theme_80     retail    dev    staging    live     sync
-    Thiết lập hiển thị hàng hóa và đặt hàng
     Mở website      ${website}    ${browser}
+    Thiết lập hiển thị hàng hóa và đặt hàng
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng           ${ten_hh_het_hang}
     Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng           ${ten_hh_kv}
     Đi đến trang chủ

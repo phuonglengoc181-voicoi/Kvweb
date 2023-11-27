@@ -34,7 +34,7 @@ pb_mainbanner
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     pb_mainbanner        ${event_count_1}
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 
 pb_mainbanner_back
     [Tags]    GA    page_builder    live     pb_banner_chinh    pb_mainbanner_back

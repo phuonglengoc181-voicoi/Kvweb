@@ -11,7 +11,7 @@ Suite Setup       Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 kvw_setting_product_type _ producttypeId: "Hanghoadichvu"
-    [Tags]    GA    merchant    live     kvw_thong_tin_cua_hang    kvw_setting_product_type      producttypeId: "Hanghoadichvu"
+    [Tags]    GA    merchant    live     kvw_hang_hoa_va_gia_ban    kvw_setting_product_type      producttypeId: "Hanghoadichvu"
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -32,7 +32,7 @@ kvw_setting_product_type _ producttypeId: "Hanghoadichvu"
     [Teardown]    close all browsers
 
 kvw_setting_product_type _ producttypeId: "Hanghoacombo"
-    [Tags]    GA    merchant    live     kvw_thong_tin_cua_hang    kvw_setting_product_type      producttypeId: "Hanghoacombo"
+    [Tags]    GA    merchant    live     kvw_hang_hoa_va_gia_ban    kvw_setting_product_type      producttypeId: "Hanghoacombo"
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -53,7 +53,7 @@ kvw_setting_product_type _ producttypeId: "Hanghoacombo"
     [Teardown]    close all browsers
 
 kvw_setting_product
-    [Tags]    GA    merchant    live     kvw_thong_tin_cua_hang    kvw_setting_product
+    [Tags]    GA    merchant    live     kvw_hang_hoa_va_gia_ban    kvw_setting_product
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -75,7 +75,7 @@ kvw_setting_product
     [Teardown]    close all browsers
 
 kvw_setting_quality
-    [Tags]    GA    merchant    live     kvw_thong_tin_cua_hang    kvw_setting_quality
+    [Tags]    GA    merchant    live     kvw_hang_hoa_va_gia_ban    kvw_setting_quality
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -93,4 +93,66 @@ kvw_setting_quality
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     kvw_setting_quality        ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_type&price
+    [Tags]    GA    merchant    live     kvw_hang_hoa_va_gia_ban    mc_type&price
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_type&price
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu hàng hóa và giá bán
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_type&price        ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_salesmethod
+    [Tags]    GA    merchant    live     kvw_hinh_thuc_ban_hang    mc_salesmethod
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_salesmethod
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu hình thức bán hàng
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_salesmethod        ${event_count_1}
+    [Teardown]    close all browsers
+
+mc_salesmethod_atstore
+    [Tags]    GA    merchant    live     kvw_hinh_thuc_ban_hang    mc_salesmethod_atstore
+#Đăng nhập email và vào Realtime report Google Analytics
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+#Lấy số event count trên Realtime report Google Analytics
+    Get event count by event name       mc_salesmethod_atstore
+    Tạo biến thứ tự cho event count     ${event_count}      1
+    Set testcase pass nếu event count khác 0    ${event_count_1}
+#thao tác trên KV
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu hình thức bán hàng
+    Click toggle bật/tắt nhận tại cửa hàng
+    Click toggle bật/tắt nhận tại cửa hàng
+#Lấy số event count trên Realtime report Google Analytics lần 2
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    Get event count và kiểm tra số event count thay đổi     mc_salesmethod_atstore        ${event_count_1}
     [Teardown]    close all browsers

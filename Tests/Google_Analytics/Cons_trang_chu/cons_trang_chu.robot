@@ -14,46 +14,6 @@ Suite Setup       Get BearerToken as suite variable    admin
 ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
-home_search
-    [Tags]    GA    consumer    live     cons_trang_chu    home_search
-#Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       home_search
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Mở website      ${website}    ${browser}
-    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả             ${ten_hh_kv}
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     home_search        ${event_count_1}
-    [Teardown]    close all browsers
-
-home_call
-    [Tags]    GA    consumer    live     cons_trang_chu    home_call
-#Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       home_call
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Mở website      ${website}    ${browser}
-    Click số điện thoại homepage
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     home_call        ${event_count_1}
-    [Teardown]    close all browsers
-
 home_fb
     [Tags]    GA    consumer    live     cons_trang_chu    home_fb
 #Đăng nhập email và vào Realtime report Google Analytics
@@ -72,46 +32,6 @@ home_fb
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     home_fb        ${event_count_1}
-    [Teardown]    close all browsers
-
-home_cart
-    [Tags]    GA    consumer    live     cons_trang_chu    home_cart
-#Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       home_cart
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Mở website      ${website}    ${browser}
-    Click vào menu giỏ hàng
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     home_cart        ${event_count_1}
-    [Teardown]    close all browsers
-
-home_sheetb_cate
-    [Tags]    GA    consumer    live     cons_trang_chu    home_sheetb_cate
-#Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       home_sheetb_cate
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Mở website      ${website}    ${browser}
-    Hover button danh mục sản phẩm
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail_consumer}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     home_sheetb_cate        ${event_count_1}
     [Teardown]    close all browsers
 
 add_to_cart

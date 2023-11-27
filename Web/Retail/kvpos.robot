@@ -53,12 +53,24 @@ Click menu chỉnh sửa giao diện
     wait element and click          ${menu_chinh_sua_giao_dien}
     wait until page finish loading
 
+Click menu hình thức bán hàng
+    wait element and click          ${menu_hinh_thuc_ban_hang}
+    wait until page finish loading
+
+Click toggle bật/tắt nhận tại cửa hàng
+    wait element and click          ${toggle_nhan_tai_cua_hang}
+    sleep    2s
+
 Click menu danh sách hàng hóa
     wait element and click          ${menu_danh_sach_hang_hoa}
     wait until page finish loading
 
 Click menu kho hình ảnh
     wait element and click          ${menu_kho_hinh_anh}
+    wait until page finish loading
+
+Click menu thiết kế banner
+    wait element and click          ${menu_thiet_ke_banner}
     wait until page finish loading
 
 Click menu danh mục sản phẩm nổi bật
@@ -114,6 +126,12 @@ Kiểm tra thông tin được đồng bộ từ retail sang khi kích hoạt we
     should be equal as strings    ${ten_cua_hang}    ${name}
     should be equal as strings    ${dia_chi}    ${address}
     should be equal as strings    ${sdt}    ${phone}
+
+Click button thay ảnh tiêu đề trang
+    wait element and click    ${button_thay_anh_tieu_de_trang}
+
+Click textbox tiêu đề trang
+    wait element and click    ${input_text_tieu_de_trang}
 
 Random số điện thoại
     ${code}    Generate Mobile number
@@ -220,12 +238,15 @@ ${textbox_tim_kiem_san_pham}                //input[@placeholder="Tìm kiếm s�
 ${title_kho_giao_dien}                      //p[text()="Kho giao diện" and @texttype="text24S"]
 ${menu_giao_dien_cua_hang}                  //p[text()="Giao diện cửa hàng"]
 ${menu_hang_hoa_va_gia_ban}                 //*[text()="Hàng hoá & giá bán"]
+${menu_hinh_thuc_ban_hang}                  //*[text()="Hình thức bán hàng"]
+${toggle_nhan_tai_cua_hang}                 //*[text()='Nhận tại cửa hàng']/parent::div/parent::div/following-sibling::*
 ${menu_ten_mien}                            //*[text()='Thiết lập hiển thị']/parent::div/parent::div/following-sibling::div//*[text()='Tên miền']
 ${menu_thong_tin_cua_hang}                  //*[text()='Thiết lập hiển thị']/parent::div/parent::div/following-sibling::div//*[text()='Thông tin cửa hàng']
 ${menu_kho_giao_dien}                       //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Kho giao diện']
 ${menu_chinh_sua_giao_dien}                 //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Chỉnh sửa giao diện']
 ${menu_danh_sach_hang_hoa}                  //*[text()='Hàng hoá']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách hàng hoá']
 ${menu_kho_hinh_anh}                        (//p[text()="Kho hình ảnh"])[1]
+${menu_thiet_ke_banner}                     //p[text()="Thiết kế banner"]
 ${menu_danh_muc_san_pham_noi_bat}           (//p[text()="Danh mục sản phẩm nổi bật"])[1]
 ${button_danh_muc_san_pham}                 //*[text()="Danh mục sản phẩm"]
 ${button_kham_pha_ngay}                     //button[text()="Khám phá ngay"]
@@ -279,3 +300,5 @@ ${button_thay_doi_ten_mien}                 //button[text()="Thay đổi tên mi
 ${button_sao_chep}                          //button[text()="Sao chép"]
 ${popup_sao_chep_ip_thanh_cong}             //p[text()="Sao chép địa chỉ IP thành công"]
 ${hdsd_xem_chi_tiet_matbao.vn}              (//a[text()="xem chi tiết"])[1]
+${button_thay_anh_tieu_de_trang}            //p[text()='Thay ảnh']
+${input_text_tieu_de_trang}                 //*[@placeholder="Nhập tiêu đề trang"]

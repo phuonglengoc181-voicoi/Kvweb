@@ -52,3 +52,6 @@ Click menu banner phụ
 
 Click menu logo thương hiệu
     wait element and click    ${menu_logo_thuong_hieu}
+
+Click menu chân trang
+    wait element and click    ${menu_chan_trang}
