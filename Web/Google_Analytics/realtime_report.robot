@@ -37,12 +37,12 @@ Kiểm tra đang ở màn hình analytics theo Properties & App
 
 Select Properties & Apps
     [Arguments]    ${project_name}
-    wait element and click    (//*[contains(text(),"${project_name}")])[1]
-    wait until page contains element    //*[@class="fire-feature-bar-title" and text()='${project_name}']
+    wait element and click    (//*[contains(text(),"${project_name}")])[1]    15s
+    wait until page contains element    //*[@class="fire-feature-bar-title" and text()='${project_name}']       15s
 
 Vào menu Realtime
-    wait element and click    ${menu_left_analytics_firebase}
-    wait element and click    ${menu_realtime_firebase}
+    wait element and click    ${menu_left_analytics_firebase}    15s
+    wait element and click    ${menu_realtime_firebase}    15s
     Select iframe       ${iframe_GA}
     Kiểm tra xuất hiện popup và click tắt popup
 
@@ -133,6 +133,7 @@ Get event count và kiểm tra số event count thay đổi
         run keyword if     '${i}'=='4'    fail
         reload page
         wait until google analytics page finish loading
+        Select iframe       ${iframe_GA}
         sleep    ${time}
     END
 

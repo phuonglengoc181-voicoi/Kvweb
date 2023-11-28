@@ -19,7 +19,7 @@ Nhập 'email'
     [Arguments]     ${email}
     wait element and input text     ${textbox_email}        ${email}
     wait element and click          ${button_next}
-    wait until element is visible   ${textbox_password}
+    wait until element is visible   ${textbox_password}     15s
 
 Nhập 'password'
     [Arguments]     ${password}
