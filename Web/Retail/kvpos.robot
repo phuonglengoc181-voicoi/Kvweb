@@ -79,7 +79,7 @@ Click menu thiết kế banner
 
 Click menu danh mục sản phẩm nổi bật
     wait element and click          ${menu_danh_muc_san_pham_noi_bat}
-#    run keyword and ignore error    wait element and click    ${button_kham_pha_ngay}
+    run keyword and ignore error    wait element and click    ${button_kham_pha_ngay}
     wait until page finish loading
 
 Kiểm tra hiển thị và click btn khám phá thêm về kho giao diện
@@ -252,7 +252,7 @@ ${menu_lien_ket_chat}                       //*[text()='Tiện ích']/parent::di
 ${menu_danh_sach_hang_hoa}                  //*[text()='Hàng hoá']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách hàng hoá']
 ${menu_kho_hinh_anh}                        (//p[text()="Kho hình ảnh"])[1]
 ${menu_thiet_ke_banner}                     //p[text()="Thiết kế banner"]
-${menu_danh_muc_san_pham_noi_bat}           (//p[text()="Danh mục sản phẩm nổi bật"])[1]
+${menu_danh_muc_san_pham_noi_bat}           (//p[text()="Danh mục nổi bật"])[1]
 ${button_danh_muc_san_pham}                 //*[text()="Danh mục sản phẩm"]
 ${button_kham_pha_ngay}                     //button[text()="Khám phá ngay"]
 ${dropdown_list_chon_bang_gia_km}           //p[text()='Bảng giá khuyến mại']/following-sibling::div
