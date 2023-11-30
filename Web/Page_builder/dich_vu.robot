@@ -7,7 +7,7 @@ ${button_pb_dich_vu_back}               //*[text()='Dịch vụ']/preceding-sibl
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_thay_doi_bo_cuc_hien_thi}      //button[text()='Thay đổi']
 ${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
-${toggle_bat_tat_dich_vu}               //input[@name="serviceSettings.isActive"]/following-sibling::span[1]
+${toggle_bat_tat_dich_vu}               //input[@name="serviceSettings.isActive"]
 ${popup_huy_chinh_sua}                  //*[text()='Hủy chỉnh sửa']
 ${button_dong}                          //button[text()='Đóng']
 ${button_xac_nhan_huy}                  //button[text()='Xác nhận hủy']
@@ -32,7 +32,8 @@ Click button lưu nháp
     wait element and click    ${button_luu_nhap}
 
 Click Toggle bật/tắt dịch vụ
-    wait element and click    ${toggle_bat_tat_dich_vu}
+    click element    ${toggle_bat_tat_dich_vu}
+    sleep    2s
 
 Click checkbox hiển thị mô tả dịch vụ
     wait element and click    ${checkbox_hien_thi_mo_ta_dich_vu}

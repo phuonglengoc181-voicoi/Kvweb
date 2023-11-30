@@ -98,7 +98,6 @@ pb_footer_back_cancle
     Click button back chọn bố cục
     Click button back chân trang
     Click button xác nhận hủy trong popup hủy chỉnh sửa
-
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

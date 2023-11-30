@@ -130,7 +130,7 @@ Get event count và kiểm tra số event count thay đổi
         Tạo biến thứ tự cho event count     ${event_count}      2
         ${check}    run keyword and return status    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
         exit for loop if    ${check}
-        run keyword if     '${i}'=='2'    fail
+        run keyword if     '${i}'=='1'    fail
         reload page
         wait until google analytics page finish loading
         Select iframe       ${iframe_GA}
