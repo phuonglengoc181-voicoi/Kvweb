@@ -215,14 +215,14 @@ pb_subbanner_layout_type3
     Get event count và kiểm tra số event count thay đổi     pb_subbanner_layout_type3        ${event_count_1}
     [Teardown]    close all browsers
 
-pb_mainbanner_save
-    [Tags]    GA    page_builder    live     pb_banner_phu    pb_mainbanner_save
+pb_subbanner_save
+    [Tags]    GA    page_builder    live     pb_banner_phu    pb_subbanner_save
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
 #Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       pb_mainbanner_save
+    Get event count by event name       pb_subbanner_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
@@ -236,7 +236,7 @@ pb_mainbanner_save
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     pb_mainbanner_save        ${event_count_1}
+    Get event count và kiểm tra số event count thay đổi     pb_subbanner_save        ${event_count_1}
     [Teardown]    close all browsers
 
 pb_subbanner_turnon
