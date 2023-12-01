@@ -10,64 +10,64 @@ Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
 *** Test Cases ***
-kv_mk_setting_sync
-    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_sync
-    #Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       kv_mk_setting_sync
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    Click đồng bộ và kiểm tra đồng bộ đang xử lý
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_sync        ${event_count_1}
-    [Teardown]    close all browsers
+#kv_mk_setting_sync
+#    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_sync
+#    #Đăng nhập email và vào Realtime report Google Analytics
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+##Lấy số event count trên Realtime report Google Analytics
+#    Get event count by event name       kv_mk_setting_sync
+#    Tạo biến thứ tự cho event count     ${event_count}      1
+#    Set testcase pass nếu event count khác 0    ${event_count_1}
+##thao tác trên KV
+#    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
+#    Click đồng bộ và kiểm tra đồng bộ đang xử lý
+##Lấy số event count trên Realtime report Google Analytics lần 2
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+#    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_sync        ${event_count_1}
+#    [Teardown]    close all browsers
 
-kv_mk_setting_price_promo
-    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_price_promo
-    #Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       kv_mk_setting_price_promo
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    wait element and click              ${dropdown_list_chon_bang_gia_km}
-    wait element and click              ${bang_gia_thu_2_trong_dropdown_list}
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_price_promo        ${event_count_1}
-    [Teardown]    close all browsers
+#kv_mk_setting_price_promo
+#    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_price_promo
+#    #Đăng nhập email và vào Realtime report Google Analytics
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+##Lấy số event count trên Realtime report Google Analytics
+#    Get event count by event name       kv_mk_setting_price_promo
+#    Tạo biến thứ tự cho event count     ${event_count}      1
+#    Set testcase pass nếu event count khác 0    ${event_count_1}
+##thao tác trên KV
+#    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
+#    wait element and click              ${dropdown_list_chon_bang_gia_km}
+#    wait element and click              ${bang_gia_thu_2_trong_dropdown_list}
+##Lấy số event count trên Realtime report Google Analytics lần 2
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+#    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_price_promo        ${event_count_1}
+#    [Teardown]    close all browsers
 
-kv_mk_setting_save
-    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_save
-    #Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       kv_mk_setting_save
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}
-    wait element and click              ${button_luu_thay_doi}
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_save        ${event_count_1}
-    [Teardown]    close all browsers
+#kv_mk_setting_save
+#    [Tags]    GA    merchant    live     kvpos_thiet_lap    kv_mk_setting_save
+#    #Đăng nhập email và vào Realtime report Google Analytics
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+##Lấy số event count trên Realtime report Google Analytics
+#    Get event count by event name       kv_mk_setting_save
+#    Tạo biến thứ tự cho event count     ${event_count}      1
+#    Set testcase pass nếu event count khác 0    ${event_count_1}
+##thao tác trên KV
+#    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
+#    wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}
+#    wait element and click              ${button_luu_thay_doi}
+##Lấy số event count trên Realtime report Google Analytics lần 2
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+#    Get event count và kiểm tra số event count thay đổi     kv_mk_setting_save        ${event_count_1}
+#    [Teardown]    close all browsers

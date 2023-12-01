@@ -50,9 +50,11 @@ Click menu dịch vụ
 
 Click menu banner phụ
     wait element and click    ${menu_banner_phu}
+    sleep    2s
 
 Click menu logo thương hiệu
     wait element and click    ${menu_logo_thuong_hieu}
+    sleep    2s
 
 Click menu chân trang
     wait element and click    ${menu_chan_trang}
