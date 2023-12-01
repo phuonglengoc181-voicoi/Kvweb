@@ -131,10 +131,10 @@ Get event count và kiểm tra số event count thay đổi
         ${check}    run keyword and return status    Kiểm tra số event count thay đổi    ${event_count_1}    ${event_count_2}
         exit for loop if    ${check}
         run keyword if     '${i}'=='2'    fail
+        sleep    ${time}
         reload page
         wait until google analytics page finish loading
         Select iframe       ${iframe_GA}
-        sleep    ${time}
     END
 
 Set testcase pass nếu event count khác 0

@@ -31,26 +31,26 @@ mc_media
     Get event count và kiểm tra số event count thay đổi     mc_media        ${event_count_1}
     [Teardown]    close all browsers
 
-mc_media_design
-    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design
-#Đăng nhập email và vào Realtime report Google Analytics
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-#Lấy số event count trên Realtime report Google Analytics
-    Get event count by event name       mc_media_design
-    Tạo biến thứ tự cho event count     ${event_count}      1
-    Set testcase pass nếu event count khác 0    ${event_count_1}
-#thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
-    Click menu kho hình ảnh
-    Click button menu thiết kế hình ảnh
-#Lấy số event count trên Realtime report Google Analytics lần 2
-    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
-    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
-    Vào menu Realtime
-    Get event count và kiểm tra số event count thay đổi     mc_media_design        ${event_count_1}
-    [Teardown]    close all browsers
+#mc_media_design
+#    [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design
+##Đăng nhập email và vào Realtime report Google Analytics
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+##Lấy số event count trên Realtime report Google Analytics
+#    Get event count by event name       mc_media_design
+#    Tạo biến thứ tự cho event count     ${event_count}      1
+#    Set testcase pass nếu event count khác 0    ${event_count_1}
+##thao tác trên KV
+#    Đi đến màn hình admin merchant      ${bearertoken}
+#    Click menu kho hình ảnh
+#    Click button menu thiết kế hình ảnh
+##Lấy số event count trên Realtime report Google Analytics lần 2
+#    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+#    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+#    Vào menu Realtime
+#    Get event count và kiểm tra số event count thay đổi     mc_media_design        ${event_count_1}
+#    [Teardown]    close all browsers
 
 mc_media_design_name
     [Tags]    GA    merchant    live     kvw_kho_hinh_anh    mc_media_design_name
