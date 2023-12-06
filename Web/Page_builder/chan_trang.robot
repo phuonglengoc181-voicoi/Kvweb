@@ -2,6 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    ../../Web/Kiot_viet/thiet_lap_website.robot
 *** Variables ***
 ${button_pb_chan_trang_back}            //*[text()='Chân trang']/preceding-sibling::button
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
@@ -18,6 +19,9 @@ ${chan_trang_kieu_1}                    //*[text()='Chân trang kiểu 1']
 ${chan_trang_kieu_2}                    //*[text()='Chân trang kiểu 2']
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
 ${chan_trang_kieu_1_checked}            //*[text()='Chân trang kiểu 1']/parent::div/following-sibling::div//input[@checked]
+${iframe_ban_quyen}                     //iframe[@id="content-blog_ifr"]
+${input_textbox_ban_quyen}              //*[@class="mce-content-body "]/p
+${button_mo_rong_ban_quyen}             //*[text()='Bản quyền']/following-sibling::button
 *** Keywords ***
 Click button back chân trang
     wait element and click    ${button_pb_chan_trang_back}
@@ -60,4 +64,13 @@ Chọn 1 bố cục khác với bố cục đang sử dụng
     ${check}    run keyword and return status     page should contain element      ${chan_trang_kieu_1_checked}
     run keyword if    ${check}    wait element and click    ${chan_trang_kieu_2}
     run keyword if    '${check}'=='False'    wait element and click    ${chan_trang_kieu_1}
+
+Click input textbox bản quyền
+    Kiểm tra textbox bản quyền đang ẩn và ấn button mở textbox bản quyền
+    Select iframe       ${iframe_ban_quyen}
+    wait element and click    ${input_textbox_ban_quyen}
+
+Kiểm tra textbox bản quyền đang ẩn và ấn button mở textbox bản quyền
+    ${check}    run keyword and return status    page should contain element    //div[contains(@class,'MuiCollapse-hidden')]
+    run keyword if    '${check}'=='True'       wait element and click    ${button_mo_rong_ban_quyen}
 

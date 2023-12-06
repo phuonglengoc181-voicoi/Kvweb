@@ -200,4 +200,3 @@ pb_brand_turnon
     Get event count và kiểm tra số event count thay đổi     pb_brand_turnon        ${event_count_1}
     [Teardown]    close all browsers
 
-

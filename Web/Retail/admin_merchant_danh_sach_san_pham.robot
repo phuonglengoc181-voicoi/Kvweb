@@ -48,6 +48,21 @@ Tắt bộ lọc đang áp dụng
 Click checkbox chọn của nhóm hàng đầu tiên
     click element          ${checkbox_chon_nhom_hang_dau_tien}
 
+Click button thao tác
+    wait element and click    ${button_thao_tac}
+
+Click button hiển thị hàng hóa trong dropdown-list thao tác
+    wait element and click    ${button_hien_thi_hang_hoa}
+
+Click button ẩn hàng hóa trong dropdown-list thao tác
+    wait element and click    ${button_an_hang_hoa}
+
+Click button hiển thị giá bán trong dropdown-list thao tác
+    wait element and click    ${button_hien_thi_gia_ban}
+
+Click button hiển thị giá liên hệ trong dropdown-list thao tác
+    wait element and click    ${button_hien_thi_gia_lien_he}
+
 Click button hiển thị nhóm hàng được chọn
     wait element and click          ${button_hien_thi}
     wait until element is visible   ${toast_da_hien_thi_1_san_pham}
@@ -74,3 +89,10 @@ ${button_an}                                        //button[text()="Ẩn"]
 ${toast_da_an}                                      //*[contains(text(),"Đã ẩn")]
 ${toast_da_hien_thi}                                //*[contains(text(),"Đã hiển thị")]
 ${checkbox_chon_nhom_hang_dau_tien}                 //tbody/tr[1]/td[1]//*[@type="checkbox"]
+${toast_da_hien_thi_1_san_pham}                     //*[text()='Đã hiển thị 1 sản phẩm']
+${toast_da_an_1_san_pham}                           //*[text()='Đã ẩn 1 sản phẩm']
+${button_thao_tac}                                  //button[text()='Thao tác']
+${button_hien_thi_hang_hoa}                         //*[text()='Hiển thị hàng hóa']
+${button_an_hang_hoa}                               //*[text()='Ẩn hàng hóa']
+${button_hien_thi_gia_ban}                          //*[text()='Hiển thị giá bán']
+${button_hien_thi_gia_lien_he}                      //*[text()='Hiển thị giá liên hệ']
