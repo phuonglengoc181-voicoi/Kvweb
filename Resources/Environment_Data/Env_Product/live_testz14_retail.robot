@@ -29,7 +29,7 @@ ${API_URL}                  https://api-man2.kiotviet.vn/api
 ${BRANCH_ID}                149658
 ${URL}                      https://api-man2.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
-${ENV_SRC}
+
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            12345678

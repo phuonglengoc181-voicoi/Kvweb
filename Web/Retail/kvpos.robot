@@ -49,6 +49,14 @@ Click menu liên kết chat
     wait element and click          ${menu_lien_ket_chat}
     wait until page finish loading
 
+Click menu popup
+    wait element and click          ${menu_popup}
+    wait until page finish loading
+
+Click menu seo
+    wait element and click          ${menu_seo}
+    wait until page finish loading
+
 Click menu danh sách bài viết
     wait element and click    ${menu_danh_sach_bai_viet}
     wait until page finish loading
@@ -256,6 +264,8 @@ ${menu_ten_mien}                            //*[text()='Thiết lập hiển th�
 ${menu_thong_tin_cua_hang}                  //*[text()='Thiết lập hiển thị']/parent::div/parent::div/following-sibling::div//*[text()='Thông tin cửa hàng']
 ${menu_kho_giao_dien}                       //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Kho giao diện']
 ${menu_chinh_sua_giao_dien}                 //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Chỉnh sửa giao diện']
+${menu_popup}                               //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Popup']
+${menu_seo}                                 //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='SEO']
 ${menu_lien_ket_chat}                       //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Liên kết Chat']
 ${menu_danh_muc_bai_viet}                   //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh mục bài viết']
 ${menu_danh_sach_bai_viet}                  //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách bài viết']

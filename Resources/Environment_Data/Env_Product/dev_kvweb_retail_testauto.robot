@@ -10,6 +10,7 @@ ${max_retries}              3
 #KV
 ${account}                  admin
 ${password}                 123
+${iframe}                   //iframe[contains(@src,"newadmin")]
 
 #Api
 ${API_URL}                  https://api-man.kvpos.com:8443/api
@@ -21,3 +22,4 @@ ${USER_PASSWORD}            123
 ${RETAILER_NAME}            devkvwebretailtestauto
 ${retailer_id}              2735
 ${api_gateway_url}          https://gateway-dev.kiotvietweb.vn/api
+${URL_ADMIN_MERCHANT}       https://admin.dev-kiotvietweb.fun

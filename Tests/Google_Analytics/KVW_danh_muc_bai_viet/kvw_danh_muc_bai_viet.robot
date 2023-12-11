@@ -108,13 +108,13 @@ mc_blogcate_create_save
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu danh mục bài viết
     Tạo danh mục bài viết
+    Xóa danh mục bài viết theo tên danh mục    ${ten_danh_muc}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     mc_blogcate_create_save        ${event_count_1}
-    [Teardown]  run keywords    Xóa danh mục bài viết theo tên danh mục    ${ten_danh_muc}
-    ...    AND    close all browsers
+    [Teardown]    close all browsers
 
 mc_blogcate_update_save
     [Tags]    GA    merchant    live     kvw_danh_muc_bai_viet    mc_blogcate_update_save
@@ -131,10 +131,10 @@ mc_blogcate_update_save
     Click menu danh mục bài viết
     Tạo danh mục bài viết
     Sửa danh mục bài viết theo tên danh mục     ${ten_danh_muc}
+    Xóa danh mục bài viết theo tên danh mục    ${ten_danh_muc}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     mc_blogcate_update_save        ${event_count_1}
-    [Teardown]  run keywords    Xóa danh mục bài viết theo tên danh mục    ${ten_danh_muc}
-    ...    AND    close all browsers
+    [Teardown]      close all browsers
