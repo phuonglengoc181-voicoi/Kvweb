@@ -12,7 +12,7 @@ Suite Setup       Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 mc_blogcate
-    [Tags]    GA    merchant    live     kvw_danh_muc_bai_viet    mc_blogcate
+    [Tags]    GA    merchant    live     kvw_danh_muc_bai_viet    mc_blogcate       test
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -73,8 +73,8 @@ mc_blogcate_update
     Get event count và kiểm tra số event count thay đổi     mc_blogcate_update        ${event_count_1}
     [Teardown]    close all browsers
 
-mc_blogcate_delete
-    [Tags]    GA    merchant    live     kvw_danh_muc_bai_viet    mc_blogcate_delete
+mc_blogcate_delete _ type: row
+    [Tags]    GA    merchant    live     kvw_danh_muc_bai_viet    mc_blogcate_delete _ type: row
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
