@@ -37,7 +37,7 @@ Click button lưu nháp
 Click Toggle bật/tắt logo thương hiệu
     wait element and click    ${toggle_bat_tat_logo_thuong_hieu}
 
-Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
+Kiểm tra toggle thương hiệu đang tắt và click button bật nội dung
     sleep    3s
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    ${check}    wait element and click    ${button_bat_noi_dung}

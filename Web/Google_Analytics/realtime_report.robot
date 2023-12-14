@@ -45,7 +45,7 @@ Vào menu Realtime
     wait element and click    ${menu_left_analytics_firebase}    15s
     wait element and click    ${menu_realtime_firebase}    15s
     Select iframe       ${iframe_GA}
-    Kiểm tra đã load xong giao diện ga-reporting
+#    Kiểm tra đã load xong giao diện ga-reporting
 #    Kiểm tra xuất hiện popup và click tắt popup
 
 Kiểm tra xuất hiện popup và click tắt popup
@@ -54,7 +54,9 @@ Kiểm tra xuất hiện popup và click tắt popup
 
 Kiểm tra đã load xong giao diện ga-reporting
     FOR    ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status    wait until page contains element    ${gafe_ga_reporting}    30s
+#        ${check}    run keyword and return status    wait until page contains element    ${gafe_ga_reporting}    30s
+#        run keyword if    '${check}'=='False'    reload page
+        ${check}    run keyword and return status    wait until page contains element    ${btn_next_table_event_count}    30s
         run keyword if    '${check}'=='False'    reload page
         exit for loop if    ${check}
     END
@@ -90,6 +92,7 @@ Vào menu Realtime khi menu bị ẩn
 Get event count by event name
     [Arguments]    ${event_name}
     FOR    ${i}    IN RANGE    100
+        Kiểm tra đã load xong giao diện ga-reporting
         scroll element into view            ${btn_next_table_event_count}
         ${check}    run keyword and return status    page should contain element        (//*[contains(text(),"${event_name}")])[last()]
         run keyword if     ${check}                  Get event count by click event name    ${event_name}

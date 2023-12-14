@@ -92,7 +92,6 @@ pb_brand_back_close
 #thao tác trên KV
     Đi đến màn hình page builder    ${bearertoken}
     Click menu logo thương hiệu
-    Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
     Click Toggle bật/tắt logo thương hiệu
     Chờ trang page-builder logo thương hiệu nhận data trả về
     Click button back logo thương hiệu
@@ -117,7 +116,6 @@ pb_brand_back_cancle
 #thao tác trên KV
     Đi đến màn hình page builder    ${bearertoken}
     Click menu logo thương hiệu
-    Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
     Click Toggle bật/tắt logo thương hiệu
     Chờ trang page-builder logo thương hiệu nhận data trả về
     Click button back logo thương hiệu
@@ -142,7 +140,7 @@ pb_brand_image
 #thao tác trên KV
     Đi đến màn hình page builder    ${bearertoken}
     Click menu logo thương hiệu
-    Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
+    Kiểm tra toggle thương hiệu đang tắt và click button bật nội dung
     Click button chọn ảnh 1
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -164,7 +162,7 @@ pb_brand_save
 #thao tác trên KV
     Đi đến màn hình page builder    ${bearertoken}
     Click menu logo thương hiệu
-    Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
+    Kiểm tra toggle thương hiệu đang tắt và click button bật nội dung
     Click Toggle bật/tắt logo thương hiệu
     Chờ trang page-builder logo thương hiệu nhận data trả về
     Click button lưu nháp
@@ -192,7 +190,7 @@ pb_brand_turnon
 #thao tác trên KV
     Đi đến màn hình page builder    ${bearertoken}
     Click menu logo thương hiệu
-    Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
+    Kiểm tra toggle thương hiệu đang tắt và click button bật nội dung
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
