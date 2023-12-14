@@ -19,6 +19,7 @@ ${menu_realtime_firebase}           //div[contains(text(),'Dashboard')]/ancestor
 ${title_user_in_last_30_minutes}    //div[text()='Users in last 30 minutes']
 ${popup_5_quick_questions}          //*[text()='Help us improve Google Analytics for Firebase by answering 5 quick questions.']
 ${button_no_thanks}                 //*[text()='No thanks']
+${gafe_ga_reporting}                //*[@class="gafe ga-reporting"]
 *** Keywords ***
 #Kiểm tra đang ở màn hình analytics theo Properties & App
 #    [Arguments]    ${project_name}
@@ -44,11 +45,19 @@ Vào menu Realtime
     wait element and click    ${menu_left_analytics_firebase}    15s
     wait element and click    ${menu_realtime_firebase}    15s
     Select iframe       ${iframe_GA}
-    Kiểm tra xuất hiện popup và click tắt popup
+    Kiểm tra đã load xong giao diện ga-reporting
+#    Kiểm tra xuất hiện popup và click tắt popup
 
 Kiểm tra xuất hiện popup và click tắt popup
     run keyword and ignore error    wait until page contains element    ${popup_5_quick_questions}
     run keyword and ignore error    wait element and click    ${button_no_thanks}
+
+Kiểm tra đã load xong giao diện ga-reporting
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    wait until page contains element    ${gafe_ga_reporting}    30s
+        run keyword if    '${check}'=='False'    reload page
+        exit for loop if    ${check}
+    END
 
 #Vào menu Realtime
 #    ${check}    run keyword and return status    wait element and click    ${menu_realtime}
