@@ -104,7 +104,7 @@ pb_brand_back_close
     [Teardown]    close all browsers
 
 pb_brand_back_cancle
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_back_cancle
+    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_back_cancle      checked
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
