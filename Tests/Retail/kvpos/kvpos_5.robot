@@ -37,8 +37,8 @@ Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
     @{windows}        get window handles
     switch window     ${windows}[1]
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_kv}
-    [Teardown]    run keywords    close all browsers
-    ...    AND    Ẩn/hiện sản phẩm lên website         coca     ${ten_hh_kv}      true
+#    [Teardown]    run keywords    close all browsers
+#    ...    AND    Ẩn/hiện sản phẩm lên website         coca     ${ten_hh_kv}      true
 
 Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
     [Tags]    kvpos     Pos_29      Pos_31     retail    dev    staging    live

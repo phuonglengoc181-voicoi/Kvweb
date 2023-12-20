@@ -138,9 +138,9 @@ mc_domain
 
 *** Keywords ***
 Kiểm tra click Thay đổi tên miền
-    ${check}    run keyword and return status    wait element and click    ${button_thay_doi_ten_mien}
+    ${check}    run keyword and return status    wait element and click    ${button_thay_doi_ten_mien_hien_tai}
     run keyword if    '${check}'=='False'   Nhập tên miền và click tiếp tục
-    run keyword if    '${check}'=='False'   wait element and click    ${button_thay_doi_ten_mien}
+    run keyword if    '${check}'=='False'   wait element and click    ${button_thay_doi_ten_mien_hien_tai}
 
 Nhập tên miền và click tiếp tục
     ${ten_mien}    Random tên miền

@@ -109,8 +109,8 @@ Kiểm tra hiển thị và click btn khám phá thêm về kho giao diện
 
 Check hiển thị đúng UI tên miền
     page should contain element     ${title_gioi_thieu_ten_mien}
-    page should contain element     ${title_ten_mien_tuy_chinh}
-    page should contain element     ${input_nhap_ten_mien_cua_ban}
+    page should contain element     ${title_ten_mien_hien_tai}
+    page should contain element     ${button_thay_doi_ten_mien_hien_tai}
 
 Kiểm tra hiển thị đúng tên miền mặc định
     [Arguments]    ${default_domain}
@@ -124,7 +124,7 @@ Random tên miền
 
 Thay đổi tên miền
     [Arguments]    ${domain}=random
-    run keyword and ignore error    wait element and click    ${button_thay_doi_ten_mien}
+    run keyword and ignore error    wait element and click    ${button_thay_doi_ten_mien_hien_tai}
     ${ten_mien}    Random tên miền
     ${ten_mien_moi}    set variable if     '${gia_ban}'!='random'     ${domain}    ${ten_mien}
     wait element and input text         ${input_nhap_ten_mien_cua_ban}      ${ten_mien_moi}
@@ -294,10 +294,11 @@ ${button_dong_bo_san_pham}                  //button[text()="Đồng bộ sản 
 ${button_dong_bo}                           //button[text()="Đồng bộ"]
 ${button_dang_dong_bo}                      //button[text()="Đang đồng bộ..."]
 ${text_dang_dong_bo}                        //p[text()="Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau"]
-${title_gioi_thieu_ten_mien}                //p[text()="Tăng khả năng hiển thị trang website của bạn"]
-${title_ten_mien_tuy_chinh}                 //p[text()="Tên miền tùy chỉnh"]
+${title_gioi_thieu_ten_mien}                //p[text()="Tạo tên miền cá nhân để nâng cao khả năng tìm thấy trang web của bạn với khách hàng"]
+${title_ten_mien_hien_tai}                  //p[text()="Tên miền hiện tại:"]
 ${input_nhap_ten_mien_cua_ban}              //input[@placeholder="Ví dụ là: tenmienabc.com"]
-${link_ten_mien}                            //p[text()="Tên miền mặc định"]/parent::div/parent::div/following-sibling::div//a
+${button_thay_doi_ten_mien_hien_tai}        //button[text()="Thay đổi tên miền hiện tại"]
+${link_ten_mien}                            //*[text()="Tên miền hiện tại:"]/following-sibling::div//a
 ${popup_luu_thay_doi_thanh_cong}            //p[text()="Lưu thay đổi thành công"]
 ${button_dang_ap_dung}                      //button[text()="Đang áp dụng"]
 ${theme_dang_ap_dung}                       //button[text()="Đang áp dụng"]/parent::div/preceding-sibling::div
@@ -325,7 +326,6 @@ ${button_hien_thi}                          //button[text()="Hiển thị"]
 ${button_an}                                //button[text()="Ẩn"]
 ${button_thao_tac}                          //button[text()="Thao tác"]
 ${button_tiep_tuc}                          //button[text()="Tiếp tục"]
-${button_thay_doi_ten_mien}                 //button[text()="Thay đổi tên miền"]
 ${button_sao_chep}                          //button[text()="Sao chép"]
 ${popup_sao_chep_ip_thanh_cong}             //p[text()="Sao chép địa chỉ IP thành công"]
 ${hdsd_xem_chi_tiet_matbao.vn}              (//a[text()="xem chi tiết"])[1]
