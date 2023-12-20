@@ -29,14 +29,14 @@ Get BearerToken FnB from API
     ${bearertoken}    set variable if     ${bearertoken}    ${bearertoken}[0]    0
     ${bearertoken}=    Catenate    Bearer    ${bearertoken}
     Log    ${bearertoken}
-    Return From Keyword    ${bearertoken}
+    Return From Keyword    ${bearertoken}    ${resp.cookies}
 
 Get BearerToken FnB as suite variable
     [Arguments]    ${account}
-    ${token_value}    ${resp.cookies}    wait until keyword succeeds    ${retry}x   1s    Get BearerToken FnB from API   ${account}
-    Set Suite Variable    \${bearertoken}    ${token_value}
+    ${bearertoken}    ${resp.cookies}    wait until keyword succeeds    ${retry}x   1s    Get BearerToken FnB from API   ${account}
+    Set Suite Variable    \${bearertoken}    ${bearertoken}
     Set Suite Variable    \${resp.cookies}    ${resp.cookies}
-
+    Return From Keyword    ${bearertoken}    ${resp.cookies}
 Get accessToken login by FnB from API
     [Arguments]    ${bearertoken}
     [Timeout]    5 minutes
@@ -55,8 +55,7 @@ Get accessToken login by FnB from API
 
 Get accessToken login by FnB as suite variable
     [Arguments]    ${account}
-    ${bearertoken}    Get BearerToken FnB from API    ${account}
+    ${bearertoken}  ${resp.cookies}    Get BearerToken FnB as suite variable    ${account}
     ${access_token_value}    ${resp.cookies}    wait until keyword succeeds    ${retry}x   1s    Get accessToken login by FnB from API   ${bearertoken}
     Set Suite Variable    \${access_token}    ${access_token_value}
     Set Suite Variable    \${resp.cookies}    ${resp.cookies}
-

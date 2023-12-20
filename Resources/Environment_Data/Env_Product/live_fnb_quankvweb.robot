@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  headlesschrome
+${browser}                  chrome
 #${web_url}                  https://kvweb.kiotviet.vn/man/#
 #${website}                  https://kvweb.kiotvietweb.vn/
 ${retry}                    5
@@ -24,3 +24,5 @@ ${USER_PASSWORD}            12345678
 ${RETAILER_NAME}            quankvweb
 ${retailer_id}              500410340
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
+${merchant_id}              2563697c9fd0fb3b83f6e3a23f89de33
+${branch_id_theme}          0db58ff16035a3f746b1c372412ae6da

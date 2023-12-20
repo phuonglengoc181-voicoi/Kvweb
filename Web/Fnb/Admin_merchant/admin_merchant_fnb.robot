@@ -1,8 +1,45 @@
 *** Settings ***
 Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/Fnb/api_access_fnb.robot
+
+*** Variables ***
+${menu_website_cua_toi_fnb}                 //*[text()='Website của tôi']
+${menu_thong_tin_cua_hang_fnb}              //*[text()='Thiết lập hiển thị']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thông tin cửa hàng']
+${menu_thiet_lap_bang_gia_ban_fnb}          //*[text()='Thiết lập hiển thị']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập bảng giá bán']
+${menu_mau_hien_thi_giao_dien_fnb}          (//*[text()='Mẫu hiển thị giao diện'])[1]
+${menu_lien_ket_mang_xa_hoi_fnb}            //*[text()='Liên kết mạng xã hội']
+${button_xem_thuc_don_dien_tu}              //*[text()='Xem thực đơn điện tử']
+${button_xem_website_ban_hang}              //*[text()='Xem website bán hàng']
+${text_ban_dang_ngoi_ban}                   //*[contains(text(),'Bạn đang ngồi bàn')]
+${button_don_hang}                          (//*[text()='Đơn hàng'])[last()]
 *** Keywords ***
 Đi đến màn hình admin merchant FnB
     [Arguments]    ${token}=${access_token}
     Open browser url       ${URL_ADMIN_MERCHANT}/fnb/sso?platform=fnb&code=${token}    ${browser}
     wait until page finish loading
+
+Click menu thông tin cửa hàng FnB
+    wait element and click    ${menu_thong_tin_cua_hang_fnb}
+
+Click menu mẫu hiển thị giao diện FnB
+    wait element and click    ${menu_mau_hien_thi_giao_dien_fnb}
+
+Click xem thực đơn điện tử
+    wait element and click    ${button_xem_thuc_don_dien_tu}
+
+Kiểm tra hiển thị sang màn theme emenu
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    page should contain element         ${text_ban_dang_ngoi_ban}
+    @{window_titles}      get window titles
+    should be equal    ${window_titles}[1]      KiotVietWeb - Home
+
+Click xem website bán hàng
+    wait element and click    ${button_xem_website_ban_hang}
+
+Kiểm tra hiển thị sang màn website bán hàng
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    page should contain element         ${button_don_hang}
+    @{window_titles}      get window titles
+    should be equal    ${window_titles}[1]      KiotVietWeb - Home
