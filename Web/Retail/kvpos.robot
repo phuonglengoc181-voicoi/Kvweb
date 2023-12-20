@@ -7,10 +7,10 @@ Resource    ../../Api/import_api.robot
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
     Open browser url       ${URL_ADMIN_MERCHANT}/retail/sso?code=${token}&website_url=admin-merchant/theme/store    ${browser}
     wait until page finish loading
-    Kiểm tra hiển thị popup hướng dẫn và click button bỏ qua hướng dẫn
-
-Kiểm tra hiển thị popup hướng dẫn và click button bỏ qua hướng dẫn
-    run keyword and ignore error    wait element and click    ${button_bo_qua_huong_dan}
+#    Kiểm tra hiển thị popup hướng dẫn và click button bỏ qua hướng dẫn
+#
+#Kiểm tra hiển thị popup hướng dẫn và click button bỏ qua hướng dẫn
+#    run keyword and ignore error    wait element and click    ${button_bo_qua_huong_dan}
 
 Click chia sẻ website
     wait element and click    ${button_chia_se_website}     30s
