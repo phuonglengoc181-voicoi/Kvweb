@@ -18,9 +18,24 @@ Mẫu hiển thị giao diện - Kho giao diện - Check hiển thị
     [Teardown]    close all browsers
 
 Mẫu hiển thị giao diện - Kho giao diện - theme đã áp dụng - Check popup xem thử
-    [Tags]    admin_fnb     AD_FNB_08    FnB    dev    staging    live
+    [Tags]    admin_fnb     AD_FNB_08   AD_FNB_09   AD_FNB_10    FnB    dev    staging    live
     API áp dụng theme Thực Đơn Cơ Bản KV
     Đi đến màn hình admin merchant FnB
     Click menu mẫu hiển thị giao diện FnB
+    Click xem theme đang áp dụng
+    Kiểm tra hiển thị button Tùy chỉnh giao diện và button Đang áp dụng bị disable
+    Click button tùy chỉnh giao diện và kiểm tra hiển thị trang xem thử với btn 'Áp dụng' bị disable
+    Chọn màu sắc chủ để khác với màu sắc chủ đề hiện tại
+    Kiểm tra button 'Áp dụng' enable và click áp dụng thành công
+    [Teardown]    close all browsers
 
+Mẫu hiển thị giao diện - Kho giao diện - theme chưa áp dụng - Check popup xem thử
+    [Tags]    admin_fnb     AD_FNB_11   AD_FNB_12   AD_FNB_13    FnB    dev    staging    live
+    API áp dụng theme Thực Đơn Cơ Bản KV
+    Đi đến màn hình admin merchant FnB
+    Click menu mẫu hiển thị giao diện FnB
+    Click button xem thử theme Thực Đơn Cà Phê KV
+    Kiểm tra hiển thị màu sắc mặc định của theme Thực Đơn Cà Phê KV
+    Chọn màu sắc chủ đề là màu xanh blue và kiểm tra theme hiển thị màu như đã chọn
+    Click button áp dụng theme mới màu blue và kiểm tra giao diện theme thay đổi theo giao diện vừa áp dụng
     [Teardown]    close all browsers

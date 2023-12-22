@@ -10,7 +10,6 @@ ${max_retries}              3
 #KV
 ${account}                  0902197710
 ${password}                 12345678
-#${iframe}                   //iframe[contains(@src,"newadmin")]
 
 #Api
 ${API_URL}                  https://fnb.kiotviet.vn/api
