@@ -6,6 +6,8 @@ Resource    ../../../Api/Fnb/api_access_fnb.robot
 ${menu_website_cua_toi_fnb}                 //*[text()='Website của tôi']
 ${menu_thong_tin_cua_hang_fnb}              //*[text()='Thiết lập hiển thị']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thông tin cửa hàng']
 ${menu_thiet_lap_bang_gia_ban_fnb}          //*[text()='Thiết lập hiển thị']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập bảng giá bán']
+${menu_ban_va_ma_QR}                        //*[text()='Bán tại cửa hàng']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Bàn và mã QR']
+${menu_thiet_lap_phi_van_chuyen}            //*[text()='Bán trực tuyến']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập phí vận chuyển']
 ${menu_mau_hien_thi_giao_dien_fnb}          (//*[text()='Mẫu hiển thị giao diện'])[1]
 ${menu_lien_ket_mang_xa_hoi_fnb}            //*[text()='Liên kết mạng xã hội']
 ${button_xem_thuc_don_dien_tu}              //*[text()='Xem thực đơn điện tử']
@@ -26,6 +28,12 @@ Click menu mẫu hiển thị giao diện FnB
 
 Click xem thực đơn điện tử
     wait element and click    ${button_xem_thuc_don_dien_tu}
+
+Click menu bàn và mã QR
+    wait element and click    ${menu_ban_va_ma_QR}
+
+Click menu thiết lập phí vận chuyển
+    wait element and click    ${menu_thiet_lap_phi_van_chuyen}
 
 Kiểm tra hiển thị sang màn theme emenu
     @{windows}                          get window handles
