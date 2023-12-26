@@ -14,7 +14,7 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check ON phí vận ch
     Đi đến màn hình admin merchant FnB
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang bật
-    Click button lưu thay đổi thiết lập phí vận chuyển
+    Để trống phí vận chuyển và click lưu thay đổi
     Kiểm tra btn Lưu thay đổi disable và textbox số tiền báo 'Vui lòng nhập phí vận chuyển lớn hơn 0'
     [Teardown]    close all browsers
 
