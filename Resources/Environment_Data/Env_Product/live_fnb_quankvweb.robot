@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  chrome
+${browser}                  headlesschrome
 #${web_url}                  https://kvweb.kiotviet.vn/man/#
 #${website}                  https://kvweb.kiotvietweb.vn/
 ${retry}                    5

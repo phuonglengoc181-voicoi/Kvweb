@@ -18,7 +18,7 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check ON phí vận ch
     Kiểm tra btn Lưu thay đổi disable và textbox số tiền báo 'Vui lòng nhập phí vận chuyển lớn hơn 0'
     [Teardown]    close all browsers
 
-Bán trực tuyến - Thiết lập phí vận chuyển - Check nhập tiền là số >0 và <13 ký tự
+Bán trực tuyến - Thiết lập phí vận chuyển - Check validate nhập số tiền
     [Tags]    admin_fnb     AD_FNB_20   AD_FNB_21   AD_FNB_22   AD_FNB_23   AD_FNB_24   FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu thiết lập phí vận chuyển
@@ -56,10 +56,3 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check action OFF phí 
     Kiểm tra số tiền disable và giữ nguyên giá trị update gần nhất    ${so_tien}
     [Teardown]    run keywords    Xóa số tiền, tắt toggle phí vận chuyển đồng giá và click Lưu thay đổi
     ...    AND    close all browsers
-
-test
-    [Tags]    111
-    Đi đến màn hình admin merchant FnB
-    Click menu thiết lập phí vận chuyển
-    Kiểm tra toggle phí vận chuyển đồng giá đang bật
-    Check không cho nhập chữ, kí tự đặc biệt, thẻ html

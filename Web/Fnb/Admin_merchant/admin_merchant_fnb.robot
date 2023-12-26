@@ -8,6 +8,7 @@ ${menu_thong_tin_cua_hang_fnb}              //*[text()='Thiết lập hiển th�
 ${menu_thiet_lap_bang_gia_ban_fnb}          //*[text()='Thiết lập hiển thị']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập bảng giá bán']
 ${menu_ban_va_ma_QR}                        //*[text()='Bán tại cửa hàng']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Bàn và mã QR']
 ${menu_thiet_lap_phi_van_chuyen}            //*[text()='Bán trực tuyến']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập phí vận chuyển']
+${menu_thiet_lap_ten_mien}                  //*[text()='Bán trực tuyến']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập tên miền']
 ${menu_mau_hien_thi_giao_dien_fnb}          (//*[text()='Mẫu hiển thị giao diện'])[1]
 ${menu_lien_ket_mang_xa_hoi_fnb}            //*[text()='Liên kết mạng xã hội']
 ${button_xem_thuc_don_dien_tu}              //*[text()='Xem thực đơn điện tử']
@@ -34,6 +35,9 @@ Click menu bàn và mã QR
 
 Click menu thiết lập phí vận chuyển
     wait element and click    ${menu_thiet_lap_phi_van_chuyen}
+
+Click menu thiết lập tên miền
+    wait element and click    ${menu_thiet_lap_ten_mien}
 
 Kiểm tra hiển thị sang màn theme emenu
     @{windows}                          get window handles
