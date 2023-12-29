@@ -103,6 +103,23 @@ pb_brand_back_close
     Get event count và kiểm tra số event count thay đổi     pb_brand_back_close        ${event_count_1}
     [Teardown]    close all browsers
 
+Test
+    [Tags]    111
+    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
+    Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
+    Vào menu Realtime
+    @{win1}    Get Browser Aliases
+    Đi đến màn hình page builder    ${bearertoken}
+    Switch Browser    ${win1}
+    Get event count by event name       pb_brand_back_cancle
+
+Test
+    [Tags]    222
+    Đi đến màn hình page builder    ${bearertoken}
+    @{win1}    get window handles
+    Đi đến màn hình page builder    ${bearertoken}
+    Switch Browser    ${win1}[0]
+
 pb_brand_back_cancle
     [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_back_cancle      checked
 #Đăng nhập email và vào Realtime report Google Analytics
@@ -125,7 +142,7 @@ pb_brand_back_cancle
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
     Get event count và kiểm tra số event count thay đổi     pb_brand_back_cancle        ${event_count_1}
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 
 pb_brand_image
     [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_image
