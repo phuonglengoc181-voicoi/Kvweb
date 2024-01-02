@@ -1,0 +1,24 @@
+*** Settings ***
+Resource    ../../../Common/Lib/import.robot
+Resource    ../../../Api/import_api.robot
+Resource    ../../../Api/Fnb/api_access_fnb.robot
+Resource    ../../../Web/Fnb/Admin_merchant/admin_merchant_fnb.robot
+Resource    ../../../Web/Fnb/Web_order/web_order.robot
+Resource    ../../../Web/Fnb/Web_order/web_order_thong_tin_cua_hang.robot
+Resource    ../../../Web/Fnb/Web_order/weborder_tim_kiem_san_pham.robot
+Resource    ../../../Web/Fnb/Web_order/weborder_man_home.robot
+Suite Setup        run keyword    Get accessToken login by FnB as suite variable    admin
+
+*** Variables ***
+${ten_danh_muc}                             CLASSIC COCKTAILS
+${ten_hh_kv}                                MILANO
+${ten_hh_thuoc_tinh}                        Coca chai 390ml
+*** Test Cases ***
+Consumer chọn sản phẩm - Màn home - Check luồng tìm kiếm - Hàng hóa có sku
+    [Tags]    web_order     weborder_12     FnB    dev    staging    live
+    Mở web-order    ${website}    ${browser}
+    Tìm kiếm sản phẩm và kiểm tra hiển thị đúng kết quả                         ${ten_hh_thuoc_tinh}
+    Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết món        ${ten_hh_thuoc_tinh}
+    Kiểm tra hiển thị popup cho phép chọn thuộc tính màu sắc
+    [Teardown]    close all browsers
+
