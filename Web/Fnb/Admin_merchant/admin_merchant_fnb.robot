@@ -15,6 +15,7 @@ ${button_xem_thuc_don_dien_tu}              //*[text()='Xem thực đơn điện
 ${button_xem_website_ban_hang}              //*[text()='Xem website bán hàng']
 ${text_ban_dang_ngoi_ban}                   //*[contains(text(),'Bạn đang ngồi bàn')]
 ${button_don_hang}                          (//*[text()='Đơn hàng'])[last()]
+${button_bo_qua}                            //*[text()='Bỏ qua']
 *** Keywords ***
 Đi đến màn hình admin merchant FnB
     [Arguments]    ${token}=${access_token}
@@ -26,6 +27,7 @@ Click menu thông tin cửa hàng FnB
 
 Click menu mẫu hiển thị giao diện FnB
     wait element and click    ${menu_mau_hien_thi_giao_dien_fnb}
+    run keyword and ignore error    wait element and click    ${button_bo_qua}
 
 Click xem thực đơn điện tử
     wait element and click    ${button_xem_thuc_don_dien_tu}

@@ -1,7 +1,7 @@
 *** Variables ***
-${browser}                  chrome
-${web_url}                  https://staging.kvfnb.vip/stagingkvwebfnbtestauto
-${website}                  https://theme-staging.kiotvietweb.vn/weborder/stagingkvwebfnbtestauto-484078-9624
+${browser}                  headlesschrome
+#${web_url}                  https://kvweb.kiotviet.vn/man/#
+${website}                  https://theme.stg-kiotvietweb.fun/weborder/stagingkvwebfnbtestauto-484078-9624
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
@@ -12,3 +12,19 @@ ${account}                  admin
 ${password}                 123
 
 #Api
+#${API_URL}                  https://fnb.kiotviet.vn/api
+${BRANCH_ID}                9624
+${URL}                      https://staging.kvfnb.vip
+${URL_ADMIN_MERCHANT}       https://admin.stg-kiotvietweb.fun
+
+${USER_ADMIN}               admin
+${USER_ND}                  admin
+${USER_PASSWORD}            123
+${RETAILER_NAME}            stagingkvwebfnbtestauto
+${retailer_id}              484078
+${api_gateway_kvw}          https://gateway.stg-kiotvietweb.fun/api
+${merchant_id}              db755390620f9756054b974a1063f58a
+#merchant_id lấy trong api by-merchant-id khi load weborder
+${branch_id_theme}          d9ba014b330181963383a4a695b2e9d6
+#branch_id_theme (ko phải theme_id) lấy trong api by-merchant-id khi load weborder
+${id_theme_thuc_don_co_ban_KV}          63db6eefd53d71bffa9648eb

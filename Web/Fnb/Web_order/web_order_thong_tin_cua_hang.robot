@@ -9,7 +9,7 @@ ${element_dia_chi}                  ((//*[text()='Đơn hàng'])[last()]/parent:
 ${element_so_dien_thoai}            (//*[text()='Đơn hàng'])[last()]/parent::div/parent::div/following-sibling::div//a
 *** Keywords ***
 Get thông tin liên hệ của cửa hàng
-    ${resp}    Get thông tin cửa hàng FnB
+    ${resp}    Get thông tin cửa hàng trên theme FnB
     ${ten_cua_hang}    get value from json  ${resp.json()}    $..data.merchant.name
     ${ten_chi_nhanh}    get value from json  ${resp.json()}    $..data.branch.name
     ${dia_chi}    get value from json  ${resp.json()}    $..data.branch.address

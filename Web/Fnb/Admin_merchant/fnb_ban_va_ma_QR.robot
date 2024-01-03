@@ -7,8 +7,8 @@ Resource    ../../../Api/Fnb/api_thong_tin_cua_hang_fnb.robot
 ${button_xem_ma_QR_dau_tien}                    (//*[text()='Xem mã'])[1]
 ${button_tai_xuong_ma_QR_dau_tien}              (//*[text()='Tải xuống'])[1]
 ${toast_tai_xuong_ma_QR_thanh_cong}             //*[text()='Tải mã QR thành công']
-${ma_QR_goi_mon}                                //*[contains(@alt,'cdn-prod.mykiot.vn')]
-${button_close_ma_QR}                           //*[contains(@alt,'cdn-prod.mykiot.vn')]/parent::div/parent::div/preceding-sibling::div/button
+${ma_QR_goi_mon}                                //*[contains(@alt,'qr_code')]
+${button_close_ma_QR}                           //*[contains(@alt,'qr_code')]/parent::div/parent::div/preceding-sibling::div/button
 ${button_tai_tat_ca_ma_QR}                      //*[text()='Tải tất cả mã QR']
 *** Keywords ***
 Click button xem mã đầu tiên trong danh sách mã QR

@@ -70,7 +70,7 @@ Thay đổi thông tin liên hệ
 
 Get thông tin cửa hàng FnB và kiểm tra các thông tin đã được thay dổi đúng
     [Arguments]    ${ten_cua_hang}    ${ten_chi_nhanh}     ${so_dien_thoai}     ${dia_chi_cua_hang}
-    ${resp}    Get thông tin cửa hàng FnB
+    ${resp}    Get thông tin cửa hàng trên theme FnB
     ${name}    get value from json    ${resp.json()}    $..data.merchant.name
     ${name}    set variable    ${name}[0]
     should be equal    ${name}    ${ten_cua_hang}

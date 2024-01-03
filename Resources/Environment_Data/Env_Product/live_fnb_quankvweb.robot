@@ -12,7 +12,7 @@ ${account}                  0902197710
 ${password}                 12345678
 
 #Api
-${API_URL}                  https://fnb.kiotviet.vn/api
+#${API_URL}                  https://fnb.kiotviet.vn/api
 ${BRANCH_ID}                253965
 ${URL}                      https://fnb.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
@@ -24,4 +24,7 @@ ${RETAILER_NAME}            quankvweb
 ${retailer_id}              500410340
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${merchant_id}              2563697c9fd0fb3b83f6e3a23f89de33
+#merchant_id lấy trong api by-merchant-id khi load weborder
 ${branch_id_theme}          0db58ff16035a3f746b1c372412ae6da
+#branch_id_theme (ko phải theme_id) lấy trong api by-merchant-id khi load weborder
+${id_theme_thuc_don_co_ban_KV}          645a1d5da0e9490d7c075912

@@ -17,7 +17,7 @@ ${iframe_theme_xem_thu}                         //iframe[contains(@src,'theme.ki
 ${button_xem_website_ban_hang}                  //*[text()='Xem website bán hàng']
 *** Keywords ***
 Get tên theme FnB đang áp dụng
-    ${resp}    Get thông tin cửa hàng FnB
+    ${resp}    Get thông tin cửa hàng trên theme FnB
     ${theme_name}    get value from json    ${resp.json()}    $..data.merchant.theme_name
     set test variable    ${theme_name}    ${theme_name}[0]
     [Return]    ${theme_name}
@@ -56,7 +56,7 @@ Kiểm tra button 'Áp dụng' enable và click áp dụng thành công
     page should not contain element    ${button_ap_dung_disable}
     page should contain element    ${button_ap_dung}
     wait element and click    ${button_ap_dung}
-    page should contain element    ${popup_ap_dung_mau_hien_thi_thanh_cong}
+    wait until page contains element    ${popup_ap_dung_mau_hien_thi_thanh_cong}    15s
 
 Kiểm tra hiển thị màu sắc mặc định của theme Thực Đơn Cà Phê KV
     select frame    ${iframe_theme_xem_thu}
