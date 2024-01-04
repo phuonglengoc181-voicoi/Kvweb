@@ -62,13 +62,13 @@ Thêm, sửa, xóa bảng giá
     Tạo bảng giá áp dụng toàn bộ hệ thống
     Chọn bảng giá khuyến mại trong thiết lập hàng hóa                ${ten_bang_gia}
     Kiểm tra bảng giá khuyến mại đang áp dụng trong thiết lập hàng hóa theo tên bảng giá       ${ten_bang_gia}
-    Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia    ${compare_start_date}   ${compare_end_date}
-    Kiểm tra bảng giá khuyến mại đang áp dụng trong thiết lập hàng hóa theo tên bảng giá      doi_ten_bang_gia
-    Xóa bảng giá qua API    doi_ten_bang_gia
+    Sửa bảng giá    ${ten_bang_gia}    doi_ten_bang_gia_1    ${compare_start_date}   ${compare_end_date}
+    Kiểm tra bảng giá khuyến mại đang áp dụng trong thiết lập hàng hóa theo tên bảng giá      doi_ten_bang_gia_1
+    Xóa bảng giá qua API    doi_ten_bang_gia_1
     Kiểm tra chưa chọn bảng giá khuyến mại trong thiết lập hàng hóa
     [Teardown]    run keywords      close all browsers
     ...    AND    Kiểm tra bảng giá đã được xóa    ${ten_bang_gia}
-    ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia
+    ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia_1
 
 Áp dụng bảng giá km < giá bán
     [Tags]    theme     Theme_74    retail    dev    staging    live    sync    pricebook

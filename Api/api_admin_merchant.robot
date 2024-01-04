@@ -45,9 +45,14 @@ get pricebook info trong thiết lập hàng hóa
 
 Get promotion_formula_id theo tên bảng giá khuyến mại
     [Arguments]    ${ten_bang_gia}
-    ${response}    get pricebook info trong thiết lập hàng hóa
-    ${promotion_formula_id}     get value from json    ${response.json()}    $.response[?(@.name=="${ten_bang_gia}")].id
-    ${promotion_formula_id}     set variable        ${promotion_formula_id}[0]
+    FOR    ${i}    IN RANGE    ${retry}
+        ${response}    get pricebook info trong thiết lập hàng hóa
+        ${promotion_formula_id}     get value from json    ${response.json()}    $.response[?(@.name=="${ten_bang_gia}")].id
+        ${check}    ${promotion_formula_id}    run keyword and ignore error     set variable     ${promotion_formula_id}[0]
+        run keyword if     '${i}'=='4'    fail
+        exit for loop if   '${check}'=='PASS'
+        sleep    10s
+    END
     [Return]    ${promotion_formula_id}
 
 Kiểm tra bảng giá khuyến mại đang áp dụng trong thiết lập hàng hóa theo tên bảng giá
