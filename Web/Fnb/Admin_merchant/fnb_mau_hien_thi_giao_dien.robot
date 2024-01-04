@@ -13,7 +13,7 @@ ${button_ap_dung}                               //button[text()='Áp dụng']
 ${popup_ap_dung_mau_hien_thi_thanh_cong}        //*[text()='Áp dụng mẫu hiển thị thành công']
 ${background_theme_header}                      (//div[contains(@style,"transform")])[1]/preceding-sibling::div
 ${icon_chon_mau_theme_blue}                     //div[@style='background-color: rgb(0, 112, 244);']
-${iframe_theme_xem_thu}                         //iframe[contains(@src,'theme.kiotvietweb.vn')]
+${icon_chon_mau_theme_orange}                   //div[@style='background-color: rgb(204, 103, 11);']
 ${button_xem_website_ban_hang}                  //*[text()='Xem website bán hàng']
 *** Keywords ***
 Get tên theme FnB đang áp dụng
@@ -65,7 +65,9 @@ Kiểm tra hiển thị màu sắc mặc định của theme Thực Đơn Cà Ph
 
 Chọn màu sắc chủ đề là màu xanh blue và kiểm tra theme hiển thị màu như đã chọn
     unselect frame
+    wait element and click      ${icon_chon_mau_theme_orange}
     wait element and click      ${icon_chon_mau_theme_blue}
+    sleep    5s
     page should not contain element    ${button_ap_dung_disable}
     page should contain element    ${button_ap_dung}
     select frame    ${iframe_theme_xem_thu}

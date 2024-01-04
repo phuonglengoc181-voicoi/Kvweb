@@ -22,6 +22,6 @@ Consumer chọn sản phẩm - Màn home - Check luồng tìm kiếm - Hàng hó
     Kiểm tra hiển thị popup cho phép chọn thuộc tính màu sắc
     [Teardown]    close all browsers
 
-Consumer chọn sản phẩm - Màn home - Check luồng tìm kiếm - Hàng hóa có sku
+Consumer chọn sản phẩm - Màn home - Check sản phẩm ở màn home - Hàng hóa còn hàng - Check hiển thị
     [Tags]    web_order     weborder_15     FnB    dev    staging    live
     Mở web-order    ${website}    ${browser}

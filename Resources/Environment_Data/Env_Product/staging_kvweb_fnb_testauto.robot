@@ -10,7 +10,7 @@ ${max_retries}              3
 #KV
 ${account}                  admin
 ${password}                 123
-
+${iframe_theme_xem_thu}     //iframe[contains(@src,'theme.stg-kiotvietweb.fun')]
 #Api
 #${API_URL}                  https://fnb.kiotviet.vn/api
 ${BRANCH_ID}                9624
@@ -27,4 +27,4 @@ ${merchant_id}              db755390620f9756054b974a1063f58a
 #merchant_id lấy trong api by-merchant-id khi load weborder
 ${branch_id_theme}          d9ba014b330181963383a4a695b2e9d6
 #branch_id_theme (ko phải theme_id) lấy trong api by-merchant-id khi load weborder
-${id_theme_thuc_don_co_ban_KV}          63db6eefd53d71bffa9648eb
+${id_theme_thuc_don_co_ban_KV}          645487cea069291024064da2
