@@ -29,6 +29,7 @@ Check phần chung - check gian hàng đã xuất bản - check hiển thị
 Check phần chung - check gian hàng đã xuất bản - click btn chia sẻ website
     [Tags]    kvpos     Pos_06    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
+    Click menu website của tôi
     Click chia sẻ website
     Kiểm tra đúng luồng chia sẻ website
     [Teardown]    close all browsers
@@ -36,6 +37,7 @@ Check phần chung - check gian hàng đã xuất bản - click btn chia sẻ we
 Check phần chung - check gian hàng đã xuất bản - click btn xem website
     [Tags]    kvpos     Pos_07    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
+    Click menu website của tôi
     Click button xem website
     @{windows}                          get window handles
     switch window                       ${windows}[1]

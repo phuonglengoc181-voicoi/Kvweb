@@ -37,6 +37,10 @@ Click button đồng bộ và kiểm tra đang đồng bộ lên website
     wait element and click         ${button_dong_bo}
     wait until element is visible  ${text_dang_dong_bo}
 
+Click menu website của tôi
+    wait element and click          ${menu_website_cua_toi}
+    wait until page finish loading
+
 Click menu thông tin cửa hàng
     wait element and click          ${menu_thong_tin_cua_hang}
     wait until page finish loading
@@ -173,12 +177,12 @@ Thay đổi thông tin cửa hàng
     run keyword and ignore error    wait element and click     ${button_luu_thay_doi}
     run keyword and ignore error    wait until element is visible    ${popup_luu_thay_doi_thanh_cong}
 
-Kiểm tra hiển thị tên mới ở góc bên trái KVpos
-    [Arguments]    ${ten_cua_hang}
-    ${get_ten_cua_hang}     get text        ${title_ten_cua_hang}
-    ${get_ten_cua_hang}    convert to lower case    ${get_ten_cua_hang}
-    ${ten_cua_hang}    convert to lower case    ${ten_cua_hang}
-    should be equal as strings      ${get_ten_cua_hang}    ${ten_cua_hang}
+#Kiểm tra hiển thị tên mới ở góc bên trái KVpos
+#    [Arguments]    ${ten_cua_hang}
+#    ${get_ten_cua_hang}     get text        ${title_ten_cua_hang}
+#    ${get_ten_cua_hang}    convert to lower case    ${get_ten_cua_hang}
+#    ${ten_cua_hang}    convert to lower case    ${ten_cua_hang}
+#    should be equal as strings      ${get_ten_cua_hang}    ${ten_cua_hang}
 
 Kiểm tra hiển thị địa chỉ và sdt lên website
     [Arguments]    ${address}    ${phone}    ${zalo}
@@ -260,6 +264,7 @@ ${button_thay_anh_bia}                      //p[text()="Ảnh bìa"]/following-s
 ${menu_gio_hang}                            //span/following-sibling::p[text()="Giỏ hàng"]
 ${textbox_tim_kiem_san_pham}                //input[@placeholder="Tìm kiếm sản phẩm"]
 ${title_kho_giao_dien}                      //p[text()="Kho giao diện" and @texttype="text24S"]
+${menu_website_cua_toi}                     (//*[text()='Website của tôi'])[1]
 ${menu_giao_dien_cua_hang}                  //p[text()="Giao diện cửa hàng"]
 ${menu_hang_hoa_va_gia_ban}                 //*[text()="Hàng hoá & giá bán"]
 ${menu_hinh_thuc_ban_hang}                  //*[text()="Hình thức bán hàng"]

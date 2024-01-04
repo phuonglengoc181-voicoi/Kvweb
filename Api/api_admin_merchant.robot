@@ -56,8 +56,9 @@ Kiểm tra bảng giá khuyến mại đang áp dụng trong thiết lập hàng
         ${id_bang_gia_km}    Get promotion_formula_id theo tên bảng giá khuyến mại    ${ten_bang_gia}
         ${response}    Get thông tin cửa hàng
         ${promotion_formula_id}    get value from json      ${response.json()}    $..promotion_formula_id
-        ${promotion_formula_id}    set variable    ${promotion_formula_id}[0]
+        ${status}    ${promotion_formula_id}    run keyword and ignore error    set variable    ${promotion_formula_id}[0]
         ${check}    run keyword and return status    should be equal    ${promotion_formula_id}    ${id_bang_gia_km}
+        run keyword if     '${i}'=='4'    fail
         exit for loop if   ${check}
         sleep    5s
     END

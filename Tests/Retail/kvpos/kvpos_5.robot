@@ -33,12 +33,13 @@ Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
     Click menu danh sách hàng hóa
     Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     ${ma_hh_kv}            ${ten_hh_kv}
     Ẩn hàng hóa lên website        ${ten_hh_kv}
+    Click menu website của tôi
     wait element and click         ${button_xem_website_admin_merchant}
     @{windows}        get window handles
     switch window     ${windows}[1]
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_kv}
-#    [Teardown]    run keywords    close all browsers
-#    ...    AND    Ẩn/hiện sản phẩm lên website         coca     ${ten_hh_kv}      true
+    [Teardown]    run keywords    close all browsers
+    ...    AND    Ẩn/hiện sản phẩm lên website         coca     ${ten_hh_kv}      true
 
 Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
     [Tags]    kvpos     Pos_29      Pos_31     retail    dev    staging    live

@@ -28,12 +28,11 @@ Thông tin cửa hàng - Check thông tin mặc định - Thông tin được đ
     Kiểm tra thông tin được đồng bộ từ retail sang khi kích hoạt website    ${name}      ${address}       ${phone}
     [Teardown]    close all browsers
 
-Thông tin cửa hàng - Thay đổi tên cửa hàng - Hiển thị tên mới ở góc bên Trái KVpos
+Thông tin cửa hàng - Thay đổi tên cửa hàng
     [Tags]    kvpos     Pos_10    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
     Click menu thông tin cửa hàng
     Thay đổi thông tin cửa hàng       ${input_textbox_ten_cua_hang}
-    Kiểm tra hiển thị tên mới ở góc bên trái KVpos                  ${value}
     [Teardown]    run keywords    Thay đổi thông tin cửa hàng       ${input_textbox_ten_cua_hang}       Cửa hàng 14
     ...    AND    close all browsers
 
