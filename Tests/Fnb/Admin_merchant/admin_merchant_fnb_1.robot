@@ -23,7 +23,6 @@ Thông tin cửa hàng - Section Lưu thay đổi
     Click menu thông tin cửa hàng FnB
     Kiểm tra hiển thị text thay đổi lần cuối
     Thay đổi tên cửa hàng và kiểm tra lưu thay đổi thành công
-    reload page
     Kiểm tra lưu lại thời gian lần cuối thay đổi thông tin cửa hàng
     [Teardown]    close all browsers
 

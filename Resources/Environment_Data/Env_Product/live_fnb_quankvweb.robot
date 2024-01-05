@@ -12,7 +12,7 @@ ${account}                  0902197710
 ${password}                 12345678
 ${iframe_theme_xem_thu}     //iframe[contains(@src,'theme.kiotvietweb.vn')]
 #Api
-#${API_URL}                  https://fnb.kiotviet.vn/api
+${API_URL}                  https://fnb.kiotviet.vn/api
 ${BRANCH_ID}                253965
 ${URL}                      https://fnb.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
