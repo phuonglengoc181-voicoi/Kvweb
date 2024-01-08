@@ -31,3 +31,18 @@ API get thông tin hàng hóa theo tên hàng hóa
     Log    ${resp.json()}
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]    ${resp}
+
+Lấy giá hàng hóa theo tên hàng hóa
+    [Arguments]    ${ten_hang_hoa}
+    ${resp}    API get thông tin hàng hóa theo tên hàng hóa     ${ten_hang_hoa}
+    ${gia_hang_hoa}    get value from json      ${resp.json()}    $..CompareBasePrice
+    ${gia_hang_hoa}    set variable            ${gia_hang_hoa}[0]
+    ${gia_hang_hoa}    convert to string    ${gia_hang_hoa}
+    [Return]    ${gia_hang_hoa}
+
+Get mô tả sản phẩm
+    [Arguments]    ${ten_hang_hoa}
+    ${resp}    API get thông tin hàng hóa theo tên hàng hóa     ${ten_hang_hoa}
+    ${mo_ta}        get value from json      ${resp.json()}    $..Description
+    ${mo_ta}    set variable    ${mo_ta}[0]
+    [Return]    ${mo_ta}

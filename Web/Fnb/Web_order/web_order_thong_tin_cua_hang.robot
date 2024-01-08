@@ -1,6 +1,6 @@
 *** Settings ***
 Resource    ../../../Common/Lib/import.robot
-Resource    .././../Api/import_api.robot
+Resource    ../../../Api/import_api.robot
 Resource    ../../../Api/Fnb/api_thong_tin_cua_hang_fnb.robot
 *** Variables ***
 ${element_ten_cua_hang}             ((//*[text()='Đơn hàng'])[last()]/parent::div/parent::div/following-sibling::div//p)[1]
