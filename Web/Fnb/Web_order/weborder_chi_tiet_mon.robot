@@ -8,6 +8,7 @@ ${button_giam_so_luong_sp}                  (//*[text()='Chi tiết món']/ances
 ${button_tang_so_luong_sp}                  (//*[text()='Chi tiết món']/ancestor::h2/following-sibling::div[last()]//button)[2]
 ${element_quantity_number}                  //*[text()='Chi tiết món']/ancestor::h2/following-sibling::div[last()]//p
 ${textbox_ghi_chu}                          //*[@placeholder='Nhập ghi chú (Nếu có)']
+${thuoc_tinh_mau_sac}                       //*[text()='MÀU SẮC']
 *** Keywords ***
 Kiểm tra hiển thị đúng thông tin sản phẩm trong màn detail sản phẩm còn hàng
     [Arguments]    ${ten_hang_hoa}
@@ -58,3 +59,9 @@ Kiểm tra ghi chú cho nhập tối đa 100 ký tự
     ${ghi_chu}    get text      ${textbox_ghi_chu}
     ${lenght}    get length    ${ghi_chu}
     should be equal as strings    ${lenght}    100
+
+Kiểm tra popup chi tiết món hiển thị thuộc tính sản phẩm màu sắc đỏ và đen
+    page should contain element    ${thuoc_tinh_mau_sac}
+    page should contain element    //label[@for="đỏ"]
+    page should contain element    //label[@for="đen"]
+

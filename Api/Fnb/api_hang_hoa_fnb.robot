@@ -38,6 +38,7 @@ Lấy giá hàng hóa theo tên hàng hóa
     ${gia_hang_hoa}    get value from json      ${resp.json()}    $..CompareBasePrice
     ${gia_hang_hoa}    set variable            ${gia_hang_hoa}[0]
     ${gia_hang_hoa}    convert to string    ${gia_hang_hoa}
+    ${gia_hang_hoa}    remove string    ${gia_hang_hoa}    .0
     [Return]    ${gia_hang_hoa}
 
 Get mô tả sản phẩm

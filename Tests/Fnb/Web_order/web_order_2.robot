@@ -49,8 +49,16 @@ Consumer chọn sản phẩm - Màn chi tiết món - click card sản phẩm - 
     Click button thêm sản phẩm vào giỏ hàng trong màn chi tiết món
     [Teardown]    close all browsers
 
+Consumer chọn sản phẩm - Màn chi tiết món - Check thuộc tính
+    [Tags]    web_order     weborder_23    FnB    dev    staging    live
+    Mở web-order    ${website}    ${browser}
+    Click sản phẩm ở màn home theo tên sản phẩm    ${ten_hh_thuoc_tinh}
+    Kiểm tra popup chi tiết món hiển thị thuộc tính sản phẩm màu sắc đỏ và đen
+    [Teardown]    close all browsers
+
 Consumer chọn sản phẩm - Màn chi tiết món - check ghi chú
     [Tags]    web_order     weborder_24    FnB    dev    staging    live
     Mở web-order    ${website}    ${browser}
     Click sản phẩm ở màn home theo tên sản phẩm    ${ten_hh_kv}
     Kiểm tra ghi chú cho nhập tối đa 100 ký tự
+    [Teardown]    close all browsers

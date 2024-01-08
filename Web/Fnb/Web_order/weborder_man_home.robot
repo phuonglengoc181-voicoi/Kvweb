@@ -11,7 +11,7 @@ ${button_thuc_don}                          //*[text()='Thực đơn']
 ${button_gio_hang}                          //button[contains(text(),'Giỏ hàng')]
 ${title_gio_hang}                           //*[text()='Giỏ hàng']
 ${title_chi_tiet_mon}                       //*[text()='Chi tiết món']
-
+${button_xac_nhan_don}                      //button[contains(text(),'Xác nhận đơn')]
 *** Keywords ***
 Kiểm tra màn home hiển thị đúng UI
     page should contain element    ${textbox_tim_kiem}
@@ -100,3 +100,5 @@ Lấy giá của sản phẩm trong giỏ hàng
     ${price}    remove string    ${price}    .    đ
     [Return]    ${price}
 
+Click button xác nhận đơn ở màn home
+    wait element and click    ${button_xac_nhan_don}
