@@ -22,6 +22,11 @@ ${button_bo_qua}                            //*[text()='Bỏ qua']
     Open browser url       ${URL_ADMIN_MERCHANT}/fnb/sso?platform=fnb&code=${token}    ${browser}
     wait until page finish loading
 
+Mở admin merchant FnB trong tab mới
+    [Arguments]    ${token}=${access_token}
+    Open url in new tab     ${URL_ADMIN_MERCHANT}/fnb/sso?platform=fnb&code=${token}
+    wait until page finish loading
+
 Click menu thông tin cửa hàng FnB
     wait element and click    ${menu_thong_tin_cua_hang_fnb}
 

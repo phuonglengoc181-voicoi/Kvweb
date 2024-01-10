@@ -16,7 +16,7 @@ ${API_URL}                  https://fnb.kiotviet.vn/api
 ${BRANCH_ID}                253965
 ${URL}                      https://fnb.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
-
+${API_PARTNER_FNB}          https://fnb-partner.kiotviet.vn
 ${USER_ADMIN}               0902197710
 ${USER_ND}                  0902197710
 ${USER_PASSWORD}            12345678

@@ -11,3 +11,8 @@ Mở web-order
 Đi đến trang chủ
     go to   ${website}
     wait until page finish loading
+
+Mở web-order trong tab mới
+    [Arguments]    ${url}
+    Open url in new tab     ${url}
+    wait until page finish loading

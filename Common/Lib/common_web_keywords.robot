@@ -35,6 +35,13 @@ Start new browser session
     Delete all cookies
     Reload page
 
+Open url in new tab
+    [Arguments]    ${url}
+    Execute Javascript    window.open('')
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Go to    ${url}
+
 Scroll To Element By Xpath
     [Arguments]    ${locator}
     [Documentation]    Scroll To Element By Xpath

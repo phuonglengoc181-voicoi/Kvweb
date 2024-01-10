@@ -16,6 +16,10 @@ ${textbox_so_dien_thoai}                    //*[@name="phone_number"]
 ${button_luu_thong_tin}                     //*[text()='Lưu thông tin']
 ${button_dat_giao_hang}                     //button[contains(text(),'Đặt giao hàng')]
 ${title_chi_tiet_don_hang}                  //*[text()='Chi tiết đơn hàng']
+${text_cua_hang_se_goi_dien_lai_cho_ban}    //*[contains(text(),'Cửa hàng sẽ gọi điện lại cho bạn')]
+${phi_van_chuyen}                           //p[text()='Phí vận chuyển']/following-sibling::p/span
+${popup_phi_van_chuyen_thay_doi}            //*[text()='Phí vận chuyển đã có sự thay đổi. Vui lòng kiểm tra lại']
+${button_cap_nhat}                          //*[text()='Cập nhật']
 
 *** Keywords ***
 Thêm hàng hóa vào giỏ hàng và click button xác nhận đơn để đi đến màn xác nhận đơn hàng
@@ -63,7 +67,41 @@ Cập nhật thông tin nhận hàng
     wait element and click    ${button_luu_thong_tin}
 
 Click button Đặt giao hàng
-    wait element and click    ${button_dat_giao_hang}
+    wait element and click    ${button_dat_giao_hang}       20s
+
+Click button Đặt giao hàng và kiểm tra màn hình chuyển sang màn chi tiết đơn hàng
+    wait element and click    ${button_dat_giao_hang}       20s
     page should contain element    ${title_chi_tiet_don_hang}
 
+Kiểm tra hiển thị thông báo cửa hàng gọi điện lại xác nhận chi phí trong màn xác nhận đơn hàng
+    page should contain element    ${text_cua_hang_se_goi_dien_lai_cho_ban}
 
+Kiểm tra hiển thị thông báo cửa hàng gọi điện lại xác nhận chi phí trong màn chi tiết đơn hàng
+    page should contain element    ${text_cua_hang_se_goi_dien_lai_cho_ban}
+
+Get số tiền phí vận chuyển trên màn hình xác nhận đơn hàng
+    ${fee_ship}     get text    ${phi_van_chuyen}
+    ${fee_ship}    remove string    ${fee_ship}    .    đ
+    [Return]    ${fee_ship}
+
+Get số tiền phí vận chuyển trên màn hình chi tiết đơn hàng
+    ${fee_ship}     get text    ${phi_van_chuyen}
+    ${fee_ship}    remove string    ${fee_ship}    .    đ
+    [Return]    ${fee_ship}
+
+Kiểm tra hiển thị đúng phí vận chuyển tại màn xác nhận đơn hàng
+    [Arguments]    ${so_tien}
+    ${fee_ship}    Get số tiền phí vận chuyển trên màn hình xác nhận đơn hàng
+    should be equal as strings    ${fee_ship}    ${so_tien}
+
+Kiểm tra hiển thị đúng phí vận chuyển tại màn chi tiết đơn hàng
+    [Arguments]    ${so_tien}
+    ${fee_ship}    Get số tiền phí vận chuyển trên màn hình chi tiết đơn hàng
+    should be equal as strings    ${fee_ship}    ${so_tien}
+
+Kiểm tra xuất hiện popup thông báo phí vận chuyển thay đổi
+    page should contain element    ${popup_phi_van_chuyen_thay_doi}
+
+Click button cập nhật
+    wait element and click    ${button_cap_nhat}
+    wait until page finish loading
