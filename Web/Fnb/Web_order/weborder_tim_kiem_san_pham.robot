@@ -14,7 +14,7 @@ ${thuoc_tinh_mau_sac}                       //*[text()='MÀU SẮC']
 Tìm kiếm sản phẩm trên weborder
     [Arguments]    ${ten_sp}
     wait element and click    ${textbox_tim_kiem}
-    Input text using JS    ${textbox_tim_kiem}     ${ten_sp}
+    wait element and input text    ${textbox_tim_kiem}     ${ten_sp}
     press keys    ${textbox_tim_kiem}    SPACE
     sleep    1s
 
