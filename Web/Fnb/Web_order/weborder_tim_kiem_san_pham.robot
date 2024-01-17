@@ -15,8 +15,8 @@ Tìm kiếm sản phẩm trên weborder
     [Arguments]    ${ten_sp}
     wait element and click    ${textbox_tim_kiem}
     Input text using JS    ${textbox_tim_kiem}     ${ten_sp}
-    press key to input   ${textbox_tim_kiem}    ENTER
-    sleep    2s
+    press keys    ${textbox_tim_kiem}    SPACE
+    sleep    1s
 
 Tìm kiếm sản phẩm không tồn tại và kiểm tra hiển thị đúng UI
     Tìm kiếm sản phẩm trên weborder    23525323525
