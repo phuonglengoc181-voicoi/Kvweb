@@ -27,7 +27,7 @@ Màn xác nhận đơn hàng - Check đơn hàng - Check hiển thị
 #    Mở web-order    ${website}    ${browser}
 #    Thêm hàng hóa vào giỏ hàng và click button xác nhận đơn để đi đến màn xác nhận đơn hàng     ${ten_hh_kv}
 #    Cập nhật thông tin nhận hàng
-#    Thay đổi giá sản phẩm       ${ten_hh_kv}
+#    Thay đổi giá sản phẩm
 #    [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - check phí giao hàng - Chưa thiết lập phí giao hàng

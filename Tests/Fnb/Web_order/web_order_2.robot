@@ -46,7 +46,7 @@ Consumer chọn sản phẩm - Màn chi tiết món - click card sản phẩm - 
     Mở web-order    ${website}    ${browser}
     Click sản phẩm ở màn home theo tên sản phẩm    ${ten_hh_kv}
     Kiểm tra có thể click +, - số lượng sản phẩm trong popup chi tiết món
-    Click button thêm sản phẩm vào giỏ hàng trong màn chi tiết món
+    Click button thêm sản phẩm vào giỏ hàng trong màn chi tiết món    ${ten_hh_kv}
     [Teardown]    close all browsers
 
 Consumer chọn sản phẩm - Màn chi tiết món - Check thuộc tính

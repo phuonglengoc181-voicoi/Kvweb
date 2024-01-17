@@ -2,20 +2,21 @@
 Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/Fnb/api_thong_tin_cua_hang_fnb.robot
 *** Variables ***
-${textbox_tim_kiem}                         (//input[@placeholder="Bạn đang cần tìm kiếm gì?"])[last()]
+${textbox_tim_kiem}                         (//input[@placeholder='Bạn đang cần tìm kiếm gì?'])[last()]
 ${text_khong_co_ket_qua_phu_hop}            //*[text()='Không có kết quả phù hợp']
 ${title_chi_tiet_mon}                       //*[text()='Chi tiết món']
 ${button_them}                              //button[contains(text(),'Thêm')]
 ${button_don_hang}                          (//*[text()='Đơn hàng'])[last()]
 ${button_xac_nhan_don}                      //button[contains(text(),'Xác nhận đơn')]
-${button_back_tim_kiem}                     (//input[@placeholder="Bạn đang cần tìm kiếm gì?"])[last()]/parent::div/parent::div/preceding-sibling::button
+${button_back_tim_kiem}                     (//input[@placeholder='Bạn đang cần tìm kiếm gì?'])[last()]/parent::div/parent::div/preceding-sibling::button
 ${thuoc_tinh_mau_sac}                       //*[text()='MÀU SẮC']
 *** Keywords ***
 Tìm kiếm sản phẩm trên weborder
     [Arguments]    ${ten_sp}
     wait element and click    ${textbox_tim_kiem}
-    wait element and input text    ${textbox_tim_kiem}     ${ten_sp}
-    sleep    1s
+    Input text using JS    ${textbox_tim_kiem}     ${ten_sp}
+    press key to input   ${textbox_tim_kiem}    ENTER
+    sleep    2s
 
 Tìm kiếm sản phẩm không tồn tại và kiểm tra hiển thị đúng UI
     Tìm kiếm sản phẩm trên weborder    23525323525

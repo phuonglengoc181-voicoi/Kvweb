@@ -75,10 +75,8 @@ Kiểm tra hiển thị khi chọn địa chỉ nhận hàng
     wait element and input text    ${textbox_dia_chi_nhan_hang}    1A yet kieu
     wait element and click      ${dropdown_list_tinh_tp_quan_huyen}
     wait element and click      ${button_an_giang_huyen_an_phu}
-    wait element and click      ${button_xac_nhan}
     wait element and click      ${dropdown_list_phuong_xa}
     wait element and click      ${button_thi_tran_an_phu}
-    wait element and click      ${button_xac_nhan}
     page should not contain element        ${validate_vui_long_chon_tinh_thanh}
     page should not contain element        ${validate_vui_long_chon_phuong_xa}
     page should not contain element        ${validate_vui_long_nhap_dia_chi}
@@ -126,11 +124,8 @@ Nhập đầy đủ thông tin màn hình thanh toán giao hàng tận nơi
     wait element and input text    ${textbox_dia_chi_nhan_hang}    1A yet kieu
     wait element and click      ${dropdown_list_tinh_tp_quan_huyen}
     wait element and click      ${button_an_giang_huyen_an_phu}
-    wait element and click      ${button_xac_nhan}
-    wait until element is not visible    ${button_xac_nhan}
     wait element and click      ${dropdown_list_phuong_xa}
     wait element and click      ${button_thi_tran_an_phu}
-    wait element and click      ${button_xac_nhan}
 
 Kiểm tra thông tin đặt hàng sau được tự động fill lại ở màn hình xác nhận đơn hàng
     [Arguments]    ${ten_kh}    ${sdt}    ${tinh_tp}    ${phuong_xa}    ${dia_chi}
