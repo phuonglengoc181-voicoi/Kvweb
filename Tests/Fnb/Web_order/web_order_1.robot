@@ -31,6 +31,7 @@ Consumer tìm kiếm - Màn tìm kiếm sản phẩm - Check hiển thị - Hi�
     [Tags]    web_order     weborder_05    FnB    dev    staging    live
     Mở web-order    ${website}    ${browser}
     Tìm kiếm sản phẩm và kiểm tra hiển thị đúng kết quả                         ${ten_hh_kv}
+    Mở web-order    ${website}    ${browser}
     Tìm kiếm sản phẩm theo tên danh mục và kiểm tra hiển thị đúng kết quả       ${ten_danh_muc}       ${ten_hh_kv}
     [Teardown]    close all browsers
 
