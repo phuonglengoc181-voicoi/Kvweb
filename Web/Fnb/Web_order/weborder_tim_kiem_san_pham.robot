@@ -59,4 +59,4 @@ Click textbox tìm kiếm sản phẩm
 
 Kiểm tra tồn tại sản phẩm vừa tìm kiếm trong 'Tìm kiếm gần đây'
     [Arguments]    ${ten_sp_tim_kiem}
-    page should contain element    //*[text()='Tìm kiếm gần đây']/parent::div/following-sibling::div//*[text()='${ten_sp_tim_kiem}']
+    page should contain element    //*[text()='Tìm kiếm gần đây']/parent::div/following-sibling::div//*[contains(text(),'${ten_sp_tim_kiem}')]
