@@ -20,6 +20,7 @@ ${text_cua_hang_se_goi_dien_lai_cho_ban}    //*[contains(text(),'Cửa hàng s�
 ${phi_van_chuyen}                           //p[text()='Phí vận chuyển']/following-sibling::p/span
 ${popup_phi_van_chuyen_thay_doi}            //*[text()='Phí vận chuyển đã có sự thay đổi. Vui lòng kiểm tra lại']
 ${button_cap_nhat}                          //*[text()='Cập nhật']
+${popup_thong_tin_sp_thay_doi}              //*[text()='Thông tin sản phẩm đã được cập nhật. Vui lòng kiểm tra lại.']
 
 *** Keywords ***
 Thêm hàng hóa vào giỏ hàng và click button xác nhận đơn để đi đến màn xác nhận đơn hàng
@@ -105,3 +106,13 @@ Kiểm tra xuất hiện popup thông báo phí vận chuyển thay đổi
 Click button cập nhật
     wait element and click    ${button_cap_nhat}
     wait until page finish loading
+
+Click button Đặt giao hàng và kiểm tra hiển thị popup thông báo thay đổi và update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng
+    [Arguments]    ${ten_hang_hoa}    ${price}
+    #chờ hệ thống update lại giá
+    sleep    30s
+    wait element and click    ${button_dat_giao_hang}
+    page should contain element    ${popup_thong_tin_sp_thay_doi}
+    wait element and click    ${button_cap_nhat}
+    ${gia_sp}    Get giá sản phẩm ở màn hình xác nhận đơn hàng    ${ten_hang_hoa}
+    should be equal as strings    ${gia_sp}    ${price}

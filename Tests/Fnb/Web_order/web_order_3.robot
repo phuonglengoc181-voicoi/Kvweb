@@ -22,13 +22,14 @@ Màn xác nhận đơn hàng - Check đơn hàng - Check hiển thị
     Click button Đặt giao hàng và kiểm tra màn hình chuyển sang màn chi tiết đơn hàng
     [Teardown]    close all browsers
 
-#Màn xác nhận đơn hàng - Check đơn hàng - Mua hàng khi khi có thay đổi thông tin sản phẩm
-#    [Tags]    web_order     weborder_27    FnB    dev    staging    live
-#    Mở web-order    ${website}    ${browser}
-#    Thêm hàng hóa vào giỏ hàng và click button xác nhận đơn để đi đến màn xác nhận đơn hàng     ${ten_hh_kv}
-#    Cập nhật thông tin nhận hàng
-#    Thay đổi giá sản phẩm
-#    [Teardown]    close all browsers
+Màn xác nhận đơn hàng - Check đơn hàng - Mua hàng khi khi có thay đổi thông tin sản phẩm
+    [Tags]    web_order     weborder_27    FnB    dev    staging    live
+    Mở web-order    ${website}    ${browser}
+    Thêm hàng hóa vào giỏ hàng và click button xác nhận đơn để đi đến màn xác nhận đơn hàng     ${ten_hh_kv}
+    Cập nhật thông tin nhận hàng
+    Thay đổi giá sản phẩm       ${ten_hh_kv}
+    Click button Đặt giao hàng và kiểm tra hiển thị popup thông báo thay đổi và update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng        ${ten_hh_kv}        ${price}
+    [Teardown]    close all browsers
 
 Màn xác nhận đơn hàng - check phí giao hàng - Chưa thiết lập phí giao hàng
     [Tags]    web_order     weborder_28     FnB    dev    staging    live
