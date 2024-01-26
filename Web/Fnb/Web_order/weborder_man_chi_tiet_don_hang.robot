@@ -101,7 +101,7 @@ Kiểm tra bảng giá đang áp dụng trên weborder
 
 Kiểm tra bảng giá đang áp dụng trên weborder là bảng giá chung
     ${current_price_book_name}    Kiểm tra bảng giá đang áp dụng trên weborder
-    ${check}    run keyword and return status    should be equal as strings    ${current_price_book_name}    0
+    ${check}    run keyword and return status    should be equal as strings    ${current_price_book_name}    Bảng giá chung
     run keyword if    '${check}'=='False'    Thiết lập bảng giá bán trực tuyến (weborder)    Bảng giá chung
 
 Kiểm tra giá hàng hóa đồng bộ theo bảng giá chung
