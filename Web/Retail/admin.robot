@@ -79,5 +79,5 @@ ${button_chinh_sua_thong_tin}           //button[text()="Chỉnh sửa thông ti
 ${button_xem_website}                   //button[text()="Chỉnh sửa thông tin"]/parent::a/following-sibling::a/button[text()="Xem website"]
 ${title_chia_se_website_ban_hang}       //h4[text()="CHIA SẺ WEBSITE BÁN HÀNG"]
 ${title_copy_link_website_ban_hang}     //p[text()="Copy link website bán hàng"]
-${button_sao_chep}                      //button[text()="Sao chép"]
+${button_sao_chep}                      //*[text()="Sao chép"]
 ${button_tai_xuong_pdf}                 //button[text()="Tải xuống (PDF)"]
