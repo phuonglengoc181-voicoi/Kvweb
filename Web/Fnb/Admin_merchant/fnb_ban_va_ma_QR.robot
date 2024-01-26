@@ -16,7 +16,7 @@ Click button xem mã đầu tiên trong danh sách mã QR
 
 Click button tải xuống mã đầu tiên trong danh sách mã QR và kiểm tra tải xuống thành công
     wait element and click      ${button_tai_xuong_ma_QR_dau_tien}
-    page should contain element    ${toast_tai_xuong_ma_QR_thanh_cong}
+    wait until page contains element    ${toast_tai_xuong_ma_QR_thanh_cong}
 
 Kiểm tra hiển thị ra mã QR
     wait until page contains element    ${ma_QR_goi_mon}
@@ -27,7 +27,7 @@ Click button close mã QR
 Click button tải tất cả mã QR và kiếm tra tải xuống thành công
     wait until page does not contain element    ${toast_tai_xuong_ma_QR_thanh_cong}     10s
     wait element and click      ${button_tai_tat_ca_ma_QR}
-    wait until page contains element    ${toast_tai_xuong_ma_QR_thanh_cong}
+    wait until page contains element    ${toast_tai_xuong_ma_QR_thanh_cong}    15s
 
 
 
