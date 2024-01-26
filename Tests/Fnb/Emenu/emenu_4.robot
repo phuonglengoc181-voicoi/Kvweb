@@ -30,3 +30,6 @@ Consumer chọn sản phẩm - Màn các món đang chọn - Check hiển thị
 Consumer chọn sản phẩm - Màn các món đang chọn - Check hiển thị
     [Tags]    emenu     emenu_24    FnB    dev    staging    live
     Mở e-menu       ${e_menu}       ${browser}
+    Click chọn mua sản phẩm ở màn home emenu               ${ten_hh_kv}
+    Click button gọi món
+    Thay đổi giá sản phẩm       ${ten_hh_kv}

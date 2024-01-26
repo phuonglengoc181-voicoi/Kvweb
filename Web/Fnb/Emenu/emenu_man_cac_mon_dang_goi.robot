@@ -48,3 +48,12 @@ Lấy giá hàng hóa theo tên hàng hóa
 Kiểm tra button Gửi yêu cầu gọi món Enable bằng việc click button gửi yêu cầu gọi món
     wait element and click         ${btn_gui_yeu_cau_goi_mon}
     wait until page contains element    ${title_yeu_cau_goi_mon_dang_cho_xac_nhan}
+
+Click button Gửi yêu cầu gọi món, kiểm tra hiển thị popup thông báo thay đổi và update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng
+    [Arguments]    ${ten_hang_hoa}    ${price}
+    sleep    30s         #chờ hệ thống update lại giá
+    wait element and click    ${button_dat_giao_hang}
+    page should contain element    ${popup_thong_tin_sp_thay_doi}
+    wait element and click    ${button_cap_nhat}
+    ${gia_sp}    Get giá sản phẩm ở màn hình xác nhận đơn hàng    ${ten_hang_hoa}
+    should be equal as strings    ${gia_sp}    ${price}
