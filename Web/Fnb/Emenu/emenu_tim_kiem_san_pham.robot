@@ -43,7 +43,6 @@ Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết
 
 Kiểm tra hiển thị popup cho phép chọn thuộc tính màu sắc
     page should contain element     ${thuoc_tinh_mau_sac}
-    wait element and click          ${button_them}
 
 Click thêm món tại popup chi tiết món và kiểm tra hiển thị toast đã thêm thành công, quay trở lại trang chủ
     [Arguments]    ${ten_hh_kv}
