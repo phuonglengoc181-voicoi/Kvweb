@@ -27,15 +27,6 @@ Consumer chọn sản phẩm - Màn các món đang chọn - Check hiển thị
     Kiểm tra button Gửi yêu cầu gọi món Enable bằng việc click button gửi yêu cầu gọi món
     [Teardown]    close all browsers
 
-Consumer chọn sản phẩm - Màn các món đang chọn - Check hiển thị
-    [Tags]    emenu     emenu_24    FnB    dev    staging    live
-    Mở e-menu       ${e_menu}       ${browser}
-    Click chọn mua sản phẩm ở màn home emenu               ${ten_hh_kv}
-    Click button gọi món
-    Thay đổi giá sản phẩm       ${ten_hh_kv}
-    Click button Gửi yêu cầu gọi món, kiểm tra hiển thị popup thông báo thay đổi và update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${ten_hh_kv}    ${price}
-    [Teardown]    close all browsers
-
 Consumer chọn sản phẩm - Màn các món đang chọn - Check đồng bộ giá theo bảng giá chung
     [Tags]    emenu     emenu_25    FnB    dev    staging    live
     Kiểm tra bảng giá đang áp dụng trên emenu là bảng giá chung

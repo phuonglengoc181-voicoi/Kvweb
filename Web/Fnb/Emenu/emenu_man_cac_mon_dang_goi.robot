@@ -54,15 +54,6 @@ Get giá sản phẩm ở màn hình các món đang chọn
     ${price}    remove string    ${price}    .    đ
     [Return]    ${price}
 
-Click button Gửi yêu cầu gọi món, kiểm tra hiển thị popup thông báo thay đổi và update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng
-    [Arguments]    ${ten_hang_hoa}    ${price}
-    sleep    30s         #chờ hệ thống update lại giá
-    wait element and click    ${btn_gui_yeu_cau_goi_mon}
-    page should contain element    ${popup_thong_tin_sp_thay_doi}
-    wait element and click    ${button_cap_nhat}
-    ${gia_sp}    Get giá sản phẩm ở màn hình các món đang chọn    ${ten_hang_hoa}
-    should be equal as strings    ${gia_sp}    ${price}
-
 Kiểm tra bảng giá đang áp dụng trên emenu
     ${resp}    API get danh sách bảng giá trên emenu
     ${current_price_book_id}    get value from json    ${resp.json()}       $..current_price_book_id

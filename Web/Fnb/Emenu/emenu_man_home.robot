@@ -2,6 +2,7 @@
 Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/Fnb/api_thong_tin_cua_hang_fnb.robot
 Resource    ../../../Api/Fnb/api_hang_hoa_fnb.robot
+Resource    emenu_man_cac_mon_dang_goi.robot
 
 *** Variables ***
 ${textbox_tim_kiem}                         //input[@placeholder="Bạn đang cần tìm món gì?"]
@@ -84,9 +85,3 @@ Kiểm tra hiển thị màn gọi món đúng số lượng và thông tin sả
     ${price}    Lấy giá của sản phẩm trong màn hình gọi món    ${ten_hang_hoa}
     should be equal as strings    ${so_luong_sp}    ${quantity_in_cart}
     should be equal as strings    ${gia_sp}         ${price}
-
-Lấy giá của sản phẩm trong màn hình gọi món
-    [Arguments]    ${ten_hang_hoa}
-    ${price}    get text    //*[text()='${ten_hang_hoa}']/parent::div/following-sibling::div/p/span
-    ${price}    remove string    ${price}    .    đ
-    [Return]    ${price}
