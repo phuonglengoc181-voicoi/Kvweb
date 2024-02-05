@@ -11,9 +11,19 @@ API get merchant info
     ${headers}     Create Dictionary    Authorization=${bearer_token}    Accept=application/json, text/plain, */*
     Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
     ${response}=     Get Request    API    /v2/merchants/retail/onboarding/branch/info
-    log    ${response.text}
+    log    ${response.text}xl
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Get merchant id
+    ${response}    API get merchant info
+    ${merchant_id}    get value from json    ${response.json()}     $..merchant_id
+    [Return]    ${merchant_id}[0]
+
+Get branch id theme
+    ${response}    API get merchant info
+    ${branch_id_theme}    get value from json    ${response.json()}     $.branch.id
+    [Return]       ${branch_id_theme}[0]
 
 Get ref_id của merchant
     ${response}     API get merchant info

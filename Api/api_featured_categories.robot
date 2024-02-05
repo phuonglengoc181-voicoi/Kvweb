@@ -101,6 +101,7 @@ API bật tắt danh mục nổi bật
     [Return]      ${response}
 
 API thay đổi thứ tự hiển thị của các danh mục nổi bật
+    [Documentation]    API này đưa danh mục lên đầu các danh mục nổi bật
     [Arguments]    ${ten_danh_muc}
     ${response}     API get danh sách tất cả các danh mục nổi bật
     ${id_danh_muc}    get value from json    ${response.json()}     $..data[?(@.name=="${ten_danh_muc}")]._id
