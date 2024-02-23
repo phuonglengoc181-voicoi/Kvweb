@@ -13,7 +13,7 @@ ${account}                  admin
 ${password}                 123
 ${iframe_theme_xem_thu}     //iframe[contains(@src,'theme.stg-kiotvietweb.fun')]
 #Api
-#${API_URL}                  https://fnb.kiotviet.vn/api
+${API_URL}                  https://staging.kvfnb.vip/api
 ${BRANCH_ID}                9624
 ${URL}                      https://staging.kvfnb.vip
 ${URL_ADMIN_MERCHANT}       https://admin.stg-kiotvietweb.fun

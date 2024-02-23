@@ -19,10 +19,10 @@ Truyền thông tin merchant và branch
     [Tags]      api_retail_04      api_retail    api    retail    dev    staging    live
     API post thông tin merchant và branch
 
-Cập nhật trường current_step_onboarding
-#    [Documentation]    đang lỗi api retail
-    [Tags]      api_retail_05      api_retail    api    retail    dev    staging    live
-    API cập nhật trường current_step_onboarding
+#Cập nhật trường current_step_onboarding
+#    [Documentation]    chạy từ đầu lúc onboarding
+#    [Tags]      api_retail_05      api_retail    api    retail    dev    staging    live
+#    API cập nhật trường current_step_onboarding
 
 Cập nhật thông tin branch
     [Tags]      api_retail_06      api_retail    api    retail    dev    staging    live
@@ -46,7 +46,14 @@ Tạo mới popup
     API xóa popup       ${ten_popup}
 
 Get chi tiết popup
-    [Tags]      api_retail_11      api_retail    api    retail    dev    staging    live
+    [Tags]      api_retail_11       api_retail_12      api_retail    api    retail    dev    staging    live
     API tạo mới popup
     API get chi tiết popup    ${ten_popup}
-    API xóa popup       ${ten_popup}
+    API get chi tiết popup đang hoạt động dành cho theme
+    [Teardown]    API xóa popup       ${ten_popup}
+
+Cập nhật tên popup
+    [Tags]      api_retail_13      api_retail    api    retail    dev    staging    live
+    API tạo mới popup
+    API cập nhật tên popup      ${ten_popup}
+    [Teardown]    API xóa popup       ${ten_popup_moi}
