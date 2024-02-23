@@ -14,7 +14,8 @@ ${password}                 12345678
 ${iframe_theme_xem_thu}     //iframe[contains(@src,'theme.kiotvietweb.vn')]
 #Api
 ${API_URL}                  https://fnb.kiotviet.vn/api
-${merchant_id}                253965
+#${merchant_id}                253965
+${BRANCH_ID}                253965
 ${URL}                      https://fnb.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
 ${API_PARTNER_FNB}          https://fnb-partner.kiotviet.vn
