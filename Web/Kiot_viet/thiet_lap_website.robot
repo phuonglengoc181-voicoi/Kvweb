@@ -79,31 +79,33 @@ Click đồng bộ và kiểm tra đồng bộ đang xử lý
 Tick checkbox hàng hóa dịch vụ
     ${check}    run keyword and return status    page should contain element    ${checkbox_hang_hoa_dich_vu_unchecked}
     run keyword if    ${check}      click element    ${checkbox_hang_hoa_dich_vu_unchecked}
-    run keyword if    ${check}      Click button Lưu thay đổi
+    Click button đóng
 
 Bỏ tick checkbox hàng hóa dịch vụ
     ${check}    run keyword and return status    page should contain element    ${checkbox_hang_hoa_dich_vu_checked}
     run keyword if    ${check}      click element    ${checkbox_hang_hoa_dich_vu_checked}
-    run keyword if    ${check}      Click button Lưu thay đổi
+    Click button đóng
 
-Tắt thiết lập cho phép đặt hàng khi hết tồn kho
-    ${check}    run keyword and return status    page should contain element    ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}
-    run keyword if    ${check}      scroll element into view    ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}
-    scroll element into view            ${dropdown_list_chon_bang_gia_km}
-    run keyword if    ${check}      wait element and click    ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}
-    run keyword if    ${check}      Click button Lưu thay đổi
+Tắt thiết lập cho phép khách đặt mua khi hết hàng
+    ${check}    run keyword and return status    page should contain element    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
+    run keyword if    ${check}      scroll element into view    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
+    run keyword if    ${check}      wait element and click    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
+    Click button đóng
 
-Bật thiết lập trạng thái hàng hóa còn hàng trong kho
-    ${check}    run keyword and return status    page should contain element    ${radio_btn_con_hang_trong_kho_uncheck}
-    run keyword if    ${check}      scroll element into view    ${radio_btn_con_hang_trong_kho_uncheck}
-    run keyword if    ${check}      wait element and click    ${radio_btn_con_hang_trong_kho_uncheck}
-    run keyword if    ${check}      Click button Lưu thay đổi
+Bật thiết lập Ẩn hàng hóa đã hết lên website
+    ${check}    run keyword and return status    page should contain element    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
+    run keyword if    ${check}      scroll element into view    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
+    run keyword if    ${check}      wait element and click    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
+    Click button đóng
 
 Click button Lưu thay đổi
     scroll element into view    ${button_luu_thay_doi}
     wait element and click    ${button_luu_thay_doi}
     wait until page finish loading
 
+Click button đóng
+    wait element and click    ${button_dong}
+    wait until page finish loading
 *** Variables ***
 ${button_dung_thu_ngay}                     //button[text()="Dùng thử ngay"]
 ${url_thiet_lap_website}                    ${web_url}/PosParameter#tab-mykiot
@@ -130,9 +132,10 @@ ${checkbox_hang_hoa_dich_vu}                //p[text()="Dịch vụ"]/preceding-
 ${checkbox_hang_hoa_dich_vu_checked}        //p[text()="Dịch vụ"]/preceding-sibling::span/input[@checked]
 ${checkbox_hang_hoa_dich_vu_unchecked}      //p[text()="Dịch vụ"]/preceding-sibling::span/input[not(@checked)]
 ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}              //p[text()="Cho phép khách có thể đặt mua khi hết hàng"]/preceding-sibling::span/span[1]
-${radio_btn_cho_phep_dat_hang_khi_het_ton_kho_checked}      //p[text()="Cho phép khách có thể đặt mua khi hết hàng"]/preceding-sibling::span/span[contains(@class,"Mui-checked")]
-${radio_btn_con_hang_trong_kho_uncheck}     //p[text()="Còn hàng trong kho"]/preceding-sibling::span/span[1][not(contains(@class,"Mui-checked"))]
-${radio_btn_con_hang_trong_kho}             //p[text()="Còn hàng trong kho"]/preceding-sibling::span/span[1]
+${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}      //p[text()="Cho phép khách đặt mua khi hết hàng"]/preceding-sibling::span/span[contains(@class,"Mui-checked")]
+${radio_btn_an_hang_hoa_da_het_len_website_uncheck}     //p[text()="Ẩn hàng hóa đã hết lên website"]/preceding-sibling::span/span[1][not(contains(@class,"Mui-checked"))]
+${radio_btn_an_hang_hoa_da_het_len_website}             //p[text()="Ẩn hàng hóa đã hết lên website"]/preceding-sibling::span/span[1]
 ${button_luu_thay_doi}                      //button[text()="Lưu thay đổi"]
 ${status_ten_mien_da_ket_noi}               //p[text()="Đã kết nối"]
+${button_dong}                              //button[text()="Đóng"]
 

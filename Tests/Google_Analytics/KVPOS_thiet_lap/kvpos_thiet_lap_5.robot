@@ -42,7 +42,7 @@ Suite Setup       Get BearerToken as suite variable    admin
 #    Set testcase pass nếu event count khác 0    ${event_count_1}
 ##thao tác trên KV
 #    Đi đến iframe 'Thiết lập website'   ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-#    Tắt thiết lập cho phép đặt hàng khi hết tồn kho
+#    Tắt thiết lập cho phép khách đặt mua khi hết hàng
 #    wait element and click              ${radio_btn_con_hang_trong_kho}
 ##Lấy số event count trên Realtime report Google Analytics lần 2
 #    Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}

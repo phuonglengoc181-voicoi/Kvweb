@@ -23,14 +23,14 @@ ${ten_hh_dich_vu}       Coca dịch vụ
 Thiết lập hiển thị - Checkbox/uncheck hàng hóa dịch vụ - Hiển thị/không hiển thị hàng dịch vụ trên website bán hàng
     [Tags]    kvpos     Pos_16    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu hàng hóa và giá bán
+    Mở Thiết lập hàng hóa hiển thị lên website
     Tick checkbox hàng hóa dịch vụ
     Click menu website của tôi
     Click xem website và kiểm tra hiển thị website bán hàng
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                            ${ten_hh_dich_vu}
     @{windows}                          get window handles
     switch window                       ${windows}[0]
-    Click menu hàng hóa và giá bán
+    Mở Thiết lập hàng hóa hiển thị lên website
     Bỏ tick checkbox hàng hóa dịch vụ
     Đi đến trang chủ
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_dich_vu}
@@ -39,9 +39,9 @@ Thiết lập hiển thị - Checkbox/uncheck hàng hóa dịch vụ - Hiển th
 Thiết lập hiển thị - On/off btn còn hàng trong kho - Hiển thị hàng hóa thỏa màn điều kiện tồn kho trên website bán hàng
     [Tags]    kvpos     Pos_17    retail    dev    staging    live
     Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu hàng hóa và giá bán
-    Tắt thiết lập cho phép đặt hàng khi hết tồn kho
-    Bật thiết lập trạng thái hàng hóa còn hàng trong kho
+    Mở Thiết lập hàng hóa hiển thị lên website
+    Tắt thiết lập cho phép khách đặt mua khi hết hàng
+    Bật thiết lập Ẩn hàng hóa đã hết lên website
     Mở website                                                                          ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_het_hang}
     [Teardown]    close all browsers

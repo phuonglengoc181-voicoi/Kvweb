@@ -18,8 +18,9 @@ ${ma_hh_km_web}         chaikmweb
 Check gian hàng đã xuất bản - On/off btn còn hàng trong kho
     [Tags]    admin     AD_26    retail    dev    staging    live
     Đi đến iframe 'Thiết lập website'    ${RETAILER_NAME}     ${retailer_id}     ${bearertoken}
-    Tắt thiết lập cho phép đặt hàng khi hết tồn kho
-    Bật thiết lập trạng thái hàng hóa còn hàng trong kho
+    Mở Thiết lập hàng hóa hiển thị lên website
+    Tắt thiết lập cho phép khách đặt mua khi hết hàng
+    Bật thiết lập Ẩn hàng hóa đã hết lên website
     Mở website                                                                          ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_het_hang}
     [Teardown]    close all browsers

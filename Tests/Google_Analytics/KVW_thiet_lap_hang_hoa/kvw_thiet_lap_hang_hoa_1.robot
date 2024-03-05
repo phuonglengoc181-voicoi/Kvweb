@@ -65,7 +65,7 @@ kvw_setting_product
 #thao tác trên KV
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu hàng hóa và giá bán
-    Tắt thiết lập cho phép đặt hàng khi hết tồn kho
+    Tắt thiết lập cho phép khách đặt mua khi hết hàng
     wait element and click              ${radio_btn_con_hang_trong_kho}
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}

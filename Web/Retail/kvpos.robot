@@ -45,6 +45,10 @@ Click menu thông tin cửa hàng
     wait element and click          ${menu_thong_tin_cua_hang}
     wait until page finish loading
 
+Mở Thiết lập hàng hóa hiển thị lên website
+    Click menu danh sách hàng hóa
+    wait element and click          ${button_thiet_lap_hh_hien_thi_len_website}
+
 Click menu hàng hóa và giá bán
     wait element and click          ${menu_hang_hoa_va_gia_ban}
     wait until page finish loading
@@ -184,16 +188,28 @@ Thay đổi thông tin cửa hàng
 #    ${ten_cua_hang}    convert to lower case    ${ten_cua_hang}
 #    should be equal as strings      ${get_ten_cua_hang}    ${ten_cua_hang}
 
-Kiểm tra hiển thị địa chỉ và sdt lên website
-    [Arguments]    ${address}    ${phone}    ${zalo}
-    scroll element into view    ${muibox_root_footer}
-    page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="${address}"]/ancestor::a/following-sibling::div//p
-    ${sdt}      replace string    ${sdt}    ${space}   ${empty}
-    should be equal as numbers    ${sdt}    ${phone}
+Click xem hệ thống cửa hàng
+    scroll element into view    ${btn_he_thong_cua_hang}
+    wait element and click      ${btn_he_thong_cua_hang}
+    wait until page finish loading
+
+Kiểm tra hiển thị zalo lên website
+    [Arguments]    ${zalo}
     ${get_zalo}    wait element and get text      ${zalo_website}
     ${get_zalo}      replace string    ${get_zalo}    ${space}   ${empty}
     should be equal as numbers    ${get_zalo}    ${zalo}
+
+Kiểm tra hiển thị địa chỉ và sdt lên website
+    [Arguments]    ${address}    ${phone}
+    scroll element into view    ${muibox_root_footer}
+#    page should contain element    //p[text()="${address}"]
+#    ${sdt}    wait element and get text      //p[text()="${address}"]/ancestor::a/following-sibling::div//p
+#    ${sdt}      replace string    ${sdt}    ${space}   ${empty}
+#    should be equal as numbers    ${sdt}    ${phone}
+    page should contain element    //p[text()="${address}"]
+    ${sdt}    wait element and get text      //p[text()="Hotline: "]/p
+    should be equal as numbers    ${sdt}    ${phone}
+
 
 Kiểm tra đúng luồng theme đã áp dụng
     page should contain element    ${button_dang_ap_dung}
@@ -279,6 +295,7 @@ ${menu_lien_ket_chat}                       //*[text()='Tiện ích']/parent::di
 ${menu_danh_muc_bai_viet}                   //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh mục bài viết']
 ${menu_danh_sach_bai_viet}                  //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách bài viết']
 ${menu_danh_sach_hang_hoa}                  //*[text()='Hàng hoá']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách hàng hoá']
+${button_thiet_lap_hh_hien_thi_len_website}     //p[text()='Hướng dẫn']/parent::button/parent::div/following-sibling::div
 ${menu_kho_hinh_anh}                        (//p[text()="Kho hình ảnh"])[1]
 ${menu_thiet_ke_banner}                     //p[text()="Thiết kế banner"]
 ${menu_danh_muc_san_pham_noi_bat}           (//p[text()="Danh mục nổi bật"])[1]
@@ -337,3 +354,4 @@ ${hdsd_xem_chi_tiet_matbao.vn}              (//a[text()="xem chi tiết"])[1]
 ${button_thay_anh_tieu_de_trang}            //p[text()='Thay ảnh']
 ${input_text_tieu_de_trang}                 //*[@placeholder="Nhập tiêu đề trang"]
 ${button_bo_qua_huong_dan}                  //*[text()='Bỏ qua']
+${btn_he_thong_cua_hang}                    //*[text()='Hệ thống cửa hàng:']/following-sibling::*/a

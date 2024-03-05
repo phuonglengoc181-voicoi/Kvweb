@@ -44,7 +44,9 @@ Thông tin cửa hàng - Thay đổi sdt - Hiển thị sdt lên website
     Thay đổi thông tin cửa hàng       ${input_textbox_dia_chi_cua_hang}       1A Yet Kieu - Hoan Kiem - Ha Noi
     Thay đổi thông tin cửa hàng       ${input_textbox_zalo}                0989456123
     Mở website      ${website}    ${browser}
-    Kiểm tra hiển thị địa chỉ và sdt lên website      1A Yet Kieu - Hoan Kiem - Ha Noi    0989456123     0989456123
+    Kiểm tra hiển thị zalo lên website     0989456123
+    Click xem hệ thống cửa hàng
+    Kiểm tra hiển thị địa chỉ và sdt lên website      1A Yet Kieu - Hoan Kiem - Ha Noi    0989456123
     [Teardown]    run keywords      Đi đến màn hình admin merchant    ${bearertoken}
     ...    AND    Click menu thông tin cửa hàng
     ...    AND    Thay đổi thông tin cửa hàng       ${input_textbox_so_dien_thoai}       0355771199
