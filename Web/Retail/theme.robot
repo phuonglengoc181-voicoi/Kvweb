@@ -211,12 +211,15 @@ CLick Tìm kiếm phổ biến và kiểm tra hiển thị danh sách hàng hóa
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
 
+Click xem chi tiết hệ thống cửa hàng
+    scroll element into view    ${button_he_thong_cua_hang}
+    wait element and click      ${button_he_thong_cua_hang}
+    wait until page finish loading
+
 Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant
     [Arguments]    ${address}       ${phone}
-    scroll element into view    ${muibox_root_footer}
     page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="${address}"]/ancestor::a/following-sibling::div//p
-    ${sdt}      replace string    ${sdt}    ${space}   ${empty}
+    ${sdt}    wait element and get text      //p[text()="Hotline: "]/p
     should be equal as numbers    ${sdt}    ${phone}
 
 Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home
@@ -536,3 +539,4 @@ ${button_chon_mua_dau_tien}             (//button[text()="Chọn mua"])[1]
 ${detail_san_pham_dau_tien_homepage}    ((//button[text()="Chọn mua"])[1]/ancestor::div)[last()]/parent::*/preceding-sibling::*
 ${button_xem_them_san_pham_dau_tien_homepage}   (//button[contains(text(),'Xem thêm')])[1]
 ${button_doc_them_noi_dung}             //*[text()="Đọc thêm nội dung"]
+${button_he_thong_cua_hang}             //*[text()='Hệ thống cửa hàng:']/following-sibling::*/a

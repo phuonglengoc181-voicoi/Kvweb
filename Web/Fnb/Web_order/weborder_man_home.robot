@@ -21,7 +21,7 @@ Kiểm tra màn home hiển thị đúng UI
 Click sản phẩm ở màn home theo tên sản phẩm
     [Arguments]    ${ten_hang_hoa}
     scroll element into view    //*[text()='${ten_hang_hoa}']
-    wait element and click    //*[text()='${ten_hang_hoa}']
+    Click element using JS    //*[text()='${ten_hang_hoa}']
     sleep    2s
 
 Kiểm tra hiển thị đúng ui hàng hóa còn hàng
@@ -56,13 +56,13 @@ Get giá sản phẩm trên giao diện website
 
 Click chọn mua sản phẩm ở màn home
     [Arguments]    ${ten_hang_hoa}
-    scroll element into view        //*[text()='${ten_hang_hoa}']
-    wait element and click    (//*[text()='${ten_hang_hoa}']/ancestor::div)[last()]/following-sibling::div//button
+    scroll element into view        (//*[text()='${ten_hang_hoa}']/ancestor::div)[last()]/following-sibling::div//button
+    Click element using JS    (//*[text()='${ten_hang_hoa}']/ancestor::div)[last()]/following-sibling::div//button
     page should contain element        //*[text()='Đã thêm ${ten_hang_hoa}']
 
 Click button "+" số lượng sản phẩm ở màn home
     [Arguments]    ${ten_hang_hoa}
-    wait element and click    ((//*[text()='${ten_hang_hoa}']/ancestor::div)[last()]/following-sibling::div//button)[last()]
+    Click element using JS    ((//*[text()='${ten_hang_hoa}']/ancestor::div)[last()]/following-sibling::div//button)[last()]
     page should contain element        //*[text()='Đã thêm ${ten_hang_hoa}']
     capture page screenshot
     sleep    1s

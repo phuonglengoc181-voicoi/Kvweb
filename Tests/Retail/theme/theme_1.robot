@@ -50,6 +50,7 @@ Check hiển thị thông tin gian hàng
     [Tags]    theme     Theme_08    retail    dev    staging    live
     Lấy thông tin địa chỉ và sdt của gian hàng
     Mở website      ${website}    ${browser}
+    Click xem chi tiết hệ thống cửa hàng
     Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant    ${address}    ${phone}
     [Teardown]    close all browsers
 

@@ -21,7 +21,7 @@ Tải xuống tất cả mã QR
     [Tags]      api_table_03      api_table    api    fnb    dev    staging    live
     API tải xuống tất cả mã QR
 
-#Tải xuống tất cả mã QR
+#First Generate Qrcode
 #    [Tags]      api_table_04      api_table    api    fnb    dev    staging    live
 
 
