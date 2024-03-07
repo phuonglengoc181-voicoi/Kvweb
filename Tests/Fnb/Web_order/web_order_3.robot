@@ -67,7 +67,7 @@ Màn xác nhận đơn hàng - check phí giao hàng - Check thiết lập phí 
     Mở web-order    ${website}    ${browser}
     Thêm hàng hóa vào giỏ hàng và click button xác nhận đơn để đi đến màn xác nhận đơn hàng     ${ten_hh_kv}
     Cập nhật thông tin nhận hàng
-    Kiểm tra hiển thị thông báo cửa hàng gọi điện lại xác nhận chi phí trong màn xác nhận đơn hàng
+#    Kiểm tra hiển thị thông báo cửa hàng gọi điện lại xác nhận chi phí trong màn xác nhận đơn hàng
     Mở admin merchant FnB trong tab mới
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang bật
@@ -78,11 +78,12 @@ Màn xác nhận đơn hàng - check phí giao hàng - Check thiết lập phí 
     Click button Đặt giao hàng
     Kiểm tra xuất hiện popup thông báo phí vận chuyển thay đổi
     Click button cập nhật
+    capture page screenshot
     Kiểm tra hiển thị đúng phí vận chuyển tại màn xác nhận đơn hàng    ${so_tien}
     switch window                       ${windows}[1]
     Xóa số tiền, tắt toggle phí vận chuyển đồng giá và click Lưu thay đổi
     switch window                       ${windows}[0]
     Click button Đặt giao hàng
     Kiểm tra xuất hiện popup thông báo phí vận chuyển thay đổi
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 

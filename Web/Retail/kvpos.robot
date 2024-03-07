@@ -238,11 +238,13 @@ Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
     wait element and input text         ${textbox_nhap_ten_ma_san_pham}     ${keyword_tim_kiem}
     press keys                          ${textbox_nhap_ten_ma_san_pham}     ENTER
     wait until page finish loading
+    ${ten_hang_hoa}    convert to lower case    ${ten_hang_hoa}
     page should contain element         //p[text()="${ten_hang_hoa}"]
 
 Ẩn hàng hóa lên website
     [Arguments]    ${ten_hang_hoa}
     #kiểm tra trạng thái sản phẩm
+    ${ten_hang_hoa}    convert to lower case    ${ten_hang_hoa}
     ${check}    run keyword and return status    page should contain element    //p[text()="${ten_hang_hoa}"]/ancestor::tr//p[text()="Hiển thị"]
     #click btn ẩn sản phẩm trên website
     run keyword if    ${check}    wait element and click           //p[text()="${ten_hang_hoa}"]/ancestor::tr//button

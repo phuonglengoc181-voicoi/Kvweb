@@ -29,6 +29,7 @@ Kiểm tra toggle phí vận chuyển đồng giá đang tắt
 
 Click button lưu thay đổi thiết lập phí vận chuyển
     wait element and click    ${btn_luu_thay_doi_thiet_lap_phi_van_chuyen}
+    page should contain element     ${toast_luu_thay_doi_thanh_cong}
 
 Kiểm tra btn Lưu thay đổi disable và textbox số tiền báo 'Vui lòng nhập phí vận chuyển lớn hơn 0'
     page should contain element    ${btn_luu_thay_doi_thiet_lap_phi_van_chuyen_disable}
