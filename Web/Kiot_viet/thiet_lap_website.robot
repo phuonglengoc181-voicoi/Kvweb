@@ -90,11 +90,13 @@ Tắt thiết lập cho phép khách đặt mua khi hết hàng
     ${check}    run keyword and return status    page should contain element    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
     run keyword if    ${check}      scroll element into view    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
     run keyword if    ${check}      wait element and click    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
+    Click button đóng
 
 Bật thiết lập Ẩn hàng hóa đã hết lên website
     ${check}    run keyword and return status    page should contain element    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
     run keyword if    ${check}      scroll element into view    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
     run keyword if    ${check}      wait element and click    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
+    Click button đóng
 
 Click button Lưu thay đổi
     scroll element into view    ${button_luu_thay_doi}

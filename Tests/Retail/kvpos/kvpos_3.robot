@@ -41,6 +41,7 @@ Thiết lập hiển thị - On/off btn còn hàng trong kho - Hiển thị hàn
     Đi đến màn hình admin merchant    ${bearertoken}
     Mở Thiết lập hàng hóa hiển thị lên website
     Tắt thiết lập cho phép khách đặt mua khi hết hàng
+    Mở Thiết lập hàng hóa hiển thị lên website
     Bật thiết lập Ẩn hàng hóa đã hết lên website
     Mở website                                                                          ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_het_hang}
