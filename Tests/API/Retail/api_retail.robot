@@ -24,9 +24,10 @@ Truyền thông tin merchant và branch
 #    [Tags]      api_retail_05      api_retail    api    retail    dev    staging    live
 #    API cập nhật trường current_step_onboarding
 
-Cập nhật thông tin branch
-    [Tags]      api_retail_06      api_retail    api    retail    dev    staging    live
-    API cập nhật thông tin branch
+#Cập nhật thông tin branch
+#    [Documentation]    chạy từ đầu lúc onboarding
+#    [Tags]      api_retail_06      api_retail    api    retail    dev    staging    live
+#    API cập nhật thông tin branch
 
 Lấy trạng thái đồng bộ
     [Tags]      api_retail_07      api_retail    api    retail    dev    staging    live

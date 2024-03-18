@@ -51,6 +51,7 @@ API cập nhật trường current_step_onboarding
     [Return]      ${response}
 
 API cập nhật thông tin branch
+    [Documentation]    Onboarding
     ${headers}     Create Dictionary        Authorization=${bearer_token}    Accept=application/json
     Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
     ${response}=     Post Request    API    /v2/merchants/retail/onboarding/branch/update
