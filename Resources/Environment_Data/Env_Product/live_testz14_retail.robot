@@ -25,9 +25,9 @@ ${properties&app_retail_consumer}        KVW Retail Consumer
 ${properties&app_fnb}       KVW FnB MC
 ${iframe_GA}                //iframe[@id="iframe-analytics"]
 #Api
-${API_URL}                  https://api-man2.kiotviet.vn/api
+${API_URL}                  https://api-man1.kiotviet.vn/api
 ${BRANCH_ID}                149658
-${URL}                      https://api-man2.kiotviet.vn
+${URL}                      https://api-man1.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
 
 ${USER_ADMIN}               admin
