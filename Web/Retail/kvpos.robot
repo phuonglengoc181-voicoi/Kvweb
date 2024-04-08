@@ -201,11 +201,6 @@ Kiểm tra hiển thị zalo lên website
 
 Kiểm tra hiển thị địa chỉ và sdt lên website
     [Arguments]    ${address}    ${phone}
-    scroll element into view    ${muibox_root_footer}
-#    page should contain element    //p[text()="${address}"]
-#    ${sdt}    wait element and get text      //p[text()="${address}"]/ancestor::a/following-sibling::div//p
-#    ${sdt}      replace string    ${sdt}    ${space}   ${empty}
-#    should be equal as numbers    ${sdt}    ${phone}
     page should contain element    //p[text()="${address}"]
     ${sdt}    wait element and get text      //p[text()="Hotline: "]/p
     should be equal as numbers    ${sdt}    ${phone}
@@ -270,7 +265,7 @@ Kiểm tra đúng luồng chọn hàng hóa
 
 *** Variables ***
 ${zalo_website}                             (//p[text()="Kết nối"]/following-sibling::div)[last()]//p
-${muibox_root_footer}                       //div[@id="section-footer"]
+${muibox_root_footer}                       //div[contains(@id,"section-footer")]
 ${title_ten_cua_hang}                       (//*[text()="Thiết lập hiển thị"]/ancestor::div)[1]//p[@texttype="text18S"]
 ${input_textbox_ten_cua_hang}               //input[@placeholder="Nhập tên cửa hàng"]
 ${input_textbox_so_dien_thoai}              //input[@placeholder="Nhập số điện thoại"]
