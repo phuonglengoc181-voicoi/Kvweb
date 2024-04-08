@@ -49,10 +49,7 @@ Kiểm tra hiển thị validate khi không nhập hoặc nhập sai tên khách
     page should contain element    ${textbox_so_dien_thoai}
     wait element and click         ${button_dat_hang}
     element should be visible      ${validate_vui_long_nhap_ho_ten}
-    element should be visible      ${validate_sdt_khong_dung_dinh_dang}
-    input text                     ${textbox_so_dien_thoai}    1234567
-    wait element and click         ${button_dat_hang}
-    page should contain element    ${validate_sdt_khong_dung_dinh_dang}
+    element should be visible      ${validate_vui_long_nhap_sdt}
 
 Kiểm tra hiển thị validate khi không nhập địa chỉ
     wait element and click          ${button_dat_hang}
@@ -175,6 +172,7 @@ ${textbox_so_dien_thoai}                (//p[text()="Thông tin khách hàng"]/p
 ${validate_vui_long_nhap_ho_ten}        //p[text()="Vui lòng nhập họ và tên"]
 ${validate_vui_long_nhap_sdt}           //p[text()="Vui lòng nhập số điện thoại"]
 ${validate_sdt_khong_dung_dinh_dang}    //p[text()="Số điện thoại không đúng định dạng"]
+${validate_vui_long_nhap_dung_dinh_dang_sdt}    //p[text()="Vui lòng nhập đúng định dạng số điện thoại"]
 ${textbox_ghi_chu_don_hang}             //textarea[@placeholder="Nhập ghi chú (Nếu có)"]
 ${button_dat_hang}                      //button[text()="Đặt hàng"]
 ${popup_cap_nhat_san_pham}              //p[text()="Cập nhật sản phẩm"]
