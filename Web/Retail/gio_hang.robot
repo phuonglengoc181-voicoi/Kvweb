@@ -12,7 +12,7 @@ Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng
     wait element and click         ${menu_gio_hang}
     wait until page finish loading
     page should contain element    ${title_san_pham_khong_co_san}
-    page should contain element    //p[text()="Sản phẩm không có sẵn"]/following-sibling::div//p[text()="${ten_sp}"]
+    page should contain element    //p[text()="Sản phẩm ngừng bán"]/preceding-sibling::p[text()="${ten_sp}"]
 
 Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm
     [Arguments]    ${ten_sp}
@@ -74,7 +74,7 @@ Click button mua thêm trong giỏ hàng
 *** Variables ***
 ${menu_gio_hang}                        //span/following-sibling::p[text()="Giỏ hàng"]
 ${button_mua_hang}                      //p[contains(text(),"Mua hàng")]
-${title_san_pham_khong_co_san}          //p[text()="Sản phẩm không có sẵn"]
+${title_san_pham_khong_co_san}          //p[text()="Sản phẩm ngừng bán"]
 ${title_column_san_pham}                //p[contains(text(),"Sản phẩm")]
 ${checkbox_all_san_pham}                //p[contains(text(),"Sản phẩm")]/preceding-sibling::div//input
 ${button_xoa_all_san_pham}              (//p[contains(text(),"Sản phẩm")]/preceding-sibling::div/parent::div/div)[last()]//button

@@ -144,7 +144,7 @@ Hover button danh mục sản phẩm
     [Arguments]    ${ten_danh_muc}
     wait element and click          ${button_danh_muc_san_pham}
     mouse over                      ${button_danh_muc_san_pham}
-    wait element and click          //button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()='${ten_danh_muc}']
+    click element using js          //*[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
     wait until page finish loading
     page should contain element    //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc}"]
 
@@ -498,11 +498,11 @@ Click button đọc thêm nội dung
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${title_ket_qua_tim_kiem}               //*[text()[contains(.,'phù hợp với từ khóa')]]
 ${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]
-${input_sl_man_hinh_detail}             //p[text()="Số lượng:"]/following-sibling::div//input
+${input_sl_man_hinh_detail}             //p[text()="Số lượng"]/following-sibling::div//input
 ${button_them_gio_hang}                 //button[text()="Thêm giỏ hàng"]
 ${button_mua_ngay}                      //button[text()="Mua ngay"]
-${button_+}                             //p[text()="Số lượng:"]/parent::div//button[@btntype="outlined"][last()]
-${button_-}                             //p[text()="Số lượng:"]/parent::div//button[@btntype="outlined"][1]
+${button_+}                             //p[text()="Số lượng"]/parent::div//button[@btntype="outlined"][last()]
+${button_-}                             //p[text()="Số lượng"]/parent::div//button[@btntype="outlined"][1]
 ${menu_gio_hang}                        //span/following-sibling::p[text()="Giỏ hàng"]
 #${menu_gio_hang}                        (//div[@id="header-pattern"]//button[contains(@class,"textPrimary")])[last()]
 ${toast_sp_duoc_them_vao_gio_hang}      //p[text()="Sản phẩm được thêm vào giỏ hàng"]
@@ -539,4 +539,4 @@ ${button_chon_mua_dau_tien}             (//button[text()="Chọn mua"])[1]
 ${detail_san_pham_dau_tien_homepage}    ((//button[text()="Chọn mua"])[1]/ancestor::div)[last()]/parent::*/preceding-sibling::*
 ${button_xem_them_san_pham_dau_tien_homepage}   (//button[contains(text(),'Xem thêm')])[1]
 ${button_doc_them_noi_dung}             //*[text()="Đọc thêm nội dung"]
-${button_he_thong_cua_hang}             //*[text()='Hệ thống cửa hàng:']/following-sibling::*/a
+${button_he_thong_cua_hang}             //*[text()='Hệ thống cửa hàng']
