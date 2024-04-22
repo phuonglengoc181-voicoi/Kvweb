@@ -496,7 +496,7 @@ Click button đọc thêm nội dung
 
 *** Variables ***
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
-${title_ket_qua_tim_kiem}               //*[contains(text(),'Tìm kiếm:')]
+${title_ket_qua_tim_kiem}               //*[text()[contains(.,'phù hợp với từ khóa')]]
 ${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]
 ${input_sl_man_hinh_detail}             //p[text()="Số lượng:"]/following-sibling::div//input
 ${button_them_gio_hang}                 //button[text()="Thêm giỏ hàng"]
