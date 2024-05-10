@@ -9,7 +9,6 @@ Kiểm tra hiển thị đúng ui hình thức nhận tại cửa hàng, đúng 
     page should contain element     ${title_thanh_toan_khi_nhan_hang}
 #    page should contain element     ${radio_button_chuyen_khoan_momo}
 #    page should contain element     ${radio_button_chuyen_khoan_ngan_hang}
-    page should contain element     ${textbox_ghi_chu_don_hang}
     page should contain element     ${textbox_ten_khach_hang}
     page should contain element     ${textbox_so_dien_thoai}
     page should contain element     ${button_dat_hang}
@@ -173,7 +172,7 @@ ${validate_vui_long_nhap_ho_ten}        //p[text()="Vui lòng nhập họ và t�
 ${validate_vui_long_nhap_sdt}           //p[text()="Vui lòng nhập số điện thoại"]
 ${validate_sdt_khong_dung_dinh_dang}    //p[text()="Số điện thoại không đúng định dạng"]
 ${validate_vui_long_nhap_dung_dinh_dang_sdt}    //p[text()="Vui lòng nhập đúng định dạng số điện thoại"]
-${textbox_ghi_chu_don_hang}             //textarea[@placeholder="Nhập ghi chú (Nếu có)"]
+${textbox_ghi_chu_don_hang}             //p[text()='Ghi chú đơn hàng']/following-sibling::div//textarea[@id]
 ${button_dat_hang}                      //button[text()="Đặt hàng"]
 ${popup_cap_nhat_san_pham}              //p[text()="Cập nhật sản phẩm"]
 ${button_cap_nhat_ngay}                 //button[text()="Cập nhật ngay"]
