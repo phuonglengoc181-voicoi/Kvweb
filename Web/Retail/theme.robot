@@ -145,6 +145,7 @@ Hover button danh mục sản phẩm
     wait element and click          ${button_danh_muc_san_pham}
     mouse over                      ${button_danh_muc_san_pham}
     wait until element is visible    //*[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
+    sleep    2s
     click element using js          //*[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
     wait until element is visible        //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc}"]
 
