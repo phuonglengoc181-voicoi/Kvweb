@@ -55,7 +55,7 @@ Check hiển thị thông tin gian hàng
     [Teardown]    close all browsers
 
 Check list danh mục - CLick tên danh mục
-    [Tags]    theme     Theme_09    retail    dev    staging    live
+    [Tags]    theme     Theme_09    retail    dev    staging    live    test_job
     Mở website      ${website}    ${browser}
     Đi đến trang danh mục sản phẩm bằng việc click vào tên danh mục trong danh mục sản phẩm    ${ten_danh_muc}
     [Teardown]    close all browsers

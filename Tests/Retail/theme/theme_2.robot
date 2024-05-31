@@ -49,14 +49,14 @@ Màn category detail - check hiển thị đúng UI
     [Teardown]    close all browsers
 
 Màn category detail - Check đúng luồng chọn mua sản phẩm
-    [Tags]    theme     Theme_24    retail    dev    staging    live
+    [Tags]    theme     Theme_24    retail    dev    staging    live    test_job
     Mở website      ${website}    ${browser}
     Đi đến trang danh mục sản phẩm bằng việc click vào tên danh mục trong danh mục sản phẩm    ${ten_danh_muc}
     Check đúng luồng chọn mua sản phẩm
     [Teardown]    close all browsers
 
 Màn category detail - Hiển thị màn detail sản phẩm được chọn
-    [Tags]    theme     Theme_25    retail    dev    staging    live
+    [Tags]    theme     Theme_25    retail    dev    staging    live    test_job
     Mở website      ${website}    ${browser}
     Đi đến trang danh mục sản phẩm bằng việc click vào tên danh mục trong danh mục sản phẩm    ${ten_danh_muc}
     Click sản phẩm theo tên sản phẩm                    ${ten_hh_kv}
