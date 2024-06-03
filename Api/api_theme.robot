@@ -55,8 +55,10 @@ Get current theme id
     ${current_theme_id}    set variable    ${current_theme_id}[0]
     [Return]    ${current_theme_id}
 
-Get theme code
+Get current theme code
     ${response}  Get theme info
-    ${theme_code}    get value from json    ${response.json()}      $.themes[1].code
+    ${current_theme_id}    get value from json    ${response.json()}      $..current_theme_id
+    ${current_theme_id}    set variable    ${current_theme_id}[0]
+    ${theme_code}    get value from json    ${response.json()}      $.themes[?(@._id=="${current_theme_id}")].code
     ${theme_code}    set variable    ${theme_code}[0]
     [Return]    ${theme_code}

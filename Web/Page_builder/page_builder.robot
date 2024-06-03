@@ -2,8 +2,8 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    ../../Api/api_merchants.robot
 *** Variables ***
-${url}                  https://liveretaildeactive.kiotviet.vn/man/#/login
 ${ten_dang_nhap}        admin
 ${mat_khau}             123
 ${mau_chu_de_dau_tien}  //*[text()='Chọn màu sắc chủ đề:']/following-sibling::*[1]/div[1]
@@ -18,13 +18,21 @@ ${menu_banner_phu}      //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}    //*[text()='Logo thương hiệu']
 ${menu_chan_trang}      //*[text()='Chân trang']
 *** Keywords ***
+#Đi đến màn hình page builder
+#    [Arguments]    ${bearertoken}
+#    Đi đến màn hình admin merchant      ${bearertoken}
+#    ${current_theme_id}    Get current theme id
+#    ${theme_code}    Get current theme code
+#    go to       ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=retail&preview=false&id=${current_theme_id}&code_theme=${theme_code}
+#    wait until page finish loading
+
 Đi đến màn hình page builder
-    [Arguments]    ${bearertoken}
-    Đi đến màn hình admin merchant      ${bearertoken}
+    ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
     ${current_theme_id}    Get current theme id
-    ${theme_code}    Get theme code
-    go to       ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=retail&preview=false&id=${current_theme_id}&code_theme=${theme_code}
-    wait until page finish loading
+    ${theme_code}    Get current theme code
+    ${merchant_id}    Get merchant id
+    ${branch_id_theme}    Get branch id theme
+    Mở website    ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=retail&preview=false&id=${current_theme_id}&code_theme=${theme_code}&access_token=${token}&merchantId=${merchant_id}&branchId=${branch_id_theme}&is_sample=false    ${browser}
 
 Click màu sắc chủ đề đầu tiên
     wait element and click    ${mau_chu_de_dau_tien}
