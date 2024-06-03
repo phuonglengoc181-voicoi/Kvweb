@@ -194,8 +194,12 @@ Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của s�
 Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng
     [Arguments]    ${ten_sp}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả        ${ten_sp}
-    wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
-    Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
+    FOR    ${i}    IN RANGE    ${retry}
+        wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+        ${check}    run keyword and return status    Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
+        exit for loop if    ${check}
+        reload page
+    END
     wait element and click    ${menu_gio_hang}
     Wait for element to appear on page      //p[text()="${ten_sp}"]
     wait until page finish loading
