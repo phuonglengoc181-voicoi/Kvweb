@@ -1,0 +1,43 @@
+*** Variables ***
+${browser}                  headlesschrome
+${web_url}                  https://kvweb.kiotviet.vn/man/#
+${website}                  https://kvweb.kiotvietweb.vn/
+${retry}                    5
+${retry_interval}           25s
+${timeout}                  30
+${max_retries}              3
+
+#KV
+${account}                  admin
+${password}                 12345678
+${iframe}                   //iframe[contains(@src,"newadmin")]
+
+#GA
+${account_GA}               kvwebanalytics@gmail.com
+${password_GA}              Citigo@123
+${time_wait_GA}             25s
+#${properties&app_retail}    Retail [Production]
+#${properties&app_fnb}       Fnb [Production]
+
+#firebase
+${properties&app_retail}    KVW Retail MC
+${properties&app_retail_consumer}        KVW Retail Consumer
+${properties&app_fnb}       KVW FnB MC
+${iframe_GA}                //iframe[@id="iframe-analytics"]
+#Api
+${API_URL}                  https://api-man1.kiotviet.vn/api
+${BRANCH_ID}                149658
+${URL}                      https://api-man1.kiotviet.vn
+${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
+
+${USER_ADMIN}               admin
+${USER_ND}                  admin
+${USER_PASSWORD}            12345678
+${RETAILER_NAME}            kvweb
+${retailer_id}              500379569
+${api_gateway_url}          https://gateway.kiotvietweb.vn/api
+${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
+${location_id_chi_nhanh_trung_tam}              637edc45189d847eb109dd13
+
+#Data
+${id_category_nuoc_ngot}    be801e6ac06f6c716fe77da18f47269b
