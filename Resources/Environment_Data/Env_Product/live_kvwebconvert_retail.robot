@@ -8,7 +8,7 @@ ${timeout}                  30
 ${max_retries}              3
 
 #KV
-${account}                  admin
+${account}                  0936380937
 ${password}                 12345678
 ${iframe}                   //iframe[contains(@src,"newadmin")]
 
@@ -26,18 +26,16 @@ ${properties&app_fnb}       KVW FnB MC
 ${iframe_GA}                //iframe[@id="iframe-analytics"]
 #Api
 ${API_URL}                  https://api-man1.kiotviet.vn/api
-${BRANCH_ID}                149658
+${BRANCH_ID}                155140
 ${URL}                      https://api-man1.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
 
-${USER_ADMIN}               admin
-${USER_ND}                  admin
+${USER_ADMIN}               0936380937
+${USER_ND}                  0936380937
 ${USER_PASSWORD}            12345678
-${RETAILER_NAME}            kvweb
-${retailer_id}              500379569
+${RETAILER_NAME}            kvwebconvert
+${retailer_id}              500386685
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
-${location_id_chi_nhanh_trung_tam}              637edc45189d847eb109dd13
 
 #Data
-${id_category_nuoc_ngot}    be801e6ac06f6c716fe77da18f47269b
