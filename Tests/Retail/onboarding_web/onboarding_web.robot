@@ -16,3 +16,6 @@ Kiểm tra luồng Onboard Website
     Click button tạo website
     Click button tiếp theo ở màn hình nhập tên cửa hàng
     Chọn 1 theme bất kỳ làm giao diện website
+    Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
+    Kiểm tra kích hoạt website thành công
+    [Teardown]    close all browsers
