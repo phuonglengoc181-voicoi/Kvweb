@@ -18,15 +18,7 @@ ${menu_banner_phu}      //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}    //*[text()='Logo thương hiệu']
 ${menu_chan_trang}      //*[text()='Chân trang']
 *** Keywords ***
-#Đi đến màn hình page builder
-#    [Arguments]    ${bearertoken}
-#    Đi đến màn hình admin merchant      ${bearertoken}
-#    ${current_theme_id}    Get current theme id
-#    ${theme_code}    Get current theme code
-#    go to       ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=retail&preview=false&id=${current_theme_id}&code_theme=${theme_code}
-#    wait until page finish loading
-
-Đi đến màn hình page builder
+Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
     ${current_theme_id}    Get current theme id
     ${theme_code}    Get current theme code

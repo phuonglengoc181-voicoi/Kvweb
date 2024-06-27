@@ -17,7 +17,7 @@ ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 pb_header
-    [Tags]    GA    page_builder    live     pb_dau_trang    pb_header
+    [Tags]    GA    GA_page_builder    live     pb_dau_trang    pb_header
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -37,7 +37,7 @@ pb_header
     [Teardown]    close all browsers
 
 pb_header_back
-    [Tags]    GA    page_builder    live     pb_dau_trang    pb_header_back
+    [Tags]    GA    GA_page_builder    live     pb_dau_trang    pb_header_back
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -58,7 +58,7 @@ pb_header_back
     [Teardown]    close all browsers
 
 pb_header_back_close
-    [Tags]    GA    page_builder    live     pb_dau_trang    pb_header_back_close
+    [Tags]    GA    GA_page_builder    live     pb_dau_trang    pb_header_back_close
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -80,7 +80,7 @@ pb_header_back_close
     [Teardown]    close all browsers
 
 pb_header_back_cancle
-    [Tags]    GA    page_builder    live     pb_dau_trang    pb_header_back_cancle
+    [Tags]    GA    GA_page_builder    live     pb_dau_trang    pb_header_back_cancle
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -103,7 +103,7 @@ pb_header_back_cancle
     [Teardown]    close all browsers
 
 pb_header_layout
-    [Tags]    GA    page_builder    live     pb_dau_trang    pb_header_layout
+    [Tags]    GA    GA_page_builder    live     pb_dau_trang    pb_header_layout
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -124,7 +124,7 @@ pb_header_layout
     [Teardown]    close all browsers
 
 pb_header_save
-    [Tags]    GA    page_builder    live     pb_dau_trang    pb_header_save
+    [Tags]    GA    GA_page_builder    live     pb_dau_trang    pb_header_save
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -145,7 +145,7 @@ pb_header_save
     [Teardown]    close all browsers
 
 pb_header_logotext
-    [Tags]    GA    page_builder    live     pb_dau_trang    pb_header_logotext
+    [Tags]    GA    GA_page_builder    live     pb_dau_trang    pb_header_logotext
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -166,7 +166,7 @@ pb_header_logotext
     [Teardown]    close all browsers
 
 pb_header_logoimage
-    [Tags]    GA    page_builder    live     pb_dau_trang    pb_header_logoimage
+    [Tags]    GA    GA_page_builder    live     pb_dau_trang    pb_header_logoimage
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

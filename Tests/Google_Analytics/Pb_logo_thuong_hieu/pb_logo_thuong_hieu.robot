@@ -17,7 +17,7 @@ ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 pb_brand
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand
+    [Tags]    GA    GA_page_builder    live     pb_logo_thuong_hieu    pb_brand
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -37,7 +37,7 @@ pb_brand
     [Teardown]    close all browsers
 
 pb_brand_back
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_back   checked
+    [Tags]    GA    GA_page_builder    live     pb_logo_thuong_hieu    pb_brand_back   checked
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -58,7 +58,7 @@ pb_brand_back
     [Teardown]    close all browsers
 
 pb_brand_display
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_display        checked
+    [Tags]    GA    GA_page_builder    live     pb_logo_thuong_hieu    pb_brand_display        checked
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -80,7 +80,7 @@ pb_brand_display
     [Teardown]    close all browsers
 
 pb_brand_back_close
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_back_close
+    [Tags]    GA    GA_page_builder    live     pb_logo_thuong_hieu    pb_brand_back_close
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -104,7 +104,7 @@ pb_brand_back_close
     [Teardown]    close all browsers
 
 pb_brand_back_cancle
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_back_cancle      checked
+    [Tags]    GA    GA_page_builder    live     pb_logo_thuong_hieu    pb_brand_back_cancle      checked
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -128,7 +128,7 @@ pb_brand_back_cancle
 #    [Teardown]    close all browsers
 
 pb_brand_image
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_image
+    [Tags]    GA    GA_page_builder    live     pb_logo_thuong_hieu    pb_brand_image
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -150,7 +150,7 @@ pb_brand_image
     [Teardown]    close all browsers
 
 pb_brand_save
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_save
+    [Tags]    GA    GA_page_builder    live     pb_logo_thuong_hieu    pb_brand_save
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -178,7 +178,7 @@ pb_brand_save
     [Teardown]    close all browsers
 
 pb_brand_turnon
-    [Tags]    GA    page_builder    live     pb_logo_thuong_hieu    pb_brand_turnon
+    [Tags]    GA    GA_page_builder    live     pb_logo_thuong_hieu    pb_brand_turnon
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

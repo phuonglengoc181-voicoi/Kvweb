@@ -17,7 +17,7 @@ ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 pb_footer
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -37,7 +37,7 @@ pb_footer
     [Teardown]    close all browsers
 
 pb_footer_back
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer_back
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer_back
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -58,7 +58,7 @@ pb_footer_back
     [Teardown]    close all browsers
 
 pb_footer_back_close
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer_back_close
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer_back_close
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
@@ -82,7 +82,7 @@ pb_footer_back_close
     [Teardown]    close all browsers
 
 pb_footer_back_cancle
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer_back_cancle
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer_back_cancle
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
     Vào menu Realtime
@@ -106,7 +106,7 @@ pb_footer_back_cancle
     [Teardown]    close all browsers
 
 pb_footer_layout
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer_layout
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer_layout
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -127,7 +127,7 @@ pb_footer_layout
     [Teardown]    close all browsers
 
 pb_footer_layout_type1
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer_layout_type1
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer_layout_type1
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -150,7 +150,7 @@ pb_footer_layout_type1
     [Teardown]    close all browsers
 
 pb_footer_layout_type2
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer_layout_type2
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer_layout_type2
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -173,7 +173,7 @@ pb_footer_layout_type2
     [Teardown]    close all browsers
 
 pb_footer_save
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer_save
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer_save
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -197,7 +197,7 @@ pb_footer_save
     [Teardown]    close all browsers
 
 pb_footer_copyright
-    [Tags]    GA    page_builder    live     pb_chan_trang    pb_footer_copyright
+    [Tags]    GA    GA_page_builder    live     pb_chan_trang    pb_footer_copyright
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}

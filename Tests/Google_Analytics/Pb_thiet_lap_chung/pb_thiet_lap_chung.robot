@@ -16,7 +16,7 @@ ${ten_hh_kv}                Coca chai 390ml
 ${ten_hh_GA_thuoc_tinh}     Hh GA thuoc tinh
 *** Test Cases ***
 pb_color
-    [Tags]    GA    page_builder    live     pb_thiet_lap_chung    pb_color
+    [Tags]    GA    GA_page_builder    live     pb_thiet_lap_chung    pb_color
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -36,7 +36,7 @@ pb_color
     [Teardown]    close all browsers
 
 pb_preview
-    [Tags]    GA    page_builder    live     pb_thiet_lap_chung    pb_preview
+    [Tags]    GA    GA_page_builder    live     pb_thiet_lap_chung    pb_preview
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -56,7 +56,7 @@ pb_preview
     [Teardown]    close all browsers
 
 pb_public
-    [Tags]    GA    page_builder    live     pb_thiet_lap_chung    pb_public
+    [Tags]    GA    GA_page_builder    live     pb_thiet_lap_chung    pb_public
 #Đăng nhập email và vào Realtime report Google Analytics
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
