@@ -1,6 +1,7 @@
 *** Settings ***
 Resource    ../../Common/Lib/import.robot
 Resource    ../../Web/Retail/theme.robot
+Resource    page_builder.robot
 *** Variables ***
 ${iframe_page_builder}                  //iframe[@id="frameEle"]
 ${menu_dau_trang}                       //*[text()='Đầu trang']
@@ -8,8 +9,7 @@ ${mui_header_pattern_background}        //div[@id="header-pattern"]/div[1]
 ${mui_tieu_de_dich_vu}                  //*[text()='KHÁCH HÀNG VIP']
 ${mui_section_blogpost1_background}     ((//div[contains(@id,'section_blogpost1')])[1]//p)[1]/parent::div
 ${mui_section_border_bottom_blogpost1}  (//div[contains(@id,'section_blogpost1')]/div)[1]
-${button_ap_dung}                       //button[text()='Áp dụng']
-${popup_ap_dung_thanh_cong}             //*[text()='Áp dụng thành công']
+
 *** Keywords ***
 Chọn màu sắc chủ đề trong page builder và kiểm tra theme thay đổi theo màu sắc vừa chọn
     [Arguments]    ${chon_mau_sac}      ${mau_rgb}
@@ -20,10 +20,6 @@ Chọn màu sắc chủ đề trong page builder và kiểm tra theme thay đổ
 #    Kiểm tra màu sắc service trên theme giống với màu sắc chủ đề đã chọn    ${mau_rgb}
 #    Kiểm tra màu sắc tiêu đề bài viết trên theme giống với màu sắc chủ đề đã chọn   ${mau_rgb}
     Kiểm tra màu sắc border bottom tiêu đề bài viết trên theme giống với màu sắc chủ đề đã chọn  ${mau_rgb}
-
-Click button áp dụng trong page builder
-    Wait Element And Click    ${button_ap_dung}
-    wait until page contains element    ${popup_ap_dung_thanh_cong}    15s
 
 Kiểm tra màu sắc header trên theme giống với màu sắc chủ đề đã chọn
     [Arguments]    ${mau_rgb}

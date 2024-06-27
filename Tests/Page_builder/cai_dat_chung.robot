@@ -13,4 +13,11 @@ Kiểm tra theme thay đổi màu sắc theo màu sắc chủ đề
     Chọn màu sắc chủ đề trong page builder và kiểm tra theme thay đổi theo màu sắc vừa chọn    ${mau_sac_chu_de_da_cam}    ${mau_da_cam}
     [Teardown]    close all browsers
 
+Kiểm tra tính năng xem trước trong Page Builder
+    [Tags]    page_builder     page_builder_02    retail    dev    staging    live
+    Đi đến page builder
+    Kiểm tra đang ở giao diện Page Builder
+    Click button xem trước
+    Kiểm tra tính năng xem trước có hoạt động
+    [Teardown]    close all browsers
 

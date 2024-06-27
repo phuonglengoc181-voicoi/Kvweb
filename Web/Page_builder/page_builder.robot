@@ -3,20 +3,24 @@ Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
 Resource    ../../Api/api_merchants.robot
+
 *** Variables ***
-${ten_dang_nhap}        admin
-${mat_khau}             123
-${mau_chu_de_dau_tien}  //*[text()='Chọn màu sắc chủ đề:']/following-sibling::*[1]/div[1]
-${button_xem_truoc}     //button[text()='Xem trước']
-${button_xuat_ban}      //button[text()='Xuất bản']
-${menu_banner_top}      //*[text()='Banner top']
-${menu_dau_trang}       //*[text()='Đầu trang']
-${menu_banner_chinh}    //*[text()='Banner chính']
-${menu_dich_vu}         //*[text()='Dịch vụ']
-${menu_nhom_hang_hoa}   //*[text()='Nhóm hàng hóa']
-${menu_banner_phu}      //*[text()='Banner phụ']
-${menu_logo_thuong_hieu}    //*[text()='Logo thương hiệu']
-${menu_chan_trang}      //*[text()='Chân trang']
+${mau_chu_de_dau_tien}              //*[text()='Chọn màu sắc chủ đề:']/following-sibling::*[1]/div[1]
+${button_xem_truoc}                 //button[text()='Xem trước']
+${button_xuat_ban}                  //button[text()='Xuất bản']
+${button_ap_dung}                   //button[text()='Áp dụng']
+${button_tiep_tuc_chinh_sua}        //button[text()='Tiếp tục chỉnh sửa']
+${title_chinh_sua_giao_dien}        //p[text()='Chỉnh sửa giao diện']
+${popup_ap_dung_thanh_cong}         //*[text()='Áp dụng thành công']
+${menu_banner_top}                  //*[text()='Banner top']
+${menu_dau_trang}                   //*[text()='Đầu trang']
+${menu_banner_chinh}                //*[text()='Banner chính']
+${menu_dich_vu}                     //*[text()='Dịch vụ']
+${menu_nhom_hang_hoa}               //*[text()='Nhóm hàng hóa']
+${menu_banner_phu}                  //*[text()='Banner phụ']
+${menu_logo_thuong_hieu}            //*[text()='Logo thương hiệu']
+${menu_chan_trang}                  //*[text()='Chân trang']
+
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -58,3 +62,15 @@ Click menu logo thương hiệu
 
 Click menu chân trang
     wait element and click    ${menu_chan_trang}
+
+Click button áp dụng trong page builder
+    Wait Element And Click    ${button_ap_dung}
+    wait until page contains element    ${popup_ap_dung_thanh_cong}    15s
+
+Kiểm tra đang ở giao diện Page Builder
+    page should contain element    ${title_chinh_sua_giao_dien}
+    page should contain element    ${button_xem_truoc}
+
+Kiểm tra tính năng xem trước có hoạt động
+    page should contain element     ${button_tiep_tuc_chinh_sua}
+    page should not contain element    ${title_chinh_sua_giao_dien}
