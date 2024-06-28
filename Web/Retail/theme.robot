@@ -260,6 +260,7 @@ Kiểm tra hiển thị màn detail khi click card sản phẩm còn hàng ở m
 #    ${title_retailer_name}    Convert To Title Case    ${RETAILER_NAME}
 #    Wait Element And Click    //img[@alt="${title_retailer_name}"]
     Đi đến trang chủ
+    scroll element into view                //p[text()="${ten_sp}"]/preceding-sibling::div
     wait element and click                  //p[text()="${ten_sp}"]/preceding-sibling::div
     Wait for element to appear on page      //p[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//p[text()="Trang chủ"]
     Wait for element to appear on page      //p[text()="${ten_sp}"]/parent::div/following-sibling::div//button[text()="Thêm giỏ hàng"]
@@ -276,6 +277,7 @@ Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản ph
 
 Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào
     [Arguments]    ${ten_sp}    ${sl_sp_trong_gio_hang}
+    scroll element into view                //p[text()="${ten_sp}"]/preceding-sibling::div
     wait element and click                  //p[text()="${ten_sp}"]/preceding-sibling::div
     wait until page finish loading
     wait element and click    ${button_+}
@@ -321,6 +323,7 @@ Check đúng luồng chọn mua sản phẩm
 
 Click sản phẩm theo tên sản phẩm
     [Arguments]    ${ten_sp}
+    scroll element into view    //p[text()="${ten_sp}"]
     wait element and click    //p[text()="${ten_sp}"]
     wait until page finish loading
 

@@ -36,4 +36,4 @@ Bật tắt danh mục nổi bật
 
 Thay đổi thứ tự hiển thị của các danh mục nổi bật
     [Tags]    api_featured_categories_07      api_featured_categories    api    retail    dev    staging    live
-    API thay đổi thứ tự hiển thị của các danh mục nổi bật    ten_danh_muc
+    API thay đổi thứ tự hiển thị của các danh mục nổi bật    ten_danh_muc_noi_bat
