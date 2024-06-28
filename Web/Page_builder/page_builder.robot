@@ -70,6 +70,7 @@ Click button áp dụng trong page builder
 Kiểm tra đang ở giao diện Page Builder
     page should contain element    ${title_chinh_sua_giao_dien}
     page should contain element    ${button_xem_truoc}
+    page should contain element    ${button_ap_dung}
 
 Kiểm tra tính năng xem trước có hoạt động
     page should contain element     ${button_tiep_tuc_chinh_sua}

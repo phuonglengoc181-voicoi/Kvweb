@@ -15,6 +15,7 @@ ${bo_cuc_banner_hinh_ảnh}               //*[text()='Banner hình ảnh']
 ${bo_cuc_banner_van_ban}                //*[text()='Banner văn bản']
 ${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
 ${button_bat_noi_dung}                  //button[text()='Bật nội dung']
+${toast_luu_nhap_thanh_cong}            //p[text()='Lưu nháp thành công']
 *** Keywords ***
 Click button top banner back
     wait element and click    ${button_pb_topbanner_back}
@@ -46,6 +47,7 @@ Click button đổi màu nền
 
 Click button lưu
     wait element and click    ${button_luu_nhap}
+    element should be visible    ${toast_luu_nhap_thanh_cong}
 
 Kiểm tra banner top đang tắt và click togger để tắt banner top
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}

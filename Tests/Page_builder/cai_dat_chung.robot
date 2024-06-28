@@ -1,6 +1,7 @@
 *** Settings ***
 Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/cai_dat_chung.robot
+Resource           ../../Web/Page_builder/banner_top.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 *** Variables ***
@@ -21,3 +22,18 @@ Kiểm tra tính năng xem trước trong Page Builder
     Kiểm tra tính năng xem trước có hoạt động
     [Teardown]    close all browsers
 
+Kiểm tra tính năng áp dụng trong Page Builder
+    [Tags]    page_builder     page_builder_03    retail    dev    staging    live
+    Đi đến page builder
+    Kiểm tra đang ở giao diện Page Builder
+    Click button áp dụng trong page builder
+    [Teardown]    close all browsers
+
+Kiểm tra tính năng lưu nháp trong Page Builder
+    [Tags]    page_builder     page_builder_04    retail    dev    staging    live
+    Đi đến page builder
+    Kiểm tra đang ở giao diện Page Builder
+    Click menu banner top
+    Click toggle top banner display
+    Click button lưu
+    [Teardown]    close all browsers
