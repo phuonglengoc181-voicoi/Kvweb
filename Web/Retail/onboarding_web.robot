@@ -52,11 +52,12 @@ Chọn 1 theme bất kỳ làm giao diện website
     scroll element into view    //p[text()='${theme_name}']
     wait element and click      //p[text()='${theme_name}']
     wait element and click      ${button_xong}
-    wait element and click      ${button_thiet_lap_website}
+    page should contain element    ${button_thiet_lap_website}
+    wait until element is not visible       ${button_thiet_lap_website}    30s
     Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
 
 Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
-    ${check}    run keyword and return status    wait until element is visible    ${popup_nang_cap_website}    30s
+    ${check}    run keyword and return status    page should contain element    ${popup_nang_cap_website}
     run keyword if    '${check}'=='True'    click element using js    ${checkbox_khong_hien_thi_lai_lan_sau}
     run keyword if    '${check}'=='True'    click element using js    ${button_dong}
 
