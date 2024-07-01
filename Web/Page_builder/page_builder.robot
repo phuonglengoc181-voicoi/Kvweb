@@ -10,6 +10,8 @@ ${button_xem_truoc}                 //button[text()='Xem trước']
 ${button_xuat_ban}                  //button[text()='Xuất bản']
 ${button_ap_dung}                   //button[text()='Áp dụng']
 ${button_tiep_tuc_chinh_sua}        //button[text()='Tiếp tục chỉnh sửa']
+${button_PC}                        //button[text()='Áp dụng']/ancestor::div[3]/div[2]//button[1]
+${button_mobile}                    //button[text()='Áp dụng']/ancestor::div[3]/div[2]//button[2]
 ${title_chinh_sua_giao_dien}        //p[text()='Chỉnh sửa giao diện']
 ${popup_ap_dung_thanh_cong}         //*[text()='Áp dụng thành công']
 ${menu_banner_top}                  //*[text()='Banner top']
@@ -20,6 +22,8 @@ ${menu_nhom_hang_hoa}               //*[text()='Nhóm hàng hóa']
 ${menu_banner_phu}                  //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}            //*[text()='Logo thương hiệu']
 ${menu_chan_trang}                  //*[text()='Chân trang']
+${header_pattern}                   //div[@id='header-pattern']
+${iframe_pb_preview}                //iframe[@id='frameEle']
 
 *** Keywords ***
 Đi đến page builder
@@ -75,3 +79,17 @@ Kiểm tra đang ở giao diện Page Builder
 Kiểm tra tính năng xem trước có hoạt động
     page should contain element     ${button_tiep_tuc_chinh_sua}
     page should not contain element    ${title_chinh_sua_giao_dien}
+
+Kiểm tra tính năng button preview page builder giao diện PC
+    unselect frame
+    wait element and click    ${button_PC}
+    select frame    ${iframe_pb_preview}
+    ${width_pc}    Get CSS Property Value      ${header_pattern}      width
+    should contain    ${width_pc}    1566px
+
+Kiểm tra tính năng button preview page builder giao diện Mobile
+    unselect frame
+    wait element and click    ${button_mobile}
+    select frame    ${iframe_pb_preview}
+    ${width_mobile}    Get CSS Property Value      ${header_pattern}      width
+    should contain    ${width_mobile}    424px

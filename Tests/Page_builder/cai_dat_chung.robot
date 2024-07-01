@@ -37,3 +37,11 @@ Kiểm tra tính năng lưu nháp trong Page Builder
     Click toggle top banner display
     Click button lưu
     [Teardown]    close all browsers
+
+Kiểm tra tính năng chuyển giao diện PC/mobile trong Page Builder
+    [Tags]    page_builder     page_builder_05    retail    dev    staging    live
+    Đi đến page builder
+    Kiểm tra đang ở giao diện Page Builder
+    Kiểm tra tính năng button preview page builder giao diện PC
+    Kiểm tra tính năng button preview page builder giao diện Mobile
+    [Teardown]    close all browsers
