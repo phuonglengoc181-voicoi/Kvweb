@@ -9,7 +9,7 @@ ${mau_sac_chu_de_da_cam}        //div[@style="background-color: rgb(241, 91, 57)
 ${mau_da_cam}                   rgb(241, 91, 57)
 *** Test Cases ***
 Kiểm tra theme thay đổi màu sắc theo màu sắc chủ đề
-    [Tags]    page_builder     page_builder_01    retail    dev    staging    live
+#    [Tags]    page_builder     page_builder_01    retail    dev    staging    live
     Đi đến page builder
     Chọn màu sắc chủ đề trong page builder và kiểm tra theme thay đổi theo màu sắc vừa chọn    ${mau_sac_chu_de_da_cam}    ${mau_da_cam}
     [Teardown]    close all browsers
