@@ -227,7 +227,7 @@ pb_topbanner_turnon
 #thao tác trên KV
     Đi đến màn hình page builder    ${bearertoken}
     Click menu banner top
-    Kiểm tra banner top đang tắt và click togger để tắt banner top
+    Kiểm tra banner top đang bật thì click togger để tắt banner top
     Click button bật nội dung
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}

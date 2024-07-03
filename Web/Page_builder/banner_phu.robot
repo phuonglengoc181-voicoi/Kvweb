@@ -51,7 +51,7 @@ Chọn bố cục hiển thị là banner phụ kiểu 3
 Click button back chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
 
-Kiểm tra banner top đang tắt và click togger để tắt banner top
+Kiểm tra banner phụ đang tắt và click togger để tắt banner top
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click toggle top banner display
 

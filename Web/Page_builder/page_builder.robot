@@ -5,25 +5,27 @@ Resource    ../Retail/kvpos.robot
 Resource    ../../Api/api_merchants.robot
 
 *** Variables ***
-${mau_chu_de_dau_tien}              //*[text()='Chọn màu sắc chủ đề:']/following-sibling::*[1]/div[1]
-${button_xem_truoc}                 //button[text()='Xem trước']
-${button_xuat_ban}                  //button[text()='Xuất bản']
-${button_ap_dung}                   //button[text()='Áp dụng']
-${button_tiep_tuc_chinh_sua}        //button[text()='Tiếp tục chỉnh sửa']
-${button_PC}                        //button[text()='Áp dụng']/ancestor::div[3]/div[2]//button[1]
-${button_mobile}                    //button[text()='Áp dụng']/ancestor::div[3]/div[2]//button[2]
-${title_chinh_sua_giao_dien}        //p[text()='Chỉnh sửa giao diện']
-${popup_ap_dung_thanh_cong}         //*[text()='Áp dụng thành công']
-${menu_banner_top}                  //*[text()='Banner top']
-${menu_dau_trang}                   //*[text()='Đầu trang']
-${menu_banner_chinh}                //*[text()='Banner chính']
-${menu_dich_vu}                     //*[text()='Dịch vụ']
-${menu_nhom_hang_hoa}               //*[text()='Nhóm hàng hóa']
-${menu_banner_phu}                  //*[text()='Banner phụ']
-${menu_logo_thuong_hieu}            //*[text()='Logo thương hiệu']
-${menu_chan_trang}                  //*[text()='Chân trang']
-${header_pattern}                   //div[@id='header-pattern']
-${iframe_pb_preview}                //iframe[@id='frameEle']
+${mau_chu_de_dau_tien}                          //*[text()='Chọn màu sắc chủ đề:']/following-sibling::*[1]/div[1]
+${button_xem_truoc}                             //button[text()='Xem trước']
+${button_xuat_ban}                              //button[text()='Xuất bản']
+${button_ap_dung}                               //button[text()='Áp dụng']
+${button_tiep_tuc_chinh_sua}                    //button[text()='Tiếp tục chỉnh sửa']
+${button_PC}                                    //button[text()='Áp dụng']/ancestor::div[3]/div[2]//button[1]
+${button_mobile}                                //button[text()='Áp dụng']/ancestor::div[3]/div[2]//button[2]
+${title_chinh_sua_giao_dien}                    //p[text()='Chỉnh sửa giao diện']
+${popup_ap_dung_thanh_cong}                     //*[text()='Áp dụng thành công']
+${button_close_popup_ap_dung_thanh_cong}        //*[text()='Áp dụng thành công']/parent::div/preceding-sibling::div/button
+${menu_banner_top}                              //*[text()='Banner top']
+${menu_dau_trang}                               //*[text()='Đầu trang']
+${menu_banner_chinh}                            //*[text()='Banner chính']
+${menu_dich_vu}                                 //*[text()='Dịch vụ']
+${menu_nhom_hang_hoa}                           //*[text()='Nhóm hàng hóa']
+${menu_banner_phu}                              //*[text()='Banner phụ']
+${menu_logo_thuong_hieu}                        //*[text()='Logo thương hiệu']
+${menu_chan_trang}                              //*[text()='Chân trang']
+${header_pattern}                               //div[@id='header-pattern']
+${iframe_pb_preview}                            //iframe[@id='frameEle']
+${button_xem_website}                           //button[text()='Xem Website']
 
 *** Keywords ***
 Đi đến page builder
@@ -70,6 +72,12 @@ Click menu chân trang
 Click button áp dụng trong page builder
     Wait Element And Click    ${button_ap_dung}
     wait until page contains element    ${popup_ap_dung_thanh_cong}    15s
+
+Click button xem website sau khi áp dụng thành công
+    Wait Element And Click      ${button_xem_website}
+
+Tắt popup áp dụng thành công
+    Wait Element And Click      ${button_close_popup_ap_dung_thanh_cong}
 
 Kiểm tra đang ở giao diện Page Builder
     page should contain element    ${title_chinh_sua_giao_dien}
