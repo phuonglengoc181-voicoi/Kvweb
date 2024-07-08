@@ -70,7 +70,7 @@ Click menu chân trang
     wait element and click    ${menu_chan_trang}
 
 Click button áp dụng trong page builder
-    Wait Element And Click    ${button_ap_dung}
+    click element using js    ${button_ap_dung}
     wait until page contains element    ${popup_ap_dung_thanh_cong}    15s
 
 Click button xem website sau khi áp dụng thành công
