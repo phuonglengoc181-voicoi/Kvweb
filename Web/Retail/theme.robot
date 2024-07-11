@@ -284,7 +284,7 @@ Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản 
     wait element and click    ${button_them_gio_hang}
     Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
     wait element and click    ${menu_gio_hang}
-    Wait for element to appear on page      //p[text()="${ten_sp}"]
+    wait until element is visible      //p[text()="${ten_sp}"]    30s
     ${so_luong}     Lấy số lượng của sản phẩm trong giỏ hàng theo tên sản phẩm     ${ten_sp}
     should be equal as numbers    ${so_luong}    ${sl_sp_trong_gio_hang}
     ${thanh_tien}    Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản phẩm    ${ten_sp}

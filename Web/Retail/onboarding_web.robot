@@ -32,11 +32,11 @@ Click button tạo website
         ${check}    run keyword and return status    page should contain element     ${button_tao_website}
         run keyword if    '${check}'=='True'    Click element using JS          ${button_tao_website}
         exit for loop if    '${check}'=='False'
+        ${check}    run keyword and return status    wait until element is visible   ${title_ten_cua_hang_cua_ban_la_gi}     10s
+        exit for loop if    ${check}
     END
-    wait until element is visible   ${title_ten_cua_hang_cua_ban_la_gi}     30s
 
 Click button tiếp theo ở màn hình nhập tên cửa hàng
-    wait until page finish loading
     wait element and click          ${button_tiep_theo}
     wait until element is visible   ${title_chon_giao_dien_website}
 
