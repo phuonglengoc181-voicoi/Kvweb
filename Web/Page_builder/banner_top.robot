@@ -4,27 +4,29 @@ Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
 Resource    page_builder.robot
 *** Variables ***
-${button_pb_topbanner_back}             //*[text()='Banner top']/preceding-sibling::button
-${toggle_pb_topbanner_display}          //*[text()='Banner top']/parent::div/following-sibling::span
-${button_xac_nhan_huy}                  //button[text()='Xác nhận hủy']
-${title_popup_huy_chinh_sua}            //p[text()='Hủy chỉnh sửa']
-${title_bo_cuc_hien_thi}                //p[text()='Bố cục hiển thị']
-${button_dong}                          //button[text()='Đóng']
-${button_thay_doi_bo_cuc_hien_thi}      //button[text()='Thay đổi']
-${bo_cuc_banner_hinh_ảnh}               //*[text()='Banner hình ảnh']
-${bo_cuc_banner_van_ban}                //*[text()='Banner văn bản']
-${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
-${button_bat_noi_dung}                  //button[text()='Bật nội dung']
-${toast_luu_nhap_thanh_cong}            //p[text()='Lưu nháp thành công']
-${section_banner_top}                   //div[@id='section-banner-top']
-${checkbox_chay_slide_checked}          //p[text()='Chạy slide']/preceding-sibling::span/input[@checked]
-${checkbox_chay_slide}                  //p[text()='Chạy slide']/preceding-sibling::span/input
-${button_chon_mau_nen}                  //p[text()='Màu nền']/following-sibling::div//button
-${button_chon_mau_van_ban}              //p[text()='Màu văn bản']/following-sibling::div//button
-${background_color}                     //div[@class="rcp-saturation"]
-${con_tro_chon_mau_background}          //div[@class='rcp-saturation-cursor']
-${mau_nen_banner_top}                   //p[text()='Màu nền']/following-sibling::div/div[1]
-${mau_van_ban}                          //p[text()='Màu văn bản']/following-sibling::div/div[1]
+${button_pb_topbanner_back}                     //*[text()='Banner top']/preceding-sibling::button
+${toggle_pb_topbanner_display}                  //*[text()='Banner top']/parent::div/following-sibling::span
+${button_xac_nhan_huy}                          //button[text()='Xác nhận hủy']
+${title_popup_huy_chinh_sua}                    //p[text()='Hủy chỉnh sửa']
+${title_bo_cuc_hien_thi}                        //p[text()='Bố cục hiển thị']
+${button_dong}                                  //button[text()='Đóng']
+${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
+${bo_cuc_banner_hinh_ảnh}                       //*[text()='Banner hình ảnh']
+${bo_cuc_banner_van_ban}                        //*[text()='Banner văn bản']
+${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
+${button_bat_noi_dung}                          //button[text()='Bật nội dung']
+${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
+${section_banner_top}                           //div[@id='section-banner-top']
+${checkbox_chay_slide_checked}                  //p[text()='Chạy slide']/preceding-sibling::span/input[@checked]
+${checkbox_chay_slide}                          //p[text()='Chạy slide']/preceding-sibling::span/input
+${button_chon_mau_nen}                          //p[text()='Màu nền']/following-sibling::div//button
+${button_chon_mau_van_ban}                      //p[text()='Màu văn bản']/following-sibling::div//button
+${background_color}                             //div[@class="rcp-saturation"]
+${con_tro_chon_mau_background}                  //div[@class='rcp-saturation-cursor']
+${mau_nen_banner_top}                           //p[text()='Màu nền']/following-sibling::div/div[1]
+${mau_van_ban_banner_top}                       //p[text()='Màu văn bản']/following-sibling::div/div[1]
+${input_textbox_noi_dung_banner_top}            //textarea[1]
+${input_textbox_nhap_duong_dan_banner_top}      //input[@placeholder='Nhập đường dẫn https']
 
 *** Keywords ***
 Click button top banner back
@@ -67,9 +69,16 @@ Click button lưu
     ${x}    Evaluate    random.sample(range(10, 30), 1)    random
     ${y}    Evaluate    random.sample(range(10, 30), 1)    random
     click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
-    click element using js    ${title_bo_cuc_hien_thi}
     ${background_color_banner_top_pb}    Get CSS Property Value       ${mau_nen_banner_top}       background-color
     set test variable    ${background_color_banner_top_pb}    ${background_color_banner_top_pb}
+
+Đổi màu văn bản banner top
+    wait element and click    ${button_chon_mau_van_ban}
+    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
+    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
+    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
+    ${mau_van_ban_banner_top_pb}    Get CSS Property Value       ${mau_van_ban_banner_top}       background-color
+    set test variable    ${mau_van_ban_banner_top_pb}    ${mau_van_ban_banner_top_pb}
 
 Kiểm tra banner top đang bật thì click togger để tắt banner top
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
@@ -86,3 +95,20 @@ Kiểm tra tính năng chạy slide đang bật
     ${check}    run keyword and return status    page should contain element    ${checkbox_chay_slide_checked}
     run keyword if    '${check}'=='False'    click element      ${checkbox_chay_slide}
     run keyword if    '${check}'=='False'    Click button áp dụng trong page builder
+
+Sửa nội dung văn bản banner top
+    [Arguments]    ${noi_dung}=random
+    ${text}                  generate random string      20    [LETTERS][NUMBERS]
+    ${noi_dung}    set variable if     '${noi_dung}'!='random'      ${noi_dung}     ${text}
+    set test variable           ${noi_dung}     ${noi_dung}
+    wait element and input text    ${input_textbox_noi_dung_banner_top}    ${noi_dung}
+
+Nhập link đường dẫn trong banner top
+    [Arguments]    ${link}=https://dantri.com.vn/
+    wait element and input text    ${input_textbox_nhap_duong_dan_banner_top}    ${link}
+    sleep    1s
+
+Kiểm tra bố cục hiển thị Banner top đang là Banner văn bản
+    ${check}    run keyword and return status    page should contain element    ${checkbox_chay_slide}
+    run keyword if    '${check}'=='False'        Chọn bố cục hiển thị là banner văn bản
+    run keyword if    '${check}'=='False'        Click button top banner back
