@@ -106,7 +106,6 @@ Sửa nội dung văn bản banner top
 Nhập link đường dẫn trong banner top
     [Arguments]    ${link}=https://dantri.com.vn/
     wait element and input text    ${input_textbox_nhap_duong_dan_banner_top}    ${link}
-    sleep    1s
 
 Kiểm tra bố cục hiển thị Banner top đang là Banner văn bản
     ${check}    run keyword and return status    page should contain element    ${checkbox_chay_slide}

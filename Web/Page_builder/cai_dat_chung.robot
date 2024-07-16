@@ -9,6 +9,7 @@ ${mui_header_pattern_background}        //div[@id="header-pattern"]/div[1]
 ${mui_tieu_de_dich_vu}                  //*[text()='KHÁCH HÀNG VIP']
 ${mui_section_blogpost1_background}     ((//div[contains(@id,'section_blogpost1')])[1]//p)[1]/parent::div
 ${mui_section_border_bottom_blogpost1}  (//div[contains(@id,'section_blogpost1')]/div)[1]
+${mau_sac_chu_de_dang_chon}             //div[contains(@class,'active selected') and contains(@style,'background-color')]
 
 *** Keywords ***
 Chọn màu sắc chủ đề trong page builder và kiểm tra theme thay đổi theo màu sắc vừa chọn
@@ -58,3 +59,8 @@ Kiểm tra màu sắc border bottom tiêu đề bài viết trên theme giống 
     ${property_value}    run keyword if    '${property_value_1}'=!'None'    set variable    ${property_value_1}
     ${mau_rgb}    run keyword if    '${mau_rgb_1}'=!'None'    set variable    ${mau_rgb_1}
     should contain    ${property_value}    ${mau_rgb}
+
+Lấy màu sắc chủ đề đang chọn
+    ${background_color}    Get CSS Property Value    ${mau_sac_chu_de_dang_chon}        background-color
+    set test variable    ${background_color}    ${background_color}
+    [Return]    ${background_color}
