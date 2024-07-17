@@ -70,6 +70,7 @@ Click button lưu
     ${y}    Evaluate    random.sample(range(10, 30), 1)    random
     click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
     ${background_color_banner_top_pb}    Get CSS Property Value       ${mau_nen_banner_top}       background-color
+    Press Keys    None   ESC
     set test variable    ${background_color_banner_top_pb}    ${background_color_banner_top_pb}
 
 Đổi màu văn bản banner top
@@ -78,6 +79,7 @@ Click button lưu
     ${y}    Evaluate    random.sample(range(10, 30), 1)    random
     click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
     ${mau_van_ban_banner_top_pb}    Get CSS Property Value       ${mau_van_ban_banner_top}       background-color
+    Press Keys    None   ESC
     set test variable    ${mau_van_ban_banner_top_pb}    ${mau_van_ban_banner_top_pb}
 
 Kiểm tra banner top đang bật thì click togger để tắt banner top

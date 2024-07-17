@@ -10,11 +10,11 @@ ${input_textbox_tim_kiem_san_pham}      //input[@placeholder='Tìm kiếm sản 
 ${button_search}                        //div[@id='header-pattern']//button[@btnsize='small'][2]
 ${header_pattern}                       //div[@id='header-pattern']
 ${logo_anh_header}                      //div[@id="section-header"]//img
-${input_textbox_noi_dung_logotext}          //p[text()='Nội dung']/following-sibling::div//input[@type="text" and @maxlength="50"]
+${hotline_header}                       //div[@id="header-pattern"]//a[@href]/p
 
 *** Test Cases ***
 Thay đổi bố cục đầu trang kiểu 1
-    [Tags]    page_builder     dau_trang_01    retail    dev    staging    live
+    [Tags]    page_builder    dau_trang     dau_trang_01    retail    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 1
@@ -54,7 +54,7 @@ Thay đổi bố cục đầu trang kiểu 1
     [Teardown]    close all browsers
 
 Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text
-    [Tags]    page_builder     dau_trang_02    retail    dev    staging    live
+    [Tags]    page_builder      dau_trang     dau_trang_02    retail    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
     Click button hình ảnh
@@ -85,48 +85,86 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text
     [Teardown]    close all browsers
 
 Sửa font chữ, font size, color Logotext, thông tin cửa hàng (hotline)
+    [Tags]    page_builder      dau_trang     dau_trang_03    retail    dev    staging    live
+    Đi đến page builder
+    Click menu đầu trang
+    Click button văn bản
+    Chọn font chữ cho logo text
+    Chọn cỡ chữ cho logo text
+    Đổi màu logo text
+    Nhập thông tin hotline cửa hàng
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra website đã update font chữ                             ${font}
+    Kiểm tra website đã update font size                            ${font_size}
+    Kiểm tra website đã update màu logo text mới                    ${text_color}
+    Kiểm tra website đã update thông tin cửa hàng (hotline) mới     ${hotline}
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra website hiển thị đầu trang kiểu 1
-    page should contain element        ${button_tim_kiem}
+    page should contain element                      ${button_tim_kiem}
 
 Kiểm tra website hiển thị đầu trang kiểu 2
     [Arguments]    ${header_pattern_background_color}
-    page should not contain element    ${input_textbox_tim_kiem_san_pham}
-    page should contain element        ${button_search}
+    page should not contain element                  ${input_textbox_tim_kiem_san_pham}
+    page should contain element                      ${button_search}
     ${background_color}    Get CSS Property Value    ${header_pattern}    background-color
-    should contain    ${background_color}    ${header_pattern_background_color}
+    should contain                                   ${background_color}    ${header_pattern_background_color}
 
 Kiểm tra website hiển thị đầu trang kiểu 3
-    page should not contain element    ${input_textbox_tim_kiem_san_pham}
-    page should contain element    ${button_search}
+    page should not contain element                  ${input_textbox_tim_kiem_san_pham}
+    page should contain element                      ${button_search}
     ${background_color}    Get CSS Property Value    ${header_pattern}    background-color
-    should contain      ${background_color}    rgba(255, 255, 255, 1)
+    should contain                                   ${background_color}    rgba(255, 255, 255, 1)
 
 Kiểm tra website hiển thị đầu trang kiểu 4
-    page should contain element    ${input_textbox_tim_kiem_san_pham}
-    page should not contain element    ${button_search}
-    page should not contain element    ${header_pattern}
+    page should contain element                      ${input_textbox_tim_kiem_san_pham}
+    page should not contain element                  ${button_search}
+    page should not contain element                  ${header_pattern}
 
 Kiểm tra đầu trang đang dùng logo hình ảnh
-    page should contain element    ${logo_anh_header}
+    page should contain element                      ${logo_anh_header}
 
 Kiểm tra đầu trang đang dùng logo text
     ${response}    Get thông tin cửa hàng
-    ${ten_cua_hang}    get value from json    ${response.json()}     $.merchant.name
-    ${ten_cua_hang}    set variable    ${ten_cua_hang}[0]
-    page should contain element    //div[@id='section-header']//p[text()='${ten_cua_hang}']
-
-Sửa nội dung logo text
-    [Arguments]    ${noi_dung_logo_text}=random
-    ${random}    generate random string    3    [NUMBERS]
-    ${noi_dung_logo_text}    set variable if    '${noi_dung_logo_text}'=='random'    ${random}       ${noi_dung_logo_text}
-    Press Keys      ${input_textbox_noi_dung_logotext}      CTRL+a
-    sleep    1s
-    press keys    None    BACKSPACE
-    wait element and input text    ${input_textbox_noi_dung_logotext}    Cửa hàng ${random}
-    set test variable    ${noi_dung_logo_text}    Cửa hàng ${random}
+    ${ten_cua_hang}    get value from json           ${response.json()}     $.merchant.name
+    ${ten_cua_hang}    set variable                  ${ten_cua_hang}[0]
+    page should contain element                      //div[@id='section-header']//p[text()='${ten_cua_hang}']
 
 kiểm tra website update logo text mới
     [Arguments]    ${noi_dung_logo_text}
-    page should contain element    //div[@id='section-header']//p[text()='${noi_dung_logo_text}']
+    page should contain element                      //div[@id='section-header']//p[text()='${noi_dung_logo_text}']
+
+Kiểm tra website đã update font chữ
+    [Arguments]    ${font}
+    ${response}    Get thông tin cửa hàng
+    ${ten_cua_hang}    get value from json           ${response.json()}     $.merchant.name
+    ${ten_cua_hang}    set variable                  ${ten_cua_hang}[0]
+    ${font_chu_hien_tai}     Get CSS Property Value  //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']       font-family
+    should contain                                   ${font_chu_hien_tai}    ${font}
+
+Kiểm tra website đã update font size
+    [Arguments]    ${font_size}
+    ${response}    Get thông tin cửa hàng
+    ${ten_cua_hang}    get value from json          ${response.json()}     $.merchant.name
+    ${ten_cua_hang}    set variable                 ${ten_cua_hang}[0]
+    ${font_size_hien_tai}     Get CSS Property Value       //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']       font-size
+    ${font_size}    convert to string               ${font_size}
+    should contain                                  ${font_size_hien_tai}    ${font_size}
+
+Kiểm tra website đã update màu logo text mới
+    [Arguments]    ${color}
+    ${response}    Get thông tin cửa hàng
+    ${ten_cua_hang}    get value from json          ${response.json()}     $.merchant.name
+    ${ten_cua_hang}    set variable                 ${ten_cua_hang}[0]
+    ${mau_logotext_hien_tai}     Get CSS Property Value       //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']       color
+    should be equal                                 ${mau_logotext_hien_tai}    ${color}
+
+Kiểm tra website đã update thông tin cửa hàng (hotline) mới
+    [Arguments]    ${sdt}
+    ${hotline}    wait element and get text         ${hotline_header}
+    ${hotline}    remove string                     ${hotline}      ${SPACE}
+    should be equal                                 ${hotline}    ${sdt}

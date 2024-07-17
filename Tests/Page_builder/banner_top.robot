@@ -12,7 +12,7 @@ ${background_banner_top}                     //div[@id='section-banner-top']/div
 ${text_banner_top_theme}                     (//div[@class='rfm-child'])[last()]/p
 *** Test Cases ***
 Bật/Tắt banner top
-    [Tags]    page_builder     banner_top_01    retail    dev    staging    live
+    [Tags]    page_builder    banner_top     banner_top_01    retail    dev    staging    live
     Đi đến page builder
     Click menu banner top
     Kiểm tra banner top đang bật thì click togger để tắt banner top
@@ -34,7 +34,7 @@ Bật/Tắt banner top
     [Teardown]    close all browsers
 
 Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
-    [Tags]    page_builder     banner_top_02    retail    dev    staging    live
+    [Tags]    page_builder    banner_top    banner_top_02    retail    dev    staging    live
     Đi đến page builder
     Click menu banner top
     Chọn bố cục hiển thị là banner hình ảnh
@@ -56,13 +56,10 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     [Teardown]    close all browsers
 
 Đổi màu nền và màu văn bản banner top
-    [Tags]    page_builder     banner_top_03    retail    dev    staging    live
+    [Tags]    page_builder     banner_top     banner_top_03    retail    dev    staging    live
     Đi đến page builder
     Click menu banner top
     Đổi màu nền banner top
-    Click button áp dụng trong page builder
-    Tắt popup áp dụng thành công
-    Click menu banner top
     Đổi màu văn bản banner top
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
@@ -73,7 +70,7 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     [Teardown]    close all browsers
 
 Sửa nội dung văn bản, kiểm tra tính năng đường dẫn văn bản và tính năng chạy slide banner top
-    [Tags]    page_builder     banner_top_04    retail    dev    staging    live
+    [Tags]    page_builder    banner_top     banner_top_04    retail    dev    staging    live
     Đi đến page builder
     Click menu banner top
     Kiểm tra bố cục hiển thị Banner top đang là Banner văn bản
