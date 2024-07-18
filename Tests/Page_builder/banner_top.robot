@@ -88,9 +88,10 @@ Sửa nội dung văn bản, kiểm tra tính năng đường dẫn văn bản v
 
 *** Keywords ***
 Kiểm tra khi click banner top sẽ có đường dẫn mở ra tab mới
+    [Arguments]    ${title}=Báo Dân trí
     wait element and click    ${text_banner_top_theme}
     @{window_titles}                          Get Window Titles
-    should contain    ${window_titles}[2]      Báo Dân trí
+    should contain    ${window_titles}[2]      ${title}
 
 Kiểm tra hiển thị văn bản mới sau khi sửa nội dung banner top
     [Arguments]    ${noi_dung}
