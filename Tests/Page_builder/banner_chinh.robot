@@ -74,7 +74,7 @@ Kiểm tra tính năng đường dẫn link banner chính
     switch window                       ${windows}[1]
     Kiểm tra khi click ảnh slide 1 banner chính sẽ có đường dẫn mở ra tab mới
     [Teardown]    close all browsers
-    
+
 *** Keywords ***
 Kiểm tra website hiển thị banner chính là banner tổng hợp 1
     page should contain element    ${anh_1}

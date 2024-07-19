@@ -16,7 +16,10 @@ Click textbox search tên nhóm hàng
 
 Click button điều chỉnh thứ tự
     wait element and click          ${button_dieu_chinh_thu_tu}
-    wait until page finish loading
+    wait until element is visible   ${title_gioi_thieu_popup_dieu_chinh_thu_tu}
+
+#Lấy tên nhóm hàng của hàng đầu tiên trong popup điều chỉnh thứ tự
+        
 
 Click button trạng thái của nhóm hàng đầu tiên
     wait element and click          ${trang_thai_cua_nhom_hang_dau_tien}
@@ -48,3 +51,4 @@ ${button_hien_thi}                                  //button[text()="Hiển th�
 ${button_an}                                        //button[text()="Ẩn"]
 ${toast_nhom_hang_da_an_tren_website}               //*[contains(text(),"đã ẩn trên website")]
 ${toast_nhom_hang_da_hien_thi_tren_website}         //*[contains(text(),"đã hiển thị trên website")]
+${title_gioi_thieu_popup_dieu_chinh_thu_tu}         //*[text()="Di chuyển lên, di chuyển xuống hoặc kéo thả để sắp xếp thứ tự nhóm hàng hiển thị lên website"]

@@ -54,6 +54,9 @@ Click menu đầu trang
 Click menu banner chính
     wait element and click    ${menu_banner_chinh}
 
+Click menu nhóm hàng hóa
+    wait element and click    ${menu_nhom_hang_hoa}
+
 Click menu dịch vụ
     wait element and click    ${menu_dich_vu}
     sleep    2s
