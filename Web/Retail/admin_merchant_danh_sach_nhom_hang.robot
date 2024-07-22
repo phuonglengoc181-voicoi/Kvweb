@@ -18,8 +18,18 @@ Click button điều chỉnh thứ tự
     wait element and click          ${button_dieu_chinh_thu_tu}
     wait until element is visible   ${title_gioi_thieu_popup_dieu_chinh_thu_tu}
 
-#Lấy tên nhóm hàng của hàng đầu tiên trong popup điều chỉnh thứ tự
-        
+Click button lưu thay đổi
+    wait element and click          ${button_luu_thay_doi}
+    wait until element is visible   ${toast_luu_thay_doi_thanh_cong}
+
+Click button di chuyển xuống theo số thứ tự của hàng trong bảng điều chỉnh thứ tự
+    [Documentation]    ví dụ button di chuyển xuống của hàng thứ 1 thì số thứ tự sẽ là 1
+    [Arguments]    ${so_thu_tu}
+    wait element and click    (//div[@aria-label="Di chuyển xuống"])[${so_thu_tu}]
+
+Lấy tên nhóm hàng của hàng đầu tiên trong popup điều chỉnh thứ tự
+    ${ten_nhom_hang_row_1}    wait element and get text    ${ten_nhom_hang_dau_tien_trong_bang}
+    set test variable    ${ten_nhom_hang_row_1}    ${ten_nhom_hang_row_1}
 
 Click button trạng thái của nhóm hàng đầu tiên
     wait element and click          ${trang_thai_cua_nhom_hang_dau_tien}
@@ -52,3 +62,6 @@ ${button_an}                                        //button[text()="Ẩn"]
 ${toast_nhom_hang_da_an_tren_website}               //*[contains(text(),"đã ẩn trên website")]
 ${toast_nhom_hang_da_hien_thi_tren_website}         //*[contains(text(),"đã hiển thị trên website")]
 ${title_gioi_thieu_popup_dieu_chinh_thu_tu}         //*[text()="Di chuyển lên, di chuyển xuống hoặc kéo thả để sắp xếp thứ tự nhóm hàng hiển thị lên website"]
+${ten_nhom_hang_dau_tien_trong_bang}                (//tbody/tr[1]//div[@aria-label])[1]/p
+${button_luu_thay_doi}                              //button[text()="Lưu thay đổi"]
+${toast_luu_thay_doi_thanh_cong}                    //*[text()='Lưu thay đổi thành công']

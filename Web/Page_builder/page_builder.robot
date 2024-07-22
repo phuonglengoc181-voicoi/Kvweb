@@ -35,6 +35,11 @@ ${button_xem_website}                           //button[text()='Xem Website']
     ${merchant_id}    Get merchant id
     ${branch_id_theme}    Get branch id theme
     Mở website    ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=retail&preview=false&id=${current_theme_id}&code_theme=${theme_code}&access_token=${token}&merchantId=${merchant_id}&branchId=${branch_id_theme}&is_sample=false    ${browser}
+    FOR     ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    wait until element is visible    ${menu_banner_top}
+        run keyword if    '${check}'=='False'    reload page
+        exit for loop if    ${check}
+    END
 
 Click màu sắc chủ đề đầu tiên
     wait element and click    ${mau_chu_de_dau_tien}

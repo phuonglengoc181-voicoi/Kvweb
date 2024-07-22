@@ -69,14 +69,27 @@ kiểm tra button thiết lập nhóm hàng hóa và điều chỉnh thứ tự 
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Kiểm tra khi click button thiết lập nhóm hàng hóa sẽ mở thêm tab Danh sách nhóm hàng
+    Lấy tên nhóm hàng của hàng đầu tiên trong popup điều chỉnh thứ tự
     Click button điều chỉnh thứ tự
-
+    Click button di chuyển xuống theo số thứ tự của hàng trong bảng điều chỉnh thứ tự    1
+    Click button lưu thay đổi
+    Kiểm tra tên nhóm hàng ở đúng thứ tự hàng trong bảng danh sách nhóm hàng    2    ${ten_nhom_hang_row_1}
+    Go to                               ${website}
+    Kiểm tra nhóm hàng hiển thị đúng thứ tự trên website        2       ${ten_nhom_hang_row_1}
     [Teardown]    close all browsers
 
-
-
-
 *** Keywords ***
+Kiểm tra tên nhóm hàng ở đúng thứ tự hàng trong bảng danh sách nhóm hàng
+    [Arguments]    ${so_thu_tu_row}     ${ten_nhom_hang_row}
+    wait until element is not visible    ${toast_luu_thay_doi_thanh_cong}
+    ${product_name_row}     wait element and get text    (//tbody/tr[${so_thu_tu_row}]//div[@aria-label])[1]/p
+    should be equal    ${product_name_row}    ${ten_nhom_hang_row}
+
+Kiểm tra nhóm hàng hiển thị đúng thứ tự trên website
+    [Arguments]    ${so_thu_tu}     ${ten_nhom_hang}
+    ${ten_nhom_hang_tren_web}       wait element and get text    (//div[@id="section-product-list"]//p[@texttype="text20S"])[${so_thu_tu}]
+    should be equal     ${ten_nhom_hang_tren_web}    ${ten_nhom_hang}
+
 Kiểm tra khi click button thiết lập nhóm hàng hóa sẽ mở thêm tab Danh sách nhóm hàng
     page should contain element         ${text_gioi_thieu_danh_sach_nhom_hang}
 
