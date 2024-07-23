@@ -15,6 +15,14 @@ ${dropdown_button_chon_mau_nen}                 //p[text()='Màu nền']/followi
 ${button_chon_mau}                              //p[text()='Màu nền']/parent::div/following-sibling::div//button
 ${background_color}                             //div[@class="rcp-saturation"]
 ${mau_nen_banner_chinh}                         //p[text()='Màu nền']/parent::div/following-sibling::div//button/parent::div/preceding-sibling::div
+${button_chon_anh_nhom_hang_1}                  (//button[text()='Chọn ảnh'])[1]
+${anh_avar_nhom_hang_1}                         (//button[text()='Chọn ảnh'])[1]/preceding-sibling::div/img
+${dropdown_nhom_hang_hoa_1}                     (//div[@id="category-images"])[1]/div[1]//button
+${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
+${anh_unsplash_1}                               (//div[contains(@id,'unsplash')]//img)[1]
+${button_su_dung_anh}                           //button[text()='Sử dụng ảnh']
+${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
+${button_luu}                                   //*[text()='Lưu']
 *** Keywords ***
 Click button back nhóm hàng hóa
     wait element and click    ${button_pb_nhom_hang_hoa_back}
@@ -64,3 +72,23 @@ Tắt nhóm hàng hóa trong màn hình menu nhóm hàng hóa
     ${background_color_nhom_hang_hoa_pb}    Get CSS Property Value       ${mau_nen_banner_chinh}       background-color
     Press Keys    None   ESC
     set test variable    ${background_color_nhom_hang_hoa_pb}    ${background_color_nhom_hang_hoa_pb}
+
+Thay ảnh nhóm hàng hóa đầu tiên bằng ảnh trong kho ảnh mẫu
+    ${value}    Get CSS Property Value      ${button_chon_anh_nhom_hang_1}    visibility
+    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_nhom_hang_hoa_1}
+    wait element and click    ${button_chon_anh_nhom_hang_1}
+    wait until element is visible    ${tab_kho_anh_mau}
+
+Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
+    wait element and click               ${tab_kho_anh_mau}
+    wait element and click               ${anh_unsplash_1}
+    wait until element is enabled        ${button_su_dung_anh}
+    wait element and click               ${button_su_dung_anh}
+    wait until element is visible        ${title_popup_cat_anh}
+    sleep    5s
+    wait element and click               ${button_luu}
+    wait until element is not visible    ${title_popup_cat_anh}    15s
+
+Lấy link hình ảnh nhóm hàng hóa đầu tiên trong page builder
+    ${link}     get element attribute    ${anh_avar_nhom_hang_1}     src
+    set test variable       ${link}      ${link}

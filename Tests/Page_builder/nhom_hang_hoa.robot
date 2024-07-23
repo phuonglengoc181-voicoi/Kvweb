@@ -9,6 +9,7 @@ Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ${parttern_nhom_hang_hoa_theme}             //p[text()='Nhóm hàng hoá']
 ${background_color_nhom_hang_hoa_theme}     (//div[@id="section_catalog1"]/div)[last()]
 ${text_gioi_thieu_danh_sach_nhom_hang}      //p[text()='Tùy chỉnh hiển thị nhóm hàng lên website theo nhu cầu của bạn']
+${anh_avar_nhom_hang_1_tren_website}        //div[contains(@class,'catalog-desktop')]/div/div[1]//img
 *** Test Cases ***
 Bật/Tắt nhóm hàng hóa
     [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_01    retail    dev    staging    live
@@ -78,7 +79,27 @@ kiểm tra button thiết lập nhóm hàng hóa và điều chỉnh thứ tự 
     Kiểm tra nhóm hàng hiển thị đúng thứ tự trên website        2       ${ten_nhom_hang_row_1}
     [Teardown]    close all browsers
 
+Thay ảnh nhóm hàng hóa
+    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_04    retail    dev    staging    live
+    Đi đến page builder
+    Click menu nhóm hàng hóa
+    Bật nhóm hàng hóa trong màn hình menu nhóm hàng hóa
+    Thay ảnh nhóm hàng hóa đầu tiên bằng ảnh trong kho ảnh mẫu
+    Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
+    Lấy link hình ảnh nhóm hàng hóa đầu tiên trong page builder
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra link hình ảnh nhóm hàng hóa đầu tiên trên website giống với link ảnh trong page builder    ${link}
+    [Teardown]    close all browsers
+
 *** Keywords ***
+Kiểm tra link hình ảnh nhóm hàng hóa đầu tiên trên website giống với link ảnh trong page builder
+    [Arguments]    ${link}
+    ${link_anh}     get element attribute    ${anh_avar_nhom_hang_1_tren_website}     src
+    should be equal    ${link_anh}     ${link}
+
 Kiểm tra tên nhóm hàng ở đúng thứ tự hàng trong bảng danh sách nhóm hàng
     [Arguments]    ${so_thu_tu_row}     ${ten_nhom_hang_row}
     wait until element is not visible    ${toast_luu_thay_doi_thanh_cong}
