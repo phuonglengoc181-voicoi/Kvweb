@@ -71,11 +71,10 @@ Thêm, sửa, xóa bảng giá
     ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia_1
 
 Áp dụng bảng giá km < giá bán
-    [Tags]    theme     Theme_74    retail    dev    staging    live    sync    pricebook
+    [Tags]    theme     Theme_74    retail    dev        live    sync    pricebook
     Tạo bảng giá áp dụng toàn bộ hệ thống
     Get id hàng hóa theo mã hàng hóa            ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API      ${ten_bang_gia}      ${ma_hh_km_web}
-    Đi đến màn hình admin merchant              ${bearertoken}
     Chọn bảng giá khuyến mại trong thiết lập hàng hóa                ${ten_bang_gia}
     Mở website                                  ${website}    ${browser}
     Click xem chi tiết hàng hóa trên trang homepage     ${ten_hh_km_web}
