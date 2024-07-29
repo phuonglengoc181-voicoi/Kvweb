@@ -12,7 +12,7 @@ ${anh_small_2}                              //img[@alt="ảnh small 2"]
 ${background_color_banner_chinh_theme}      (//div[@id="section-banner"]/div)[last()]
 
 *** Test Cases ***
-Thay đổi bố cục banner tổng hợp 1
+Thay đổi bố cục banner chính
     [Tags]    page_builder    pb_banner_chinh    banner_chinh_01    retail    dev    staging    live
     Đi đến page builder
     Click menu banner chính

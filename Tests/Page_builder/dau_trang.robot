@@ -13,7 +13,7 @@ ${logo_anh_header}                      //div[@id="section-header"]//img
 ${hotline_header}                       //div[@id="header-pattern"]//a[@href]/p
 
 *** Test Cases ***
-Thay đổi bố cục đầu trang kiểu 1
+Thay đổi bố cục đầu trang
     [Tags]    page_builder    dau_trang     dau_trang_01    retail    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
@@ -53,7 +53,7 @@ Thay đổi bố cục đầu trang kiểu 1
     Kiểm tra website hiển thị đầu trang kiểu 4
     [Teardown]    close all browsers
 
-Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text
+Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text trong pattern đầu trang
     [Tags]    page_builder      dau_trang     dau_trang_02    retail    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
@@ -84,7 +84,7 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text
     kiểm tra website update logo text mới    ${noi_dung_logo_text}
     [Teardown]    close all browsers
 
-Sửa font chữ, font size, color Logotext, thông tin cửa hàng (hotline)
+Sửa font chữ, font size, color Logotext, thông tin cửa hàng (hotline) trong pattern đầu trang
     [Tags]    page_builder      dau_trang     dau_trang_03    retail    dev    staging    live
     Đi đến page builder
     Click menu đầu trang

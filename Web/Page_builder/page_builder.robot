@@ -20,6 +20,7 @@ ${menu_dau_trang}                               //*[text()='Đầu trang']
 ${menu_banner_chinh}                            //*[text()='Banner chính']
 ${menu_dich_vu}                                 //*[text()='Dịch vụ']
 ${menu_nhom_hang_hoa}                           //*[text()='Nhóm hàng hóa']
+${menu_gioi_thieu}                              //*[text()='Giới thiệu']
 ${menu_banner_phu}                              //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}                        //*[text()='Logo thương hiệu']
 ${menu_chan_trang}                              //*[text()='Chân trang']
@@ -61,6 +62,9 @@ Click menu banner chính
 
 Click menu nhóm hàng hóa
     wait element and click    ${menu_nhom_hang_hoa}
+
+Click menu giới thiệu
+    wait element and click    ${menu_gioi_thieu}
 
 Click menu dịch vụ
     wait element and click    ${menu_dich_vu}

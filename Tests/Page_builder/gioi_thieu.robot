@@ -5,11 +5,153 @@ Resource           ../../Web/Page_builder/gioi_thieu.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 *** Variables ***
-
+${pattern_gioi_thieu_tren_website}                              //div[contains(@id,'section_introduction')]
+${pattern_gioi_thieu_loai_1}                                    //div[@id='section_introduction1']
+${pattern_gioi_thieu_loai_2}                                    //div[@id='section_introduction2']
+${pattern_gioi_thieu_loai_3}                                    //div[@id='section_introduction3']
+${pattern_gioi_thieu_loai_4}                                    //div[@id='section_introduction4']
+${pattern_gioi_thieu_loai_5}                                    //div[@id='section_introduction5']
 *** Test Cases ***
-Bật/Tắt nhóm hàng hóa
+Bật/Tắt pattern giới thiệu
     [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_01    retail    dev    staging    live
     Đi đến page builder
+    Click menu giới thiệu
+    Kiểm tra pattern giới thiệu đang bật thì click togger để tắt banner top
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra không có pattern giới thiệu hiển thị trên website
+    @{windows}                          get window handles
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    Click menu giới thiệu
+    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật banner top
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[2]
+    Kiểm tra có pattern giới thiệu hiển thị trên website
+    [Teardown]    close all browsers
 
+Thay đổi bố cục pattern giới thiệu
+    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_02    retail    dev    staging    live
+    Đi đến page builder
+    Click menu giới thiệu
+    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật banner top
+    Chọn bố cục là pattern giới thiệu 1
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra website hiển thị pattern giới thiệu loại 1
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    Click menu giới thiệu
+    Chọn bố cục là pattern giới thiệu 2
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[2]
+    Kiểm tra website hiển thị pattern giới thiệu loại 2
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    Click menu giới thiệu
+    Chọn bố cục là pattern giới thiệu 3
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[3]
+    Kiểm tra website hiển thị pattern giới thiệu loại 3
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    Click menu giới thiệu
+    Chọn bố cục là pattern giới thiệu 4
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[4]
+    Kiểm tra website hiển thị pattern giới thiệu loại 4
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    Click menu giới thiệu
+    Chọn bố cục là pattern giới thiệu 5
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[5]
+    Kiểm tra website hiển thị pattern giới thiệu loại 5
+    [Teardown]    close all browsers
 
+Thay đổi màu nền giới thiệu
+    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_03    retail    dev    staging    live
+    Đi đến page builder
+    Click menu giới thiệu
+    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật banner top
+    Đổi màu nền pattern giới thiệu
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website    ${background_color_pb_gioi_thieu}
+    [Teardown]    close all browsers
 *** Keywords ***
+Kiểm tra không có pattern giới thiệu hiển thị trên website
+    wait until page finish loading
+    ${value}    Get CSS Property Value    ${pattern_gioi_thieu_tren_website}    display
+    should be equal    ${value}    none
+
+Kiểm tra có pattern giới thiệu hiển thị trên website
+    wait until page finish loading
+    ${value}    Get CSS Property Value    ${pattern_gioi_thieu_tren_website}    display
+    should not be equal    ${value}    none
+
+Kiểm tra website hiển thị pattern giới thiệu loại 1
+    FOR    ${i}    IN RANGE    ${retry}
+        wait until page finish loading
+        ${check}    run keyword and return status    page should contain element           ${pattern_gioi_thieu_loai_1}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail      Không update đúng loại bố cục pattern giới thiệu
+        reload page
+    END
+
+Kiểm tra website hiển thị pattern giới thiệu loại 2
+    FOR    ${i}    IN RANGE    ${retry}
+        wait until page finish loading
+        ${check}    run keyword and return status    page should contain element           ${pattern_gioi_thieu_loai_2}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail      Không update đúng loại bố cục pattern giới thiệu
+        reload page
+    END
+
+Kiểm tra website hiển thị pattern giới thiệu loại 3
+    FOR    ${i}    IN RANGE    ${retry}
+        wait until page finish loading
+        ${check}    run keyword and return status    page should contain element           ${pattern_gioi_thieu_loai_3}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail      Không update đúng loại bố cục pattern giới thiệu
+        reload page
+    END
+
+Kiểm tra website hiển thị pattern giới thiệu loại 4
+    FOR    ${i}    IN RANGE    ${retry}
+        wait until page finish loading
+        ${check}    run keyword and return status    page should contain element           ${pattern_gioi_thieu_loai_4}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail      Không update đúng loại bố cục pattern giới thiệu
+        reload page
+    END
+
+Kiểm tra website hiển thị pattern giới thiệu loại 5
+    FOR    ${i}    IN RANGE    ${retry}
+        wait until page finish loading
+        ${check}    run keyword and return status    page should contain element           ${pattern_gioi_thieu_loai_5}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail      Không update đúng loại bố cục pattern giới thiệu
+        reload page
+    END
+
+Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website
+    [Arguments]    ${mau_nen_trong_pb}
+    ${value}     Get CSS Property Value       ${pattern_gioi_thieu_tren_website}       background
+    should be equal    ${value}    ${mau_nen_trong_pb}
