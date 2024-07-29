@@ -61,7 +61,7 @@ Lấy đơn giá của sản phẩm trong giỏ hàng và kiểm tra giá sản 
 
 Lấy đơn giá của sản phẩm trong giỏ hàng
     [Arguments]    ${ten_sp}
-    ${text}    get text    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[3]//span
+    ${text}    wait element and get text    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[3]//span
     set test variable    ${gia_sp_trong_gio_hang}    ${text}
 
 Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng

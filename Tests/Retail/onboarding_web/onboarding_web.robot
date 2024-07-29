@@ -10,8 +10,8 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 Kiểm tra luồng Onboard Website
-    [Tags]     Onboarding    Onboarding_01    retail    dev    staging    live
-    Reset merchant về trạng thái chưa onboard      ${RETAILER_NAME}       retail
+    [Tags]     Onboarding    Onboarding_01    retail    salon   hotel    dev    staging    live
+    Reset merchant về trạng thái chưa onboard      ${merchant_name}       ${platform}
     Đi đến màn hình admin merchant      ${bearertoken}
     Click button tạo website
     Click button tiếp theo ở màn hình nhập tên cửa hàng
