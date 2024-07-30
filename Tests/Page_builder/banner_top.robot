@@ -2,8 +2,7 @@
 Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/banner_top.robot
-Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
+Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${banner_top_tren_website}                   //div[@id='section-banner-top']/div[2]
 ${slide_banner_top_running_website}          //div[@id="section-banner-top"]//div[contains(@style,'--play: running')][1]

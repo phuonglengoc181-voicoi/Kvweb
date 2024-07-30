@@ -2,8 +2,7 @@
 Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/banner_top.robot
-Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
+Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${mau_sac_chu_de_da_cam}        //div[@style="background-color: rgb(241, 91, 57);"]
 ${mau_da_cam}                   rgb(241, 91, 57)

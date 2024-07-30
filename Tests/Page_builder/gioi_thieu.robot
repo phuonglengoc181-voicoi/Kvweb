@@ -2,8 +2,7 @@
 Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/gioi_thieu.robot
-Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
+Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${pattern_gioi_thieu_tren_website}                              //div[contains(@id,'section_introduction')]
 ${pattern_gioi_thieu_loai_1}                                    //div[@id='section_introduction1']
@@ -11,6 +10,10 @@ ${pattern_gioi_thieu_loai_2}                                    //div[@id='secti
 ${pattern_gioi_thieu_loai_3}                                    //div[@id='section_introduction3']
 ${pattern_gioi_thieu_loai_4}                                    //div[@id='section_introduction4']
 ${pattern_gioi_thieu_loai_5}                                    //div[@id='section_introduction5']
+${tieu_de_gioi_thieu_theme}                                     //div[contains(@id,'section_introduction')]//p[@texttype='text28M']
+${tieu_de_mo_ta_theme}                                          //div[contains(@id,'section_introduction')]//p[@texttype='text14R']
+${anh_gioi_thieu_tren_website}                                  //img[@alt='Introduction']
+${background_anh_gioi_thieu}                                    (//div[contains(@id,'section_introduction')]/div/div/div/div)[last()]/div/div[2]
 *** Test Cases ***
 Bật/Tắt pattern giới thiệu
     [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_01    retail    dev    staging    live
@@ -100,8 +103,19 @@ Chỉnh sửa tiêu đề và mô tả pattern giới thiệu
     [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_04    retail    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
-
-
+#    Sửa tiêu đề pattern giới thiệu
+#    Sửa mô tả pattern giới thiệu
+    Thay ảnh giới thiệu
+    Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
+    Lấy link hình ảnh introduction 1 trong page builder
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+#    Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề giới thiệu                   ${tieu_de}
+#    Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả giới thiệu                       ${mo_ta}
+    Kiểm tra link hình ảnh giới thiệu trên website giống với link ảnh trong page builder    ${link}
+#    [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra không có pattern giới thiệu hiển thị trên website
@@ -163,3 +177,22 @@ Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
     ${value}     Get CSS Property Value       ${pattern_gioi_thieu_tren_website}       background
     should contain    ${value}    ${mau_nen_trong_pb}
+
+Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề giới thiệu
+    [Arguments]    ${tieu_de}
+    scroll element into view    ${tieu_de_gioi_thieu_theme}
+    ${value}    wait element and get text    ${tieu_de_gioi_thieu_theme}
+    should be equal    ${value}    ${tieu_de}
+
+Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả giới thiệu
+    [Arguments]    ${mo_ta}
+    scroll element into view    ${tieu_de_mo_ta_theme}
+    ${value}    wait element and get text    ${tieu_de_mo_ta_theme}
+    should be equal    ${value}    ${mo_ta}
+
+Kiểm tra link hình ảnh giới thiệu trên website giống với link ảnh trong page builder
+    [Arguments]    ${link}
+    ${check}    run keyword and return status    page should contain element    ${anh_gioi_thieu_tren_website}
+    ${link_anh}    run keyword if    ${check}    get element attribute          ${anh_gioi_thieu_tren_website}     src
+    ...    ELSE    get element attribute    ${background_anh_gioi_thieu}     background
+    should be equal    ${link_anh}     ${link}

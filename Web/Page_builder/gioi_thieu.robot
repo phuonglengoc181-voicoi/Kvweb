@@ -12,9 +12,20 @@ ${bo_cuc_loai_3}                                //p[text()='Bố cục loại 3'
 ${bo_cuc_loai_4}                                //p[text()='Bố cục loại 4']
 ${bo_cuc_loai_5}                                //p[text()='Bố cục loại 5']
 ${dropdown_button_chon_mau_nen}                 //p[text()='Màu nền']/following-sibling::div//button
+${dropdown_button_mo_ta}                        //p[text()='Mô tả']/following-sibling::div//button
+${dropdown_button_hinh_anh}                     //p[text()='Hình ảnh']/following-sibling::div//button
 ${button_chon_mau}                              //p[text()='Màu nền']/parent::div/following-sibling::div//button
 ${background_color}                             //div[@class="rcp-saturation"]
 ${mau_nen_pattern_gioi_thieu}                   //p[text()='Màu nền']/parent::div/following-sibling::div//button/parent::div/preceding-sibling::div
+${input_textbox_tieu_de_gioi_thieu}             //input[@name='introductionSettings.title']
+${input_textbox_mo_ta_gioi_thieu}               //textarea[@name='introductionSettings.description']
+${button_chon_anh}                              (//button[text()='Chọn ảnh'])[1]
+${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
+${anh_unsplash_1}                               (//div[contains(@id,'unsplash')]//img)[1]
+${button_su_dung_anh}                           //button[text()='Sử dụng ảnh']
+${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
+${button_luu}                                   //*[text()='Lưu']
+${anh_avar_introduction_1}                      //img[@alt='Introduction 1']
 *** Keywords ***
 Kiểm tra pattern giới thiệu đang bật thì click togger để tắt banner top
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
@@ -65,3 +76,47 @@ Chọn bố cục là pattern giới thiệu 5
     ${background_color_pb_gioi_thieu}    replace string    ${background_color_pb_gioi_thieu}    , 1)     )
     Press Keys    None   ESC
     set test variable    ${background_color_pb_gioi_thieu}    ${background_color_pb_gioi_thieu}
+
+Sửa tiêu đề pattern giới thiệu
+    [Arguments]    ${noi_dung}=random
+    ${text}                  generate random string      20    [LETTERS][NUMBERS]
+    ${noi_dung}    set variable if     '${noi_dung}'!='random'      ${noi_dung}     ${text}
+    set test variable           ${tieu_de}     ${noi_dung}
+    wait until element is visible    ${input_textbox_tieu_de_gioi_thieu}
+    Press Keys      ${input_textbox_tieu_de_gioi_thieu}      CTRL+a
+    sleep    0.5s
+    press keys    None    BACKSPACE
+    wait element and input text    ${input_textbox_tieu_de_gioi_thieu}    ${tieu_de}
+
+Sửa mô tả pattern giới thiệu
+    [Arguments]    ${noi_dung}=random
+    ${text}                  generate random string      20    [LETTERS][NUMBERS]
+    ${noi_dung}    set variable if     '${noi_dung}'!='random'      ${noi_dung}     ${text}
+    set test variable           ${mo_ta}     ${noi_dung}
+    ${value}    Get CSS Property Value      ${input_textbox_mo_ta_gioi_thieu}    visibility
+    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_mo_ta}
+    sleep    0.5s
+    Press Keys      ${input_textbox_mo_ta_gioi_thieu}      CTRL+a
+    sleep    0.5s
+    press keys    None    BACKSPACE
+    wait element and input text    ${input_textbox_mo_ta_gioi_thieu}    ${mo_ta}
+
+Thay ảnh giới thiệu
+    ${value}    Get CSS Property Value      ${button_chon_anh}    visibility
+    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_hinh_anh}
+    wait element and click    ${button_chon_anh}
+    wait until element is visible    ${tab_kho_anh_mau}
+
+Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
+    wait element and click               ${tab_kho_anh_mau}
+    wait element and click               ${anh_unsplash_1}
+    wait until element is enabled        ${button_su_dung_anh}
+    wait element and click               ${button_su_dung_anh}
+    wait until element is visible        ${title_popup_cat_anh}
+    sleep    5s
+    wait element and click               ${button_luu}
+    wait until element is not visible    ${title_popup_cat_anh}    30s
+
+Lấy link hình ảnh introduction 1 trong page builder
+    ${link}     get element attribute    ${anh_avar_introduction_1}     src
+    set test variable       ${link}      ${link}

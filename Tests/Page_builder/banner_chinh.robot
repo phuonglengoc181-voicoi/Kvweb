@@ -3,8 +3,7 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/banner_chinh.robot
 
-Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
+Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${anh_1}                                    //img[@alt="ảnh 1"]
 ${anh_small_1}                              //img[@alt="ảnh small 1"]

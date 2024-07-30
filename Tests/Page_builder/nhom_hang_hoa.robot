@@ -3,8 +3,7 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/nhom_hang_hoa.robot
 Resource           ../../Web/Retail/admin_merchant_danh_sach_nhom_hang.robot
-Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
+Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${parttern_nhom_hang_hoa_theme}             //p[text()='Nhóm hàng hoá']
 ${background_color_nhom_hang_hoa_theme}     (//div[@id="section_catalog1"]/div)[last()]
