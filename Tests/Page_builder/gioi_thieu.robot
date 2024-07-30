@@ -95,6 +95,14 @@ Thay đổi màu nền giới thiệu
     switch window                       ${windows}[1]
     Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website    ${background_color_pb_gioi_thieu}
     [Teardown]    close all browsers
+
+Chỉnh sửa tiêu đề và mô tả pattern giới thiệu
+    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_04    retail    dev    staging    live
+    Đi đến page builder
+    Click menu giới thiệu
+
+
+
 *** Keywords ***
 Kiểm tra không có pattern giới thiệu hiển thị trên website
     wait until page finish loading
@@ -154,4 +162,4 @@ Kiểm tra website hiển thị pattern giới thiệu loại 5
 Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
     ${value}     Get CSS Property Value       ${pattern_gioi_thieu_tren_website}       background
-    should be equal    ${value}    ${mau_nen_trong_pb}
+    should contain    ${value}    ${mau_nen_trong_pb}

@@ -61,5 +61,7 @@ Chọn bố cục là pattern giới thiệu 5
     ${y}    Evaluate    random.sample(range(10, 30), 1)    random
     click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
     ${background_color_pb_gioi_thieu}    Get CSS Property Value       ${mau_nen_pattern_gioi_thieu}       background-color
+    ${background_color_pb_gioi_thieu}    replace string    ${background_color_pb_gioi_thieu}    rgba     rgb
+    ${background_color_pb_gioi_thieu}    replace string    ${background_color_pb_gioi_thieu}    , 1)     )
     Press Keys    None   ESC
     set test variable    ${background_color_pb_gioi_thieu}    ${background_color_pb_gioi_thieu}
