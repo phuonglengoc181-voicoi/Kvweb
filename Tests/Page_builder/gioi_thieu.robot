@@ -10,8 +10,8 @@ ${pattern_gioi_thieu_loai_2}                                    //div[@id='secti
 ${pattern_gioi_thieu_loai_3}                                    //div[@id='section_introduction3']
 ${pattern_gioi_thieu_loai_4}                                    //div[@id='section_introduction4']
 ${pattern_gioi_thieu_loai_5}                                    //div[@id='section_introduction5']
-${tieu_de_gioi_thieu_theme}                                     //div[contains(@id,'section_introduction')]//p[@texttype='text28M']
-${tieu_de_mo_ta_theme}                                          //div[contains(@id,'section_introduction')]//p[@texttype='text14R']
+${tieu_de_gioi_thieu_theme}                                     //div[contains(@id,'section_introduction')]//p[contains(@texttype,'text28')]
+${tieu_de_mo_ta_theme}                                          //div[contains(@id,'section_introduction')]//p[contains(@texttype,'text14')]
 ${anh_gioi_thieu_tren_website}                                  //img[@alt='Introduction']
 ${background_anh_gioi_thieu}                                    (//div[contains(@id,'section_introduction')]/div/div/div/div)[last()]/div/div[2]
 *** Test Cases ***
@@ -19,7 +19,7 @@ Bật/Tắt pattern giới thiệu
     [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_01    retail    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
-    Kiểm tra pattern giới thiệu đang bật thì click togger để tắt banner top
+    Kiểm tra pattern giới thiệu đang bật thì click togger để tắt pattern giới thiệu
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -29,7 +29,7 @@ Bật/Tắt pattern giới thiệu
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     Click menu giới thiệu
-    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật banner top
+    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -41,7 +41,7 @@ Thay đổi bố cục pattern giới thiệu
     [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_02    retail    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
-    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật banner top
+    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
     Chọn bố cục là pattern giới thiệu 1
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
@@ -90,7 +90,7 @@ Thay đổi màu nền giới thiệu
     [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_03    retail    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
-    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật banner top
+    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
     Đổi màu nền pattern giới thiệu
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
@@ -103,8 +103,9 @@ Chỉnh sửa tiêu đề và mô tả pattern giới thiệu
     [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_04    retail    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
-#    Sửa tiêu đề pattern giới thiệu
-#    Sửa mô tả pattern giới thiệu
+    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
+    Sửa tiêu đề pattern giới thiệu
+    Sửa mô tả pattern giới thiệu
     Thay ảnh giới thiệu
     Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     Lấy link hình ảnh introduction 1 trong page builder
@@ -112,10 +113,10 @@ Chỉnh sửa tiêu đề và mô tả pattern giới thiệu
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-#    Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề giới thiệu                   ${tieu_de}
-#    Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả giới thiệu                       ${mo_ta}
+    Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề giới thiệu                   ${tieu_de}
+    Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả giới thiệu                       ${mo_ta}
     Kiểm tra link hình ảnh giới thiệu trên website giống với link ảnh trong page builder    ${link}
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra không có pattern giới thiệu hiển thị trên website
@@ -194,5 +195,5 @@ Kiểm tra link hình ảnh giới thiệu trên website giống với link ản
     [Arguments]    ${link}
     ${check}    run keyword and return status    page should contain element    ${anh_gioi_thieu_tren_website}
     ${link_anh}    run keyword if    ${check}    get element attribute          ${anh_gioi_thieu_tren_website}     src
-    ...    ELSE    get element attribute    ${background_anh_gioi_thieu}     background
-    should be equal    ${link_anh}     ${link}
+    ...    ELSE    Get CSS Property Value    ${background_anh_gioi_thieu}     background-image
+    should contain    ${link_anh}     ${link}

@@ -27,11 +27,11 @@ ${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
 ${button_luu}                                   //*[text()='Lưu']
 ${anh_avar_introduction_1}                      //img[@alt='Introduction 1']
 *** Keywords ***
-Kiểm tra pattern giới thiệu đang bật thì click togger để tắt banner top
+Kiểm tra pattern giới thiệu đang bật thì click togger để tắt pattern giới thiệu
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click toggle bật tắt pattern giới thiệu
 
-Kiểm tra pattern giới thiệu đang tắt thì click togger để bật banner top
+Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click toggle bật tắt pattern giới thiệu
 

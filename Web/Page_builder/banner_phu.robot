@@ -68,13 +68,3 @@ Chọn 1 bố cục khác với bố cục đang sử dụng
 
 Click button lưu nháp
     wait element and click    ${button_luu_nhap}
-
-Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
-    sleep    3s
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    ${check}    wait element and click    ${button_bat_noi_dung}
-    run keyword if   '${check}'=='False'    Click Toggle bật/tắt dịch vụ
-    run keyword if   '${check}'=='False'    wait element and click    ${button_bat_noi_dung}
-
-Click Toggle bật/tắt dịch vụ
-    click element    ${toggle_bat_tat_dich_vu}
