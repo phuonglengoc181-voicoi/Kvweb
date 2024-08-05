@@ -43,7 +43,7 @@ Click Toggle bật/tắt dịch vụ
     sleep    2s
 
 Click checkbox hiển thị mô tả dịch vụ
-    wait element and click    ${checkbox_hien_thi_mo_ta_dich_vu}
+    click element using js    ${checkbox_hien_thi_mo_ta_dich_vu}
 
 Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
     sleep    3s
