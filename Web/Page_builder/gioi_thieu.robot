@@ -26,6 +26,8 @@ ${button_su_dung_anh}                           //button[text()='Sử dụng ả
 ${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
 ${button_luu}                                   //*[text()='Lưu']
 ${anh_avar_introduction_1}                      //img[@alt='Introduction 1']
+${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
+${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
 *** Keywords ***
 Kiểm tra pattern giới thiệu đang bật thì click togger để tắt pattern giới thiệu
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
@@ -120,3 +122,7 @@ Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
 Lấy link hình ảnh introduction 1 trong page builder
     ${link}     get element attribute    ${anh_avar_introduction_1}     src
     set test variable       ${link}      ${link}
+
+Click button lưu
+    wait element and click    ${button_luu_nhap}
+    element should be visible    ${toast_luu_nhap_thanh_cong}

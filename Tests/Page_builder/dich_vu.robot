@@ -10,7 +10,7 @@ ${pattern_dich_vu_kieu_1}                           //div[@id='section-service-1
 ${pattern_dich_vu_kieu_2}                           //div[@id='section-service-2']
 *** Test Cases ***
 Bật/Tắt pattern giới thiệu
-    [Tags]    page_builder    pb_dich_vu    dich_vu_01    retail    dev    staging    live
+    [Tags]    page_builder    pb_dich_vu    dich_vu_01    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
     Kiểm tra pattern dịch vụ đang bật thì click togger để tắt pattern dịch vụ
@@ -31,7 +31,7 @@ Bật/Tắt pattern giới thiệu
     [Teardown]    close all browsers
 
 Thay đổi bố cục kiểu dịch vụ
-    [Tags]    page_builder    pb_dich_vu    dich_vu_02    retail    dev    staging    live
+    [Tags]    page_builder    pb_dich_vu    dich_vu_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
@@ -53,7 +53,7 @@ Thay đổi bố cục kiểu dịch vụ
     [Teardown]    close all browsers
 
 Kiểm tra bật tắt hiển thị mô tả dịch vụ
-    [Tags]    page_builder    pb_dich_vu    dich_vu_03    retail    dev    staging    live
+    [Tags]    page_builder    pb_dich_vu    dich_vu_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ

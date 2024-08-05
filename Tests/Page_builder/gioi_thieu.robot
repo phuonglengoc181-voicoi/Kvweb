@@ -16,7 +16,7 @@ ${anh_gioi_thieu_tren_website}                                  //img[@alt='Intr
 ${background_anh_gioi_thieu}                                    (//div[contains(@id,'section_introduction')]/div/div/div/div)[last()]/div/div[2]
 *** Test Cases ***
 Bật/Tắt pattern giới thiệu
-    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_01    retail    dev    staging    live
+    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_01    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang bật thì click togger để tắt pattern giới thiệu
@@ -38,7 +38,7 @@ Bật/Tắt pattern giới thiệu
     [Teardown]    close all browsers
 
 Thay đổi bố cục pattern giới thiệu
-    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_02    retail    dev    staging    live
+    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
@@ -87,7 +87,7 @@ Thay đổi bố cục pattern giới thiệu
     [Teardown]    close all browsers
 
 Thay đổi màu nền giới thiệu
-    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_03    retail    dev    staging    live
+    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
@@ -100,7 +100,7 @@ Thay đổi màu nền giới thiệu
     [Teardown]    close all browsers
 
 Chỉnh sửa tiêu đề và mô tả pattern giới thiệu
-    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_04    retail    dev    staging    live
+    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_04    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu

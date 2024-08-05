@@ -12,7 +12,7 @@ ${background_color_banner_chinh_theme}      (//div[@id="section-banner"]/div)[la
 
 *** Test Cases ***
 Thay đổi bố cục banner chính
-    [Tags]    page_builder    pb_banner_chinh    banner_chinh_01    retail    dev    staging    live
+    [Tags]    page_builder    pb_banner_chinh    banner_chinh_01    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner chính
     Chọn bố cục hiển thị là banner tổng hợp 1
@@ -51,7 +51,7 @@ Thay đổi bố cục banner chính
     [Teardown]    close all browsers
 
 Thay đổi màu nền banner chính
-    [Tags]    page_builder    pb_banner_chinh    banner_chinh_02    retail    dev    staging    live
+    [Tags]    page_builder    pb_banner_chinh    banner_chinh_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner chính
     Đổi màu nền banner chính
@@ -63,7 +63,7 @@ Thay đổi màu nền banner chính
     [Teardown]    close all browsers
 
 Kiểm tra tính năng đường dẫn link banner chính
-    [Tags]    page_builder    pb_banner_chinh    banner_chinh_03    retail    dev    staging    live
+    [Tags]    page_builder    pb_banner_chinh    banner_chinh_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner chính
     Nhập link đường dẫn ảnh slide 1 trong banner chính

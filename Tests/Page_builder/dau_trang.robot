@@ -13,7 +13,7 @@ ${hotline_header}                       //div[@id="header-pattern"]//a[@href]/p
 
 *** Test Cases ***
 Thay đổi bố cục đầu trang
-    [Tags]    page_builder    dau_trang     dau_trang_01    retail    dev    staging    live
+    [Tags]    page_builder    dau_trang     dau_trang_01    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 1
@@ -53,7 +53,7 @@ Thay đổi bố cục đầu trang
     [Teardown]    close all browsers
 
 Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text trong pattern đầu trang
-    [Tags]    page_builder      dau_trang     dau_trang_02    retail    dev    staging    live
+    [Tags]    page_builder      dau_trang     dau_trang_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
     Click button hình ảnh
@@ -84,7 +84,7 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text tr
     [Teardown]    close all browsers
 
 Sửa font chữ, font size, color Logotext, thông tin cửa hàng (hotline) trong pattern đầu trang
-    [Tags]    page_builder      dau_trang     dau_trang_03    retail    dev    staging    live
+    [Tags]    page_builder      dau_trang     dau_trang_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
     Click button văn bản

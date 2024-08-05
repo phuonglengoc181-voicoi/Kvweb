@@ -24,7 +24,6 @@ ${menu_gioi_thieu}                              //*[text()='Giới thiệu']
 ${menu_banner_phu}                              //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}                        //*[text()='Logo thương hiệu']
 ${menu_chan_trang}                              //*[text()='Chân trang']
-${header_pattern}                               //div[@id='header-pattern']
 ${iframe_pb_preview}                            //iframe[@id='frameEle']
 ${button_xem_website}                           //button[text()='Xem Website']
 
@@ -35,9 +34,9 @@ ${button_xem_website}                           //button[text()='Xem Website']
     ${theme_code}    Get current theme code
     ${merchant_id}    Get merchant id
     ${branch_id_theme}    Get branch id theme
-    Mở website    ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=retail&preview=false&id=${current_theme_id}&code_theme=${theme_code}&access_token=${token}&merchantId=${merchant_id}&branchId=${branch_id_theme}&is_sample=false    ${browser}
+    Mở website    ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=${platform}&preview=false&id=${current_theme_id}&code_theme=${theme_code}&access_token=${token}&merchantId=${merchant_id}&branchId=${branch_id_theme}&is_sample=false    ${browser}
     FOR     ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status    wait until element is visible    ${menu_banner_top}
+        ${check}    run keyword and return status    wait until element is visible    ${menu_gioi_thieu}
         run keyword if    '${check}'=='False'    reload page
         exit for loop if    ${check}
     END

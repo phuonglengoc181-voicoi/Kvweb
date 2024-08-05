@@ -10,8 +10,8 @@ Library           BuiltIn
 API get merchant info
     ${headers}     Create Dictionary    Authorization=${bearer_token}    Accept=application/json, text/plain, */*
     Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
-    ${response}=     Get Request    API    /v2/merchants/retail/onboarding/branch/info
-    log    ${response.text}xl
+    ${response}=     Get Request    API    /v2/merchants/${platform}/onboarding/branch/info
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 

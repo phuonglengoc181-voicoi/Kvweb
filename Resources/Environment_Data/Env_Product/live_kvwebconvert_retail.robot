@@ -40,4 +40,5 @@ ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${merchant_name}            kvwebconvert
 ${platform}                 retail
 
-#Data
+#web
+${header_pattern}                               //div[@id='header-pattern']

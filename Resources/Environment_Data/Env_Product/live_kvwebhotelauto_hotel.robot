@@ -1,6 +1,6 @@
 *** Variables ***
-${browser}                  headlesschrome
-${web_url}                  https://kvwebhotelauto.kiotvietweb.vn/man/#
+${browser}                  chrome
+${web_url}                  https://kvwebhotelauto.kiotviet.vn/man/#
 ${website}                  https://kvwebhotelauto.kiotvietweb.vn/
 ${retry}                    5
 ${retry_interval}           25s
@@ -27,3 +27,6 @@ ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${merchant_name}            kvwebhotelauto
 ${platform}                 hotel
+
+#web
+${header_pattern}           //div[@id='section-header']
