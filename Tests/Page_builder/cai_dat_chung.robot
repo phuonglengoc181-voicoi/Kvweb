@@ -44,3 +44,29 @@ Kiểm tra tính năng chuyển giao diện PC/mobile trong Page Builder
     Kiểm tra tính năng button preview page builder giao diện PC
     Kiểm tra tính năng button preview page builder giao diện Mobile
     [Teardown]    close all browsers
+
+testcase f5 trang danh sách bài viết
+    [Tags]    f5    page_builder
+    Đi đến màn hình admin merchant      ${bearertoken}
+    Click menu danh sách bài viết
+    wait element and click          ${button_tao_bai_viet}
+    wait until element is visible    ${title_hinh_anh_dai_dien_bai_viet}
+    FOR    ${i}    IN RANGE    2000
+        reload page
+        sleep    3s
+        ${check}    run keyword and return status    page should contain element    ${noti}
+        run keyword if    ${check}    capture page screenshot
+        exit for loop if    ${check}
+    END
+    [Teardown]    close all browsers
+
+
+
+
+*** Keywords ***
+
+*** Variables ***
+${button_tao_bai_viet}                              //button[text()='Tạo bài viết']
+${title_hinh_anh_dai_dien_bai_viet}                 //p[text()='Hình ảnh đại diện bài viết']
+${noti}                                             //div[@class="tox-notifications-container"]
+

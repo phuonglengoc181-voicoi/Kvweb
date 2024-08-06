@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  chrome
+${browser}                  headlesschrome
 ${web_url}                  https://devkvwebretailtestauto.kvpos.com:8443/man/#
 ${website}                  https://devkvwebretailtestauto.dev-kiotvietweb.fun/
 ${retry}                    5
@@ -23,3 +23,7 @@ ${RETAILER_NAME}            devkvwebretailtestauto
 ${retailer_id}              2735
 ${api_gateway_url}          https://gateway-dev.kiotvietweb.vn/api
 ${URL_ADMIN_MERCHANT}       https://admin.dev-kiotvietweb.fun
+${platform}                 retail
+
+#web
+${header_pattern}                               //div[@id='header-pattern']
