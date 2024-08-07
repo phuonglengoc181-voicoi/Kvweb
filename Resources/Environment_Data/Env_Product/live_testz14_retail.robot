@@ -38,7 +38,7 @@ ${retailer_id}              500379569
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${location_id_chi_nhanh_trung_tam}              637edc45189d847eb109dd13
-
+${platform}                 retail
 #Data
 ${id_category_nuoc_ngot}    be801e6ac06f6c716fe77da18f47269b
 
