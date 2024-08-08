@@ -537,7 +537,7 @@ ${button_xem_them_sp_dien_cong_nghiep}  //div[@aria-label="Điện công nghiệ
 ${danh_muc_san_pham_dau_tien}           //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[1]/p
 ${danh_muc_san_pham_thu_2}              //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[2]/p
 ${button_xem_tat_ca_danh_muc_dau_tien}  (//button[text()="Xem tất cả"])[1]
-${button_danh_muc_san_pham}             //button[text()="Danh mục sản phẩm"]
+${button_danh_muc_san_pham}             //button[text()="Danh mục"]
 ${button_xem_tat_ca_danh_muc}           (//button[text()="Xem tất cả danh mục"])[1]
 ${button_xem_tat_ca}                    //button[text()="Xem tất cả"]
 ${button_xem_tat_ca_nuoc_ngot}          //p[text()="Nước ngọt"]/following-sibling::button[text()="Xem tất cả"]
