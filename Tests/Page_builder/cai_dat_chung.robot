@@ -6,6 +6,9 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${mau_sac_chu_de_da_cam}        //div[@style="background-color: rgb(241, 91, 57);"]
 ${mau_da_cam}                   rgb(241, 91, 57)
+${button_tao_bai_viet}                              //button[text()='Tạo bài viết']
+${title_hinh_anh_dai_dien_bai_viet}                 //p[text()='Hình ảnh đại diện bài viết']
+${noti}                                             //div[@class="tox-notifications-container"]
 *** Test Cases ***
 Kiểm tra theme thay đổi màu sắc theo màu sắc chủ đề
 #    [Tags]    page_builder     cai_dat_chung     page_builder_01    retail     salon     hotel    dev    staging    live
@@ -45,8 +48,8 @@ Kiểm tra tính năng chuyển giao diện PC/mobile trong Page Builder
     Kiểm tra tính năng button preview page builder giao diện Mobile
     [Teardown]    close all browsers
 
-testcase f5 trang danh sách bài viết
-    [Tags]    f5    page_builder
+Testcase f5 trang danh sách bài viết xử lý việc edit Blog bị hết hạn 1000 lần liên quan đến Tiny (admin merchant)
+    [Tags]    f5        Tiny
     Đi đến màn hình admin merchant      ${bearertoken}
     Click menu danh sách bài viết
     wait element and click          ${button_tao_bai_viet}
@@ -59,14 +62,3 @@ testcase f5 trang danh sách bài viết
         exit for loop if    ${check}
     END
     [Teardown]    close all browsers
-
-
-
-
-*** Keywords ***
-
-*** Variables ***
-${button_tao_bai_viet}                              //button[text()='Tạo bài viết']
-${title_hinh_anh_dai_dien_bai_viet}                 //p[text()='Hình ảnh đại diện bài viết']
-${noti}                                             //div[@class="tox-notifications-container"]
-

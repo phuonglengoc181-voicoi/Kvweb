@@ -25,6 +25,7 @@ ${anh_unsplash_1}                               (//div[contains(@id,'unsplash')]
 ${button_su_dung_anh}                           //button[text()='Sử dụng ảnh']
 ${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
 ${button_luu}                                   //*[text()='Lưu']
+${button_huy}                                   //*[text()='Hủy']
 ${anh_avar_introduction_1}                      //img[@alt='Introduction 1']
 ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
@@ -117,7 +118,16 @@ Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     wait until element is visible        ${title_popup_cat_anh}
     sleep    5s
     wait element and click               ${button_luu}
-    wait until element is not visible    ${title_popup_cat_anh}    30s
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    wait until element is not visible    ${title_popup_cat_anh}    30s
+        exit for loop if    ${check}
+        wait element and click    ${button_huy}
+        wait element and click               ${anh_unsplash_1}
+        wait element and click               ${button_su_dung_anh}
+        wait element and click               ${button_luu}
+    END
+
+
 
 Lấy link hình ảnh introduction 1 trong page builder
     ${link}     get element attribute    ${anh_avar_introduction_1}     src

@@ -10,10 +10,10 @@ ${button_search}                        //div[@id='header-pattern']//button[@btn
 ${header_pattern}                       //div[@id='header-pattern']
 ${logo_anh_header}                      //div[@id="section-header"]//img
 ${hotline_header}                       //div[@id="header-pattern"]//a[@href]/p
-
+${hotline_header_salon_hotel}           //p[contains(text(),'Hotline')]
 *** Test Cases ***
 Thay đổi bố cục đầu trang
-    [Tags]    page_builder    dau_trang     dau_trang_01    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    dau_trang     dau_trang_01    retail     dev    staging    live
     Đi đến page builder
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 1
@@ -52,10 +52,32 @@ Thay đổi bố cục đầu trang
     Kiểm tra website hiển thị đầu trang kiểu 4
     [Teardown]    close all browsers
 
+Thay đổi bố cục đầu trang salon + hotel
+    [Tags]    page_builder    dau_trang     dau_trang_011    salon     hotel     dev    staging    live
+    Đi đến page builder
+    Click menu đầu trang
+    Chọn bố cục hiển thị là đầu trang kiểu 1
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra website salon + hotel hiển thị đầu trang kiểu 1
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    Click menu đầu trang
+    Chọn bố cục hiển thị là đầu trang kiểu 2
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[2]
+    Kiểm tra website salon + hotel hiển thị đầu trang kiểu 2
+    [Teardown]    close all browsers
+
 Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text trong pattern đầu trang
     [Tags]    page_builder      dau_trang     dau_trang_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
+    Show nội dung chỉnh sửa logo
     Click button hình ảnh
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
@@ -65,6 +87,7 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text tr
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     Click menu đầu trang
+    Show nội dung chỉnh sửa logo
     Click button văn bản
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
@@ -74,6 +97,7 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text tr
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     Click menu đầu trang
+    Show nội dung chỉnh sửa logo
     Click button văn bản
     Sửa nội dung logo text
     Click button áp dụng trong page builder
@@ -83,15 +107,15 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text tr
     kiểm tra website update logo text mới    ${noi_dung_logo_text}
     [Teardown]    close all browsers
 
-Sửa font chữ, font size, color Logotext, thông tin cửa hàng (hotline) trong pattern đầu trang
+Sửa font chữ, font size, color Logotext trong pattern đầu trang
     [Tags]    page_builder      dau_trang     dau_trang_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu đầu trang
+    Show nội dung chỉnh sửa logo
     Click button văn bản
     Chọn font chữ cho logo text
     Chọn cỡ chữ cho logo text
     Đổi màu logo text
-    Nhập thông tin hotline cửa hàng
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -99,12 +123,29 @@ Sửa font chữ, font size, color Logotext, thông tin cửa hàng (hotline) tr
     Kiểm tra website đã update font chữ                             ${font}
     Kiểm tra website đã update font size                            ${font_size}
     Kiểm tra website đã update màu logo text mới                    ${text_color}
+    [Teardown]    close all browsers
+
+Sửa thông tin cửa hàng (hotline) trong pattern đầu trang
+    [Tags]    page_builder      dau_trang     dau_trang_04    retail     dev    staging    live
+    Đi đến page builder
+    Click menu đầu trang
+    Nhập thông tin hotline cửa hàng
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
     Kiểm tra website đã update thông tin cửa hàng (hotline) mới     ${hotline}
     [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra website hiển thị đầu trang kiểu 1
     page should contain element                      ${button_tim_kiem}
+
+Kiểm tra website salon + hotel hiển thị đầu trang kiểu 1
+    page should not contain element                  ${hotline_header_salon_hotel}
+
+Kiểm tra website salon + hotel hiển thị đầu trang kiểu 2
+    page should contain element                      ${hotline_header_salon_hotel}
 
 Kiểm tra website hiển thị đầu trang kiểu 2
     [Arguments]    ${header_pattern_background_color}
@@ -142,7 +183,8 @@ Kiểm tra website đã update font chữ
     ${response}    Get thông tin cửa hàng
     ${ten_cua_hang}    get value from json           ${response.json()}     $.merchant.name
     ${ten_cua_hang}    set variable                  ${ten_cua_hang}[0]
-    ${font_chu_hien_tai}     Get CSS Property Value  //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']       font-family
+    ${xpath_logo_text}    set variable if           '${platform}'=='Retail'        //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']        //div[@id="section-header"]//p[text()='${ten_cua_hang}']
+    ${font_chu_hien_tai}    Get CSS Property Value   ${xpath_logo_text}       font-family
     should contain                                   ${font_chu_hien_tai}    ${font}
 
 Kiểm tra website đã update font size
@@ -150,7 +192,8 @@ Kiểm tra website đã update font size
     ${response}    Get thông tin cửa hàng
     ${ten_cua_hang}    get value from json          ${response.json()}     $.merchant.name
     ${ten_cua_hang}    set variable                 ${ten_cua_hang}[0]
-    ${font_size_hien_tai}     Get CSS Property Value       //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']       font-size
+    ${xpath_logo_text}    set variable if           '${platform}'=='Retail'        //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']        //div[@id="section-header"]//p[text()='${ten_cua_hang}']
+    ${font_size_hien_tai}     Get CSS Property Value       ${xpath_logo_text}       font-size
     ${font_size}    convert to string               ${font_size}
     should contain                                  ${font_size_hien_tai}    ${font_size}
 
@@ -159,7 +202,8 @@ Kiểm tra website đã update màu logo text mới
     ${response}    Get thông tin cửa hàng
     ${ten_cua_hang}    get value from json          ${response.json()}     $.merchant.name
     ${ten_cua_hang}    set variable                 ${ten_cua_hang}[0]
-    ${mau_logotext_hien_tai}     Get CSS Property Value       //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']       color
+    ${xpath_logo_text}    set variable if           '${platform}'=='Retail'        //div[@id="header-pattern"]//p[text()='${ten_cua_hang}']        //div[@id="section-header"]//p[text()='${ten_cua_hang}']
+    ${mau_logotext_hien_tai}     Get CSS Property Value       ${xpath_logo_text}       color
     should be equal                                 ${mau_logotext_hien_tai}    ${color}
 
 Kiểm tra website đã update thông tin cửa hàng (hotline) mới

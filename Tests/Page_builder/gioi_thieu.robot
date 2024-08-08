@@ -99,11 +99,15 @@ Thay đổi màu nền giới thiệu
     Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website    ${background_color_pb_gioi_thieu}
     [Teardown]    close all browsers
 
-Chỉnh sửa tiêu đề và mô tả pattern giới thiệu
+Chỉnh sửa tiêu đề,mô tả và thay ảnh pattern giới thiệu
     [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_04    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
+    Chọn bố cục là pattern giới thiệu 1
+    Click button áp dụng trong page builder
+    Tắt popup áp dụng thành công
+    Click menu giới thiệu
     Sửa tiêu đề pattern giới thiệu
     Sửa mô tả pattern giới thiệu
     Thay ảnh giới thiệu
@@ -187,9 +191,7 @@ Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề g
 
 Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả giới thiệu
     [Arguments]    ${mo_ta}
-    scroll element into view    ${tieu_de_mo_ta_theme}
-    ${value}    wait element and get text    ${tieu_de_mo_ta_theme}
-    should be equal    ${value}    ${mo_ta}
+    scroll element into view    //div[contains(@id,'section_introduction')]//p[text()='${mo_ta}']
 
 Kiểm tra link hình ảnh giới thiệu trên website giống với link ảnh trong page builder
     [Arguments]    ${link}

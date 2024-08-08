@@ -4,10 +4,11 @@ Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/dich_vu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_dich_vu_tren_website}                     //div[contains(@id,'section-service')]
+${pattern_dich_vu_tren_website}                     //div[contains(@id,'section-service')]/div/div/div
 ${dich_vu_icon_1}                                   (//div[contains(@id,'section-service')]/div//div[@style])[1]/*
 ${pattern_dich_vu_kieu_1}                           //div[@id='section-service-1']
 ${pattern_dich_vu_kieu_2}                           //div[@id='section-service-2']
+
 *** Test Cases ***
 Bật/Tắt pattern giới thiệu
     [Tags]    page_builder    pb_dich_vu    dich_vu_01    retail     salon     hotel    dev    staging    live
@@ -59,6 +60,7 @@ Kiểm tra bật tắt hiển thị mô tả dịch vụ
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
     Bỏ tích chọn checkbox hiển thị mô tả dịch vụ
     Sửa mô tả đầu tiên trong pattern dịch vụ
+    Sửa tiêu đề đầu tiên trong pattern dịch vụ
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -74,9 +76,28 @@ Kiểm tra bật tắt hiển thị mô tả dịch vụ
     switch window                       ${windows}[2]
     Kiểm tra website hiển thị mô tả ở pattern dịch vụ                       ${mo_ta}
     Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả dịch vụ          ${mo_ta}
+    Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề              ${tieu_de}
+    [Teardown]    close all browsers
+
+Thay đổi màu nền pattern dịch vụ
+    [Tags]    page_builder    pb_dich_vu    dich_vu_04    retail     salon     hotel    dev    staging    live
+    Đi đến page builder
+    Click menu dịch vụ
+    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
+    Đổi màu nền pattern dịch vụ
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra pattern dịch vụ hiển thị màu nền mới trên website      ${background_color_pb_dich_vu}
     [Teardown]    close all browsers
 
 *** Keywords ***
+Kiểm tra pattern dịch vụ hiển thị màu nền mới trên website
+    [Arguments]    ${mau_nen_trong_pb}
+    ${value}     Get CSS Property Value       ${pattern_dich_vu_tren_website}       background
+    should contain    ${value}    ${mau_nen_trong_pb}
+
 Kiểm tra website không hiển thị mô tả ở pattern dịch vụ
     [Arguments]    ${noi_dung_mo_ta}
     FOR    ${i}    IN RANGE    ${retry}
@@ -100,6 +121,10 @@ Kiểm tra website hiển thị mô tả ở pattern dịch vụ
 Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả dịch vụ
     [Arguments]    ${noi_dung_mo_ta}
     page should contain element    //p[text()='${noi_dung_mo_ta}']
+
+Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề
+    [Arguments]    ${noi_dung_tieu_de}
+    page should contain element    //p[text()='${noi_dung_tieu_de}']
 
 Kiểm tra website hiển thị pattern dịch vụ kiểu 1
     FOR    ${i}    IN RANGE    ${retry}
