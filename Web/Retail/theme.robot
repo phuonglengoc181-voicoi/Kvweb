@@ -145,9 +145,9 @@ Hover button danh mục sản phẩm
     FOR    ${i}    IN RANGE    ${retry}
         wait element and click          ${button_danh_muc_san_pham}
         mouse over                      ${button_danh_muc_san_pham}
-        wait until element is visible    //*[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
-        mouse over                      //*[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
-        click element using js          //*[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
+        wait until element is visible    //button[text()='Danh mục sản phẩm']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
+        mouse over                      //button[text()='Danh mục sản phẩm']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
+        click element using js          //button[text()='Danh mục sản phẩm']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
         ${check}    run keyword and return status    wait until element is visible        //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc}"]
         exit for loop if    ${check}
         reload page

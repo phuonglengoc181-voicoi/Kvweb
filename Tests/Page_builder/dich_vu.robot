@@ -10,7 +10,7 @@ ${pattern_dich_vu_kieu_1}                           //div[@id='section-service-1
 ${pattern_dich_vu_kieu_2}                           //div[@id='section-service-2']
 
 *** Test Cases ***
-Bật/Tắt pattern giới thiệu
+Bật/Tắt pattern dịch vụ
     [Tags]    page_builder    pb_dich_vu    dich_vu_01    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
