@@ -20,9 +20,10 @@ ${input_textbox_noi_dung_logotext}          //p[text()='Nội dung']/following-s
 ${button_chon_mau}                          //button[text()='Chọn màu']
 ${background_color}                         //div[@class="rcp-saturation"]
 ${mau_chu}                                  //p[text()='Màu chữ']/following-sibling::div/div[1]
-${input_textbox_hotline}                    //input[@placeholder="Nhập số điện thoại"]
+${input_textbox_hotline}                    //input[@placeholder='Nhập số điện thoại']
 ${thong_tin_cua_hang}                       //p[text()='Thông tin cửa hàng']
 ${dropdown_button_logo}                     //p[text()='Logo']/parent::div/following-sibling::div
+${dropdown_button_hotline}                  //p[text()='Hotline']/parent::div/following-sibling::div
 *** Keywords ***
 Chọn bố cục hiển thị là đầu trang kiểu 1
     run keyword and ignore error    Click button thay đổi bố cục hiển thị
@@ -59,6 +60,10 @@ Show nội dung chỉnh sửa logo
     ${value}    Get CSS Property Value      ${button_van_ban}    visibility
     run keyword if    '${value}'!='visible'    wait element and click    ${dropdown_button_logo}
 
+Show nội dung chỉnh sửa hotline
+    ${value}    Get CSS Property Value      ${input_textbox_hotline}    visibility
+    run keyword if    '${value}'!='visible'    wait element and click    ${dropdown_button_hotline}
+
 Click button văn bản
     wait element and click    ${button_van_ban}
 
@@ -94,10 +99,10 @@ Chọn cỡ chữ cho logo text
 
 Nhập thông tin hotline cửa hàng
     [Arguments]    ${sdt}=random
-    wait element and click    ${thong_tin_cua_hang}
     ${random}    generate random string    7    [NUMBERS]
     ${hotline}    set variable if    '${sdt}'=='random'    090${random}    ${sdt}
     scroll element into view    ${input_textbox_hotline}
+    wait element and click    ${input_textbox_hotline}
     Press Keys      ${input_textbox_hotline}      CTRL+a
     sleep    0.5s
     press keys    None    BACKSPACE

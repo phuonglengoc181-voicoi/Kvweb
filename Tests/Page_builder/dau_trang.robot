@@ -129,6 +129,11 @@ Sửa thông tin cửa hàng (hotline) trong pattern đầu trang
     [Tags]    page_builder      dau_trang     dau_trang_04    retail     dev    staging    live
     Đi đến page builder
     Click menu đầu trang
+    Chọn bố cục hiển thị là đầu trang kiểu 1
+    Click button áp dụng trong page builder
+    Tắt popup áp dụng thành công
+    Click menu đầu trang
+    Show nội dung chỉnh sửa hotline
     Nhập thông tin hotline cửa hàng
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
