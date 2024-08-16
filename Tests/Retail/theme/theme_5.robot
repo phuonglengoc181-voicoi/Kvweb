@@ -12,13 +12,15 @@ Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
-${ma_hh_kv}             coca500
-${ten_hh_kv}            Coca chai 500ml
-${ten_danh_muc}         Nước ngọt
-${ma_hh_het_hang}       pepsi390
-${ten_hh_het_hang}      Pepsi chai 390ml
-${ten_hh_km_web}        Chai nước km web
-${ma_hh_km_web}         chaikmweb
+${ma_hh_kv}                         coca500
+${ten_hh_kv}                        Coca chai 500ml
+${ten_danh_muc}                     Nước ngọt
+${ma_hh_het_hang}                   pepsi390
+${ten_hh_het_hang}                  Pepsi chai 390ml
+${ten_hh_km_web}                    Chai nước km web
+${ma_hh_km_web}                     chaikmweb
+${ma_hh_ton_theo_chi_nhanh}         hhtontheochinhanh
+${ten_hh_ton_theo_chi_nhanh}        Hàng hóa tồn theo chi nhánh
 *** Test Cases ***
 Thêm, sửa, xóa thông tin hàng hóa
     [Tags]    theme     Theme_70    retail    dev    staging    live    sync    price
