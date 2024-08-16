@@ -19,8 +19,6 @@ ${ma_hh_het_hang}                   pepsi390
 ${ten_hh_het_hang}                  Pepsi chai 390ml
 ${ten_hh_km_web}                    Chai nước km web
 ${ma_hh_km_web}                     chaikmweb
-${ma_hh_ton_theo_chi_nhanh}         hhtontheochinhanh
-${ten_hh_ton_theo_chi_nhanh}        Hàng hóa tồn theo chi nhánh
 *** Test Cases ***
 Thêm, sửa, xóa thông tin hàng hóa
     [Tags]    theme     Theme_70    retail    dev    staging    live    sync    price

@@ -292,6 +292,11 @@ Get raw data from API by BranchID
     ${get_raw_data}    Get Value From Json    ${resp1.json()}    ${json_path}
     Return From Keyword    ${get_raw_data}
 
+Get branch id theo branch name
+    [Arguments]    ${branch_name}
+    ${branch_id}    Get data from API    ${endpoint_currentsession}    $.Branches[?(@.Name=="${branch_name}")].Id
+    Return From Keyword    ${branch_id}
+
 Get current branch name
     [Timeout]    3 minutes
     ${current_branch_name}    Get data from API    ${endpoint_currentsession}    $.CurrentBranch.Name

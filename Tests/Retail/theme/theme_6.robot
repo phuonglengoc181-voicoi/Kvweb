@@ -12,15 +12,15 @@ Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 ...                AND    Bật/tắt tính năng nhận tại cửa hàng
 *** Variables ***
-${ma_hh_kv}             coca500
-${ten_hh_kv}            Coca chai 500ml
-${ten_danh_muc}         Nước ngọt
-${ma_hh_het_hang}       pepsi390
-${ten_hh_het_hang}      Pepsi chai 390ml
-${ten_hh_km_web}        Chai nước km web
-${ma_hh_km_web}         chaikmweb
-${ma_hh_dich_vu}        cocadichvu
-${ten_hh_dich_vu}       Coca dịch vụ
+${ma_hh_kv}                         coca500
+${ten_hh_kv}                        Coca chai 500ml
+${ten_danh_muc}                     Nước ngọt
+${ma_hh_het_hang}                   pepsi390
+${ten_hh_het_hang}                  Pepsi chai 390ml
+${ten_hh_km_web}                    Chai nước km web
+${ma_hh_km_web}                     chaikmweb
+${ma_hh_dich_vu}                    cocadichvu
+${ten_hh_dich_vu}                   Coca dịch vụ
 *** Test Cases ***
 Cài đặt hiển thị hàng hóa và đặt hàng - hàng hóa dịch vụ
     [Tags]    theme     Theme_75      Theme_76     retail    dev    staging    live     sync
@@ -45,7 +45,6 @@ Cài đặt hiển thị hàng hóa và đặt hàng - trạng thái hàng hóa
     Kiểm tra tắt cho phép đặt hàng khi hết tồn kho
     Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng      ${ten_hh_het_hang}
     [Teardown]    close all browsers
-
 *** Keywords ***
 Lấy thông tin địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng

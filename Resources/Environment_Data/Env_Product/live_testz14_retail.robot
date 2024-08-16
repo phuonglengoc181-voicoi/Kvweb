@@ -43,4 +43,4 @@ ${platform}                 retail
 ${id_category_nuoc_ngot}    be801e6ac06f6c716fe77da18f47269b
 
 #web
-${header_pattern}                               //div[@id='header-pattern']
+${header_pattern}           //div[@id='header-pattern']
