@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  headlesschrome
+${browser}                  chrome
 ${web_url}                  https://stagingkvwebretailtestauto.kvpos.com/man/#
 ${website}                  https://stagingkvwebretailtestauto.stg-kiotvietweb.fun/
 ${retry}                    5
@@ -32,6 +32,8 @@ ${RETAILER_NAME}            stagingkvwebretailtestauto
 ${retailer_id}              2737
 ${api_gateway_url}          https://gateway.stg-kiotvietweb.fun/api
 ${api_gateway_kvw}          https://gateway.stg-kiotvietweb.fun/api
-
+${platform}                 retail
 #Data
 ${id_category_nuoc_ngot}    48884cfe40db89cb5ff45f269a6c9556
+#web
+${header_pattern}                               //div[@id='header-pattern']
