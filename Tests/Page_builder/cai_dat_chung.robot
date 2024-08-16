@@ -54,11 +54,12 @@ Testcase f5 trang danh sách bài viết xử lý việc edit Blog bị hết h�
     Click menu danh sách bài viết
     wait element and click          ${button_tao_bai_viet}
     wait until element is visible    ${title_hinh_anh_dai_dien_bai_viet}
-    FOR    ${i}    IN RANGE    2000
+    FOR    ${i}    IN RANGE    1500
         reload page
         sleep    3s
         ${check}    run keyword and return status    page should contain element    ${noti}
         run keyword if    ${check}    capture page screenshot
         exit for loop if    ${check}
     END
+    capture page screenshot
     [Teardown]    close all browsers
