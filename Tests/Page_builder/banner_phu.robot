@@ -1,129 +1,132 @@
 *** Settings ***
 Resource           ../../Web/Page_builder/page_builder.robot
-Resource           ../../Web/Page_builder/cai_dat_chung.robot
-Resource           ../../Web/Page_builder/banner_top.robot
+#Resource           ../../Web/Page_builder/cai_dat_chung.robot
+Resource           ../../Web/Page_builder/banner_phu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${banner_top_tren_website}                   //div[@id='section-banner-top']/div[2]
-${slide_banner_top_running_website}          //div[@id="section-banner-top"]//div[contains(@style,'--play: running')][1]
-${banner_top_hinh_anh_tren_website}          //div[@id='section-banner-top']/div//img
-${background_banner_top}                     //div[@id='section-banner-top']/div[2]/div
-${text_banner_top_theme}                     (//div[@class='rfm-child'])[last()]/p
+${banner_phu_tren_website}                   (//*[contains(@alt,'Banner phụ')])[1]
+${anh_banner_phu_1}                          (//div[contains(@id,"section-banner-extra")]//img)[1]
+${anh_banner_phu_2}                          (//div[contains(@id,"section-banner-extra")]//img)[2]
+${anh_banner_phu_3}                          (//div[contains(@id,"section-banner-extra")]//img)[3]
+${anh_banner_phu_4}                          (//div[contains(@id,"section-banner-extra")]//img)[4]
+${background_banner_phu}                     //p[text()='BANNER PHỤ']/parent::div/following-sibling::div/div
+${background_anh_gioi_thieu}                 (//div[contains(@id,'section_introduction')]/div/div/div/div)[last()]/div/div[2]
+
 *** Test Cases ***
 Bật/Tắt banner top
-    [Tags]    page_builder    banner_top     banner_top_01    retail    dev    staging    live
+#    [Tags]    page_builder    banner_phu     banner_phu_01    retail    dev    staging    live
     Đi đến page builder
-    Click menu banner top
-    Kiểm tra banner top đang bật thì click togger để tắt banner top
+    Click menu banner phụ
+    Kiểm tra banner phụ đang bật thì click togger để tắt banner phụ
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra không có banner top hiển thị trên website
+    Kiểm tra không có banner phụ hiển thị trên website
     @{windows}                          get window handles
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
-    Click menu banner top
-    Kiểm tra banner top đang tắt thì click togger để bật banner top
+    Click menu banner phụ
+    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[2]
-    Kiểm tra có banner top hiển thị trên website
+    Kiểm tra có banner phụ hiển thị trên website
     [Teardown]    close all browsers
 
-Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
-    [Tags]    page_builder    banner_top    banner_top_02    retail    dev    staging    live
+Thay đổi bố cục banner phụ
+    [Tags]    page_builder    banner_phu     banner_phu_02    retail    dev    staging    live
     Đi đến page builder
-    Click menu banner top
-    Chọn bố cục hiển thị là banner hình ảnh
+    Click menu banner phụ
+    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Chọn bố cục hiển thị là banner phụ kiểu 1
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra hiển thị banner top hình ảnh trên website
-    @{windows}                          get window handles
+    Kiểm tra hiển thị banner phụ kiểu 1 trên website
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
-    Click menu banner top
-    Chọn bố cục hiển thị là banner văn bản
+    Click menu banner phụ
+    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Chọn bố cục hiển thị là banner phụ kiểu 2
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[2]
-    Kiểm tra không hiển thị banner top hình ảnh trên website
+    Kiểm tra hiển thị banner phụ kiểu 2 trên website
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    Click menu banner phụ
+    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Chọn bố cục hiển thị là banner phụ kiểu 3
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[3]
+    Kiểm tra hiển thị banner phụ kiểu 3 trên website
     [Teardown]    close all browsers
 
-Đổi màu nền và màu văn bản banner top
-    [Tags]    page_builder     banner_top     banner_top_03    retail    dev    staging    live
+Thay đổi màu nền banner phụ
+    [Tags]    page_builder    banner_phu     banner_phu_03    retail    dev    staging    live
     Đi đến page builder
-    Click menu banner top
-    Đổi màu nền banner top
-    Đổi màu văn bản banner top
+    Click menu banner phụ
+    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Đổi màu nền banner phụ
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra hiển thị màu nền mới trên website    ${background_color_banner_top_pb}
-    Kiểm tra hiển thị màu văn bản mới trên website    ${mau_van_ban_banner_top_pb}
+    Kiểm tra hiển thị màu nền mới trên website      ${background_color_banner_top_pb}
     [Teardown]    close all browsers
 
-Sửa nội dung văn bản, kiểm tra tính năng đường dẫn văn bản và tính năng chạy slide banner top
-    [Tags]    page_builder    banner_top     banner_top_04    retail    dev    staging    live
+Thay ảnh banner phụ
+    [Tags]    page_builder    banner_phu     banner_phu_04    retail    dev    staging    live
     Đi đến page builder
-    Click menu banner top
-    Kiểm tra bố cục hiển thị Banner top đang là Banner văn bản
-    Kiểm tra tính năng chạy slide đang bật
-    Sửa nội dung văn bản banner top
-    Nhập link đường dẫn trong banner top
+    Click menu banner phụ
+    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Thay ảnh banner phụ
+    Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
+    Lấy link hình ảnh introduction 1 trong page builder
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra banner top có chạy slide
-    Kiểm tra hiển thị văn bản mới sau khi sửa nội dung banner top    ${noi_dung}
-    Kiểm tra khi click banner top sẽ có đường dẫn mở ra tab mới
+    Kiểm tra link hình ảnh banner phụ trên website giống với link ảnh trong page builder
     [Teardown]    close all browsers
 
 *** Keywords ***
-Kiểm tra khi click banner top sẽ có đường dẫn mở ra tab mới
-    [Arguments]    ${title}=Báo Dân trí
-    wait element and click    ${text_banner_top_theme}
-    @{window_titles}                          Get Window Titles
-    should contain    ${window_titles}[2]      ${title}
+Kiểm tra không có banner phụ hiển thị trên website
+    wait until page finish loading
+    page should not contain element    ${anh_banner_phu_1}
 
-Kiểm tra hiển thị văn bản mới sau khi sửa nội dung banner top
-    [Arguments]    ${noi_dung}
-    ${text_banner_top}    wait element and get text    (//div[@class='rfm-child'])[last()]/p
-    should be equal    ${text_banner_top}    ${noi_dung}
+Kiểm tra có banner phụ hiển thị trên website
+    wait until page finish loading
+    page should contain element    ${anh_banner_phu_1}
+
+Kiểm tra hiển thị banner phụ kiểu 1 trên website
+    wait until page finish loading
+    page should contain element    ${anh_banner_phu_2}
+    page should not contain element    ${anh_banner_phu_3}
+
+Kiểm tra hiển thị banner phụ kiểu 2 trên website
+    wait until page finish loading
+    page should contain element    ${anh_banner_phu_3}
+    page should not contain element    ${anh_banner_phu_4}
+
+Kiểm tra hiển thị banner phụ kiểu 3 trên website
+    wait until page finish loading
+    page should contain element    ${anh_banner_phu_4}
 
 Kiểm tra hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
-    ${background_banner_top_theme}     Get CSS Property Value       ${background_banner_top}       background-color
-    should be equal    ${background_banner_top_theme}    ${mau_nen_trong_pb}
+    ${background_banner_phu_theme}     Get CSS Property Value       ${background_banner_phu}       background-color
+    should be equal    ${background_banner_phu_theme}    ${mau_nen_trong_pb}
 
-Kiểm tra hiển thị màu văn bản mới trên website
-    [Arguments]    ${mau_trong_pb}
-    ${background_banner_top_theme}     Get CSS Property Value       ${text_banner_top_theme}       color
-    should be equal    ${background_banner_top_theme}    ${mau_trong_pb}
-
-Kiểm tra không có banner top hiển thị trên website
-    wait until page finish loading
-    page should not contain element    ${banner_top_tren_website}
-
-Kiểm tra có banner top hiển thị trên website
-    wait until page finish loading
-    page should contain element    ${banner_top_tren_website}
-
-Kiểm tra banner top có chạy slide
-    wait until page finish loading
-    page should contain element    ${slide_banner_top_running_website}
-
-Kiểm tra hiển thị banner top hình ảnh trên website
-    wait until page finish loading
-    page should contain element    ${banner_top_hinh_anh_tren_website}
-
-Kiểm tra không hiển thị banner top hình ảnh trên website
-    wait until page finish loading
-    page should not contain element    ${banner_top_hinh_anh_tren_website}
-
+Kiểm tra link hình ảnh banner phụ trên website giống với link ảnh trong page builder
+    [Arguments]    ${link}
+    ${check}    run keyword and return status    page should contain element    ${anh_banner_phu_1}
+    ${link_anh}    run keyword if    ${check}    get element attribute          ${anh_banner_phu_1}     src
+    ...    ELSE    Get CSS Property Value    ${background_anh_gioi_thieu}     background-image
+    should contain    ${link_anh}     ${link}

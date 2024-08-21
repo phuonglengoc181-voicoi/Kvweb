@@ -144,9 +144,9 @@ Hover button danh mục sản phẩm
     FOR    ${i}    IN RANGE    ${retry}
         wait element and click          ${button_danh_muc_san_pham}
         mouse over                      ${button_danh_muc_san_pham}
-        wait until element is visible    //button[text()='Danh mục sản phẩm']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
-        mouse over                      //button[text()='Danh mục sản phẩm']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
-        click element using js          //button[text()='Danh mục sản phẩm']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
+        wait until element is visible    //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
+        mouse over                      //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
+        click element using js          //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
         ${check}    run keyword and return status    wait until element is visible        //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc}"]
         exit for loop if    ${check}
         reload page
@@ -505,7 +505,12 @@ Click button thêm giỏ hàng
 Click button đọc thêm nội dung
     wait element and click    ${button_doc_them_noi_dung}
 
+Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm
+    ${sl_ton_kho}       wait element and get text        ${so_luong_sp_co_san}
+    set test variable    ${sl_ton_kho}    ${sl_ton_kho}
+
 *** Variables ***
+${so_luong_sp_co_san}                   //p[contains(text(),'Có sẵn')]/span
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${title_ket_qua_tim_kiem}               //*[text()[contains(.,'phù hợp với từ khóa')]]
 ${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]

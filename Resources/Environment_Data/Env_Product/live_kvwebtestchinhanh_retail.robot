@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  headlesschrome
+${browser}                  chrome
 ${web_url}                  https://kvwebtestchinhanh.kiotviet.vn/man/#
 ${website}                  https://kvwebtestchinhanh.kiotvietweb.vn/
 ${retry}                    5
@@ -27,13 +27,15 @@ ${iframe_GA}                //iframe[@id="iframe-analytics"]
 #Api
 ${API_URL}                  https://api-man1.kiotviet.vn/api
 ${BRANCH_ID}                302793
+${branch_id_chi_nhanh_trung_tam}       302793
+${branch_id_chi_nhanh_yet_kieu}        302815
 ${URL}                      https://api-man1.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
 
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            Citigo@123
-${RETAILER_NAME}            kvweb
+${RETAILER_NAME}            kvwebtestchinhanh
 ${retailer_id}              500614161
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api

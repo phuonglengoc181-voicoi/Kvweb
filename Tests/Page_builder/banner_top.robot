@@ -20,7 +20,6 @@ Bật/Tắt banner top
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Kiểm tra không có banner top hiển thị trên website
-    @{windows}                          get window handles
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     Click menu banner top
@@ -42,7 +41,6 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Kiểm tra hiển thị banner top hình ảnh trên website
-    @{windows}                          get window handles
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     Click menu banner top

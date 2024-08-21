@@ -10,20 +10,31 @@ Resource    ../../../Api/api_thiet_lap_dong_bo_kvw.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Variables ***
-${ma_hh_kv}                         coca500
-${ten_hh_kv}                        Coca chai 500ml
-${ten_danh_muc}                     Nước ngọt
-${ma_hh_het_hang}                   pepsi390
-${ten_hh_het_hang}                  Pepsi chai 390ml
-${ten_hh_km_web}                    Chai nước km web
-${ma_hh_km_web}                     chaikmweb
-${ma_hh_dich_vu}                    cocadichvu
-${ten_hh_dich_vu}                   Coca dịch vụ
-${ma_hh_ton_theo_chi_nhanh}         hhtontheochinhanh
 ${ten_hh_ton_theo_chi_nhanh}        Hàng hóa tồn theo chi nhánh
 *** Test Cases ***
 Kiểm tra đồng bộ tồn theo chi nhánh
     [Tags]    retail    dev    staging    live     branch_sync     branch_sync_01
-    API chọn chi nhánh đồng bộ website
+    Mở website      ${website}    ${browser}
+    Tìm kiếm sản phẩm theo tên sản phẩm                                             ${ten_hh_ton_theo_chi_nhanh}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm            ${ten_hh_ton_theo_chi_nhanh}
+    Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm
+    Get chi nhánh đang đồng bộ website và chọn chi nhánh còn lại để đồng bộ website
+    Kiểm tra số lượng tồn thay đổi sau khi đồng bộ sang chi nhánh khác              ${sl_ton_kho}
+    [Teardown]    close all browsers
 
 *** Keywords ***
+Get chi nhánh đang đồng bộ website và chọn chi nhánh còn lại để đồng bộ website
+    ${branch_sync_ref_id}    API get branch id chi nhánh đang đồng bộ website
+    run keyword if    '${branch_sync_ref_id}'=='${branch_id_chi_nhanh_trung_tam}'    API chọn chi nhánh đồng bộ website    ${branch_id_chi_nhanh_yet_kieu}
+...  ELSE      API chọn chi nhánh đồng bộ website    ${branch_id_chi_nhanh_trung_tam}
+
+Kiểm tra số lượng tồn thay đổi sau khi đồng bộ sang chi nhánh khác
+    [Arguments]    ${sl_ton_kho}
+    FOR    ${i}    IN RANGE    ${retry}
+        reload page
+        sleep    5s
+        ${sl_co_san}    Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm
+        ${check}    run keyword and return status    should not be equal    ${sl_ton_kho}    ${sl_co_san}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail      số lượng sản phẩm tồn kho không thay đổi
+    END
