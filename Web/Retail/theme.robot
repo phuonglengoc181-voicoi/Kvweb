@@ -506,8 +506,9 @@ Click button đọc thêm nội dung
     wait element and click    ${button_doc_them_noi_dung}
 
 Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm
-    ${sl_ton_kho}       wait element and get text        ${so_luong_sp_co_san}
-    set test variable    ${sl_ton_kho}    ${sl_ton_kho}
+    ${sl_co_san}       wait element and get text        ${so_luong_sp_co_san}
+    set test variable    ${sl_ton_kho}    ${sl_co_san}
+    [Return]    ${sl_co_san}
 
 *** Variables ***
 ${so_luong_sp_co_san}                   //p[contains(text(),'Có sẵn')]/span
@@ -527,13 +528,13 @@ ${textbox_tim_kiem_san_pham}            //input[@placeholder="Tìm kiếm sản 
 ${button_tim_kiem}                      //button[text()="Tìm kiếm"]
 ${logo}                                 ///div[contains(@class,"MuiBox-root")]/img[contains(@style,"box-sizing: border-box")]
 ${banner_main}                          //div[@class="swiper-slide swiper-slide-active"]
-${muibox_root_banner_top}               //div[@id="section-banner-top"]
-${muibox_root_header}                   //div[@id="section-header"]
-${muibox_root_banner_main}              //div[@id="section-banner"]
+${muibox_root_banner_top}               //div[contains(@id,'section-banner-top')]
+${muibox_root_header}                   //div[contains(@id,"header-pattern")]
+${muibox_root_banner_main}              //div[contains(@id,'section-banner') and not(contains(@id,'top')) and not(contains(@id,'extra')) and not(contains(@id,'brand'))]
 ${muibox_root_service}                  //div[contains(@id,"section-service")]
-${muibox_root_list_brand}               //div[@id="section-banner-brand"]
-${muibox_root_product_list}             //input[@placeholder="Tìm kiếm sản phẩm"]/ancestor::div[contains(@class,"MuiBox-root")][last()]/following-sibling::div[4]
-${muibox_root_banner_sub}               //div[@id="section-banner-extra"]
+${muibox_root_list_brand}               //div[contains(@id,"section-banner-brand")]
+${muibox_root_product_list}             //div[contains(@id,"section-product-list")]
+${muibox_root_banner_sub}               //div[contains(@id,'section-banner-extra')]
 ${muibox_root_footer}                   //div[contains(@id,"section-footer")]
 ${title_nuoc_ngot}                      //p[text()="Nước ngọt"]
 ${danh_muc_sp_nuoc_ngot}                //button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="Nước ngọt" and @texttype="text16R"]

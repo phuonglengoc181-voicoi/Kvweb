@@ -11,12 +11,16 @@ Resource          api_retail.robot
 API chọn chi nhánh đồng bộ website
     [Documentation]     đồng bộ web theo tên chi nhánh, hiển thị sl tồn kho
     [Arguments]     ${branch_id}
-    ${headers}     Create Dictionary        Authorization=${bearer_token}    Accept=application/json
-    ${body}    set variable    { "is_stocked": false, "promotion_formula_id": "", "amount_sale": "tonkho_dathang", "product_type_displayed": [ 2 ], "branch_sync_ref_id": ${branch_id}, "allow_order_when_out_stock": false }
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json
+    ${body}    catenate    { "is_stocked": false, "promotion_formula_id": "", "amount_sale": "tonkho_dathang", "product_type_displayed": [ 2 ], "branch_sync_ref_id": ${branch_id}, "allow_order_when_out_stock": false }
     Create Session    API     ${api_gateway_kvw}     headers=${headers}    verify=True
     ${response}=     Put Request    API    /v2/merchants/branch/retail/settings     data=${body}
     log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    201
+    log    ${response.json()}
+    log    ${response.status_code}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${response.status}    get value from json
+    should not be equal    ${response.status}    400
     [Return]      ${response}
 
 API get branch id chi nhánh đang đồng bộ website
