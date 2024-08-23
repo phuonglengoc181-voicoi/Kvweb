@@ -16,8 +16,6 @@ ${banner_tong_hop_1_checked}                    //*[text()='Banner tổng hợp 
 ${popup_huy_chinh_sua}                          //*[text()='Hủy chỉnh sửa']
 ${button_dong}                                  //button[text()='Đóng']
 ${button_xac_nhan_huy}                          //button[text()='Xác nhận hủy']
-${dropdown_button_chon_mau_nen}                 //p[text()='Màu nền']/following-sibling::div//button
-${button_chon_mau}                              //p[text()='Màu nền']/parent::div/following-sibling::div//button
 ${background_color}                             //div[@class="rcp-saturation"]
 ${con_tro_chon_mau_background}                  //div[@class='rcp-saturation-cursor']
 ${mau_nen_banner_chinh}                         //p[text()='Màu nền']/parent::div/following-sibling::div//button/parent::div/preceding-sibling::div
@@ -66,17 +64,6 @@ Chọn 1 bố cục khác với bố cục đang sử dụng
 
 Click button lưu nháp
     wait element and click    ${button_luu_nhap}
-
-Đổi màu nền banner chính
-    ${value}    Get CSS Property Value      ${button_chon_mau}    visibility
-    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_chon_mau_nen}
-    wait element and click    ${button_chon_mau}
-    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
-    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
-    ${background_color_banner_chinh_pb}    Get CSS Property Value       ${mau_nen_banner_chinh}       background-color
-    Press Keys    None   ESC
-    set test variable    ${background_color_banner_chinh_pb}    ${background_color_banner_chinh_pb}
 
 Nhập link đường dẫn ảnh slide 1 trong banner chính
     [Arguments]    ${link}=https://dantri.com.vn/

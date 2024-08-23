@@ -1,7 +1,7 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://kvweb.kiotviet.vn/man/#
-${website}                  https://kvweb.kiotvietweb.vn/
+${website}                  https://kvweb.kiotvietweb.vn
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30

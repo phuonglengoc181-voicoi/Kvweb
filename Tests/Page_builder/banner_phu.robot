@@ -10,11 +10,10 @@ ${anh_banner_phu_2}                          (//div[contains(@id,"section-banner
 ${anh_banner_phu_3}                          (//div[contains(@id,"section-banner-extra")]//img)[3]
 ${anh_banner_phu_4}                          (//div[contains(@id,"section-banner-extra")]//img)[4]
 ${background_banner_phu}                     //p[text()='BANNER PHỤ']/parent::div/following-sibling::div/div
-${background_anh_gioi_thieu}                 (//div[contains(@id,'section_introduction')]/div/div/div/div)[last()]/div/div[2]
-
 *** Test Cases ***
 Bật/Tắt banner top
 #    [Tags]    page_builder    banner_phu     banner_phu_01    retail    dev    staging    live
+    [Documentation]    chờ FE bỏ element hiển thị khi off pattern
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang bật thì click togger để tắt banner phụ
@@ -73,12 +72,12 @@ Thay đổi màu nền banner phụ
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
-    Đổi màu nền banner phụ
+    Đổi màu nền
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra hiển thị màu nền mới trên website      ${background_color_banner_top_pb}
+    Kiểm tra hiển thị màu nền mới trên website      ${background_color_pb}
     [Teardown]    close all browsers
 
 Thay ảnh banner phụ
@@ -88,12 +87,12 @@ Thay ảnh banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Thay ảnh banner phụ
     Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
-    Lấy link hình ảnh introduction 1 trong page builder
+    Lấy link hình ảnh banner phụ 1 trong page builder
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra link hình ảnh banner phụ trên website giống với link ảnh trong page builder
+    Kiểm tra link hình ảnh banner phụ trên website giống với link ảnh trong page builder    ${link}
     [Teardown]    close all browsers
 
 *** Keywords ***
@@ -126,7 +125,5 @@ Kiểm tra hiển thị màu nền mới trên website
 
 Kiểm tra link hình ảnh banner phụ trên website giống với link ảnh trong page builder
     [Arguments]    ${link}
-    ${check}    run keyword and return status    page should contain element    ${anh_banner_phu_1}
-    ${link_anh}    run keyword if    ${check}    get element attribute          ${anh_banner_phu_1}     src
-    ...    ELSE    Get CSS Property Value    ${background_anh_gioi_thieu}     background-image
+    ${link_anh}    get element attribute          ${anh_banner_phu_1}     src
     should contain    ${link_anh}     ${link}

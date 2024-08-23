@@ -18,20 +18,12 @@ ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/precedin
 ${button_chon_anh_1_banner_4/4}         //*[text()='Ảnh 1']/parent::div/following-sibling::div//button[text()='Chọn ảnh']
 ${banner_phu_kieu_1_checked}            //*[text()='Banner phụ kiểu 1']/parent::div/following-sibling::div//input[@checked]
 ${toggle_bat_tat_dich_vu}               //input[contains(@class,"PrivateSwitchBase-input")]
-${button_chon_mau_nen}                  //p[text()='Màu nền']/following-sibling::div//button
-${background_color}                     //div[@class="rcp-saturation"]
-${mau_nen_banner_phu}                   //*[text()='Chọn màu']/parent::div/preceding-sibling::div
 ${button_chon_anh}                      (//button[text()='Chọn ảnh'])[1]
 ${dropdown_button_noi_dung_chinh_sua}   //div[@id="extra-banner-section"]/div/div/button
-${tab_kho_anh_mau}                      //button[text()='Kho ảnh mẫu']
-${anh_unsplash_1}                       (//div[contains(@id,'unsplash')]//img)[1]
-${button_su_dung_anh}                   //button[text()='Sử dụng ảnh']
-${title_popup_cat_anh}                  //*[text()='Cắt ảnh']
-${button_luu}                           //*[text()='Lưu']
-${button_huy}                           //*[text()='Hủy']
-${anh_avar_introduction_1}              //img[@alt='Introduction 1']
+${anh_avar_banner_phu_1}                //img[@alt="Banner phụ 1"]
 ${toast_luu_nhap_thanh_cong}            //p[text()='Lưu nháp thành công']
 ${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
+${tab_kho_anh_mau}                      //button[text()='Kho ảnh mẫu']
 *** Keywords ***
 Click button sub banner back
     wait element and click    ${button_pb_subbanner_back}
@@ -91,40 +83,14 @@ Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click toggle sub banner display
 
-Đổi màu nền banner phụ
-    wait element and click    ${button_chon_mau_nen}
-    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
-    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
-    ${background_color_banner_top_pb}    Get CSS Property Value       ${mau_nen_banner_phu}       background-color
-    Press Keys    None   ESC
-    set test variable    ${background_color_banner_top_pb}    ${background_color_banner_top_pb}
-
 Thay ảnh banner phụ
     ${value}    Get CSS Property Value      ${button_chon_anh}    visibility
     run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_noi_dung_chinh_sua}
     wait element and click    ${button_chon_anh}
     wait until element is visible    ${tab_kho_anh_mau}
 
-Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
-    wait element and click               ${tab_kho_anh_mau}
-    wait element and click               ${anh_unsplash_1}
-    wait until element is enabled        ${button_su_dung_anh}
-    wait element and click               ${button_su_dung_anh}
-    wait until element is visible        ${title_popup_cat_anh}
-    sleep    5s
-    wait element and click               ${button_luu}
-    FOR    ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status    wait until element is not visible    ${title_popup_cat_anh}    30s
-        exit for loop if    ${check}
-        wait element and click    ${button_huy}
-        wait element and click               ${anh_unsplash_1}
-        wait element and click               ${button_su_dung_anh}
-        wait element and click               ${button_luu}
-    END
-
-Lấy link hình ảnh introduction 1 trong page builder
-    ${link}     get element attribute    ${anh_avar_introduction_1}     src
+Lấy link hình ảnh banner phụ 1 trong page builder
+    ${link}     get element attribute    ${anh_avar_banner_phu_1}     src
     set test variable       ${link}      ${link}
 
 Click button lưu

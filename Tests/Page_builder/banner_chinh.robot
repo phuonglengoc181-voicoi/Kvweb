@@ -54,12 +54,12 @@ Thay đổi màu nền banner chính
     [Tags]    page_builder    pb_banner_chinh    banner_chinh_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner chính
-    Đổi màu nền banner chính
+    Đổi màu nền
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra banner chính hiển thị màu nền mới trên website    ${background_color_banner_chinh_pb}
+    Kiểm tra banner chính hiển thị màu nền mới trên website    ${background_color_pb}
     [Teardown]    close all browsers
 
 Kiểm tra tính năng đường dẫn link banner chính

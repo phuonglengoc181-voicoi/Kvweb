@@ -14,6 +14,7 @@ ${button_PC}                                    //button[text()='Áp dụng']/an
 ${button_mobile}                                //button[text()='Áp dụng']/ancestor::div[3]/div[2]//button[2]
 ${title_chinh_sua_giao_dien}                    //p[text()='Chỉnh sửa giao diện']
 ${popup_ap_dung_thanh_cong}                     //*[text()='Áp dụng thành công']
+${link_xem_website}                             //*[text()='Áp dụng thành công']/parent::*/following-sibling::*//a[@href="${website}"]
 ${button_close_popup_ap_dung_thanh_cong}        //*[text()='Áp dụng thành công']/parent::div/preceding-sibling::div/button
 ${menu_banner_top}                              //*[text()='Banner top']
 ${menu_dau_trang}                               //*[text()='Đầu trang']
@@ -27,7 +28,16 @@ ${menu_logo_thuong_hieu}                        //*[text()='Logo thương hiệu
 ${menu_chan_trang}                              //*[text()='Chân trang']
 ${iframe_pb_preview}                            //iframe[@id='frameEle']
 ${button_xem_website}                           //button[text()='Xem Website']
-
+${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
+${anh_unsplash_1}                               (//div[contains(@id,'unsplash')]//img)[1]
+${button_su_dung_anh}                           //button[text()='Sử dụng ảnh']
+${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
+${button_luu}                                   //*[text()='Lưu']
+${button_huy}                                   //*[text()='Hủy']
+${background_color}                             //div[@class="rcp-saturation"]
+${mau_nen}                                      //*[text()='Chọn màu']/parent::div/preceding-sibling::div
+${button_chon_mau_nen}                          //button[text()='Chọn màu']
+${dropdown_button_mau_nen}                      //p[text()='Màu nền']/following-sibling::div/button
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -117,3 +127,32 @@ Kiểm tra tính năng button preview page builder giao diện Mobile
     select frame    ${iframe_pb_preview}
     ${width_mobile}    Get CSS Property Value      ${header_pattern}      width
     should contain    ${width_mobile}    424px
+
+Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
+    wait element and click               ${tab_kho_anh_mau}
+    wait element and click               ${anh_unsplash_1}
+    wait until element is enabled        ${button_su_dung_anh}
+    wait element and click               ${button_su_dung_anh}
+    wait until element is visible        ${title_popup_cat_anh}
+    sleep    5s
+    wait element and click               ${button_luu}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    wait until element is not visible    ${title_popup_cat_anh}    30s
+        exit for loop if    ${check}
+        wait element and click    ${button_huy}
+        wait element and click               ${anh_unsplash_1}
+        wait element and click               ${button_su_dung_anh}
+        wait element and click               ${button_luu}
+    END
+
+Đổi màu nền
+    ${check}    run keyword and return status    page should contain element    ${dropdown_button_mau_nen}
+    ${value}    run keyword if    '${check}'    Get CSS Property Value      ${button_chon_mau_nen}    visibility
+    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_mau_nen}
+    wait element and click    ${button_chon_mau_nen}
+    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
+    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
+    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
+    ${background_color_pb}    Get CSS Property Value       ${mau_nen}       background-color
+    Press Keys    None   ESC
+    set test variable    ${background_color_pb}    ${background_color_pb}

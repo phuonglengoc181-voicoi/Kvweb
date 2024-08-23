@@ -19,8 +19,9 @@ API chọn chi nhánh đồng bộ website
     log    ${response.json()}
     log    ${response.status_code}
     Should Be Equal As Strings    ${response.status_code}    200
-    ${response.status}    get value from json
-    should not be equal    ${response.status}    400
+    ${status}    get value from json    ${response.json()}    $..status
+    ${status}    set variable     ${status}[0]
+    should not be equal as strings    ${status}    400
     [Return]      ${response}
 
 API get branch id chi nhánh đang đồng bộ website

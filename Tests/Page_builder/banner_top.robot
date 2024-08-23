@@ -35,6 +35,7 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     [Tags]    page_builder    banner_top    banner_top_02    retail    dev    staging    live
     Đi đến page builder
     Click menu banner top
+    Kiểm tra banner top đang tắt thì click togger để bật banner top
     Chọn bố cục hiển thị là banner hình ảnh
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
@@ -56,13 +57,14 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     [Tags]    page_builder     banner_top     banner_top_03    retail    dev    staging    live
     Đi đến page builder
     Click menu banner top
-    Đổi màu nền banner top
+    Kiểm tra banner top đang tắt thì click togger để bật banner top
+    Đổi màu nền
     Đổi màu văn bản banner top
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra hiển thị màu nền mới trên website    ${background_color_banner_top_pb}
+    Kiểm tra hiển thị màu nền mới trên website    ${background_color_pb}
     Kiểm tra hiển thị màu văn bản mới trên website    ${mau_van_ban_banner_top_pb}
     [Teardown]    close all browsers
 
@@ -70,6 +72,7 @@ Sửa nội dung văn bản, kiểm tra tính năng đường dẫn văn bản v
     [Tags]    page_builder    banner_top     banner_top_04    retail    dev    staging    live
     Đi đến page builder
     Click menu banner top
+    Kiểm tra banner top đang tắt thì click togger để bật banner top
     Kiểm tra bố cục hiển thị Banner top đang là Banner văn bản
     Kiểm tra tính năng chạy slide đang bật
     Sửa nội dung văn bản banner top

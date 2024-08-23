@@ -19,7 +19,6 @@ ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành c�
 ${section_banner_top}                           //div[@id='section-banner-top']
 ${checkbox_chay_slide_checked}                  //p[text()='Chạy slide']/preceding-sibling::span/input[@checked]
 ${checkbox_chay_slide}                          //p[text()='Chạy slide']/preceding-sibling::span/input
-${button_chon_mau_nen}                          //p[text()='Màu nền']/following-sibling::div//button
 ${button_chon_mau_van_ban}                      //p[text()='Màu văn bản']/following-sibling::div//button
 ${background_color}                             //div[@class="rcp-saturation"]
 ${con_tro_chon_mau_background}                  //div[@class='rcp-saturation-cursor']
@@ -63,15 +62,6 @@ Click button đổi màu văn bản
 Click button lưu
     wait element and click    ${button_luu_nhap}
     element should be visible    ${toast_luu_nhap_thanh_cong}
-
-Đổi màu nền banner top
-    wait element and click    ${button_chon_mau_nen}
-    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
-    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
-    ${background_color_banner_top_pb}    Get CSS Property Value       ${mau_nen_banner_top}       background-color
-    Press Keys    None   ESC
-    set test variable    ${background_color_banner_top_pb}    ${background_color_banner_top_pb}
 
 Đổi màu văn bản banner top
     wait element and click    ${button_chon_mau_van_ban}
