@@ -20,6 +20,7 @@ Bật/Tắt pattern giới thiệu
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang bật thì click togger để tắt pattern giới thiệu
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -30,6 +31,7 @@ Bật/Tắt pattern giới thiệu
     Tắt popup áp dụng thành công
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -43,6 +45,8 @@ Thay đổi bố cục pattern giới thiệu
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
     Chọn bố cục là pattern giới thiệu 1
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -52,6 +56,8 @@ Thay đổi bố cục pattern giới thiệu
     Tắt popup áp dụng thành công
     Click menu giới thiệu
     Chọn bố cục là pattern giới thiệu 2
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -61,6 +67,8 @@ Thay đổi bố cục pattern giới thiệu
     Tắt popup áp dụng thành công
     Click menu giới thiệu
     Chọn bố cục là pattern giới thiệu 3
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -70,6 +78,8 @@ Thay đổi bố cục pattern giới thiệu
     Tắt popup áp dụng thành công
     Click menu giới thiệu
     Chọn bố cục là pattern giới thiệu 4
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -79,6 +89,8 @@ Thay đổi bố cục pattern giới thiệu
     Tắt popup áp dụng thành công
     Click menu giới thiệu
     Chọn bố cục là pattern giới thiệu 5
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -91,12 +103,13 @@ Thay đổi màu nền giới thiệu
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
-    Đổi màu nền pattern giới thiệu
+    Đổi màu nền
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website    ${background_color_pb_gioi_thieu}
+    Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website    ${background_color_pb}
     [Teardown]    close all browsers
 
 Chỉnh sửa tiêu đề,mô tả và thay ảnh pattern giới thiệu
@@ -105,6 +118,7 @@ Chỉnh sửa tiêu đề,mô tả và thay ảnh pattern giới thiệu
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
     Chọn bố cục là pattern giới thiệu 1
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Tắt popup áp dụng thành công
     Click menu giới thiệu
@@ -113,6 +127,7 @@ Chỉnh sửa tiêu đề,mô tả và thay ảnh pattern giới thiệu
     Thay ảnh giới thiệu
     Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     Lấy link hình ảnh introduction 1 trong page builder
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -180,8 +195,10 @@ Kiểm tra website hiển thị pattern giới thiệu loại 5
 
 Kiểm tra pattern giới thiệu hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
-    ${value}     Get CSS Property Value       ${pattern_gioi_thieu_tren_website}       background
-    should contain    ${value}    ${mau_nen_trong_pb}
+    ${background_pattern_introduction_theme}     Get CSS Property Value       ${pattern_gioi_thieu_tren_website}       background
+    ${mau_nen_trong_pb}    remove string    ${mau_nen_trong_pb}    rgba  rgb    (    )
+    ${background_pattern_introduction_theme}      remove string    ${background_pattern_introduction_theme}     rgba    rgb    (    ) none repeat scroll 0% 0% / auto padding-box border-box
+    should contain      ${mau_nen_trong_pb}     ${background_pattern_introduction_theme}
 
 Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề giới thiệu
     [Arguments]    ${tieu_de}

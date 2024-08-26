@@ -2,9 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
-Resource    page_builder.robot
 *** Variables ***
-${button_pb_topbanner_back}                     //*[text()='Banner top']/preceding-sibling::button
 ${toggle_pb_topbanner_display}                  //*[text()='Banner top']/parent::div/following-sibling::span
 ${button_xac_nhan_huy}                          //button[text()='Xác nhận hủy']
 ${title_popup_huy_chinh_sua}                    //p[text()='Hủy chỉnh sửa']
@@ -26,7 +24,7 @@ ${mau_nen_banner_top}                           //p[text()='Màu nền']/followi
 ${mau_van_ban_banner_top}                       //p[text()='Màu văn bản']/following-sibling::div/div[1]
 ${input_textbox_noi_dung_banner_top}            //textarea[1]
 ${input_textbox_nhap_duong_dan_banner_top}      //input[@placeholder='Nhập đường dẫn https']
-
+${button_pb_topbanner_back}                     //*[text()='Banner top']/preceding-sibling::button
 *** Keywords ***
 Click button top banner back
     wait element and click    ${button_pb_topbanner_back}

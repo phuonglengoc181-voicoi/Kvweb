@@ -3,6 +3,7 @@ Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
 *** Variables ***
+${button_pb_introduction_back}                  //*[text()='Giới thiệu']/preceding-sibling::button
 ${button_bat_noi_dung}                          //button[text()='Bật nội dung']
 ${toggle_pb_gioi_thieu_display}                 //*[text()='Giới thiệu']/parent::div/following-sibling::span
 ${button_thay_doi_pb_gioi_thieu}                //button[text()='Thay đổi']
@@ -67,19 +68,6 @@ Chọn bố cục là pattern giới thiệu 5
     run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${bo_cuc_loai_5}
 
-Đổi màu nền pattern giới thiệu
-    ${value}    Get CSS Property Value      ${button_chon_mau}    visibility
-    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_chon_mau_nen}
-    wait element and click    ${button_chon_mau}
-    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
-    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
-    ${background_color_pb_gioi_thieu}    Get CSS Property Value       ${mau_nen_pattern_gioi_thieu}       background-color
-    ${background_color_pb_gioi_thieu}    replace string    ${background_color_pb_gioi_thieu}    rgba     rgb
-    ${background_color_pb_gioi_thieu}    replace string    ${background_color_pb_gioi_thieu}    , 1)     )
-    Press Keys    None   ESC
-    set test variable    ${background_color_pb_gioi_thieu}    ${background_color_pb_gioi_thieu}
-
 Sửa tiêu đề pattern giới thiệu
     [Arguments]    ${noi_dung}=random
     ${text}                  generate random string      20    [LETTERS][NUMBERS]
@@ -126,8 +114,6 @@ Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
         wait element and click               ${button_su_dung_anh}
         wait element and click               ${button_luu}
     END
-
-
 
 Lấy link hình ảnh introduction 1 trong page builder
     ${link}     get element attribute    ${anh_avar_introduction_1}     src

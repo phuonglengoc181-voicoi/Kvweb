@@ -7,10 +7,12 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 Thay đổi hàng hóa kiểu 1
-#    [Tags]    page_builder    pb_hang_hoa    hang_hoa_01    retail    dev    staging    live
+    [Tags]    page_builder    pb_hang_hoa    hang_hoa_01    retail    dev    staging    live
     Đi đến page builder
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 1
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -21,6 +23,8 @@ Thay đổi hàng hóa kiểu 1
 
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 2
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -31,6 +35,8 @@ Thay đổi hàng hóa kiểu 1
 
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 3
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -41,6 +47,8 @@ Thay đổi hàng hóa kiểu 1
 
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 4
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -51,6 +59,8 @@ Thay đổi hàng hóa kiểu 1
 
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 5
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -61,6 +71,8 @@ Thay đổi hàng hóa kiểu 1
 
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 6
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -71,6 +83,8 @@ Thay đổi hàng hóa kiểu 1
 
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 7
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -81,18 +95,21 @@ Thay đổi hàng hóa kiểu 1
 
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 8
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[8]
     Kiểm tra website hiển thị bố cục hàng hóa kiểu 8
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 
 Chỉnh sửa số lượng nhóm hàng hiển thị
     [Tags]    page_builder    pb_hang_hoa    hang_hoa_02    retail    dev    staging    live
     Đi đến page builder
     Click menu hàng hóa
     Chọn số lượng nhóm hàng hóa hiển thị
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -116,34 +133,42 @@ Kiểm tra khi click button thiết lập nhóm hàng hóa sẽ mở thêm tab D
 
 Kiểm tra website hiển thị đúng số lượng nhóm hàng hóa
     [Arguments]    ${so_luong}
-    run keyword if    '${so_luong}'=='5'    page should contain element    ${nhom_hh_5}
-    ...    ELSE IF    '${so_luong}'=='10'     page should contain element    ${nhom_hh_6}
-    ...    ELSE     page should contain element    ${nhom_hh_11}
-    run keyword if    '${so_luong}'=='5'    page should not contain element       ${nhom_hh_6}
-    ...    ELSE       '${so_luong}'=='10'     page should not contain element       ${nhom_hh_11}
+    run keyword if    '${so_luong}'=='5'    page should contain element    ${nhom_hh_so_5}
+    ...    ELSE IF    '${so_luong}'=='10'     page should contain element    ${nhom_hh_so_6}
+    ...    ELSE     page should contain element    ${nhom_hh_so_11}
+    run keyword if    '${so_luong}'=='5'    page should not contain element       ${nhom_hh_so_6}
+    ...    ELSE       '${so_luong}'=='10'     page should not contain element       ${nhom_hh_so_11}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 1
+    wait until page finish loading
     page should contain element         ${section_hh_kieu_1}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 2
+    wait until page finish loading
     page should contain element         ${section_hh_kieu_2}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 3
+    wait until page finish loading
     page should contain element         ${section_hh_kieu_3}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 4
+    wait until page finish loading
     page should contain element         ${section_hh_kieu_4}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 5
+    wait until page finish loading
     page should contain element         ${section_hh_kieu_5}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 6
+    wait until page finish loading
     page should contain element         ${section_hh_kieu_6}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 7
+    wait until page finish loading
     page should contain element         ${section_hh_kieu_7}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 8
+    wait until page finish loading
     page should contain element         ${section_hh_kieu_8}
 
 *** Variables ***
@@ -156,7 +181,7 @@ ${section_hh_kieu_5}            //div[@id='section-product-list-5']
 ${section_hh_kieu_6}            //div[@id='section-product-list-6']
 ${section_hh_kieu_7}            //div[@id='section-product-list-7']
 ${section_hh_kieu_8}            //div[@id='section-product-list-8']
-${nhom_hh_5}                    //div[@id='productList-4']
-${nhom_hh_6}                    //div[@id='productList-6']
-${nhom_hh_11}                   //div[@id='productList-10']
+${nhom_hh_so_5}                 //div[@id='productList-4']
+${nhom_hh_so_6}                 //div[@id='productList-6']
+${nhom_hh_so_11}                //div[@id='productList-10']
 ${text_gioi_thieu_danh_sach_nhom_hang}      //p[text()='Tùy chỉnh hiển thị nhóm hàng lên website theo nhu cầu của bạn']

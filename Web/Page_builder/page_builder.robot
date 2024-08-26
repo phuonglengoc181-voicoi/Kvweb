@@ -5,6 +5,7 @@ Resource    ../Retail/kvpos.robot
 Resource    ../../Api/api_merchants.robot
 
 *** Variables ***
+${title_chon_mau_sac_chu_de}                    //*[text()='Chọn màu sắc chủ đề:']
 ${mau_chu_de_dau_tien}                          //*[text()='Chọn màu sắc chủ đề:']/following-sibling::*[1]/div[1]
 ${button_xem_truoc}                             //button[text()='Xem trước']
 ${button_xuat_ban}                              //button[text()='Xuất bản']
@@ -38,6 +39,19 @@ ${background_color}                             //div[@class="rcp-saturation"]
 ${mau_nen}                                      //*[text()='Chọn màu']/parent::div/preceding-sibling::div
 ${button_chon_mau_nen}                          //button[text()='Chọn màu']
 ${dropdown_button_mau_nen}                      //p[text()='Màu nền']/following-sibling::div/button
+${button_pb_topbanner_back}                     //*[text()='Banner top']/preceding-sibling::button
+${button_pb_header_back}                        //*[text()='Đầu trang']/preceding-sibling::button
+${button_pb_banner_chinh_back}                  //*[text()='Banner chính']/preceding-sibling::button
+${button_pb_subbanner_back}                     //*[text()='Banner phụ']/preceding-sibling::button
+${button_pb_chan_trang_back}                    //*[text()='Chân trang']/preceding-sibling::button
+${button_pb_dich_vu_back}                       //*[text()='Dịch vụ']/preceding-sibling::button
+${button_pb_introduction_back}                  //*[text()='Giới thiệu']/preceding-sibling::button
+${button_pb_productlist_back}                   //*[text()='Hàng hoá']/preceding-sibling::button
+${button_pb_thuong_hieu_back}                   //*[text()='Thương hiệu']/preceding-sibling::button
+${button_pb_nhom_hang_hoa_back}                 //*[text()='Nhóm hàng hoá']/preceding-sibling::button
+${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
+${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
+${button_back_chon_bo_cuc}                      //*[text()='Chọn bố cục']/preceding-sibling::button
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -62,48 +76,65 @@ Click button xuất bản
     wait element and click    ${button_xuat_ban}
 
 Click menu banner top
-    wait element and click    ${menu_banner_top}
+    wait element and click           ${menu_banner_top}
+    wait until element is visible    ${button_pb_topbanner_back}        30s
 
 Click menu đầu trang
-    wait element and click    ${menu_dau_trang}
+    wait element and click           ${menu_dau_trang}
+    wait until element is visible    ${button_pb_header_back}           30s
 
 Click menu banner chính
-    wait element and click    ${menu_banner_chinh}
+    wait element and click           ${menu_banner_chinh}
+    wait until element is visible    ${button_pb_banner_chinh_back}     30s
 
 Click menu nhóm hàng hóa
-    wait element and click    ${menu_nhom_hang_hoa}
+    wait element and click           ${menu_nhom_hang_hoa}
+    wait until element is visible    ${button_pb_nhom_hang_hoa_back}    30s
 
 Click menu hàng hóa
-    wait element and click    ${menu_hang_hoa}
+    wait element and click           ${menu_hang_hoa}
+    wait until element is visible    ${button_pb_productlist_back}      30s
 
 Click menu giới thiệu
-    wait element and click    ${menu_gioi_thieu}
+    wait element and click           ${menu_gioi_thieu}
+    wait until element is visible    ${button_pb_introduction_back}     30s
 
 Click menu dịch vụ
-    wait element and click    ${menu_dich_vu}
-    sleep    2s
+    wait element and click           ${menu_dich_vu}
+    wait until element is visible    ${button_pb_dich_vu_back}          30s
 
 Click menu banner phụ
-    wait element and click    ${menu_banner_phu}
-    sleep    2s
+    wait element and click           ${menu_banner_phu}
+    wait until element is visible    ${button_pb_subbanner_back}        30s
 
 Click menu logo thương hiệu
-    wait element and click    ${menu_logo_thuong_hieu}
-    sleep    2s
+    wait element and click           ${menu_logo_thuong_hieu}
+    wait until element is visible    ${button_pb_thuong_hieu_back}      30s
 
 Click menu chân trang
-    wait element and click    ${menu_chan_trang}
+    wait element and click           ${menu_chan_trang}
+    wait until element is visible    ${button_pb_chan_trang_back}       30s
+
+Click button back trong phần chọn bố cục
+    wait element and click    ${button_back_chon_bo_cuc}
+
+Click button lưu nháp
+    ${check}    run keyword and return status    wait element and click           ${button_luu_nhap}
+    run keyword if    ${check}      wait until element is visible        ${toast_luu_nhap_thanh_cong}
+    run keyword if    ${check}      wait until element is visible        ${title_chon_mau_sac_chu_de}
 
 Click button áp dụng trong page builder
     sleep    0.5s
     click element using js    ${button_ap_dung}
     wait until page contains element    ${popup_ap_dung_thanh_cong}    15s
+    wait until page finish loading
 
 Click button xem website sau khi áp dụng thành công
     Wait Element And Click      ${button_xem_website}
 
 Tắt popup áp dụng thành công
     Wait Element And Click      ${button_close_popup_ap_dung_thanh_cong}
+    wait until element is not visible    ${popup_ap_dung_thanh_cong}
 
 Kiểm tra đang ở giao diện Page Builder
     page should contain element    ${title_chinh_sua_giao_dien}

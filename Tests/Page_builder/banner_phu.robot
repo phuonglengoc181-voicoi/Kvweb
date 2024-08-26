@@ -17,6 +17,7 @@ Bật/Tắt banner top
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang bật thì click togger để tắt banner phụ
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -27,6 +28,7 @@ Bật/Tắt banner top
     Tắt popup áp dụng thành công
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -40,6 +42,8 @@ Thay đổi bố cục banner phụ
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Chọn bố cục hiển thị là banner phụ kiểu 1
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -50,6 +54,8 @@ Thay đổi bố cục banner phụ
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Chọn bố cục hiển thị là banner phụ kiểu 2
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -60,6 +66,8 @@ Thay đổi bố cục banner phụ
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Chọn bố cục hiển thị là banner phụ kiểu 3
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -73,6 +81,7 @@ Thay đổi màu nền banner phụ
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Đổi màu nền
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -88,6 +97,7 @@ Thay ảnh banner phụ
     Thay ảnh banner phụ
     Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     Lấy link hình ảnh banner phụ 1 trong page builder
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles

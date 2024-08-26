@@ -2,8 +2,8 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+
 *** Variables ***
-${button_pb_banner_chinh_back}                  //*[text()='Banner chính']/preceding-sibling::button
 ${button_back_chon_bo_cuc}                      //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
 ${banner_tong_hop_1}                            //*[text()='Banner tổng hợp 1']
@@ -20,6 +20,7 @@ ${background_color}                             //div[@class="rcp-saturation"]
 ${con_tro_chon_mau_background}                  //div[@class='rcp-saturation-cursor']
 ${mau_nen_banner_chinh}                         //p[text()='Màu nền']/parent::div/following-sibling::div//button/parent::div/preceding-sibling::div
 ${input_textbox_nhap_duong_dan_anh_slide_1}     (//p[text()='Ảnh slide 1']/parent::div/following-sibling::div)[last()]//input
+${button_pb_banner_chinh_back}                  //*[text()='Banner chính']/preceding-sibling::button
 *** Keywords ***
 Click button back banner chính
     wait element and click    ${button_pb_banner_chinh_back}

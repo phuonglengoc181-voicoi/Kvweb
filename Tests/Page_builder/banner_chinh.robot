@@ -16,6 +16,8 @@ Thay đổi bố cục banner chính
     Đi đến page builder
     Click menu banner chính
     Chọn bố cục hiển thị là banner tổng hợp 1
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -25,6 +27,8 @@ Thay đổi bố cục banner chính
     Tắt popup áp dụng thành công
     Click menu banner chính
     Chọn bố cục hiển thị là banner tổng hợp 2
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -34,6 +38,8 @@ Thay đổi bố cục banner chính
     Tắt popup áp dụng thành công
     Click menu banner chính
     Chọn bố cục hiển thị là banner tổng hợp 3
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -43,6 +49,8 @@ Thay đổi bố cục banner chính
     Tắt popup áp dụng thành công
     Click menu banner chính
     Chọn bố cục hiển thị là banner 1 hình ảnh
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -55,6 +63,7 @@ Thay đổi màu nền banner chính
     Đi đến page builder
     Click menu banner chính
     Đổi màu nền
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -67,6 +76,7 @@ Kiểm tra tính năng đường dẫn link banner chính
     Đi đến page builder
     Click menu banner chính
     Nhập link đường dẫn ảnh slide 1 trong banner chính
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles

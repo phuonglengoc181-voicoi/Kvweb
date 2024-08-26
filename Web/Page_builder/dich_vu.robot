@@ -106,15 +106,15 @@ Sửa tiêu đề đầu tiên trong pattern dịch vụ
     press keys    None    BACKSPACE
     wait element and input text    ${input_textbox_tieu_de_dich_vu_1}    ${tieu_de}
 
-Đổi màu nền pattern dịch vụ
-    ${value}    Get CSS Property Value      ${button_chon_mau}    visibility
-    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_chon_mau_nen}
-    wait element and click    ${button_chon_mau}
-    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
-    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
-    ${background_color_pb_dich_vu}    Get CSS Property Value       ${mau_nen_pattern_gioi_thieu}       background-color
-    ${background_color_pb_dich_vu}    replace string    ${background_color_pb_dich_vu}    rgba     rgb
-    ${background_color_pb_dich_vu}    replace string    ${background_color_pb_dich_vu}    , 1)     )
-    Press Keys    None   ESC
-    set test variable    ${background_color_pb_dich_vu}    ${background_color_pb_dich_vu}
+#Đổi màu nền pattern dịch vụ
+#    ${value}    Get CSS Property Value      ${button_chon_mau}    visibility
+#    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_chon_mau_nen}
+#    wait element and click    ${button_chon_mau}
+#    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
+#    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
+#    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
+#    ${background_color_pb_dich_vu}    Get CSS Property Value       ${mau_nen_pattern_gioi_thieu}       background-color
+#    ${background_color_pb_dich_vu}    replace string    ${background_color_pb_dich_vu}    rgba     rgb
+#    ${background_color_pb_dich_vu}    replace string    ${background_color_pb_dich_vu}    , 1)     )
+#    Press Keys    None   ESC
+#    set test variable    ${background_color_pb_dich_vu}    ${background_color_pb_dich_vu}

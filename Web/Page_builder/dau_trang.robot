@@ -3,7 +3,6 @@ Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
 *** Variables ***
-${button_pb_header_back}                    //*[text()='Đầu trang']/preceding-sibling::button
 ${button_close_huy_chinh_sua}               //p[text()="Hủy chỉnh sửa"]/following-sibling::button
 ${button_xac_nhan_huy}                      //button[text()='Xác nhận hủy']
 ${button_thay_doi_bo_cuc_hien_thi}          //button[text()='Thay đổi']
@@ -24,6 +23,7 @@ ${input_textbox_hotline}                    //input[@placeholder='Nhập số đ
 ${thong_tin_cua_hang}                       //p[text()='Thông tin cửa hàng']
 ${dropdown_button_logo}                     //p[text()='Logo']/parent::div/following-sibling::div
 ${dropdown_button_hotline}                  //p[text()='Hotline']/parent::div/following-sibling::div
+${button_pb_header_back}                    //*[text()='Đầu trang']/preceding-sibling::button
 *** Keywords ***
 Chọn bố cục hiển thị là đầu trang kiểu 1
     run keyword and ignore error    Click button thay đổi bố cục hiển thị

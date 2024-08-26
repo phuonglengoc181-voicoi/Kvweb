@@ -28,6 +28,7 @@ Kiểm tra tính năng áp dụng trong Page Builder
     [Tags]    page_builder      cai_dat_chung     page_builder_03    retail     salon     hotel     dev    staging    live
     Đi đến page builder
     Kiểm tra đang ở giao diện Page Builder
+    Click button lưu nháp
     Click button áp dụng trong page builder
     [Teardown]    close all browsers
 

@@ -15,6 +15,7 @@ Bật/Tắt banner top
     Đi đến page builder
     Click menu banner top
     Kiểm tra banner top đang bật thì click togger để tắt banner top
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -24,6 +25,7 @@ Bật/Tắt banner top
     Tắt popup áp dụng thành công
     Click menu banner top
     Kiểm tra banner top đang tắt thì click togger để bật banner top
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -37,6 +39,8 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     Click menu banner top
     Kiểm tra banner top đang tắt thì click togger để bật banner top
     Chọn bố cục hiển thị là banner hình ảnh
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -46,6 +50,8 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     Tắt popup áp dụng thành công
     Click menu banner top
     Chọn bố cục hiển thị là banner văn bản
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -60,6 +66,7 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     Kiểm tra banner top đang tắt thì click togger để bật banner top
     Đổi màu nền
     Đổi màu văn bản banner top
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -77,6 +84,7 @@ Sửa nội dung văn bản, kiểm tra tính năng đường dẫn văn bản v
     Kiểm tra tính năng chạy slide đang bật
     Sửa nội dung văn bản banner top
     Nhập link đường dẫn trong banner top
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles

@@ -5,7 +5,9 @@ Resource    ../Retail/kvpos.robot
 
 *** Keywords ***
 Click button thay đổi bố cục hiển thị
+    wait until page finish loading
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}
+    wait until element is visible    ${title_chon_bo_cuc}
 
 Chọn bố cục hiển thị là nhóm hàng hóa 1
     run keyword and ignore error    Click button thay đổi bố cục hiển thị
@@ -53,6 +55,7 @@ Click button thiết lập nhóm hàng hóa
     wait element and click          ${button_thiet_lap_nhom_hang_hoa}
 
 *** Variables ***
+${button_pb_productlist_back}                   //*[text()='Hàng hoá']/preceding-sibling::button
 ${button_thiet_lap_nhom_hang_hoa}               //button[text()=' Thiết lập nhóm hàng hoá']
 ${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
 ${nhom_hh_1}                                    //*[text()='Nhóm hàng hóa 1']
@@ -64,3 +67,4 @@ ${nhom_hh_6}                                    //*[text()='Nhóm hàng hóa 6']
 ${nhom_hh_7}                                    //*[text()='Nhóm hàng hóa 7']
 ${nhom_hh_8}                                    //*[text()='Nhóm hàng hóa 8']
 ${sl_hien_thi}                                  //div[contains(text(),'nhóm hàng')]
+${title_chon_bo_cuc}                            //p[text()='Chọn bố cục']

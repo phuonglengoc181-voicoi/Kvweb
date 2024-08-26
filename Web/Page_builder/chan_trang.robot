@@ -7,7 +7,6 @@ Resource    ../../Web/Kiot_viet/thiet_lap_website.robot
 ${button_pb_chan_trang_back}            //*[text()='Chân trang']/preceding-sibling::button
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_thay_doi_bo_cuc_hien_thi}      //button[text()='Thay đổi']
-${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
 ${toggle_bat_tat_logo_thuong_hieu}      //input[contains(@class,"PrivateSwitchBase-input")]/parent::span/parent::span
 ${popup_huy_chinh_sua}                  //*[text()='Hủy chỉnh sửa']
 ${button_dong}                          //button[text()='Đóng']
@@ -39,9 +38,6 @@ Click button xác nhận hủy trong popup hủy chỉnh sửa
 
 Click button chọn ảnh 1
     wait element and click    ${button_chon_anh_1}
-
-Click button lưu nháp
-    wait element and click    ${button_luu_nhap}
 
 Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}

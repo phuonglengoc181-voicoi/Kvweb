@@ -16,6 +16,7 @@ Bật/Tắt logo thương hiệu
     Đi đến page builder
     Click menu logo thương hiệu
     Kiểm tra logo thương hiệu đang bật thì click togger để tắt logo thương hiệu
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -26,6 +27,7 @@ Bật/Tắt logo thương hiệu
     Tắt popup áp dụng thành công
     Click menu banner phụ
     Kiểm tra logo thương hiệu đang tắt thì click togger để bật logo thương hiệu
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -39,6 +41,7 @@ Thay đổi màu nền logo thương hiệu
     Click menu logo thương hiệu
     Kiểm tra logo thương hiệu đang tắt thì click togger để bật logo thương hiệu
     Đổi màu nền logo thương hiệu
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -54,6 +57,7 @@ Thay ảnh logo thương hiệu
     Thay ảnh 1 logo thương hiệu
     Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     Lấy link hình ảnh 1 của pattern logo thương hiệu trong page builder
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles

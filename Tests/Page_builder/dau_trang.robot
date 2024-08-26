@@ -17,6 +17,8 @@ Thay đổi bố cục đầu trang
     Đi đến page builder
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 1
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -27,6 +29,8 @@ Thay đổi bố cục đầu trang
     Lấy màu sắc chủ đề đang chọn
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 2
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -36,6 +40,8 @@ Thay đổi bố cục đầu trang
     Tắt popup áp dụng thành công
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 3
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -45,6 +51,8 @@ Thay đổi bố cục đầu trang
     Tắt popup áp dụng thành công
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 4
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -57,6 +65,7 @@ Thay đổi bố cục đầu trang salon + hotel
     Đi đến page builder
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 1
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -66,6 +75,7 @@ Thay đổi bố cục đầu trang salon + hotel
     Tắt popup áp dụng thành công
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 2
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -79,6 +89,7 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text tr
     Click menu đầu trang
     Show nội dung chỉnh sửa logo
     Click button hình ảnh
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -89,6 +100,7 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text tr
     Click menu đầu trang
     Show nội dung chỉnh sửa logo
     Click button văn bản
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -100,6 +112,7 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text tr
     Show nội dung chỉnh sửa logo
     Click button văn bản
     Sửa nội dung logo text
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -116,6 +129,7 @@ Sửa font chữ, font size, color Logotext trong pattern đầu trang
     Chọn font chữ cho logo text
     Chọn cỡ chữ cho logo text
     Đổi màu logo text
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -130,11 +144,13 @@ Sửa thông tin cửa hàng (hotline) trong pattern đầu trang
     Đi đến page builder
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 1
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Tắt popup áp dụng thành công
     Click menu đầu trang
     Show nội dung chỉnh sửa hotline
     Nhập thông tin hotline cửa hàng
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles

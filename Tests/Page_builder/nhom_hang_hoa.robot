@@ -14,6 +14,7 @@ Bật/Tắt nhóm hàng hóa
     [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_01    retail    dev    staging    live
     Đi đến page builder
     Bật nhóm hàng hóa tại màn hình cài đặt nội dung page builder
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -22,6 +23,7 @@ Bật/Tắt nhóm hàng hóa
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     Tắt nhóm hàng hóa tại màn hình cài đặt nội dung page builder
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -31,6 +33,7 @@ Bật/Tắt nhóm hàng hóa
     Tắt popup áp dụng thành công
     Click menu nhóm hàng hóa
     Bật nhóm hàng hóa trong màn hình menu nhóm hàng hóa
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -40,6 +43,7 @@ Bật/Tắt nhóm hàng hóa
     Tắt popup áp dụng thành công
     Click menu nhóm hàng hóa
     Tắt nhóm hàng hóa trong màn hình menu nhóm hàng hóa
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -53,6 +57,7 @@ Thay đổi màu nền nhóm hàng hóa
     Click menu nhóm hàng hóa
     Bật nhóm hàng hóa trong màn hình menu nhóm hàng hóa
     Đổi màu nền banner chính
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -86,6 +91,7 @@ Thay ảnh nhóm hàng hóa
     Thay ảnh nhóm hàng hóa đầu tiên bằng ảnh trong kho ảnh mẫu
     Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     Lấy link hình ảnh nhóm hàng hóa đầu tiên trong page builder
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles

@@ -15,6 +15,7 @@ Bật/Tắt pattern dịch vụ
     Đi đến page builder
     Click menu dịch vụ
     Kiểm tra pattern dịch vụ đang bật thì click togger để tắt pattern dịch vụ
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -24,6 +25,7 @@ Bật/Tắt pattern dịch vụ
     Tắt popup áp dụng thành công
     Click menu dịch vụ
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -37,6 +39,8 @@ Thay đổi bố cục kiểu dịch vụ
     Click menu dịch vụ
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
     Chọn bố cục là pattern dịch vụ 1
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -46,6 +50,8 @@ Thay đổi bố cục kiểu dịch vụ
     Tắt popup áp dụng thành công
     Click menu dịch vụ
     Chọn bố cục là pattern dịch vụ 2
+    Click button back trong phần chọn bố cục
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -61,6 +67,7 @@ Kiểm tra bật tắt hiển thị mô tả dịch vụ
     Bỏ tích chọn checkbox hiển thị mô tả dịch vụ
     Sửa mô tả đầu tiên trong pattern dịch vụ
     Sửa tiêu đề đầu tiên trong pattern dịch vụ
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -70,6 +77,7 @@ Kiểm tra bật tắt hiển thị mô tả dịch vụ
     Tắt popup áp dụng thành công
     Click menu dịch vụ
     Tích chọn bật checkbox hiển thị mô tả dịch vụ
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -84,19 +92,22 @@ Thay đổi màu nền pattern dịch vụ
     Đi đến page builder
     Click menu dịch vụ
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
-    Đổi màu nền pattern dịch vụ
+    Đổi màu nền
+    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra pattern dịch vụ hiển thị màu nền mới trên website      ${background_color_pb_dich_vu}
+    Kiểm tra pattern dịch vụ hiển thị màu nền mới trên website      ${background_color_pb}
     [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra pattern dịch vụ hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
-    ${value}     Get CSS Property Value       ${pattern_dich_vu_tren_website}       background
-    should contain    ${value}    ${mau_nen_trong_pb}
+    ${background_pattern_service_theme}     Get CSS Property Value       ${pattern_dich_vu_tren_website}       background
+    ${mau_nen_trong_pb}    remove string    ${mau_nen_trong_pb}    rgba  rgb    (    )
+    ${background_pattern_service_theme}      remove string    ${background_pattern_service_theme}     rgba    rgb    (    ) none repeat scroll 0% 0% / auto padding-box border-box
+    should contain      ${mau_nen_trong_pb}     ${background_pattern_service_theme}
 
 Kiểm tra website không hiển thị mô tả ở pattern dịch vụ
     [Arguments]    ${noi_dung_mo_ta}

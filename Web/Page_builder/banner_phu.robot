@@ -3,7 +3,6 @@ Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
 *** Variables ***
-${button_pb_subbanner_back}             //*[text()='Banner phụ']/preceding-sibling::button
 ${toggle_pb_subbanner_display}          //*[text()='Banner phụ']/parent::div/following-sibling::span
 ${button_xac_nhan_huy}                  //button[text()='Xác nhận hủy']
 ${title_popup_huy_chinh_sua}            //p[text()='Hủy chỉnh sửa']
@@ -24,6 +23,7 @@ ${anh_avar_banner_phu_1}                //img[@alt="Banner phụ 1"]
 ${toast_luu_nhap_thanh_cong}            //p[text()='Lưu nháp thành công']
 ${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
 ${tab_kho_anh_mau}                      //button[text()='Kho ảnh mẫu']
+${button_pb_subbanner_back}             //*[text()='Banner phụ']/preceding-sibling::button
 *** Keywords ***
 Click button sub banner back
     wait element and click    ${button_pb_subbanner_back}
