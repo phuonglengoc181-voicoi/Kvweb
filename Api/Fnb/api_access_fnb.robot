@@ -50,6 +50,7 @@ Get accessToken login by FnB from API
     ${access_token}    Get Value From Json    ${resp.json()}    $..access_token
     Log    ${access_token}
     ${access_token}    set variable if     ${access_token}    ${access_token}[0]    0
+    ${access_token}    catenate    Bearer    ${access_token}
     Log    ${access_token}
     Return From Keyword    ${access_token}    ${resp.cookies}
 

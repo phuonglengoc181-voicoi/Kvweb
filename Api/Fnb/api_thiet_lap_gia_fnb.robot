@@ -40,7 +40,7 @@ API xóa bảng giá
     [Return]    ${resp}
 
 API get danh sách bảng giá trên weborder
-    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=Bearer ${access_token}
+    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=${access_token}
     Create Session    ali    ${api_gateway_kvw}    headers=${headers1}       timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Get Request    ali    /v2/merchants/fnb/price-formula/list?type=web_order    headers=${headers1}
     Log    ${resp.text}
@@ -49,7 +49,7 @@ API get danh sách bảng giá trên weborder
     [Return]    ${resp}
 
 API get danh sách bảng giá trên emenu
-    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=Bearer ${access_token}
+    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=${access_token}
     Create Session    ali    ${api_gateway_kvw}    headers=${headers1}       timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Get Request    ali    /v2/merchants/fnb/price-formula/list?type=emenu    headers=${headers1}
     Log    ${resp.text}
