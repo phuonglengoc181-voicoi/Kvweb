@@ -11,7 +11,6 @@ ${pattern_gioi_thieu_loai_3}                                    //div[@id='secti
 ${pattern_gioi_thieu_loai_4}                                    //div[@id='section_introduction4']
 ${pattern_gioi_thieu_loai_5}                                    //div[@id='section_introduction5']
 ${tieu_de_gioi_thieu_theme}                                     //div[contains(@id,'section_introduction')]//p[contains(@texttype,'text28')]
-${tieu_de_mo_ta_theme}                                          //div[contains(@id,'section_introduction')]//p[contains(@texttype,'text14')]
 ${anh_gioi_thieu_tren_website}                                  //img[@alt='Introduction']
 ${background_anh_gioi_thieu}                                    (//div[contains(@id,'section_introduction')]/div/div/div/div)[last()]/div/div[2]
 *** Test Cases ***

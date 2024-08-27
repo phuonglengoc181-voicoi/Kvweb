@@ -98,23 +98,6 @@ Thay ảnh giới thiệu
     wait element and click    ${button_chon_anh}
     wait until element is visible    ${tab_kho_anh_mau}
 
-Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
-    wait element and click               ${tab_kho_anh_mau}
-    wait element and click               ${anh_unsplash_1}
-    wait until element is enabled        ${button_su_dung_anh}
-    wait element and click               ${button_su_dung_anh}
-    wait until element is visible        ${title_popup_cat_anh}
-    sleep    5s
-    wait element and click               ${button_luu}
-    FOR    ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status    wait until element is not visible    ${title_popup_cat_anh}    30s
-        exit for loop if    ${check}
-        wait element and click    ${button_huy}
-        wait element and click               ${anh_unsplash_1}
-        wait element and click               ${button_su_dung_anh}
-        wait element and click               ${button_luu}
-    END
-
 Lấy link hình ảnh introduction 1 trong page builder
     ${link}     get element attribute    ${anh_avar_introduction_1}     src
     set test variable       ${link}      ${link}

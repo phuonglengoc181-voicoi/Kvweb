@@ -25,7 +25,7 @@ Bật/Tắt logo thương hiệu
     @{windows}                          get window handles
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
-    Click menu banner phụ
+    Click menu logo thương hiệu
     Kiểm tra logo thương hiệu đang tắt thì click togger để bật logo thương hiệu
     Click button lưu nháp
     Click button áp dụng trong page builder
@@ -40,13 +40,13 @@ Thay đổi màu nền logo thương hiệu
     Đi đến page builder
     Click menu logo thương hiệu
     Kiểm tra logo thương hiệu đang tắt thì click togger để bật logo thương hiệu
-    Đổi màu nền logo thương hiệu
+    Đổi màu nền
     Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra hiển thị màu nền mới trên website      ${background_color_banner_brand_pb}
+    Kiểm tra hiển thị màu nền mới trên website      ${background_color_pb}
     [Teardown]    close all browsers
 
 Thay ảnh logo thương hiệu
@@ -64,7 +64,6 @@ Thay ảnh logo thương hiệu
     switch window                       ${windows}[1]
     Kiểm tra link hình ảnh 1 của logo thương hiệu trên website giống với link ảnh trong page builder    ${link}
     [Teardown]    close all browsers
-
 
 *** Keywords ***
 Kiểm tra không có logo thương hiệu hiển thị trên website

@@ -26,6 +26,7 @@ ${menu_hang_hoa}                                //*[text()='Hàng hóa']
 ${menu_gioi_thieu}                              //*[text()='Giới thiệu']
 ${menu_banner_phu}                              //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}                        //*[text()='Logo thương hiệu']
+${menu_thu_vien_anh}                            //*[text()='Thư viện ảnh']
 ${menu_chan_trang}                              //*[text()='Chân trang']
 ${iframe_pb_preview}                            //iframe[@id='frameEle']
 ${button_xem_website}                           //button[text()='Xem Website']
@@ -52,6 +53,7 @@ ${button_pb_nhom_hang_hoa_back}                 //*[text()='Nhóm hàng hoá']/p
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
 ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
 ${button_back_chon_bo_cuc}                      //*[text()='Chọn bố cục']/preceding-sibling::button
+${button_pb_thu_vien_anh_back}                  //*[text()='Thư viện ảnh']/preceding-sibling::button
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -110,6 +112,10 @@ Click menu banner phụ
 Click menu logo thương hiệu
     wait element and click           ${menu_logo_thuong_hieu}
     wait until element is visible    ${button_pb_thuong_hieu_back}      30s
+
+Click menu thư viện ảnh
+    wait element and click           ${menu_thu_vien_anh}
+    wait until element is visible    ${button_pb_thu_vien_anh_back}      30s
 
 Click menu chân trang
     wait element and click           ${menu_chan_trang}

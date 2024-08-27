@@ -102,7 +102,7 @@ Thay đổi hàng hóa kiểu 1
     @{windows}                          get window handles
     switch window                       ${windows}[8]
     Kiểm tra website hiển thị bố cục hàng hóa kiểu 8
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 Chỉnh sửa số lượng nhóm hàng hiển thị
     [Tags]    page_builder    pb_hang_hoa    hang_hoa_02    retail    dev    staging    live
