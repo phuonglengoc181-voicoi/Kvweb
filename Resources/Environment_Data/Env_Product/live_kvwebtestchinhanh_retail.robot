@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  chrome
+${browser}                  headlesschrome
 ${web_url}                  https://kvwebtestchinhanh.kiotviet.vn/man/#
 ${website}                  https://kvwebtestchinhanh.kiotvietweb.vn/
 ${retry}                    5
@@ -39,6 +39,7 @@ ${RETAILER_NAME}            kvwebtestchinhanh
 ${retailer_id}              500614161
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
+${merchant_name}            kvwebtestchinhanh
 ${platform}                 retail
 
 #web
