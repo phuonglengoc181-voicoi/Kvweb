@@ -17,12 +17,12 @@ API get danh sách tất cả các danh mục nổi bật
 
 API get products list
     [Arguments]    ${perPage}=100
-    ${headers}     Create Dictionary        Authorization=${bearer_token}    Accept=application/json, text/plain, */*
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json
     ${body}    set variable    {"filters":{},"perPage":${perPage},"page":1}
     Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
-    ${response}=     Post Request    API    /v1/retail/merchant/product/list
+    ${response}=     Post Request    API    /v2/merchants/retail/products    data=${body}
     log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
+    Should Be Equal As Strings    ${response.status_code}    201
     [Return]      ${response}
 
 API tạo mới một danh mục nổi bật

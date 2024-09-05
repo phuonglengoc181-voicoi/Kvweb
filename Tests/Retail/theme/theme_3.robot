@@ -64,8 +64,6 @@ Mua hàng khi khi có thay đổi thông tin sản phẩm
     Thay đổi giá sản phẩm KV                                                              ${ma_hh_kv}
     reload page
     Lấy đơn giá của sản phẩm trong giỏ hàng và kiểm tra giá sản phẩm đã update            ${ten_hh_kv}      ${gia_ban}
-#    Lấy đơn giá của sản phẩm trong giỏ hàng                                               ${ten_hh_kv}
-#    Kiểm tra update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng    ${gia_ban}   ${gia_sp_trong_gio_hang}
     [Teardown]    close all browsers
 
 *** Keywords ***

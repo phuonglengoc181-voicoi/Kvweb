@@ -17,7 +17,7 @@ Get chi tiết thông tin về feature
     [Tags]      api_features_02      api_featured    api    retail    dev    staging    live
     API get chi tiết thông tin về feature
 
-Get chi tiết thông tin về feature
+Update thông tin của feature
     [Tags]      api_features_03      api_featured    api    retail    staging    live
     API update thông tin của feature cửa hàng kvweb
 
