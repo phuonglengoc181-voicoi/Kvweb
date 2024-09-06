@@ -120,8 +120,8 @@ Chỉnh sửa tiêu đề,mô tả và thay ảnh pattern thư viện ảnh
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề giới thiệu               ${tieu_de}
-    Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả giới thiệu                   ${mo_ta}
+    Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề thư viện ảnh             ${tieu_de}
+    Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả thư viện ảnh                 ${mo_ta}
     Kiểm tra link hình ảnh 1 trong thư viện ảnh trên website giống với link ảnh trong page builder    ${link}
     [Teardown]    close all browsers
 
@@ -131,11 +131,11 @@ Kiểm tra link hình ảnh 1 trong thư viện ảnh trên website giống vớ
     ${link_anh}    get element attribute          ${anh_1_thu_vien_anh_theme}     src
     should contain    ${link_anh}     ${link}
 
-Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề giới thiệu
+Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề thư viện ảnh
     [Arguments]    ${tieu_de}
     scroll element into view    //div[contains(@id,'section_imagegallery')]//p[text()='${tieu_de}']
 
-Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả giới thiệu
+Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả thư viện ảnh
     [Arguments]    ${mo_ta}
     scroll element into view    //div[contains(@id,'section_imagegallery')]//p[text()='${mo_ta}']
 

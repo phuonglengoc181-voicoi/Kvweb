@@ -28,11 +28,11 @@ Click Toggle bật/tắt pattern thư viện ảnh
 
 Kiểm tra pattern thư viện ảnh đang bật thì click togger để tắt pattern thư viện ảnh
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='False'    Click Toggle bật/tắt logo thương hiệu
+    run keyword if    '${check}'=='False'    Click Toggle bật/tắt pattern thư viện ảnh
 
 Kiểm tra pattern thư viện ảnh đang tắt thì click togger để bật pattern thư viện ảnh
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click Toggle bật/tắt logo thương hiệu
+    run keyword if    '${check}'=='True'    Click Toggle bật/tắt pattern thư viện ảnh
 
 Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}
