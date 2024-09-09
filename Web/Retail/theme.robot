@@ -154,6 +154,9 @@ Hover button danh mục sản phẩm
 
 Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     [Arguments]    ${ten_sp}
+    Press Keys      ${textbox_tim_kiem_san_pham}      CTRL+a
+    sleep    0.5s
+    press keys    None    BACKSPACE
     wait element and input text             ${textbox_tim_kiem_san_pham}     ${ten_sp}
     press keys                              ${textbox_tim_kiem_san_pham}     ENTER
     wait until page finish loading

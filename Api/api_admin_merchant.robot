@@ -85,10 +85,11 @@ API Chọn bảng giá khuyến mại trong thiết lập hàng hóa
     ${promotion_formula_id}    get value from json       ${response.json()}    $..response[?(@.name=="${ten_bang_gia}")].id
     ${promotion_formula_id}    set variable    ${promotion_formula_id}[0]
     ${headers}     Create Dictionary    Authorization=${bearer_token}    content-type=application/json;charset=utf-8
-    ${body}    catenate    {"is_stocked":false,"price_formula_id":"","promotion_formula_id":"${promotion_formula_id}","amount_sale":"tonkho_dathang","product_type_displayed":[2,3],"allow_order_when_out_stock":true}
+    ${body}    catenate    {"is_stocked":false,"price_formula_id":"","promotion_formula_id":"${promotion_formula_id}","amount_sale":"tonkho_dathang","product_type_displayed":[2,3],"branch_sync_ref_id":${BRANCH_ID},"allow_order_when_out_stock":true}
     log    ${body}
     Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
-    ${response}=     Put Request    API    /v1/retail/branch/setting     data=${body}
+#    ${response}=     Put Request    API    /v1/retail/branch/setting     data=${body}
+    ${response}=     Put Request    API     /v2/merchants/branch/retail/settings    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
