@@ -1,7 +1,6 @@
 *** Settings ***
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
-Resource    ../Retail/kvpos.robot
 Resource    ../../Api/api_merchants.robot
 
 *** Variables ***
@@ -28,6 +27,7 @@ ${menu_banner_phu}                              //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}                        //*[text()='Logo thương hiệu']
 ${menu_thu_vien_anh}                            //*[text()='Thư viện ảnh']
 ${menu_danh_gia}                                //*[text()='Đánh giá']
+${menu_bai_viet}                                //*[text()='Cài đặt nội dung']/following-sibling::*//*[text()='Bài viết']
 ${menu_chan_trang}                              //*[text()='Chân trang']
 ${iframe_pb_preview}                            //iframe[@id='frameEle']
 ${button_xem_website}                           //button[text()='Xem Website']
@@ -56,6 +56,7 @@ ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành c�
 ${button_back_chon_bo_cuc}                      //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_pb_thu_vien_anh_back}                  //*[text()='Thư viện ảnh']/preceding-sibling::button
 ${button_pb_danh_gia_back}                      //*[text()='Đánh giá']/preceding-sibling::button
+${button_pb_bai_viet_back}                      //*[text()='Bài viết']/preceding-sibling::button
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -123,6 +124,10 @@ Click menu đánh giá
     wait element and click           ${menu_danh_gia}
     wait until element is visible    ${button_pb_danh_gia_back}      30s
 
+Click menu bài viết
+    wait element and click           ${menu_bai_viet}
+    wait until element is visible    ${button_pb_bai_viet_back}      30s
+
 Click menu chân trang
     wait element and click           ${menu_chan_trang}
     wait until element is visible    ${button_pb_chan_trang_back}       30s
@@ -136,10 +141,14 @@ Click button lưu nháp
     run keyword if    ${check}      wait until element is visible        ${title_chon_mau_sac_chu_de}
 
 Click button áp dụng trong page builder
-    sleep    0.5s
-    click element using js    ${button_ap_dung}
-    wait until page contains element    ${popup_ap_dung_thanh_cong}    15s
-    wait until page finish loading
+    FOR    ${i}    IN RANGE    ${retry}
+        sleep    0.5s
+        click element using js    ${button_ap_dung}
+        ${check}    run keyword and return status    wait until page contains element    ${popup_ap_dung_thanh_cong}    15s
+        exit for loop if    ${check}
+        reload page
+        wait until page finish loading
+    END
 
 Click button xem website sau khi áp dụng thành công
     Wait Element And Click      ${button_xem_website}
@@ -173,7 +182,7 @@ Kiểm tra tính năng button preview page builder giao diện Mobile
 
 Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     wait element and click               ${tab_kho_anh_mau}
-    wait element and click               ${anh_unsplash_1}
+    wait element and click               ${anh_unsplash_1}      60s
     wait until element is enabled        ${button_su_dung_anh}
     wait element and click               ${button_su_dung_anh}
     wait until element is visible        ${title_popup_cat_anh}
@@ -199,3 +208,93 @@ Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     ${background_color_pb}    Get CSS Property Value       ${mau_nen}       background-color
     Press Keys    None   ESC
     set test variable    ${background_color_pb}    ${background_color_pb}
+
+Click Toggle bật/tắt menu điều hướng
+    wait element and click    ${toggle_menu_dieu_huong}
+
+Kiểm tra Toggle menu điều hướng đang bật thì click togger để tắt menu điều hướng
+    ${check}    run keyword and return status    page should contain element    ${menu_dieu_huong_status_on}
+    run keyword if    ${check}    Click Toggle bật/tắt menu điều hướng
+    run keyword if    ${check}    wait until element is visible    ${menu_dieu_huong_status_off}
+
+Kiểm tra Toggle menu điều hướng đang tắt thì click togger để bật menu điều hướng
+    ${check}    run keyword and return status    page should contain element    ${menu_dieu_huong_status_off}
+    run keyword if    ${check}    Click Toggle bật/tắt menu điều hướng
+    run keyword if    ${check}    wait until element is visible    ${menu_dieu_huong_status_on}
+
+Click button thêm điều hướng
+    wait element and click              ${button_them_dieu_huong}
+    wait until element is visible       ${title_popup_them_dieu_huong}
+
+Nhập đường dẫn liên kết thêm điều hướng mới
+    [Arguments]    ${link}
+    Press Keys      ${input_textbox_duong_dan_lien_ket_menu_dieu_huong}      CTRL+a
+    sleep    0.5s
+    press keys    None    BACKSPACE
+    wait element and input text    ${input_textbox_duong_dan_lien_ket_menu_dieu_huong}    ${link}
+
+Nhập tên điều hướng mới
+    [Arguments]    ${ten_dieu_huong}
+    ${text}        generate random string      20    [LETTERS][NUMBERS]
+    ${ten_dieu_huong}    set variable if     '${ten_dieu_huong}'!='random'      ${ten_dieu_huong}     ${text}
+    Press Keys      ${input_textbox_ten_dieu_huong}      CTRL+a
+    sleep    0.5s
+    press keys    None    BACKSPACE
+    wait element and input text    ${input_textbox_ten_dieu_huong}    ${ten_dieu_huong}
+    [Return]     ${ten_dieu_huong}
+
+Tick checkbox mở liên kết ở trang mới trong popup thêm liên kết điều hướng
+    click element    ${checkbox_mo_lien_ket_o_trang_moi}
+    page should contain element    ${checkbox_mo_lien_ket_o_trang_moi_checked}
+
+Thêm điều hướng
+    [Arguments]    ${ten_dieu_huong}=random     ${link}=https://dantri.com.vn/        ${open_new_tab}=true
+    Scroll To Element By Xpath      ${button_them_dieu_huong}
+    Click button thêm điều hướng
+    Nhập đường dẫn liên kết thêm điều hướng mới    ${link}
+    ${ten_dieu_huong}   Nhập tên điều hướng mới    ${ten_dieu_huong}
+    run keyword if    '${open_new_tab}'=='true'    Tick checkbox mở liên kết ở trang mới trong popup thêm liên kết điều hướng
+    wait element and click                         ${button_xong}
+    wait until element is visible                  //p[text()='Menu điều hướng']/parent::div/parent::div/following-sibling::div//p[text()='${ten_dieu_huong}']
+    set test variable    ${ten_dieu_huong}    ${ten_dieu_huong}
+    set test variable    ${link}              ${link}
+
+Sửa liên kết điều hướng
+    [Arguments]    ${ten_dieu_huong_cu}      ${ten_dieu_huong_moi}=random        ${link}=https://kiotvietweb.vn/
+    scroll element into view    ${button_them_dieu_huong}
+    mouse over     //p[text()='Menu điều hướng']/parent::div/parent::div/following-sibling::div//p[text()='${ten_dieu_huong_cu}']
+    wait element and click                         ${button_sua_dieu_huong}
+    wait until element is visible                  ${popup_sua_dieu_huong}
+    Nhập đường dẫn liên kết thêm điều hướng mới    ${link}
+    ${ten_dieu_huong}   Nhập tên điều hướng mới    ${ten_dieu_huong_moi}
+    wait element and click                         ${button_xong}
+    wait until element is visible                  //p[text()='Menu điều hướng']/parent::div/parent::div/following-sibling::div//p[text()='${ten_dieu_huong}']
+    set test variable    ${ten_dieu_huong}    ${ten_dieu_huong}
+    set test variable    ${link}              ${link}
+
+Xóa điều hướng
+    [Arguments]    ${ten_dieu_huong}
+    scroll element into view    ${button_them_dieu_huong}
+    mouse over     //p[text()='Menu điều hướng']/parent::div/parent::div/following-sibling::div//p[text()='${ten_dieu_huong}']
+    wait element and click              ${button_xoa_dieu_huong}
+    wait until element is visible       ${popup_xoa_dieu_huong}
+    wait element and click              ${button_xoa_tren_popup_dieu_huong}
+    wait until element is not visible   //p[text()='Menu điều hướng']/parent::div/parent::div/following-sibling::div//p[text()='${ten_dieu_huong}']
+
+*** Variables ***
+${title_menu_dieu_huong}                                    //p[text()='Menu điều hướng']
+${toggle_menu_dieu_huong}                                   //div[contains(@aria-label,"menu điều hướng")]
+${menu_dieu_huong_status_on}                                //div[@aria-label="Ẩn menu điều hướng"]
+${menu_dieu_huong_status_off}                               //div[@aria-label="Hiển thị menu điều hướng"]
+${button_them_dieu_huong}                                   //button[text()='Thêm điều hướng']
+${title_popup_them_dieu_huong}                              //p[text()='Thêm liên kết điều hướng']
+${input_textbox_duong_dan_lien_ket_menu_dieu_huong}         //input[@placeholder="Nhập đường dẫn liên kết"]
+${input_textbox_ten_dieu_huong}                             //input[@placeholder="Nhập tên điều hướng hiển thị lên website"]
+${checkbox_mo_lien_ket_o_trang_moi}                         //input[@name="open_new_tab"]
+${checkbox_mo_lien_ket_o_trang_moi_checked}                 //input[@name="open_new_tab" and @checked]
+${button_xong}                                              //button[text()='Xong']
+${button_sua_dieu_huong}                                    //div[@aria-label="Sửa điều hướng"]
+${button_xoa_dieu_huong}                                    //div[@aria-label="Xóa điều hướng"]
+${popup_xoa_dieu_huong}                                     //p[text()='Xóa điều hướng']
+${popup_sua_dieu_huong}                                     //p[text()='Sửa liên kết điều hướng']
+${button_xoa_tren_popup_dieu_huong}                         //button[text()='Xóa']

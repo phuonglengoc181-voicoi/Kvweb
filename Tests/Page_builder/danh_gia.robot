@@ -9,7 +9,6 @@ ${bo_cuc_danh_gia_2_tren_website}              //*[@id="section_review2"]
 ${bo_cuc_danh_gia_3_tren_website}              //*[@id="section_review3"]
 ${bo_cuc_danh_gia_4_tren_website}              //*[@id="section_review4"]
 ${background_danh_gia_tren_website}            //div[contains(@id,"section_review")]
-${anh_danh_gia_1_tren_website}
 *** Test Cases ***
 Bật/Tắt đánh giá
 #    [Tags]    page_builder    danh_gia     danh_gia_01    retail     salon     hotel    dev    staging    live
@@ -168,10 +167,10 @@ Kiểm tra website hiển thị pattern đánh giá có bố cục 4
 
 Kiểm tra hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
-    ${background_thu_vien_anh_theme}     Get CSS Property Value       ${background_danh_gia_tren_website}       background
+    ${background_danh_gia_theme}     Get CSS Property Value       ${background_danh_gia_tren_website}       background
     ${mau_nen_trong_pb}    remove string    ${mau_nen_trong_pb}    rgba  rgb    (    )
-    ${background_thu_vien_anh_theme}      remove string    ${background_thu_vien_anh_theme}     rgba    rgb    (    ) none repeat scroll 0% 0% / auto padding-box border-box
-    should contain      ${mau_nen_trong_pb}     ${background_thu_vien_anh_theme}
+    ${background_danh_gia_theme}      remove string    ${background_danh_gia_theme}     rgba    rgb    (    ) none repeat scroll 0% 0% / auto padding-box border-box
+    should contain      ${mau_nen_trong_pb}     ${background_danh_gia_theme}
 
 Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề đánh giá
     [Arguments]    ${tieu_de}

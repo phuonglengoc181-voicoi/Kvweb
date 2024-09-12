@@ -452,3 +452,9 @@ Get CSS Property Value
 Get current URL
     ${current_url}   Get Location
     [Return]       ${current_url}
+
+Switch window to new open tab
+    @{windows}                          get window handles
+    ${i}    get length                  ${windows}
+    ${i}    evaluate    ${i} - 1
+    switch window                       ${windows}[${i}]
