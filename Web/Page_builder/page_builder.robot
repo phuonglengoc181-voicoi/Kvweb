@@ -30,6 +30,7 @@ ${menu_danh_gia}                                //*[text()='Đánh giá']
 ${menu_bai_viet}                                //*[text()='Cài đặt nội dung']/following-sibling::*//*[text()='Bài viết']
 ${menu_chan_trang}                              //*[text()='Chân trang']
 ${menu_hang_phong_va_phong}                     //*[text()='Hạng phòng & Phòng']
+${menu_tien_ich}                                //*[text()='Tiện ích']
 ${iframe_pb_preview}                            //iframe[@id='frameEle']
 ${button_xem_website}                           //button[text()='Xem Website']
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
@@ -59,6 +60,7 @@ ${button_pb_thu_vien_anh_back}                  //*[text()='Thư viện ảnh']/
 ${button_pb_danh_gia_back}                      //*[text()='Đánh giá']/preceding-sibling::button
 ${button_pb_bai_viet_back}                      //*[text()='Bài viết']/preceding-sibling::button
 ${button_pb_hang_phong_va_phong_back}           //*[text()='Hạng phòng & Phòng']/preceding-sibling::button
+${button_pb_tien_ich_back}                      //*[text()='Tiện ích']/preceding-sibling::button
 
 *** Keywords ***
 Đi đến page builder
@@ -138,6 +140,10 @@ Click menu chân trang
 Click menu Hạng phòng và phòng
     wait element and click           ${menu_hang_phong_va_phong}
     wait until element is visible    ${button_pb_hang_phong_va_phong_back}       30s
+
+Click menu Tiện ích
+    wait element and click           ${menu_tien_ich}
+    wait until element is visible    ${button_pb_tien_ich_back}       30s
 
 Click button back trong phần chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
