@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://kvwebhotelauto.kiotviet.vn/man/#
+${web_url}                  https://hotel.kiotviet.vn/kvwebhotelauto/#/DashBoard
 ${website}                  https://kvwebhotelauto.kiotvietweb.vn/
 ${retry}                    5
 ${retry_interval}           25s

@@ -105,7 +105,7 @@ Thay đổi màu nền thư viện ảnh
     Kiểm tra hiển thị màu nền mới trên website      ${background_color_pb}
     [Teardown]    close all browsers
 
-Chỉnh sửa tiêu đề,mô tả và thay ảnh pattern thư viện ảnh
+Chỉnh sửa tiêu đề, mô tả và thay ảnh pattern thư viện ảnh
     [Tags]    page_builder    thu_vien_anh    thu_vien_anh_04    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu thư viện ảnh
