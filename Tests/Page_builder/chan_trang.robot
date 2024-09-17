@@ -46,7 +46,7 @@ Thay đổi bố cục chân trang
     Kiểm tra website hiển thị pattern chân trang có bố cục đã chọn ở page builder    ${pattern_footer_3_theme}
     [Teardown]    close all browsers
 
-Chỉnh sửa thông tin liên hệ pattern chân trang
+Chỉnh sửa thông tin liên hệ pattern chân trang retail
     [Tags]    page_builder    chan_trang     chan_trang_02    retail     dev    staging    live
     Đi đến page builder
     Click menu chân trang
@@ -57,6 +57,19 @@ Chỉnh sửa thông tin liên hệ pattern chân trang
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Kiểm tra footer hiển thị thông tin liên hệ mới sau khi sửa thông tin liên hệ pattern chân trang     ${sdt}    ${facebook}    ${zalo}    ${email}
+    [Teardown]    close all browsers
+
+Chỉnh sửa thông tin liên hệ pattern chân trang salon + hotel
+    [Tags]    page_builder    chan_trang     chan_trang_02.1    salon     hotel   dev    staging    live
+    Đi đến page builder
+    Click menu chân trang
+    Sửa thông tin liên hệ pattern chân trang
+    Click button lưu nháp
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra footer hiển thị thông tin liên hệ mới sau khi sửa thông tin liên hệ pattern chân trang     ${sdt}    ${facebook}    ${zalo}
     [Teardown]    close all browsers
 
 Chỉnh sửa bản quyền pattern chân trang
@@ -144,7 +157,7 @@ Kiểm tra button 'quản lý danh sách chân trang' có hoạt động
     should be equal     ${current_url}     https://admin.kiotvietweb.vn/retail/admin-merchant/blogs
 
 Kiểm tra footer hiển thị thông tin liên hệ mới sau khi sửa thông tin liên hệ pattern chân trang
-    [Arguments]    ${sdt}    ${facebook}    ${zalo}    ${email}
+    [Arguments]    ${sdt}    ${facebook}    ${zalo}    ${email}=optional
     wait until page finish loading
     page should contain element    //div[contains(@id,"section-footer")]//p[translate(normalize-space(text()), ' ', '')='${sdt}']
     page should contain element    //div[contains(@id,"section-footer")]//p[translate(normalize-space(text()), ' ', '')='${facebook}']

@@ -12,20 +12,11 @@ ${bo_cuc_bau_duc}                               //*[text()='Bố cục bầu d�
 ${bo_cuc_chu_nhat}                              //*[text()='Bố cục chữ nhật']
 ${input_textbox_tieu_de_tien_ich}               //input[@name="groupServicesSettings.title"]
 ${input_textbox_mo_ta_tien_ich}                 //textarea[@name="groupServicesSettings.description"]
-
-
-
-${input_textbox_ten_tien_ich_1}                    //input[@name="groupServicesSettings.list.0.price"]
-${dropdown_tien_ich_1}                             (//p[text()='Tiện ích 1']/following-sibling::div/button)[last()]
-${button_them_tien_ich}                            //button[contains(text(),'Thêm')]
-${xpath_danh_sach_tien_ich}                        //p[contains(text(),'Danh sách')]/following-sibling::div//p[contains(text(),'Tiện ích')]
-
+${button_them_tien_ich}                         //button[contains(text(),'Thêm')]
+${xpath_danh_sach_tien_ich}                     //p[contains(text(),'Danh sách')]/following-sibling::div//p[contains(text(),'Tiện ích')]
 ${dropdown_button_mo_ta}                        //p[text()='Mô tả']/following-sibling::div//button
 ${dropdown_button_tieu_de}                      //p[text()='Tiêu đề']/following-sibling::div//button
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
-${button_chon_anh_noi_bat}                      //p[text()='Hình ảnh']/parent::div/following-sibling::div//button
-${dropdown_button_chon_anh_noi_bat}             //p[text()='Hình ảnh']/following-sibling::div//button
-${avar_poster}                                  //*[@alt="img-poster"]
 *** Keywords ***
 Click button back pattern Tiện ích
     wait element and click    ${button_pb_tien_ich_back}

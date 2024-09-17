@@ -15,7 +15,7 @@ ${background_bai_viet_tren_website}                    //div[contains(@id,"secti
 ${title_cho_phep_thiet_lap_bai_viet_tren_website}      //p[text()='Cho phép thiết lập Bài viết hiển thị trên website']
 *** Test Cases ***
 Thay đổi bố cục bài viết
-#    [Tags]    page_builder    bai_viet     bai_viet_01    retail     salon     hotel    dev    staging    live
+#    [Tags]    page_builder    bai_viet     bai_viet_01    retail     dev    staging    live
     [Documentation]    chờ FE update id theo section trên theme
     Đi đến page builder
     Click menu bài viết
@@ -66,7 +66,7 @@ Thay đổi bố cục bài viết
     [Teardown]    close all browsers
 
 Thay đổi màu nền pattern bài viết
-    [Tags]    page_builder    bai_viet     bai_viet_02    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    bai_viet     bai_viet_02    retail     dev    staging    live
     Đi đến page builder
     Click menu bài viết
     Đổi màu nền
@@ -79,7 +79,7 @@ Thay đổi màu nền pattern bài viết
     [Teardown]    close all browsers
 
 Chỉnh sửa tiêu đề pattern bài viết
-    [Tags]    page_builder    bai_viet     bai_viet_03    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    bai_viet     bai_viet_03    retail     dev    staging    live
     Đi đến page builder
     Click menu bài viết
     Sửa tiêu đề pattern bài viết
@@ -92,7 +92,7 @@ Chỉnh sửa tiêu đề pattern bài viết
     [Teardown]    close all browsers
 
 Kiểm tra button Quản lý danh sách bài viết
-    [Tags]    page_builder    bai_viet     bai_viet_04    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    bai_viet     bai_viet_04    retail     dev    staging    live
     Đi đến page builder
     Click menu bài viết
     Kiểm tra có hiển thị title chú thích hiển thị bài viết

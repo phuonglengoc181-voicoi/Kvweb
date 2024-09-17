@@ -12,7 +12,7 @@ ${anh_banner_phu_4}                          (//div[contains(@id,"section-banner
 ${background_banner_phu}                     //p[text()='BANNER PHỤ']/parent::div/following-sibling::div/div
 *** Test Cases ***
 Bật/Tắt banner top
-#    [Tags]    page_builder    banner_phu     banner_phu_01    retail    dev    staging    live
+#    [Tags]    page_builder    banner_phu     banner_phu_01    retail     salon     hotel    dev    staging    live
     [Documentation]    chờ FE bỏ element hiển thị khi off pattern
     Đi đến page builder
     Click menu banner phụ
@@ -37,7 +37,7 @@ Bật/Tắt banner top
     [Teardown]    close all browsers
 
 Thay đổi bố cục banner phụ
-    [Tags]    page_builder    banner_phu     banner_phu_02    retail    dev    staging    live
+    [Tags]    page_builder    banner_phu     banner_phu_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
@@ -76,7 +76,7 @@ Thay đổi bố cục banner phụ
     [Teardown]    close all browsers
 
 Thay đổi màu nền banner phụ
-    [Tags]    page_builder    banner_phu     banner_phu_03    retail    dev    staging    live
+    [Tags]    page_builder    banner_phu     banner_phu_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
@@ -90,7 +90,7 @@ Thay đổi màu nền banner phụ
     [Teardown]    close all browsers
 
 Thay ảnh banner phụ
-    [Tags]    page_builder    banner_phu     banner_phu_04    retail    dev    staging    live
+    [Tags]    page_builder    banner_phu     banner_phu_04    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
