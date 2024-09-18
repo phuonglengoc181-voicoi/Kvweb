@@ -171,6 +171,7 @@ Click button áp dụng trong page builder
 
 Click button xem website sau khi áp dụng thành công
     Wait Element And Click      ${button_xem_website}
+    Kiểm tra website load giao diện thành công
 
 Tắt popup áp dụng thành công
     Wait Element And Click      ${button_close_popup_ap_dung_thanh_cong}

@@ -86,7 +86,7 @@ Chỉnh sửa bản quyền pattern chân trang
     [Teardown]    close all browsers
 
 Kiểm tra bật/tắt menu điều hướng, thêm/xóa điều hướng và chỉnh sửa tiêu đề menu điều hướng trong pattern chân trang
-    [Tags]    page_builder    chan_trang     chan_trang_04    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    chan_trang     chan_trang_04    retail     dev    staging    live
     Đi đến page builder
     Click menu chân trang
     Kiểm tra Toggle menu điều hướng đang bật thì click togger để tắt menu điều hướng
