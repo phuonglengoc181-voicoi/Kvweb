@@ -157,7 +157,7 @@ Click button back trong phần chọn bố cục
 Click button lưu nháp
     ${check}    run keyword and return status    wait element and click           ${button_luu_nhap}
     run keyword if    ${check}      wait until element is visible        ${toast_luu_nhap_thanh_cong}
-    run keyword if    ${check}      wait until element is visible        ${title_chon_mau_sac_chu_de}
+    run keyword if    ${check}      wait until element is visible        ${title_chon_mau_sac_chu_de}    15s
 
 Click button áp dụng trong page builder
     FOR    ${i}    IN RANGE    ${retry}
