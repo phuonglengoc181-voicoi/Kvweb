@@ -109,6 +109,8 @@ Chỉnh sửa tiêu đề và thay ảnh pattern đánh giá
     Đi đến page builder
     Click menu đánh giá
     Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá
+    Chọn bố cục hiển thị pattern đánh giá là bố cục 3
+    Click button back trong phần chọn bố cục
     Sửa tiêu đề pattern đánh giá
     Thay ảnh 1 pattern đánh giá
     Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
@@ -129,6 +131,10 @@ Thêm đánh giá, xóa đánh giá, chỉnh sửa tên khách hàng và văn b�
     Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá
     Thêm đánh giá
     Xóa đánh giá        ${i}
+    reload page
+    wait until table finish loading
+    Click menu đánh giá
+    Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá
     Chỉnh sửa tên khách hàng đánh giá
     Chỉnh sửa văn bản đánh giá
     Click button lưu nháp
@@ -139,7 +145,6 @@ Thêm đánh giá, xóa đánh giá, chỉnh sửa tên khách hàng và văn b�
     Kiểm tra tồn tại tên khách hàng đánh giá mới sau khi sửa tên khách hàng đánh giá    ${ten_khach_hang}
     Kiểm tra tồn tại văn bản đánh giá mới sau khi sửa văn bản đánh giá      ${van_ban}
     [Teardown]    close all browsers
-
 *** Keywords ***
 Kiểm tra không có pattern đánh giá hiển thị trên website
     wait until page finish loading

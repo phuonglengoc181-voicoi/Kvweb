@@ -21,7 +21,6 @@ ${button_chon_anh}                      (//button[text()='Chọn ảnh'])[1]
 ${dropdown_button_noi_dung_chinh_sua}   //div[@id="extra-banner-section"]/div/div/button
 ${anh_avar_banner_phu_1}                //img[@alt="Banner phụ 1"]
 ${toast_luu_nhap_thanh_cong}            //p[text()='Lưu nháp thành công']
-${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
 ${tab_kho_anh_mau}                      //button[text()='Kho ảnh mẫu']
 ${button_pb_subbanner_back}             //*[text()='Banner phụ']/preceding-sibling::button
 *** Keywords ***
@@ -71,9 +70,6 @@ Chọn 1 bố cục khác với bố cục đang sử dụng
     ${check}    run keyword and return status     page should contain element      ${banner_phu_kieu_1_checked}
     run keyword if    ${check}    wait element and click    ${banner_phu_kieu_2}
     run keyword if    '${check}'=='False'    wait element and click    ${banner_phu_kieu_1}
-
-Click button lưu nháp
-    wait element and click    ${button_luu_nhap}
 
 Kiểm tra banner phụ đang bật thì click togger để tắt banner phụ
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}

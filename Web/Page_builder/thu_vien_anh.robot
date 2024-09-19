@@ -18,7 +18,7 @@ ${dropdown_button_tieu_de}                      //p[text()='Tiêu đề']/follow
 ${button_chon_anh_1}                            (//button[text()='Chọn ảnh'])[1]
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
 ${dropdown_button_hinh_anh}                     //*[contains(text(),'Hình ảnh')]/following-sibling::div
-${anh_avar_imagegallery_1}                      //*[@alt="image_gallery 1" and @loading="lazy"]
+${anh_avar_imagegallery_1}                      //p[contains(text(),'Hình ảnh')]/parent::div/following-sibling::div//*[@alt="image_gallery 1"]
 *** Keywords ***
 Click button back pattern thư viện ảnh
     wait element and click    ${button_pb_thu_vien_anh_back}

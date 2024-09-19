@@ -6,7 +6,6 @@ Resource    ../Retail/kvpos.robot
 ${button_pb_dich_vu_back}                           //*[text()='Dịch vụ']/preceding-sibling::button
 ${button_back_chon_bo_cuc}                          //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_thay_doi_bo_cuc_hien_thi}                  //button[text()='Thay đổi']
-${button_luu_nhap}                                  //*[text()='Lưu nháp']/parent::button
 ${toggle_bat_tat_dich_vu}                           //input[@name="serviceSettings.isActive"]
 ${popup_huy_chinh_sua}                              //*[text()='Hủy chỉnh sửa']
 ${button_dong}                                      //button[text()='Đóng']
@@ -38,9 +37,6 @@ Click button xác nhận hủy trong popup hủy chỉnh sửa
 
 Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}
-
-Click button lưu nháp
-    wait element and click    ${button_luu_nhap}
 
 Click Toggle bật/tắt dịch vụ
     click element    ${toggle_bat_tat_dich_vu}
@@ -105,16 +101,3 @@ Sửa tiêu đề đầu tiên trong pattern dịch vụ
     sleep    0.5s
     press keys    None    BACKSPACE
     wait element and input text    ${input_textbox_tieu_de_dich_vu_1}    ${tieu_de}
-
-#Đổi màu nền pattern dịch vụ
-#    ${value}    Get CSS Property Value      ${button_chon_mau}    visibility
-#    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_chon_mau_nen}
-#    wait element and click    ${button_chon_mau}
-#    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
-#    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-#    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
-#    ${background_color_pb_dich_vu}    Get CSS Property Value       ${mau_nen_pattern_gioi_thieu}       background-color
-#    ${background_color_pb_dich_vu}    replace string    ${background_color_pb_dich_vu}    rgba     rgb
-#    ${background_color_pb_dich_vu}    replace string    ${background_color_pb_dich_vu}    , 1)     )
-#    Press Keys    None   ESC
-#    set test variable    ${background_color_pb_dich_vu}    ${background_color_pb_dich_vu}

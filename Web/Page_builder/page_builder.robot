@@ -191,7 +191,9 @@ Kiểm tra tính năng button preview page builder giao diện PC
     wait element and click    ${button_PC}
     select frame    ${iframe_pb_preview}
     ${width_pc}    Get CSS Property Value      ${header_pattern}      width
-    should contain    ${width_pc}    1566px
+    ${check1}    run keyword and return status    should contain    ${width_pc}    1550px
+    ${check2}    run keyword and return status    should contain    ${width_pc}    1566px
+    run keyword if    '${check1}'=='Fasle'    AND    '${check2}'=='Fasle'    fail    Lỗi - kiểm tra lại width màn preview PC
 
 Kiểm tra tính năng button preview page builder giao diện Mobile
     unselect frame

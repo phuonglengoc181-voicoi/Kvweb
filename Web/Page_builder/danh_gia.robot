@@ -104,12 +104,11 @@ Chỉnh sửa tên khách hàng đánh giá
     ${x}    Evaluate    random.sample(range(1, 3), 1)    random
     ${x}    set variable    ${x}[0]
     ${stt}    set variable if    '${stt}'=='random'    ${x}    ${stt}
-    ${value}    Get CSS Property Value      (//button[text()='Chọn ảnh'])[${stt}]    visibility
-    run keyword if    '${value}'=='hidden'    wait element and click    (//*[contains(text(),'Đánh giá ${stt}')]/following-sibling::div/button)[last()]
     ${i}    evaluate    ${stt}-1
+    ${value}    Get CSS Property Value      //input[@name="reviewSettings.list.${i}.author"]      visibility
+    run keyword if    '${value}'=='hidden'    wait element and click    (//*[contains(text(),'Đánh giá ${i}')]/following-sibling::div/button)[last()]
     wait until element is visible    //input[@name="reviewSettings.list.${i}.author"]
     Press Keys      //input[@name="reviewSettings.list.${i}.author"]      CTRL+a
-    sleep    0.5s
     press keys    None    BACKSPACE
     wait element and input text    //input[@name="reviewSettings.list.${i}.author"]    ${ten_khach_hang}
 
@@ -121,9 +120,9 @@ Chỉnh sửa văn bản đánh giá
     ${x}    Evaluate    random.sample(range(1, 3), 1)    random
     ${x}    set variable    ${x}[0]
     ${stt}    set variable if    '${stt}'=='random'     ${x}    ${stt}
-    ${value}    Get CSS Property Value      (//button[text()='Chọn ảnh'])[${stt}]    visibility
-    run keyword if    '${value}'=='hidden'    wait element and click    (//*[contains(text(),'Đánh giá ${stt}')]/following-sibling::div/button)[last()]
     ${i}    evaluate    ${stt}-1
+    ${value}    Get CSS Property Value      //input[@name="reviewSettings.list.${i}.author"]    visibility
+    run keyword if    '${value}'=='hidden'    wait element and click    (//*[contains(text(),'Đánh giá ${stt}')]/following-sibling::div/button)[last()]
     wait until element is visible    //textarea[@name='reviewSettings.list.${i}.feedback']
     Press Keys      //textarea[@name='reviewSettings.list.${i}.feedback']      CTRL+a
     sleep    0.5s
