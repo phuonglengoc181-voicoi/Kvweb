@@ -106,7 +106,7 @@ Chỉnh sửa tên khách hàng đánh giá
     ${stt}    set variable if    '${stt}'=='random'    ${x}    ${stt}
     ${i}    evaluate    ${stt}-1
     ${value}    Get CSS Property Value      //input[@name="reviewSettings.list.${i}.author"]      visibility
-    run keyword if    '${value}'=='hidden'    wait element and click    (//*[contains(text(),'Đánh giá ${i}')]/following-sibling::div/button)[last()]
+    run keyword if    '${value}'=='hidden'    wait element and click    (//*[contains(text(),'Đánh giá ${stt}')]/following-sibling::div/button)[last()]
     wait until element is visible    //input[@name="reviewSettings.list.${i}.author"]
     Press Keys      //input[@name="reviewSettings.list.${i}.author"]      CTRL+a
     press keys    None    BACKSPACE
