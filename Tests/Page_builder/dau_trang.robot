@@ -4,15 +4,17 @@ Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/dau_trang.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${button_tim_kiem}                      //button[text()="Tìm kiếm"]
-${input_textbox_tim_kiem_san_pham}      //input[@placeholder='Tìm kiếm sản phẩm']
-${button_search}                        //div[@id='header-pattern']//button[@btnsize='small'][2]
-${header_pattern}                       //div[@id='header-pattern']
-${logo_anh_header}                      //div[@id="section-header"]//img
-${hotline_header}                       //div[@id="header-pattern"]//a[@href]/p
-${hotline_header_salon_hotel}           //p[contains(text(),'Hotline')]
+${button_tim_kiem}                                              //button[text()="Tìm kiếm"]
+${input_textbox_tim_kiem_san_pham}                              //input[@placeholder='Tìm kiếm sản phẩm']
+${button_search}                                                //div[@id='header-pattern']//button[@btnsize='small'][2]
+${header_pattern}                                               //div[@id='header-pattern']
+${logo_anh_header}                                              //div[@id="section-header"]//img
+${hotline_header}                                               //div[@id="header-pattern"]//a[@href]/p
+${hotline_header_salon_hotel}                                   //p[contains(text(),'Hotline')]
+${background_color_header2_theme_tap_hoa_MINIMARK}              rgba(0, 86, 218, 1)
 *** Test Cases ***
 Thay đổi bố cục đầu trang
+    [Documentation]    chờ fe update id header
     [Tags]    page_builder    dau_trang     dau_trang_01    retail     dev    staging    live
     Đi đến page builder
     Click menu đầu trang
@@ -26,7 +28,6 @@ Thay đổi bố cục đầu trang
     Kiểm tra website hiển thị đầu trang kiểu 1
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
-    Lấy màu sắc chủ đề đang chọn
     Click menu đầu trang
     Chọn bố cục hiển thị là đầu trang kiểu 2
     Click button back trong phần chọn bố cục
@@ -35,7 +36,7 @@ Thay đổi bố cục đầu trang
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[2]
-    Kiểm tra website hiển thị đầu trang kiểu 2      ${background_color}
+    Kiểm tra website hiển thị đầu trang kiểu 2      ${background_color_header2_theme_tap_hoa_MINIMARK}
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     Click menu đầu trang
@@ -173,7 +174,7 @@ Kiểm tra website hiển thị đầu trang kiểu 2
     page should not contain element                  ${input_textbox_tim_kiem_san_pham}
     page should contain element                      ${button_search}
     ${background_color}    Get CSS Property Value    ${header_pattern}    background-color
-    should contain                                   ${background_color}    ${header_pattern_background_color}
+    should be equal                                  ${background_color}    ${header_pattern_background_color}
 
 Kiểm tra website hiển thị đầu trang kiểu 3
     page should not contain element                  ${input_textbox_tim_kiem_san_pham}

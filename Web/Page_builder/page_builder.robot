@@ -40,7 +40,7 @@ ${button_su_dung_anh}                           //button[text()='Sử dụng ả
 ${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
 ${button_luu}                                   //*[text()='Lưu']
 ${button_huy}                                   //*[text()='Hủy']
-${background_color}                             //div[@class="rcp-saturation"]
+${background_color_saturation}                             //div[@class="rcp-saturation"]
 ${mau_nen}                                      //*[text()='Chọn màu']/parent::div/preceding-sibling::div
 ${button_chon_mau_nen}                          //button[text()='Chọn màu']
 ${dropdown_button_mau_nen}                      //p[text()='Màu nền']/following-sibling::div/button
@@ -155,6 +155,7 @@ Click button back trong phần chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
 
 Click button lưu nháp
+    sleep    0.5s
     ${check}    run keyword and return status    wait element and click           ${button_luu_nhap}
     run keyword if    ${check}      wait until element is visible        ${toast_luu_nhap_thanh_cong}
     run keyword if    ${check}      wait until element is visible        ${title_chon_mau_sac_chu_de}    15s
@@ -226,7 +227,7 @@ Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     wait element and click    ${button_chon_mau_nen}
     ${x}    Evaluate    random.sample(range(10, 30), 1)    random
     ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
+    click element at coordinates    ${background_color_saturation}    ${x}[0]    ${y}[0]
     ${background_color_pb}    Get CSS Property Value       ${mau_nen}       background-color
     Press Keys    None   ESC
     set test variable    ${background_color_pb}    ${background_color_pb}
