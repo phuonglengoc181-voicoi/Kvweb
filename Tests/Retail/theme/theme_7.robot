@@ -1,14 +1,7 @@
 *** Settings ***
-#Resource           ../../../Common/Lib/import.robot
-#Resource           ../../../Api/import_api.robot
 Resource           ../../../Web/Retail/theme.robot
-#Resource           ../../../Web/Retail/gio_hang.robot
-#Resource           ../../../Web/Retail/xac_nhan_don_hang.robot
-#Resource           ../../../Web/Kiot_viet/dang_nhap.robot
-#Resource           ../../../Web/Retail/admin.robot
 Resource           ../../../Api/api_thiet_lap_dong_bo_kvw.robot
 Resource           ../../../Web/Page_builder/page_builder.robot
-#Resource           ../../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../../Web/Page_builder/dau_trang.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
@@ -18,6 +11,7 @@ ${button_tim_kiem}                  //button[text()="Tìm kiếm"]
 *** Test Cases ***
 Kiểm tra đồng bộ tồn theo chi nhánh
     [Tags]    retail    dev    staging    live     branch_sync     branch_sync_01
+    [Documentation]    Testcase này trong vòng 2h chỉ chạy đc 1 lần (do mỗi lần đổi chi nhánh đồng bộ phải cách nhau 2h)
     Mở website      ${website}    ${browser}
     Thiết lập hiển thị hàng hóa và đặt hàng     hien_thi_sl_co_san=true
     Kiểm tra website hiển thị header kiểu 1

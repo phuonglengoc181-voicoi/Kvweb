@@ -9,8 +9,9 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 
 *** Test Cases ***
-Kiểm tra luồng Onboard Website
-    [Tags]     Onboarding    Onboarding_01    retail    salon   hotel    dev    staging    live
+Kiểm tra luồng Onboard Website và Kiểm tra tất cả sản phẩm đã được đồng bộ sau khi Onboard Website
+    [Tags]     Onboarding    Onboarding_sync_branch    Onboarding_01    retail    salon   hotel    dev    staging    live
+    ${dict_product_retail}    Tạo Dics thông tin tên hàng hóa + giá bán trong phần danh mục hàng hóa Retail
     Reset merchant về trạng thái chưa onboard      ${merchant_name}       ${platform}
     Đi đến màn hình admin merchant      ${bearertoken}
     Click button tạo website
@@ -18,4 +19,43 @@ Kiểm tra luồng Onboard Website
     Chọn 1 theme bất kỳ làm giao diện website
     Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
     Kiểm tra kích hoạt website thành công
+    ${dict_product_kvw}    Tạo Dics thông tin tên hàng hóa + giá bán trong phần danh sách hàng hóa Admin Merchant
+    Kiểm tra đã đồng bộ hết tất cả sản phẩm ngay sau khi Onboard Website    ${dict_product_retail}    ${dict_product_kvw}
     [Teardown]    close all browsers
+
+*** Keywords ***
+Tạo Dics thông tin tên hàng hóa + giá bán trong phần danh mục hàng hóa Retail
+    ${response}     Lấy tất cả thông tin sản phẩm trong phần danh mục hàng hóa Retail
+    ${list_product_name_retail}      get value from json    ${response.json()}     $.Data..FullName
+    log    ${list_product_name_retail}
+    ${list_product_price_retail}      get value from json    ${response.json()}     $.Data..BasePrice
+    log    ${list_product_price_retail}
+    ${length}       get length    ${list_product_name_retail}
+    ${dict_product_retail}    Create Dictionary
+    FOR    ${i}    IN RANGE    ${length}
+        Set To Dictionary    ${dict_product_retail}    ${list_product_name_retail}[${i}]    ${list_product_price_retail}[${i}]
+    END
+    log    ${dict_product_retail}
+    [Return]    ${dict_product_retail}
+
+Tạo Dics thông tin tên hàng hóa + giá bán trong phần danh sách hàng hóa Admin Merchant
+    ${response}    API get products list
+    ${list_product_name_kvw}      get value from json    ${response.json()}    $.data.products..listProductSKU..long_name
+    log    ${list_product_name_kvw}
+    ${list_product_price_kvw}      get value from json    ${response.json()}    $.data.products..listProductSKU..price
+    log    ${list_product_price_kvw}
+    ${length}       get length    ${list_product_name_kvw}
+    ${dict_product_kvw}    Create Dictionary
+    FOR    ${i}    IN RANGE    ${length}
+        Set To Dictionary    ${dict_product_kvw}    ${list_product_name_kvw}[${i}]    ${list_product_price_kvw}[${i}]
+    END
+    log    ${dict_product_kvw}
+    [Return]    ${dict_product_kvw}
+
+Kiểm tra đã đồng bộ hết tất cả sản phẩm ngay sau khi Onboard Website
+    [Arguments]    ${dict_product_retail}       ${dict_product_kvw}
+    Should Be Equal     ${dict_product_retail}    ${dict_product_kvw}
+
+
+
+

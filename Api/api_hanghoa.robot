@@ -304,3 +304,11 @@ Get id hàng hóa theo mã hàng hóa
     ${id_hang_hoa}    get value from json   ${response.json()}    $..Id
     ${id_hang_hoa}    set variable    ${id_hang_hoa}[0]
     [Return]    ${id_hang_hoa}
+
+Lấy tất cả thông tin sản phẩm trong phần danh mục hàng hóa Retail
+    ${headers}        Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session    /branchs/${BRANCH_ID}/masterproducts
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
