@@ -51,7 +51,7 @@ Kiểm tra số lượng tồn thay đổi sau khi đồng bộ sang chi nhánh 
     END
 
 Kiểm tra website hiển thị header kiểu 1
-    ${check}    page should contain element                      ${button_tim_kiem}
+    ${check}    run keyword and return status    page should contain element     ${button_tim_kiem}
     run keyword if    '${check}'=='False'    Chọn bố cục và kiểm tra hiển thị header là đầu trang kiểu 1
 
 Chọn bố cục và kiểm tra hiển thị header là đầu trang kiểu 1
