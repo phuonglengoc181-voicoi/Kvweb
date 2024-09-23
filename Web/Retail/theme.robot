@@ -522,7 +522,6 @@ Click button đọc thêm nội dung
 
 Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm
     ${sl_co_san}       wait element and get text        ${so_luong_sp_co_san}
-    set test variable    ${sl_ton_kho}    ${sl_co_san}
     [Return]    ${sl_co_san}
 
 *** Variables ***
