@@ -12,7 +12,7 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 Kiểm tra luồng Onboard Website và Kiểm tra tất cả sản phẩm đã được đồng bộ sau khi Onboard Website
     [Tags]     Onboarding    Onboarding_01    retail    salon   hotel    dev    staging    live
     Reset merchant về trạng thái chưa onboard      ${merchant_name}       ${platform}
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click button tạo website
     Click button tiếp theo ở màn hình nhập tên cửa hàng
     Chọn 1 theme bất kỳ làm giao diện website
@@ -24,7 +24,7 @@ Kiểm tra đồng bộ tất cả sản phẩm sau khi Onboard Website
     [Tags]     Onboarding     Onboarding_sync_branch    retail    dev    staging    live
     ${dict_product_retail}    Tạo Dics thông tin tên hàng hóa + giá bán trong phần danh mục hàng hóa Retail
     Reset merchant về trạng thái chưa onboard      ${merchant_name}       ${platform}
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click button tạo website
     Click button tiếp theo ở màn hình nhập tên cửa hàng
     Chọn 1 theme bất kỳ làm giao diện website

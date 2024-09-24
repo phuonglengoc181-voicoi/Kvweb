@@ -22,7 +22,7 @@ ${ten_hh_dich_vu}       Coca dịch vụ
 *** Test Cases ***
 Thiết lập hiển thị - Checkbox/uncheck hàng hóa dịch vụ - Hiển thị/không hiển thị hàng dịch vụ trên website bán hàng
     [Tags]    kvpos     Pos_16    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
+    Đi đến màn hình admin merchant
     Mở Thiết lập hàng hóa hiển thị lên website
     Tick checkbox hàng hóa dịch vụ
     Click menu website của tôi
@@ -38,7 +38,7 @@ Thiết lập hiển thị - Checkbox/uncheck hàng hóa dịch vụ - Hiển th
 
 Thiết lập hiển thị - On/off btn còn hàng trong kho - Hiển thị hàng hóa thỏa màn điều kiện tồn kho trên website bán hàng
     [Tags]    kvpos     Pos_17    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
+    Đi đến màn hình admin merchant
     Mở Thiết lập hàng hóa hiển thị lên website
     Tắt thiết lập cho phép khách đặt mua khi hết hàng
     Mở Thiết lập hàng hóa hiển thị lên website
@@ -66,7 +66,7 @@ Thiết lập hiển thị - On/off btn Cho phép đặt hàng khi hết tồn -
 #Thiết lập hiển thị - Đồng bộ thủ công - Đồng bộ hàng hóa còn thiếu lên website
 #    [Documentation]    Bỏ case này do bỏ nút đồng bộ
 #    [Tags]    kvpos     Pos_19    retail    dev    staging    live
-#    Đi đến màn hình admin merchant    ${bearertoken}
+#    Đi đến màn hình admin merchant
 #    Click menu hàng hóa và giá bán
 #    Click button đồng bộ và kiểm tra đang đồng bộ lên website
 #    [Teardown]    close all browsers
@@ -76,7 +76,7 @@ Thiết lập hiển thị - Chọn bảng giá - Đúng luồng chọn bảng g
     Tạo bảng giá mới áp dụng toàn bộ hệ thống
     Get id hàng hóa theo mã hàng hóa                    ${ma_hh_km_web}
     Thêm mới hàng hóa vào bảng giá qua API              ${ten_bang_gia}     ${ma_hh_km_web}
-    Đi đến màn hình admin merchant                      ${bearertoken}
+    Đi đến màn hình admin merchant
     Chọn bảng giá khuyến mại trong thiết lập hàng hóa   ${ten_bang_gia}
     Mở website                                          ${website}    ${browser}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_km_web}

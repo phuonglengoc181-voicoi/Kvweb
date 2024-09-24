@@ -51,7 +51,7 @@ Kiểm tra tính năng chuyển giao diện PC/mobile trong Page Builder
 
 Testcase f5 trang danh sách bài viết xử lý việc edit Blog bị hết hạn 1000 lần liên quan đến Tiny (admin merchant)
     [Tags]    f5        Tiny
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách bài viết
     wait element and click          ${button_tao_bai_viet}
     wait until element is visible    ${title_hinh_anh_dai_dien_bai_viet}

@@ -22,7 +22,7 @@ mc_media
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho hình ảnh
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -42,7 +42,7 @@ mc_media
 #    Tạo biến thứ tự cho event count     ${event_count}      1
 #    Set testcase pass nếu event count khác 0    ${event_count_1}
 ##thao tác trên KV
-#    Đi đến màn hình admin merchant      ${bearertoken}
+#    Đi đến màn hình admin merchant
 #    Click menu kho hình ảnh
 #    Click button menu thiết kế hình ảnh
 ##Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ mc_media_design_name
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Đi đến màn hình thiết kế hình ảnh
     Click button sửa tên bản thiết kế
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +84,7 @@ mc_media_design_new
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Đi đến màn hình thiết kế hình ảnh
     Click button tạo mẫu mới
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -105,7 +105,7 @@ mc_media_design_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Đi đến màn hình thiết kế hình ảnh
     Click button lưu vào thư viện
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -126,7 +126,7 @@ mc_media_design_myimage
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Đi đến màn hình thiết kế hình ảnh
     Vào menu ảnh của tôi trong popup thiết kế hình ảnh
     Click textbox tìm kiếm từ khóa
@@ -149,7 +149,7 @@ mc_media_design_illus
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Đi đến màn hình thiết kế hình ảnh
     Vào menu hình minh họa trong popup thiết kế hình ảnh
     Click textbox tìm kiếm từ khóa
@@ -173,7 +173,7 @@ mc_media_design_pattern
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Đi đến màn hình thiết kế hình ảnh
     Vào menu mẫu thiết kế trong popup thiết kế hình ảnh
     Click textbox tìm kiếm từ khóa
@@ -195,7 +195,7 @@ mc_media_addimage
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho hình ảnh
     Click button thêm hình ảnh
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -216,7 +216,7 @@ mc_banner
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thiết kế banner
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}

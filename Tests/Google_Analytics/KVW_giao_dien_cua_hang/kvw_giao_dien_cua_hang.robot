@@ -22,7 +22,7 @@ mc_theme
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -42,7 +42,7 @@ mc_theme_preview
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click button xem thử đầu tiên trong chợ giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ mc_theme_detail
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click theme đầu tiên trong chợ giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +84,7 @@ mc_theme_detail_preview
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click theme chưa áp dụng đầu tiên trong chợ giao diện
     Click button xem thử
@@ -106,7 +106,7 @@ mc_theme_detail_apply
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click theme chưa áp dụng đầu tiên trong chợ giao diện
     Click button áp dụng giao diện
@@ -128,7 +128,7 @@ mc_theme_detail_breadcrum
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click theme chưa áp dụng đầu tiên trong chợ giao diện
     Click link breadcrum chợ giao diện
@@ -150,7 +150,7 @@ mc_theme_detail_edit
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click theme đang áp dụng
     Click button chỉnh sửa giao diện
@@ -172,7 +172,7 @@ mc_theme_detail_edit
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click theme đang áp dụng
     Click button chỉnh sửa giao diện
@@ -194,7 +194,7 @@ mc_theme_preview_apply
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click button xem thử đầu tiên trong chợ giao diện
     @{windows}                          get window handles
@@ -218,7 +218,7 @@ mc_theme_preview_device
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu kho giao diện
     Click button xem thử đầu tiên trong chợ giao diện
     @{windows}                          get window handles
@@ -243,7 +243,7 @@ mc_mystore
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu chỉnh sửa giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -263,7 +263,7 @@ mc_mystore_edit
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu chỉnh sửa giao diện
     Click button chỉnh sửa giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -284,7 +284,7 @@ mc_mystore_discover
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu chỉnh sửa giao diện
     Click button khám phá thêm
 #Lấy số event count trên Realtime report Google Analytics lần 2

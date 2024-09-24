@@ -22,7 +22,7 @@ mc_bloglist
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách bài viết
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -42,7 +42,7 @@ mc_bloglist_create
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách bài viết
     Click button tạo bài viết
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ mc_bloglist_status
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách bài viết
     Click trạng thái ẩn/hiện của bài viết đầu tiên trong danh sách
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +84,7 @@ mc_bloglist_delete
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách bài viết
     Click button xóa bài viết đầu tiên trong danh sách
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -105,7 +105,7 @@ mc_bloglist_update
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách bài viết
     Click button chỉnh sửa bài viết đầu tiên trong danh sách
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -126,7 +126,7 @@ mc_bloglist_create_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách bài viết
     Tạo bài viết mới
     Click button xóa bài viết đầu tiên trong danh sách
@@ -149,7 +149,7 @@ mc_bloglist_update_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách bài viết
     Sửa tên bài viết đầu tiên trong danh sách
 #Lấy số event count trên Realtime report Google Analytics lần 2

@@ -3,9 +3,9 @@ Resource    ../../Common/Lib/import.robot
 Resource    ../../Api/import_api.robot
 *** Keywords ***
 Đi đến màn hình admin merchant
-    [Arguments]    ${bearertoken}
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
-    Open browser url       ${URL_ADMIN_MERCHANT}/${platform}/sso?platform=${platform}&code=${token}&website_url=admin-merchant/theme/store    ${browser}
+    ${Subdirectory}    set variable if      '${platform}'=='retail'    sso?        sso?platform=${platform}&
+    Open browser url       ${URL_ADMIN_MERCHANT}/${platform}/${Subdirectory}code=${token}    ${browser}
     wait until page finish loading
 #    Kiểm tra hiển thị popup hướng dẫn và click button bỏ qua hướng dẫn
 #    run keyword and ignore error    wait element and click    ${button_bo_qua_huong_dan}
@@ -113,32 +113,6 @@ Kiểm tra hiển thị và click btn khám phá thêm về kho giao diện
     wait element and click         ${button_kham_pha_them}
     wait until element is visible  ${title_kho_giao_dien}
 
-Check hiển thị đúng UI tên miền
-    page should contain element     ${title_gioi_thieu_ten_mien}
-    page should contain element     ${title_ten_mien_hien_tai}
-    page should contain element     ${button_thay_doi_ten_mien_hien_tai}
-
-Kiểm tra hiển thị đúng tên miền mặc định
-    [Arguments]    ${default_domain}
-    ${domain}       get text    ${link_ten_mien}
-    should contain    ${default_domain}    ${domain}
-
-Random tên miền
-    ${random}  generate random string    10    [LETTERS]
-    ${ten_mien}    catenate    ${random}.tami.vn
-    [Return]    ${ten_mien}
-
-Thay đổi tên miền
-    [Arguments]    ${domain}=random
-    run keyword and ignore error    wait element and click    ${button_thay_doi_ten_mien_hien_tai}
-    ${ten_mien}    Random tên miền
-    ${ten_mien_moi}    set variable if     '${gia_ban}'!='random'     ${domain}    ${ten_mien}
-    wait element and input text         ${input_nhap_ten_mien_cua_ban}      ${ten_mien_moi}
-    wait element and click              ${button_tiep_tuc}
-
-Lấy current URL
-    ${current_url}    Get current URL
-    set test variable    ${current_url}    ${current_url}
 Lấy thông tin tên, địa chỉ và sdt của gian hàng
     ${response}    Get thông tin cửa hàng
     ${address}    get value from json    ${response.json()}       $.branch.address
@@ -280,8 +254,8 @@ ${menu_giao_dien_cua_hang}                  //p[text()="Giao diện cửa hàng"
 ${menu_hang_hoa_va_gia_ban}                 //*[text()="Hàng hoá & giá bán"]
 ${menu_hinh_thuc_ban_hang}                  //*[text()="Hình thức bán hàng"]
 ${toggle_nhan_tai_cua_hang}                 //*[text()='Nhận tại cửa hàng']/parent::div/parent::div/following-sibling::*
-${menu_ten_mien}                            //*[text()='Thiết lập hiển thị']/parent::div/parent::div/following-sibling::div//*[text()='Tên miền']
-${menu_thong_tin_cua_hang}                  //*[text()='Thiết lập hiển thị']/parent::div/parent::div/following-sibling::div//*[text()='Thông tin cửa hàng']
+${menu_ten_mien}                            //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Tên miền']
+${menu_thong_tin_cua_hang}                  //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Thông tin cửa hàng']
 ${menu_kho_giao_dien}                       //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Kho giao diện']
 ${menu_chinh_sua_giao_dien}                 //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Chỉnh sửa giao diện']
 ${menu_popup}                               //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Popup']
@@ -311,11 +285,6 @@ ${button_dong_bo_san_pham}                  //button[text()="Đồng bộ sản 
 ${button_dong_bo}                           //button[text()="Đồng bộ"]
 ${button_dang_dong_bo}                      //button[text()="Đang đồng bộ..."]
 ${text_dang_dong_bo}                        //p[text()="Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau"]
-${title_gioi_thieu_ten_mien}                //p[text()="Tạo tên miền cá nhân để nâng cao khả năng tìm thấy trang web của bạn với khách hàng"]
-${title_ten_mien_hien_tai}                  //p[text()="Tên miền hiện tại:"]
-${input_nhap_ten_mien_cua_ban}              //input[@placeholder="Ví dụ là: tenmienabc.com"]
-${button_thay_doi_ten_mien_hien_tai}        //button[text()="Thay đổi tên miền hiện tại"]
-${link_ten_mien}                            //*[text()="Tên miền hiện tại:"]/following-sibling::div//a
 ${popup_luu_thay_doi_thanh_cong}            //p[text()="Lưu thay đổi thành công"]
 ${button_dang_ap_dung}                      //button[text()="Đang áp dụng"]
 ${theme_dang_ap_dung}                       //button[text()="Đang áp dụng"]/parent::div/preceding-sibling::div
@@ -342,7 +311,6 @@ ${checkbox_sp_dau_tien_trong_ds_sp}         (//input[contains(@class,'PrivateSwi
 ${button_hien_thi}                          //button[text()="Hiển thị"]
 ${button_an}                                //button[text()="Ẩn"]
 ${button_thao_tac}                          //button[text()="Thao tác"]
-${button_tiep_tuc}                          //button[text()="Tiếp tục"]
 ${button_sao_chep}                          //button[text()="Sao chép"]
 ${popup_sao_chep_ip_thanh_cong}             //p[text()="Sao chép địa chỉ IP thành công"]
 ${hdsd_xem_chi_tiet_matbao.vn}              (//a[text()="xem chi tiết"])[1]

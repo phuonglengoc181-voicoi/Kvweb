@@ -21,7 +21,7 @@ kvw_setting_inf _ action:inf_facebook
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     wait element and click    ${input_textbox_facebook}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -42,7 +42,7 @@ kvw_setting_inf _ action:inf_avt
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     wait element and click    ${button_thay_anh_dai_dien}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ kvw_setting_inf _ action:inf_banner
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     wait element and click    ${button_thay_anh_bia}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +84,7 @@ kvw_setting_inf_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     Random số điện thoại
     Thay đổi thông tin cửa hàng         ${input_textbox_zalo}       ${sdt}
@@ -106,7 +106,7 @@ mc_inf_favicon _ favicon_image
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     Click button thay ảnh tiêu đề trang
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -127,7 +127,7 @@ mc_inf_favicon _ favicon_titile
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     Click textbox tiêu đề trang
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -148,7 +148,7 @@ mc_inf
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}

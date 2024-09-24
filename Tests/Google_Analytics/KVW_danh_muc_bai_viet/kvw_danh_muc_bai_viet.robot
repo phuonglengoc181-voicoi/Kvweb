@@ -22,7 +22,7 @@ mc_blogcate
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục bài viết
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -42,7 +42,7 @@ mc_blogcate_create
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục bài viết
     Click button tạo danh mục
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ mc_blogcate_update
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục bài viết
     Click button sửa danh mục đầu tiên trong bảng
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +84,7 @@ mc_blogcate_delete _ type: row
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục bài viết
     Click button xóa danh mục đầu tiên trong bảng
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -105,7 +105,7 @@ mc_blogcate_create_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục bài viết
     Tạo danh mục bài viết
     Xóa danh mục bài viết theo tên danh mục    ${ten_danh_muc}
@@ -127,7 +127,7 @@ mc_blogcate_update_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục bài viết
     Tạo danh mục bài viết
     Sửa danh mục bài viết theo tên danh mục     ${ten_danh_muc}

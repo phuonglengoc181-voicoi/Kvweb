@@ -1,10 +1,7 @@
 *** Settings ***
-Resource    ../../../Common/Lib/import.robot
-Resource    ../../../Api/import_api.robot
 Resource    ../../../Web/Retail/kvpos.robot
 Resource    ../../../Web/Retail/theme.robot
-Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
-Resource    ../../../Web/Retail/gio_hang.robot
+Resource    ../../../Web/Retail/admin_merchant_ten_mien.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
@@ -22,7 +19,7 @@ ${ten_hh_dich_vu}       Coca dịch vụ
 *** Test Cases ***
 Tên miền - Check hiển thị - Đúng UI
     [Tags]    kvpos     Pos_21    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu tên miền
     Check hiển thị đúng UI tên miền
     [Teardown]    close all browsers
@@ -31,23 +28,23 @@ Tên miền - Check tên miền mặc định - Đúng tên miền mặc định
     [Tags]    kvpos     Pos_22    retail    dev    staging    live
     Mở website      ${website}    ${browser}
     Lấy current URL
-    Đi đến màn hình admin merchant    ${bearertoken}
+    close all browsers
+    Đi đến màn hình admin merchant
     Click menu tên miền
-    Kiểm tra hiển thị đúng tên miền mặc định        ${current_url}
+    Kiểm tra hiển thị đúng tên miền mặc định                ${current_url}
+    Kiểm tra click tên miền hiện tại sẽ mở trên tab mới     ${current_url}
     [Teardown]    close all browsers
 
-Giao diện cửa hàng - Chợ giao diện - Theme đã áp dụng - Đúng ui, đúng luồng Xem thử từ theme detail
-    [Tags]    kvpos     Pos_24    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu kho giao diện
-    Kiểm tra đúng luồng theme đã áp dụng
+Tên miền - Thay đổi tên miền
+    [Tags]    kvpos     Pos_22.1    retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu tên miền
+    Click button thay đổi tên miền
+    Check hiển thị đúng UI phần tên miền miễn phí do Kiotviet cung cấp
+    Thay đổi tên miền miễn phí gicungban.vn do Kiotviet cung cấp
+    Click button xem website trên popup và Kiểm tra website đã được thay đổi tên miền
+    Kiểm tra UI tên miền xuất hiện tên miền hiện tại là tên miền vừa kết nối    ${ten_mien}
+    Click button thay đổi tên miền
+    Kiểm tra khi thay đổi tên website thì đề xuất tên miền thay đổi theo
     [Teardown]    close all browsers
 
-Giao diện cửa hàng - Chợ giao diện - Theme chưa áp dụng
-    [Tags]    kvpos     Pos_25    Pos_26    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
-    Click menu kho giao diện
-    Kiểm tra đúng luồng theme chưa áp dụng
-    Kiểm tra đúng luồng áp dụng giao diện
-    [Teardown]      run keywords    close all browsers
-    ...    AND      Áp dụng giao diện Tạp hóa MINIMARK

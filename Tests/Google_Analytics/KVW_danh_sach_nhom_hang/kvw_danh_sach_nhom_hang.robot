@@ -22,7 +22,7 @@ mc_cate
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách nhóm hàng
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -42,7 +42,7 @@ mc_cate_sort _ action: type_sort
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách nhóm hàng
     Click icon sort tên nhóm hàng
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ mc_cate_search
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách nhóm hàng
     Click textbox search tên nhóm hàng
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +84,7 @@ mc_cate_arrange
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách nhóm hàng
     Click button điều chỉnh thứ tự
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -105,7 +105,7 @@ mc_cate_status
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách nhóm hàng
     Click button trạng thái của nhóm hàng đầu tiên
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -126,7 +126,7 @@ mc_cate_viewprod
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách nhóm hàng
     Click button thao tác xem sản phẩm của nhóm hàng đầu tiên
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -147,7 +147,7 @@ mc_cate_hide
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách nhóm hàng
     Click checkbox chọn của nhóm hàng đầu tiên
     Click button ẩn nhóm hàng được chọn
@@ -169,7 +169,7 @@ mc_cate_unhide
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách nhóm hàng
     Click checkbox chọn của nhóm hàng đầu tiên
     Click button hiển thị nhóm hàng được chọn

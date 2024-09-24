@@ -22,7 +22,7 @@ mc_catetop
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -42,7 +42,7 @@ mc_catetop_arrange
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click button điều chỉnh thứ tự
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ mc_catetop_create
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click button tạo danh mục
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +84,7 @@ mc_catetop_display
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click toggle tắt/bật danh mục sản phẩm đầu tiên
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -105,7 +105,7 @@ mc_catetop_delete
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click thao tác xóa danh mục nổi bật đầu tiên và ấn nút hủy
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -126,7 +126,7 @@ mc_catetop_edit
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click sửa danh mục nổi bật đầu tiên
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -147,7 +147,7 @@ mc_catetop_arrange_addjust
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click button điều chỉnh thứ tự
     Click button di chuyển xuống dưới của danh mục sản phẩm đầu tiên
@@ -169,7 +169,7 @@ mc_catetop_arrange_addjust_close
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click button điều chỉnh thứ tự
     Click button di chuyển xuống dưới của danh mục sản phẩm đầu tiên
@@ -192,7 +192,7 @@ mc_catetop_create_name
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click button tạo danh mục
     Click textbox nhập tên danh mục hiển thị
@@ -214,7 +214,7 @@ mc_catetop_create_addproduct
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click button tạo danh mục
     Click button thêm sản phẩm
@@ -236,7 +236,7 @@ mc_catetop_create_cf
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click button tạo danh mục
     Click button hủy
@@ -258,7 +258,7 @@ mc_catetop_edit_name
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click sửa danh mục nổi bật đầu tiên
     Click textbox nhập tên danh mục hiển thị
@@ -280,7 +280,7 @@ mc_catetop_edit_addproduct
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click sửa danh mục nổi bật đầu tiên
     Click button thêm sản phẩm
@@ -302,7 +302,7 @@ mc_catetop_edit_arange
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click sửa danh mục nổi bật đầu tiên
     Click button xóa sản phẩm đầu tiên trong danh sách
@@ -324,7 +324,7 @@ mc_catetop_edit_cf
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh mục sản phẩm nổi bật
     Click sửa danh mục nổi bật đầu tiên
     Click button xác nhận

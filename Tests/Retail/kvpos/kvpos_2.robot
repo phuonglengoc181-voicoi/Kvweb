@@ -22,7 +22,7 @@ ${ten_hh_dich_vu}       Coca dịch vụ
 *** Test Cases ***
 Thông tin cửa hàng - Check thông tin mặc định - Thông tin được đồng bộ từ retail sang khi kích hoạt website
     [Tags]    kvpos     Pos_09    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     Lấy thông tin tên, địa chỉ và sdt của gian hàng
     Kiểm tra thông tin được đồng bộ từ retail sang khi kích hoạt website    ${name}      ${address}       ${phone}
@@ -30,7 +30,7 @@ Thông tin cửa hàng - Check thông tin mặc định - Thông tin được đ
 
 Thông tin cửa hàng - Thay đổi tên cửa hàng
     [Tags]    kvpos     Pos_10    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     Thay đổi thông tin cửa hàng       ${input_textbox_ten_cua_hang}
     [Teardown]    run keywords    Thay đổi thông tin cửa hàng       ${input_textbox_ten_cua_hang}       Cửa hàng 14
@@ -38,7 +38,7 @@ Thông tin cửa hàng - Thay đổi tên cửa hàng
 
 Thông tin cửa hàng - Thay đổi sdt - Hiển thị sdt lên website
     [Tags]    kvpos     Pos_11      Pos_12      Pos_13    retail    dev    staging    live
-    Đi đến màn hình admin merchant    ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu thông tin cửa hàng
     Thay đổi thông tin cửa hàng       ${input_textbox_so_dien_thoai}       0989456123
     Thay đổi thông tin cửa hàng       ${input_textbox_dia_chi_cua_hang}       1A Yet Kieu - Hoan Kiem - Ha Noi
@@ -47,7 +47,7 @@ Thông tin cửa hàng - Thay đổi sdt - Hiển thị sdt lên website
     Kiểm tra hiển thị zalo lên website     0989456123
     Click xem hệ thống cửa hàng
     Kiểm tra hiển thị địa chỉ và sdt lên website      1A Yet Kieu - Hoan Kiem - Ha Noi    0989456123
-    [Teardown]    run keywords      Đi đến màn hình admin merchant    ${bearertoken}
+    [Teardown]    run keywords      Đi đến màn hình admin merchant
     ...    AND    Click menu thông tin cửa hàng
     ...    AND    Thay đổi thông tin cửa hàng       ${input_textbox_so_dien_thoai}       0355771199
     ...    AND    Thay đổi thông tin cửa hàng       ${input_textbox_zalo}                0355771199

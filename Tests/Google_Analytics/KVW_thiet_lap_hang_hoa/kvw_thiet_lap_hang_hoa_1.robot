@@ -21,7 +21,7 @@ kvw_setting_product_type _ producttypeId: "Hanghoadichvu"
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hàng hóa và giá bán
     wait element and click              ${checkbox_hang_hoa_dich_vu}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -42,7 +42,7 @@ kvw_setting_product_type _ producttypeId: "Hanghoacombo"
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hàng hóa và giá bán
     wait element and click              ${checkbox_hang_hoa_combo}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ kvw_setting_product
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hàng hóa và giá bán
     Tắt thiết lập cho phép khách đặt mua khi hết hàng
     wait element and click              ${radio_btn_con_hang_trong_kho}
@@ -85,7 +85,7 @@ kvw_setting_quality
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hàng hóa và giá bán
     wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -106,7 +106,7 @@ mc_type&price
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hàng hóa và giá bán
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -126,7 +126,7 @@ mc_salesmethod
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hình thức bán hàng
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -146,7 +146,7 @@ mc_salesmethod_atstore
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hình thức bán hàng
     Click toggle bật/tắt nhận tại cửa hàng
     Click toggle bật/tắt nhận tại cửa hàng

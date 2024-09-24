@@ -7,6 +7,7 @@ Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 Resource    ../../../Web/Retail/gio_hang.robot
 Resource    ../../../Web/Google_Analytics/realtime_report.robot
 Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
+Resource    ../../../Web/Retail/admin_merchant_ten_mien.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
 *** Test Cases ***
@@ -21,7 +22,7 @@ kvw_setting_domain_chage
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu tên miền
     Kiểm tra click Thay đổi tên miền
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -42,7 +43,7 @@ kvw_setting_domain_copy
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu tên miền
     Kiểm tra click copy tên miền
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +64,7 @@ kvw_setting_domain_hdsd
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu tên miền
     Kiểm tra click hdsd
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +85,7 @@ kvw_setting_domain_name
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu tên miền
     wait element and click              ${input_nhap_ten_mien_cua_ban}
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -105,7 +106,7 @@ kvw_setting_domain_name_next
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu tên miền
     Thay đổi tên miền
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -126,7 +127,7 @@ mc_domain
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu tên miền
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}

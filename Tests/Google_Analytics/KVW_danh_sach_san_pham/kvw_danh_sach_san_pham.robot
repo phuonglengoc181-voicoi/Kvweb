@@ -22,7 +22,7 @@ mc_prodlist
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -42,7 +42,7 @@ mc_prodlist_sort
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click icon sort tên sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -63,7 +63,7 @@ mc_prodlist_search
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click textbox search tên sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -84,7 +84,7 @@ mc_prodlist_filter
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click button bộ lọc
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -105,7 +105,7 @@ mc_prodlist_status
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click button trạng thái của sản phẩm đầu tiên trong bảng danh sách sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -126,7 +126,7 @@ mc_prodlist_sort_cate_del
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
    Click menu danh sách hàng hóa
     Click button bộ lọc
     Chọn trạng thái Đang hiển thị trên website và click áp dụng bộ lọc
@@ -149,7 +149,7 @@ mc_prodlist_filter_close
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click button bộ lọc
     Click button close tắt popup bộ lọc
@@ -171,7 +171,7 @@ mc_prodlist_filter_cate
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click button bộ lọc
     Click chọn dropdown-list chọn nhóm hàng
@@ -193,7 +193,7 @@ mc_prodlist_filter_status
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click button bộ lọc
     Click chọn dropdown-list chọn trạng thái
@@ -215,7 +215,7 @@ mc_prodlist_filter_cancel
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click button bộ lọc
     Click button hủy trong popup bộ lọc
@@ -237,7 +237,7 @@ mc_prodlist_filter_apply
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click button bộ lọc
     Click button áp dụng bộ lọc trong popup bộ lọc
@@ -259,7 +259,7 @@ mc_prodlist_filter_reset
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click button bộ lọc
     Click button đặt lại trong popup bộ lọc
@@ -281,7 +281,7 @@ mc_prodlist_hide
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click checkbox chọn của nhóm hàng đầu tiên
     Click checkbox chọn của nhóm hàng đầu tiên
@@ -305,7 +305,7 @@ mc_prodlist_unhide
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click checkbox chọn của nhóm hàng đầu tiên
     Click button thao tác
@@ -328,7 +328,7 @@ mc_prodlist_sellprice
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click checkbox chọn của nhóm hàng đầu tiên
     Click button thao tác
@@ -351,7 +351,7 @@ mc_prodlist_callprice
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Click checkbox chọn của nhóm hàng đầu tiên
     Click button thao tác

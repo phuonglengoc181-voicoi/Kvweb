@@ -23,7 +23,7 @@ mc_seo
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu seo
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -43,7 +43,7 @@ mc_seo_home _ action:home_title
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu seo
     Click button trang chủ thiết lập SEO
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -64,7 +64,7 @@ mc_seo_home _ action:home_sub
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu seo
     Click button trang chủ thiết lập SEO
     Click textbox mô tả liên kết
@@ -86,7 +86,7 @@ mc_seo_home _ action:home_image
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu seo
     Click button trang chủ thiết lập SEO
     Click button thay ảnh
@@ -108,7 +108,7 @@ mc_seo_home_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu seo
     Click button trang chủ thiết lập SEO
     Sửa mô tả liên kết seo và ấn lưu chỉnh sửa

@@ -21,7 +21,7 @@ kvw_setting_sync
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hàng hóa và giá bán
     Click đồng bộ và kiểm tra đồng bộ đang xử lý
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -42,7 +42,7 @@ kvw_setting_price_promo
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hàng hóa và giá bán
     wait element and click              ${dropdown_list_chon_bang_gia_km}
     wait element and click              ${bang_gia_thu_2_trong_dropdown_list}
@@ -64,7 +64,7 @@ kvw_setting_product_save
     Tạo biến thứ tự cho event count     ${event_count}      1
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
-    Đi đến màn hình admin merchant      ${bearertoken}
+    Đi đến màn hình admin merchant
     Click menu hàng hóa và giá bán
     wait element and click              ${radio_btn_cho_phep_dat_hang_khi_het_ton_kho}
     wait element and click              ${button_luu_thay_doi}
