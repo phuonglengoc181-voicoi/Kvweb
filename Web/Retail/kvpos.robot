@@ -63,8 +63,8 @@ Click menu popup
     wait element and click          ${menu_popup}
     wait until page finish loading
 
-Click menu seo
-    wait element and click          ${menu_seo}
+Click menu tối ưu seo
+    wait element and click          ${menu_toi_uu_seo}
     wait until page finish loading
 
 Click menu danh sách bài viết
@@ -177,29 +177,6 @@ Kiểm tra hiển thị địa chỉ và sdt lên website
     ${sdt}    wait element and get text      //p[text()="Hotline: "]/p
     should be equal as numbers    ${sdt}    ${phone}
 
-
-Kiểm tra đúng luồng theme đã áp dụng
-    page should contain element    ${button_dang_ap_dung}
-    scroll element into view       ${theme_dang_ap_dung}
-    wait element and click         ${theme_dang_ap_dung}
-    wait until element is visible  ${text_thong_tin_chi_tiet}
-    page should contain element    ${button_tuy_chinh_giao_dien}
-
-Kiểm tra đúng luồng theme chưa áp dụng
-    wait element and click         ${button_xem_thu_dau_tien}
-    @{windows}                     get window handles
-    switch window                  ${windows}[1]
-    wait until page finish loading
-    page should contain element    ${button_ap_dung_giao_dien}
-#    page should contain element    ${button_may_tinh}
-#    page should contain element    ${button_dien_thoai}
-    ${check}    run keyword and return status    page should contain element       ${button_danh_muc_san_pham}
-    run keyword if      '${check}'=='false'     wait until element is visible  ${button_danh_muc_san_pham}
-
-Kiểm tra đúng luồng áp dụng giao diện
-    wait element and click         ${button_ap_dung_giao_dien}
-    wait until element is visible  ${popup_ap_dung_giao_dien_thanh_cong}
-
 Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
     [Arguments]    ${keyword_tim_kiem}     ${ten_hang_hoa}
     wait element and input text         ${textbox_nhap_ten_ma_san_pham}     ${keyword_tim_kiem}
@@ -259,7 +236,7 @@ ${menu_thong_tin_cua_hang}                  //*[text()='Thiết lập chung']/pa
 ${menu_kho_giao_dien}                       //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Kho giao diện']
 ${menu_chinh_sua_giao_dien}                 //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Chỉnh sửa giao diện']
 ${menu_popup}                               //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Popup']
-${menu_seo}                                 //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='SEO']
+${menu_toi_uu_seo}                          //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Tối ưu SEO']
 ${menu_lien_ket_chat}                       //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Liên kết Chat']
 ${menu_danh_muc_bai_viet}                   //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh mục bài viết']
 ${menu_danh_sach_bai_viet}                  //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách bài viết']
@@ -268,7 +245,6 @@ ${button_thiet_lap_hh_hien_thi_len_website}     //p[text()='Hướng dẫn']/par
 ${menu_kho_hinh_anh}                        (//p[text()="Kho hình ảnh"])[1]
 ${menu_thiet_ke_banner}                     //p[text()="Thiết kế banner"]
 ${menu_danh_muc_san_pham_noi_bat}           (//p[text()="Danh mục nổi bật"])[1]
-${button_danh_muc_san_pham}                 //*[text()="Danh mục sản phẩm"]
 ${button_kham_pha_ngay}                     //button[text()="Khám phá ngay"]
 ${dropdown_list_chon_bang_gia_km}           //p[text()='Bảng giá khuyến mại']/following-sibling::div
 ${option_chua_chon_bang_gia}                //li[text()="Chưa chọn bảng giá"]
@@ -286,16 +262,12 @@ ${button_dong_bo}                           //button[text()="Đồng bộ"]
 ${button_dang_dong_bo}                      //button[text()="Đang đồng bộ..."]
 ${text_dang_dong_bo}                        //p[text()="Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau"]
 ${popup_luu_thay_doi_thanh_cong}            //p[text()="Lưu thay đổi thành công"]
-${button_dang_ap_dung}                      //button[text()="Đang áp dụng"]
 ${theme_dang_ap_dung}                       //button[text()="Đang áp dụng"]/parent::div/preceding-sibling::div
-${text_thong_tin_chi_tiet}                  //p[text()="Thông tin chi tiết"]
-${button_tuy_chinh_giao_dien}               //button[text()="Tùy chỉnh giao diện"]
 ${button_chinh_sua_giao_dien}               //button[text()="Chỉnh sửa giao diện"]
 ${button_xem_thu_dau_tien}                  (//button[text()="Xem thử"])[1]
 ${button_ap_dung_giao_dien}                 //button[text()="Áp dụng giao diện"]
 ${button_may_tinh}                          //button[text()="Máy tính"]
 ${button_dien_thoai}                        //button[text()="Điện thoại"]
-${popup_ap_dung_giao_dien_thanh_cong}       //p[text()="Áp dụng giao diện thành công”"]
 ${button_kham_pha_them}                     //button[text()="Khám phá thêm"]
 ${title_giao_dien_dang_su_dung}             //p[text()="Giao diện đang sử dụng"]
 ${textbox_nhap_ten_ma_san_pham}             //input[@placeholder="Theo mã, tên hàng"]

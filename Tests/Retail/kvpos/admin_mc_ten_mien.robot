@@ -2,20 +2,9 @@
 Resource    ../../../Web/Retail/kvpos.robot
 Resource    ../../../Web/Retail/theme.robot
 Resource    ../../../Web/Retail/admin_merchant_ten_mien.robot
-Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
-...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
-...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
+Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${ma_hh_kv}             coca390
-${ten_hh_kv}            Coca chai 390ml
-${handler_id_coca390}   64b65326a19cb5a7860eacf7
-${ten_danh_muc}         Nước ngọt
-${ma_hh_het_hang}       pepsi390
-${ten_hh_het_hang}      Pepsi chai 390ml
-${ten_hh_km_web}        Chai nước km web
-${ma_hh_km_web}         chaikmweb
-${ten_hh_dich_vu}       Coca dịch vụ
+
 *** Test Cases ***
 Tên miền - Check hiển thị - Đúng UI
     [Tags]    kvpos     Pos_21    retail    dev    staging    live

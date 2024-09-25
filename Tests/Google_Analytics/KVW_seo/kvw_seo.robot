@@ -24,7 +24,7 @@ mc_seo
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu seo
+    Click menu tối ưu seo
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -44,7 +44,7 @@ mc_seo_home _ action:home_title
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu seo
+    Click menu tối ưu seo
     Click button trang chủ thiết lập SEO
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -65,7 +65,7 @@ mc_seo_home _ action:home_sub
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu seo
+    Click menu tối ưu seo
     Click button trang chủ thiết lập SEO
     Click textbox mô tả liên kết
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -87,7 +87,7 @@ mc_seo_home _ action:home_image
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu seo
+    Click menu tối ưu seo
     Click button trang chủ thiết lập SEO
     Click button thay ảnh
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -109,7 +109,7 @@ mc_seo_home_save
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu seo
+    Click menu tối ưu seo
     Click button trang chủ thiết lập SEO
     Sửa mô tả liên kết seo và ấn lưu chỉnh sửa
 #Lấy số event count trên Realtime report Google Analytics lần 2

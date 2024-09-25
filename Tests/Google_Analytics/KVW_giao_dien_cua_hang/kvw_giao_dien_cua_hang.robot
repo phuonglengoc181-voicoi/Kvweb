@@ -7,7 +7,7 @@ Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 Resource    ../../../Web/Retail/gio_hang.robot
 Resource    ../../../Web/Google_Analytics/realtime_report.robot
 Resource    ../../../Web/Google_Analytics/dang_nhap_GA.robot
-Resource    ../../../Web/Retail/admin_merchant_giao_dien_cua_hang.robot
+Resource    ../../../Web/Retail/admin_merchant_kho_giao_dien.robot
 Suite Setup       Get BearerToken as suite variable    admin
 
 *** Test Cases ***
@@ -44,7 +44,7 @@ mc_theme_preview
 #thao tác trên KV
     Đi đến màn hình admin merchant
     Click menu kho giao diện
-    Click button xem thử đầu tiên trong chợ giao diện
+    Click button xem thử đầu tiên trong kho giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -65,7 +65,7 @@ mc_theme_detail
 #thao tác trên KV
     Đi đến màn hình admin merchant
     Click menu kho giao diện
-    Click theme đầu tiên trong chợ giao diện
+    Click theme đầu tiên trong kho giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -86,7 +86,7 @@ mc_theme_detail_preview
 #thao tác trên KV
     Đi đến màn hình admin merchant
     Click menu kho giao diện
-    Click theme chưa áp dụng đầu tiên trong chợ giao diện
+    Click theme chưa áp dụng đầu tiên trong kho giao diện
     Click button xem thử
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -108,7 +108,7 @@ mc_theme_detail_apply
 #thao tác trên KV
     Đi đến màn hình admin merchant
     Click menu kho giao diện
-    Click theme chưa áp dụng đầu tiên trong chợ giao diện
+    Click theme chưa áp dụng đầu tiên trong kho giao diện
     Click button áp dụng giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -130,8 +130,8 @@ mc_theme_detail_breadcrum
 #thao tác trên KV
     Đi đến màn hình admin merchant
     Click menu kho giao diện
-    Click theme chưa áp dụng đầu tiên trong chợ giao diện
-    Click link breadcrum chợ giao diện
+    Click theme chưa áp dụng đầu tiên trong kho giao diện
+    Click link breadcrum kho giao diện
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -196,7 +196,7 @@ mc_theme_preview_apply
 #thao tác trên KV
     Đi đến màn hình admin merchant
     Click menu kho giao diện
-    Click button xem thử đầu tiên trong chợ giao diện
+    Click button xem thử đầu tiên trong kho giao diện
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Click button áp dụng giao diện
@@ -220,7 +220,7 @@ mc_theme_preview_device
 #thao tác trên KV
     Đi đến màn hình admin merchant
     Click menu kho giao diện
-    Click button xem thử đầu tiên trong chợ giao diện
+    Click button xem thử đầu tiên trong kho giao diện
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Click button preview máy tính
