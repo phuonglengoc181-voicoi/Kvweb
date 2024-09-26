@@ -27,9 +27,6 @@ ${button_luu}                                   //*[text()='Lưu']
 Click button back nhóm hàng hóa
     wait element and click    ${button_pb_nhom_hang_hoa_back}
 
-Click button lưu nháp
-    wait element and click    ${button_luu_nhap}
-
 Click toggle bật/tắt nhóm hàng hóa tại màn hình cài đặt nội dung page builder
     mouse over                      ${toggle_bat_tat_nhom_hang_hoa}
     sleep                           0.5s
@@ -78,16 +75,6 @@ Thay ảnh nhóm hàng hóa đầu tiên bằng ảnh trong kho ảnh mẫu
     run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_nhom_hang_hoa_1}
     wait element and click    ${button_chon_anh_nhom_hang_1}
     wait until element is visible    ${tab_kho_anh_mau}
-
-Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
-    wait element and click               ${tab_kho_anh_mau}
-    wait element and click               ${anh_unsplash_1}
-    wait until element is enabled        ${button_su_dung_anh}
-    wait element and click               ${button_su_dung_anh}
-    wait until element is visible        ${title_popup_cat_anh}
-    sleep    5s
-    wait element and click               ${button_luu}
-    wait until element is not visible    ${title_popup_cat_anh}    15s
 
 Lấy link hình ảnh nhóm hàng hóa đầu tiên trong page builder
     ${link}     get element attribute    ${anh_avar_nhom_hang_1}     src

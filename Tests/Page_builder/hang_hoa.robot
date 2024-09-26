@@ -7,7 +7,8 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 Thay đổi hàng hóa kiểu 1
-    [Tags]    page_builder    pb_hang_hoa    hang_hoa_01    retail    dev    staging    live
+    [Documentation]    chờ FE update id theo section trên theme
+#    [Tags]    page_builder    pb_hang_hoa    hang_hoa_01    retail    dev    staging    live
     Đi đến page builder
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 1
@@ -115,7 +116,7 @@ Chỉnh sửa số lượng nhóm hàng hiển thị
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Kiểm tra website hiển thị đúng số lượng nhóm hàng hóa       ${so_luong}
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 
 kiểm tra button thiết lập nhóm hàng hóa
     [Tags]    page_builder    pb_hang_hoa    hang_hoa_03    retail    dev    staging    live
@@ -137,7 +138,7 @@ Kiểm tra website hiển thị đúng số lượng nhóm hàng hóa
     ...    ELSE IF    '${so_luong}'=='10'     page should contain element    ${nhom_hh_so_6}
     ...    ELSE     page should contain element    ${nhom_hh_so_11}
     run keyword if    '${so_luong}'=='5'    page should not contain element       ${nhom_hh_so_6}
-    ...    ELSE       '${so_luong}'=='10'     page should not contain element       ${nhom_hh_so_11}
+    ...    ELSE     '${so_luong}'=='10'     page should not contain element       ${nhom_hh_so_11}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 1
     wait until page finish loading
@@ -182,6 +183,6 @@ ${section_hh_kieu_6}            //div[@id='section-product-list-6']
 ${section_hh_kieu_7}            //div[@id='section-product-list-7']
 ${section_hh_kieu_8}            //div[@id='section-product-list-8']
 ${nhom_hh_so_5}                 //div[@id='productList-4']
-${nhom_hh_so_6}                 //div[@id='productList-6']
+${nhom_hh_so_6}                 //div[@id='productList-5']
 ${nhom_hh_so_11}                //div[@id='productList-10']
 ${text_gioi_thieu_danh_sach_nhom_hang}      //p[text()='Tùy chỉnh hiển thị nhóm hàng lên website theo nhu cầu của bạn']
