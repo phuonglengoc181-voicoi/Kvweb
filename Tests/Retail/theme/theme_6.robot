@@ -66,9 +66,9 @@ Sửa trạng thái hàng hóa
     Update product thr API      none  ${ma_sp_kv}  none  none   none      ban_truc_tiep=${status}
 
 Cài đặt hiển thị : tích chọn hàng hóa dịch vụ
-    [Arguments]    ${chi_hien_thi_sp_con_hang_trong_kho}=false         ${dat_hang_khi_het_ton_kho}=true        ${product_type_displayed}=2,3
-    Thiết lập hiển thị hàng hóa và đặt hàng    ${chi_hien_thi_sp_con_hang_trong_kho}         ${dat_hang_khi_het_ton_kho}       ${product_type_displayed}
+    [Arguments]    ${chi_hien_thi_sp_con_hang_trong_kho}=false         ${dat_hang_khi_het_ton_kho}=true     ${hien_thi_sl_co_san}=false        ${product_type_displayed}=2,3
+    Thiết lập hiển thị hàng hóa và đặt hàng    ${chi_hien_thi_sp_con_hang_trong_kho}         ${dat_hang_khi_het_ton_kho}        ${hien_thi_sl_co_san}       ${product_type_displayed}
 
 Cài đặt hiển thị : không tích chọn hàng hóa dịch vụ
-    [Arguments]    ${chi_hien_thi_sp_con_hang_trong_kho}=false         ${dat_hang_khi_het_ton_kho}=true        ${product_type_displayed}=2
-    Thiết lập hiển thị hàng hóa và đặt hàng    ${chi_hien_thi_sp_con_hang_trong_kho}         ${dat_hang_khi_het_ton_kho}       ${product_type_displayed}
+    [Arguments]    ${chi_hien_thi_sp_con_hang_trong_kho}=false         ${dat_hang_khi_het_ton_kho}=true     ${hien_thi_sl_co_san}=false        ${product_type_displayed}=2
+    Thiết lập hiển thị hàng hóa và đặt hàng    ${chi_hien_thi_sp_con_hang_trong_kho}         ${dat_hang_khi_het_ton_kho}        ${hien_thi_sl_co_san}       ${product_type_displayed}
