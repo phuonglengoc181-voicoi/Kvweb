@@ -116,7 +116,7 @@ Chỉnh sửa số lượng nhóm hàng hiển thị
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Kiểm tra website hiển thị đúng số lượng nhóm hàng hóa       ${so_luong}
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 kiểm tra button thiết lập nhóm hàng hóa
     [Tags]    page_builder    pb_hang_hoa    hang_hoa_03    retail    dev    staging    live
