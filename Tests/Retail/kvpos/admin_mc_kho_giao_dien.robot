@@ -5,7 +5,7 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 
 *** Test Cases ***
-Giao diện cửa hàng - Kho giao diện - Theme đã áp dụng - Đúng ui, đúng luồng Xem thử từ theme detail
+Trang trí cửa hàng - Kho giao diện - Theme đã áp dụng - Đúng ui, đúng luồng Xem thử từ theme detail
     [Tags]    kvpos     Pos_24    retail    dev    staging    live
     Đi đến màn hình admin merchant
     Click menu kho giao diện
@@ -20,7 +20,7 @@ Trang trí cửa hàng - Kho giao diện - Kiểm tra hiển thị đủ theme v
     Kiểm tra các theme trên kho giao diện hiển thị ở đúng ngành hàng
     [Teardown]    close all browsers
 
-Giao diện cửa hàng - Kho giao diện - Theme chưa áp dụng
+Trang trí cửa hàng - Kho giao diện - Theme chưa áp dụng
     [Tags]    kvpos     Pos_25    Pos_26    retail    dev    staging    live
     Đi đến màn hình admin merchant
     Click menu kho giao diện
@@ -28,3 +28,10 @@ Giao diện cửa hàng - Kho giao diện - Theme chưa áp dụng
     Kiểm tra đúng luồng áp dụng giao diện
     [Teardown]      run keywords    close all browsers
     ...    AND      Áp dụng giao diện Tạp hóa MINIMARK
+
+Trang trí cửa hàng - Kho giao diện - Kiểm tra UI màn detail
+    [Tags]    kvpos     Pos_25.1    retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu kho giao diện
+    Kiểm tra hiển thị đúng thông tin quảng cáo theme ở màn chi tiết theme trong chợ giao diện
+    [Teardown]    close all browsers
