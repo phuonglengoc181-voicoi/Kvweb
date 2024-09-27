@@ -63,14 +63,6 @@ Thiết lập hiển thị - On/off btn Cho phép đặt hàng khi hết tồn -
     Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng                                ${ten_hh_het_hang}
     [Teardown]    close all browsers
 
-#Thiết lập hiển thị - Đồng bộ thủ công - Đồng bộ hàng hóa còn thiếu lên website
-#    [Documentation]    Bỏ case này do bỏ nút đồng bộ
-#    [Tags]    kvpos     Pos_19    retail    dev    staging    live
-#    Đi đến màn hình admin merchant
-#    Click menu hàng hóa và giá bán
-#    Click button đồng bộ và kiểm tra đang đồng bộ lên website
-#    [Teardown]    close all browsers
-
 Thiết lập hiển thị - Chọn bảng giá - Đúng luồng chọn bảng giá
     [Tags]    kvpos     Pos_20    retail    dev    staging    live
     Tạo bảng giá mới áp dụng toàn bộ hệ thống

@@ -36,6 +36,9 @@ Click button ngừng xuất bản và click hủy
     wait element and click      ${button_ngung_xuat_ban}
     wait element and click      ${button_huy}
 
+Click button Hủy trên popup Thiết lập hàng hóa hiển thị lên website
+    wait element and click      ${button_huy}
+
 Xuất bản website
     wait element and click      ${button_xuat_ban_website}
     page should contain element    ${text_website_da_xuat_ban}
@@ -79,32 +82,36 @@ Click đồng bộ và kiểm tra đồng bộ đang xử lý
 Tick checkbox hàng hóa dịch vụ
     ${check}    run keyword and return status    page should contain element    ${checkbox_hang_hoa_dich_vu_unchecked}
     run keyword if    ${check}      click element    ${checkbox_hang_hoa_dich_vu_unchecked}
-    Click button đóng
+    run keyword and ignore error    Click button Lưu
+    Click button Hủy trên popup Thiết lập hàng hóa hiển thị lên website
 
 Bỏ tick checkbox hàng hóa dịch vụ
     ${check}    run keyword and return status    page should contain element    ${checkbox_hang_hoa_dich_vu_checked}
     run keyword if    ${check}      click element    ${checkbox_hang_hoa_dich_vu_checked}
-    Click button đóng
+    run keyword and ignore error    Click button Lưu
+    run keyword and ignore error    Click button Hủy trên popup Thiết lập hàng hóa hiển thị lên website
 
 Tắt thiết lập cho phép khách đặt mua khi hết hàng
     ${check}    run keyword and return status    page should contain element    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
     run keyword if    ${check}      scroll element into view    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
     run keyword if    ${check}      wait element and click    ${radio_btn_cho_phep_khach_dat_mua_khi_het_hang_checked}
-    Click button đóng
+    run keyword and ignore error    Click button Lưu
+    run keyword and ignore error    Click button Hủy trên popup Thiết lập hàng hóa hiển thị lên website
 
 Bật thiết lập Ẩn hàng hóa đã hết lên website
     ${check}    run keyword and return status    page should contain element    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
     run keyword if    ${check}      scroll element into view    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
     run keyword if    ${check}      wait element and click    ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}
-    Click button đóng
+    run keyword and ignore error    Click button Lưu
+    run keyword and ignore error    Click button Hủy trên popup Thiết lập hàng hóa hiển thị lên website
 
 Click button Lưu thay đổi
     scroll element into view    ${button_luu_thay_doi}
     wait element and click    ${button_luu_thay_doi}
     wait until page finish loading
 
-Click button đóng
-    wait element and click    ${button_dong}
+Click button Lưu
+    wait element and click    ${button_luu}
     wait until page finish loading
 *** Variables ***
 ${button_dung_thu_ngay}                     //button[text()="Dùng thử ngay"]
@@ -137,5 +144,5 @@ ${radio_btn_an_hang_hoa_da_het_len_website_uncheck}     //p[text()="Ẩn hàng h
 ${radio_btn_an_hang_hoa_da_het_len_website}             //p[text()="Ẩn hàng hóa đã hết lên website"]/preceding-sibling::span/span[1]
 ${button_luu_thay_doi}                      //button[text()="Lưu thay đổi"]
 ${status_ten_mien_da_ket_noi}               //p[text()="Đã kết nối"]
-${button_dong}                              //button[text()="Đóng"]
+${button_luu}                               //button[text()="Lưu"]
 
