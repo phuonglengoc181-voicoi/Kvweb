@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 Kiotviet12345678
+${password}                 kiotviet123456
 ${iframe}                   //iframe[contains(@src,"admin.stg")]
 
 #GA
