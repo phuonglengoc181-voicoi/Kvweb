@@ -77,3 +77,26 @@ Thiết lập hiển thị - Chọn bảng giá - Đúng luồng chọn bảng g
     [Teardown]    run keywords    close all browsers
     ...    AND    Xóa bảng giá qua API                  ${ten_bang_gia}
 
+Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
+    [Tags]    kvpos     Pos_28      Pos_30     retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu danh sách hàng hóa
+    Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     ${ma_hh_kv}            ${ten_hh_kv}
+    Ẩn hàng hóa lên website        ${ten_hh_kv}
+    Click menu website của tôi
+    wait element and click         ${button_xem_website_admin_merchant}
+    @{windows}        get window handles
+    switch window     ${windows}[1]
+    Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm kiếm được hiển thị    ${ten_hh_kv}
+    [Teardown]    run keywords    close all browsers
+    ...    AND    Ẩn/hiện sản phẩm lên website         coca     ${ten_hh_kv}      true
+
+Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
+    [Tags]    kvpos     Pos_29      Pos_31     retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu danh sách hàng hóa
+    Chọn bộ lọc theo trạng thái             Đang hiển thị trên website
+    Kiểm tra đúng luồng chọn hàng hóa
+    Chọn bộ lọc theo trạng thái             Bị ẩn khỏi website
+    Chọn bộ lọc theo trạng thái             Tất cả
+    [Teardown]    close all browsers

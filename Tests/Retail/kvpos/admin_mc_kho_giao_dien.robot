@@ -35,3 +35,10 @@ Trang trí cửa hàng - Kho giao diện - Kiểm tra UI màn detail
     Click menu kho giao diện
     Kiểm tra hiển thị đúng thông tin quảng cáo theme ở màn chi tiết theme trong chợ giao diện
     [Teardown]    close all browsers
+
+Giao diện cửa hàng - Giao diện của tôi - Đúng ui, click Khám phá ngay về chợ giao diện
+    [Tags]    kvpos     Pos_27    retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu chỉnh sửa giao diện
+    Kiểm tra hiển thị và click btn khám phá thêm về kho giao diện
+    [Teardown]    close all browsers

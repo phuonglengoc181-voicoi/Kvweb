@@ -2,10 +2,6 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../../Api/import_api.robot
 *** Keywords ***
-Click menu danh sách nhóm hàng
-    wait element and click          ${menu_danh_sach_nhom_hang}
-    wait until page finish loading
-
 Click icon sort tên nhóm hàng
     wait element and click          ${icon_sort_ten_nhom_hang}
     wait until page finish loading
@@ -49,8 +45,36 @@ Click button hiển thị nhóm hàng được chọn
 Click button ẩn nhóm hàng được chọn
     wait element and click          ${button_an}
     wait until element is visible   ${toast_nhom_hang_da_an_tren_website}
+
+Tìm kiếm nhóm hàng và kiểm tra hiển thị nhóm hàng trong màn hình danh sách nhóm hàng
+    [Arguments]    ${ten_nhom_hang}
+    wait element and input text         ${textbox_tim_kiem_nhom_hang}     ${ten_nhom_hang}
+    press keys                          ${textbox_tim_kiem_nhom_hang}     ENTER
+    wait until page finish loading
+    page should contain element         //p[text()="${ten_nhom_hang}"]
+
+Ẩn nhóm hàng theo tên nhóm hàng
+    [Documentation]    tên nhóm hàng viết đúng chữ hoa chữ thường
+    [Arguments]    ${ten_nhom_hang}
+    ${check}    run keyword and return status    page should contain element         //p[text()="${ten_nhom_hang}"]/ancestor::td/following-sibling::td//p[text()='Hiển thị']
+    run keyword if    ${check}    click element     //p[text()="${ten_nhom_hang}"]/ancestor::td/following-sibling::td//p[text()='Hiển thị']
+    run keyword if    ${check}    wait until page contains element    //p[text()='"${ten_nhom_hang}" đã bị ẩn khỏi website']
+
+Hiển thị nhóm hàng theo tên nhóm hàng
+    [Documentation]    tên nhóm hàng viết đúng chữ hoa chữ thường
+    [Arguments]    ${ten_nhom_hang}
+    ${check}    run keyword and return status    page should contain element         //p[text()="${ten_nhom_hang}"]/ancestor::td/following-sibling::td//p[text()='Ẩn']
+    run keyword if    ${check}    click element     //p[text()="${ten_nhom_hang}"]/ancestor::td/following-sibling::td//p[text()='Ẩn']
+    run keyword if    ${check}    wait until page contains element    //p[text()='"${ten_nhom_hang}" đã hiển thị trên website']
+
+Click button xem hàng hóa theo tên nhóm hàng
+    [Arguments]    ${ten_nhom_hang}
+    wait element and click    //p[text()="${ten_nhom_hang}"]/ancestor::td/following-sibling::td//p[text()='Xem hàng hóa']
+    wait until page contains element      ${title_danh_sach_hang_hoa}
+
 *** Variables ***
-${menu_danh_sach_nhom_hang}                         (//p[text()="Danh sách nhóm hàng"])[1]
+${title_danh_sach_hang_hoa}                         //p[text()='Danh sách hàng hóa']
+${textbox_tim_kiem_nhom_hang}                       //input[@placeholder="Theo tên nhóm hàng"]
 ${icon_sort_ten_nhom_hang}                          (//*[text()="Tên nhóm hàng"]/following-sibling::div)[1]
 ${textbox_search_ten_nhom_hang}                     //*[@placeholder="Nhập tên nhóm hàng"]
 ${button_dieu_chinh_thu_tu}                         //*[text()="Điều chỉnh thứ tự"]

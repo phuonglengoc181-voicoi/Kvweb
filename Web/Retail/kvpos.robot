@@ -95,6 +95,10 @@ Click menu danh sách hàng hóa
     wait element and click          ${menu_danh_sach_hang_hoa}
     wait until page finish loading
 
+Click menu danh sách nhóm hàng
+    wait element and click          ${menu_danh_sach_nhom_hang}
+    wait until page finish loading
+
 Click menu kho hình ảnh
     wait element and click          ${menu_kho_hinh_anh}
     wait until page finish loading
@@ -241,6 +245,7 @@ ${menu_lien_ket_chat}                       //*[text()='Tiện ích']/parent::di
 ${menu_danh_muc_bai_viet}                   //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh mục bài viết']
 ${menu_danh_sach_bai_viet}                  //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách bài viết']
 ${menu_danh_sach_hang_hoa}                  //*[text()='Hàng hoá']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách hàng hoá']
+${menu_danh_sach_nhom_hang}                 //*[text()='Hàng hoá']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách nhóm hàng']
 ${button_thiet_lap_hh_hien_thi_len_website}     //p[text()='Hướng dẫn']/parent::button/parent::div/following-sibling::div
 ${menu_kho_hinh_anh}                        (//p[text()="Kho hình ảnh"])[1]
 ${menu_thiet_ke_banner}                     //p[text()="Thiết kế banner"]

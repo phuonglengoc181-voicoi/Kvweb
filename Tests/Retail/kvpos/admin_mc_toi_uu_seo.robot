@@ -28,7 +28,6 @@ Tối ưu SEO - Thiết lập SEO - Chỉnh sửa tiêu đề
     Mở website      ${website}    ${browser}
     Kiểm tra tiêu đề liên kết hiển thị trên title tab trình duyệt web khi mở website        ${text_tieu_de_lien_ket}
     [Teardown]    close all browsers
-
 *** Keywords ***
 Kiểm tra tiêu đề liên kết hiển thị trên title tab trình duyệt web khi mở website
     [Arguments]    ${text_tieu_de_lien_ket}
