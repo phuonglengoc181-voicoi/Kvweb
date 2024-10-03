@@ -44,7 +44,7 @@ Get danh sách nhóm hàng
 Get theme info
     ${header}    Create Dictionary    Authorization=${bearertoken}
     Create Session    lolo    ${api_gateway_url}         verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    RequestsLibrary.Get Request    lolo    /v1/${platform}/merchant/themes    headers=${header}
+    ${resp1}=    RequestsLibrary.Get Request    lolo    /v2/merchants/${platform}/themes    headers=${header}
     Log   ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1}
@@ -59,6 +59,6 @@ Get current theme code
     ${response}  Get theme info
     ${current_theme_id}    get value from json    ${response.json()}      $..current_theme_id
     ${current_theme_id}    set variable    ${current_theme_id}[0]
-    ${theme_code}    get value from json    ${response.json()}      $.themes[?(@._id=="${current_theme_id}")].code
+    ${theme_code}    get value from json    ${response.json()}      $.themes.v2[?(@._id=="${current_theme_id}")].code
     ${theme_code}    set variable    ${theme_code}[0]
     [Return]    ${theme_code}
