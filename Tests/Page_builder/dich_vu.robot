@@ -11,7 +11,7 @@ ${pattern_dich_vu_kieu_2}                           //div[@id='section-service-2
 
 *** Test Cases ***
 Bật/Tắt pattern dịch vụ
-    [Tags]    page_builder    pb_dich_vu    dich_vu_01    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    pb_dich_vu    dich_vu_01    retail     salon      dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
     Kiểm tra pattern dịch vụ đang bật thì click togger để tắt pattern dịch vụ

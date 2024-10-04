@@ -18,7 +18,7 @@ ${chan_trang_kieu_3}                            //*[text()='Chân trang kiểu 3
 ${button_back_chon_bo_cuc}                      //*[text()='Chọn bố cục']/preceding-sibling::button
 ${chan_trang_kieu_1_checked}                    //*[text()='Chân trang kiểu 1']/parent::div/following-sibling::div//input[@checked]
 ${iframe_ban_quyen}                             //iframe[@id="content-blog_ifr"]
-${input_textbox_ban_quyen}                      //*[@class="mce-content-body "]/p
+${input_textbox_ban_quyen}                      //*[@class='mce-content-body ']
 ${button_mo_rong_ban_quyen}                     //*[text()='Bản quyền']/following-sibling::button
 ${input_textbox_sdt}                            //input[@name='contactInfo.phone']
 ${input_textbox_facebook}                       //input[@name='contactInfo.facebook_url']
@@ -142,11 +142,10 @@ Sửa bản quyền pattern chân trang
     Click input textbox bản quyền
     ${text}                  generate random string      20    [LETTERS][NUMBERS]
     ${noi_dung}    set variable if     '${noi_dung}'!='random'      ${noi_dung}     ${text}
-    ${ban_quyen}    catenate    © 2022 Sản phẩm phát triển bởi KiotVietWeb ${noi_dung}
-    Press Keys      ${input_textbox_ban_quyen}      CTRL+a
-    sleep    0.5s
-    press keys    None    BACKSPACE
-    wait element and input text    ${input_textbox_ban_quyen}    ${ban_quyen}
+    ${ban_quyen}    catenate    ${noi_dung}
+    Clear Element Text    ${input_textbox_ban_quyen}
+    input text    ${input_textbox_ban_quyen}    ${ban_quyen}
+    capture page screenshot
     unselect frame
     set test variable    ${ban_quyen}    ${ban_quyen}
 
