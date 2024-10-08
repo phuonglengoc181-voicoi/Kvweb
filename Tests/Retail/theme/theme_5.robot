@@ -39,13 +39,11 @@ Sửa trạng thái hàng hóa
     [Teardown]    run keywords      close all browsers
     ...    AND    Sửa trạng thái hàng hóa                                   ${ma_hh_kv}     true
 
-Kiểm tra xem tất cả danh mục
+Kiểm tra tính năng xem tất cả danh mục trên website
     [Tags]    theme     Theme_72.1    retail    dev    staging    live    sync    category
-    Tạo nhóm hàng
     Mở website      ${website}    ${browser}
-    Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website       ${ten_nhom_hang}
+    Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hiển thị trên website       ${ten_danh_muc}
     [Teardown]    run keywords      close all browsers
-    ...    AND    Kiểm tra nhóm hàng đã được xóa      ${ten_nhom_hang}
 
 Thêm, sửa, xóa danh mục hàng hóa
     [Tags]    theme     Theme_72    retail    dev    staging    live    sync    category

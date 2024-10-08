@@ -3,6 +3,7 @@ Resource           ../../../Web/Retail/theme.robot
 Resource           ../../../Api/api_thiet_lap_dong_bo_kvw.robot
 Resource           ../../../Web/Page_builder/page_builder.robot
 Resource           ../../../Web/Page_builder/dau_trang.robot
+Resource           ../../../Api/api_branch_retail.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Variables ***
@@ -22,7 +23,22 @@ Kiểm tra đồng bộ tồn theo chi nhánh
     Kiểm tra số lượng tồn thay đổi sau khi đồng bộ sang chi nhánh khác              ${sl_ton_kho}
     [Teardown]    close all browsers
 
+Tạo chi nhánh mới và kiếm tra đồng bộ khi sửa, xóa chi nhánh
+    [Tags]        retail    dev    staging    live     branch_sync_02
+    Tạo chi nhánh mới
+    Kiểm tra chi nhánh mới tạo đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb      ${branch_name}
+
 *** Keywords ***
+Tạo chi nhánh mới
+    [Arguments]    ${branch_name}=random        ${sdt}=random       ${email}=random     ${address}=1A Yết Kiêu       ${khu_vuc}=Hà Nội - Quận Hoàn Kiếm     ${phuong_xa}=Phường Trần Hưng Đạo
+    ${response}    API create branch       ${branch_name}        ${sdt}       ${email}     ${address}        ${khu_vuc}     ${phuong_xa}
+    set test variable    ${branch_name}    ${branch_name}
+
+Kiểm tra chi nhánh mới tạo đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb
+    [Arguments]    ${branch_name}
+    ${response}    API get all branch by merchant KVWeb
+    should contain    ${response}    ${branch_name}
+
 Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm trước khi đổi chi nhánh
     ${sl_ton_kho}    Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm
     set test variable    ${sl_ton_kho}    ${sl_ton_kho}

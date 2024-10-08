@@ -1,0 +1,33 @@
+*** Settings ***
+Library           DateTime
+Library           Collections
+Library           JSONLibrary
+Library           RequestsLibrary
+Library           String
+Library           StringFormat
+Library           BuiltIn
+Resource          api_merchants.robot
+
+*** Keywords ***
+API create branch
+    [Arguments]    ${branch_name}=random        ${sdt}=random       ${email}=random     ${address}=1A Yết Kiêu       ${khu_vuc}=Hà Nội - Quận Hoàn Kiếm     ${phuong_xa}=Phường Trần Hưng Đạo
+    ${random}     generate random string     7     [NUMBERS]
+    ${sdt}     set variable if        '${sdt}'=='random'    ${random}       ${sdt}
+    ${sdt}    run keyword if    '${sdt}'=='${random}'    catenate    098${random}    ELSE    catenate    ${sdt}
+
+    ${text}                  generate random string      20    [LETTERS][NUMBERS]
+    ${email}    set variable if     '${email}'!='random'      ${email}     ${text}
+    ${email}    run keyword if    '${email}'=='${text}'    catenate    ${email}@gmail.com    ELSE    catenate    ${email}
+
+    ${name}                  generate random string      5    [LETTERS][NUMBERS]
+    ${branch_name}    set variable if     '${branch_name}'!='random'      ${branch_name}     ${name}
+    ${branch_name}    run keyword if    '${branch_name}'=='${name}'    catenate    chi nhánh ${branch_name}    ELSE    catenate    ${branch_name}
+
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json    retailer=${RETAILER_NAME}         branchid=${BRANCH_ID}
+    ${body}    catenate    { "Branch": { "timeSheetBranchSetting": { "workingDays": [ 1, 2, 3, 4, 5, 6, 0 ] }, "temploc": "${khu_vuc}", "tempw": "${phuong_xa}", "ContactNumber": "${sdt}", "SubContactNumber": "", "Name": "${branch_name}", "Email": "${email}", "Address": "1A Yết Kiêu", "LocationName": "${khu_vuc}", "WardName": "${phuong_xa}", "LocationId": 243, "WardId": 30, "AdministrativeAreaId": null }, "BranchSetting": { "workingDays": [ 1, 2, 3, 4, 5, 6, 0 ] }, "IsAddMore": false, "IsRemove": false, "ApplyFrom": null }
+    Create Session    API     ${API_URL}     headers=${headers}    verify=True
+    ${response}=     Post Request    API    /branchs        data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+

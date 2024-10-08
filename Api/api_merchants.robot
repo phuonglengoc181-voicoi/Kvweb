@@ -56,3 +56,11 @@ API get thông tin gói của merchant (Admin)
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+API get all branch by merchant KVWeb
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Accept=application/json, text/plain, */*
+    Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
+    ${response}=     Get Request    API    /v2/merchants/branch/retail/get-by-merchant
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
