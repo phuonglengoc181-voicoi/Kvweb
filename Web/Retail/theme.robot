@@ -242,7 +242,7 @@ Click xem chi tiết hệ thống cửa hàng
 Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant
     [Arguments]    ${address}       ${phone}
     page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="Hotline: "]/p
+    ${sdt}    wait element and get text      //p[text()="${address}"]/parent::div/following-sibling::div/p/p
     should be equal as numbers    ${sdt}    ${phone}
 
 Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home
