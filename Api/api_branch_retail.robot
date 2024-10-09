@@ -7,6 +7,7 @@ Library           String
 Library           StringFormat
 Library           BuiltIn
 Resource          api_merchants.robot
+Resource          api_access.robot
 
 *** Keywords ***
 API create branch
@@ -29,5 +30,31 @@ API create branch
     ${response}=     Post Request    API    /branchs        data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}     ${branch_name}
+
+API delete branch
+    [Arguments]    ${branch_name}
+    ${id}    Get branch id theo branch name      ${branch_name}
+    # Mã hóa tên chi nhánh tiếng Việt
+#    ${encoded_branch_name}=    Evaluate    urllib.parse.quote("${branch_name}")    modules=urllib.parse
+#    ${encoded_branch_name}    convert to string    ${encoded_branch_name}
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json      Accept=application/json, text/plain, */*     accept-language=vi     retailer=${RETAILER_NAME}         branchid=${BRANCH_ID}
+    ${body}    catenate    { "Id": "${id}", "CompareBranchName": "${branch_name}" }
+    Create Session    API     ${API_URL}     headers=${headers}    verify=True
+    ${response}=     Delete Request    API    /branchs      data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
+API update branch name
+    [Arguments]    ${branch_name}=random
+    ${name}                  generate random string      5    [LETTERS][NUMBERS]
+    ${branch_name}    set variable if     '${branch_name}'!='random'      ${branch_name}     ${name}
+    ${branch_name}    run keyword if    '${branch_name}'=='${name}'    catenate    chi nhánh ${branch_name}    ELSE    catenate    ${branch_name}
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json    retailer=${RETAILER_NAME}         branchid=${BRANCH_ID}
+    ${body}    catenate      {"Name": "${branch_name}"}
+    Create Session    API     ${API_URL}     headers=${headers}    verify=True
+    ${response}=     Patch Request    API    /branchs        data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}     ${branch_name}
