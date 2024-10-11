@@ -24,10 +24,14 @@ Kiểm tra đồng bộ tồn theo chi nhánh
     [Teardown]    close all browsers
 
 Tạo chi nhánh mới và kiếm tra đồng bộ khi sửa, xóa chi nhánh
-#    [Tags]        retail    dev    staging    live     branch_sync_02
-#    Tạo chi nhánh mới
-#    Kiểm tra chi nhánh mới tạo đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb      ${branch_name}
-    API delete branch    chi nhánh zjjhp
+    [Tags]        retail    dev    staging    live      branch_sync     branch_sync_02
+    Tạo chi nhánh mới
+    Kiểm tra chi nhánh mới tạo đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb      ${branch_name}
+    Đổi tên chi nhánh    ${branch_name}
+    Kiểm tra tên chi nhánh mới đổi đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb    ${new_branch_name}
+    Xóa chi nhánh    ${new_branch_name}
+    Kiểm tra tên chi nhánh đã xóa không còn bên Thiết lập đồng bộ KVWeb    ${new_branch_name}
+
 *** Keywords ***
 Tạo chi nhánh mới
     [Arguments]    ${branch_name}=random        ${sdt}=random       ${email}=random     ${address}=1A Yết Kiêu       ${khu_vuc}=Hà Nội - Quận Hoàn Kiếm     ${phuong_xa}=Phường Trần Hưng Đạo
@@ -40,6 +44,36 @@ Kiểm tra chi nhánh mới tạo đã được đồng bộ sang phần Thiết
         sleep    ${retry_interval}
         ${response}    API get all branch by merchant KVWeb
         ${check}  run keyword and return status    should contain    ${response.text}    ${branch_name}
+        run keyword if     '${i}'=='4'    fail
+        exit for loop if    ${check}
+    END
+
+Đổi tên chi nhánh
+    [Arguments]    ${old_branch_name}       ${new_branch_name}=random
+    ${response}    ${new_branch_name}    API update branch name    ${old_branch_name}    ${new_branch_name}
+    set test variable    ${new_branch_name}    ${new_branch_name}
+
+Kiểm tra tên chi nhánh mới đổi đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb
+    [Arguments]    ${branch_name}
+    FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
+        ${response}    API get all branch by merchant KVWeb
+        ${check}  run keyword and return status    should contain    ${response.text}    ${branch_name}
+        run keyword if     '${i}'=='4'    fail
+        exit for loop if    ${check}
+    END
+
+Xóa chi nhánh
+    [Arguments]    ${branch_name}
+    API delete branch    ${branch_name}
+
+Kiểm tra tên chi nhánh đã xóa không còn bên Thiết lập đồng bộ KVWeb
+    [Arguments]    ${branch_name}
+    FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
+        ${response}    API get all branch by merchant KVWeb
+        ${list_branch_delete}    get value from json    ${response.json()}    $..data[?(@.state=='deleted')].name
+        ${check}  run keyword and return status    should contain        ${list_branch_delete}    ${branch_name}
         run keyword if     '${i}'=='4'    fail
         exit for loop if    ${check}
     END

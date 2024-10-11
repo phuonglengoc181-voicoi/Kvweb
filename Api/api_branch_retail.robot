@@ -46,15 +46,28 @@ API delete branch
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
-API update branch name
-    [Arguments]    ${branch_name}=random
-    ${name}                  generate random string      5    [LETTERS][NUMBERS]
-    ${branch_name}    set variable if     '${branch_name}'!='random'      ${branch_name}     ${name}
-    ${branch_name}    run keyword if    '${branch_name}'=='${name}'    catenate    chi nhánh ${branch_name}    ELSE    catenate    ${branch_name}
-    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json    retailer=${RETAILER_NAME}         branchid=${BRANCH_ID}
-    ${body}    catenate      {"Name": "${branch_name}"}
+API get branch info
+    [Arguments]    ${branch_name}
+    ${id}    Get branch id theo branch name      ${branch_name}
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json        retailer=${RETAILER_NAME}         branchid=${BRANCH_ID}
     Create Session    API     ${API_URL}     headers=${headers}    verify=True
-    ${response}=     Patch Request    API    /branchs        data=${body}
+    ${response}=     Get Request    API    /branchs/${id}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    [Return]      ${response}     ${branch_name}
+    [Return]      ${response}
+
+API update branch name
+    [Arguments]    ${old_branch_name}       ${new_branch_name}=random
+    ${id}    Get branch id theo branch name      ${old_branch_name}
+    ${name}                  generate random string      5    [LETTERS][NUMBERS]
+    ${new_branch_name}    set variable if     '${new_branch_name}'!='random'      ${new_branch_name}     ${name}
+    ${new_branch_name}    run keyword if    '${new_branch_name}'=='${name}'    catenate    chi nhánh ${new_branch_name}    ELSE    catenate    ${new_branch_name}
+    ${resp}    API get branch info    ${old_branch_name}
+    ${body}      replace string    ${resp.text}    ${old_branch_name}   ${new_branch_name}
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json    retailer=${RETAILER_NAME}         branchid=${BRANCH_ID}
+    ${data}    catenate      {"Branch": ${body}, "BranchSetting": { "workingDays": [ 1, 2, 3, 4, 5, 6, 0 ] }, "IsAddMore": false, "IsRemove": false, "ApplyFrom": null }
+    Create Session    API     ${API_URL}     headers=${headers}    verify=True
+    ${response}=     Post Request    API    /branchs        data=${data}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}     ${new_branch_name}
