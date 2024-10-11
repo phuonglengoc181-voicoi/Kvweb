@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123
+${password}                 1
 ${iframe}                   //iframe[contains(@src,"newadmin")]
 
 #Api
@@ -18,7 +18,7 @@ ${BRANCH_ID}                1404
 ${URL}                      https://api-man.kvpos.com:8443
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123
+${USER_PASSWORD}            1
 ${RETAILER_NAME}            devkvwebretailtestauto
 ${retailer_id}              2735
 ${api_gateway_url}          https://gateway.dev-kiotvietweb.fun/api
