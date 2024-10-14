@@ -41,6 +41,7 @@ Sửa danh mục bài viết theo tên danh mục
     Clear text using JS       ${textbox_nhap_thong_tin_danh_muc}
     wait element and input text    ${textbox_nhap_thong_tin_danh_muc}       ${ten_danh_muc_moi}
     Click button lưu
+    set test variable    ${ten_danh_muc_moi}    ${ten_danh_muc_moi}
 
 Xóa danh mục bài viết theo tên danh mục
     [Arguments]    ${ten_danh_muc}

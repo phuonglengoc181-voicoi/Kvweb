@@ -9,7 +9,7 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${ten_hh_ton_theo_chi_nhanh}        Hàng hóa tồn theo chi nhánh
 ${button_tim_kiem}                  //button[text()="Tìm kiếm"]
-@{list_nhom_hh_dien_may}                 Gia Dụng      Điện Công Nghiệp   Nhà Bếp     Chuột Máy Tính  Tai Nghe    Thiết Bị Mạng   Củ Sạc  Cáp Sạc     Phụ Kiện    Sạc Dự Phòng
+@{list_nhom_hh_dien_may}                 Gia dụng      Điện Công Nghiệp   Nhà Bếp     Chuột Máy Tính  Tai Nghe    Thiết Bị Mạng   Củ Sạc  Cáp Sạc     Phụ Kiện    Sạc Dự Phòng
 ...     Thẻ Nhớ     Bộ Sạc    Điện Thoại     Vsmart      Cường Lực   Usb     Loa     Camera      Văn Phòng Phẩm    Cóc Sạc    Máy In    Pin    Bàn Phím    Chuột Không Dây
 ...     Ốp    Thuốc Lá    Tivi    Sạc Laptop    Máy Xay Sinh Tố    Main    Iphone    Nokia    Cáp    Nồi Cơm Điện    Tủ Lạnh    Cpu    Bộ Nồi    Oppo    Cb    Chuột    Vỏ Case
 ...    Sạc    Quạt Sưởi    Bóng Đèn    Linh Kiện Máy Tính    Samsung    Panasonic    Mainboard    Máy Tính    Dầu Gội    Lõi Lọc    Apple    Bàn Phím Laptop    Sữa Rửa Mặt
