@@ -9,6 +9,20 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${ten_hh_ton_theo_chi_nhanh}        Hàng hóa tồn theo chi nhánh
 ${button_tim_kiem}                  //button[text()="Tìm kiếm"]
+@{list_nhom_hh_dien_may}                 Gia Dụng      Điện Công Nghiệp   Nhà Bếp     Chuột Máy Tính  Tai Nghe    Thiết Bị Mạng   Củ Sạc  Cáp Sạc     Phụ Kiện    Sạc Dự Phòng
+...     Thẻ Nhớ     Bộ Sạc    Điện Thoại     Vsmart      Cường Lực   Usb     Loa     Camera      Văn Phòng Phẩm    Cóc Sạc    Máy In    Pin    Bàn Phím    Chuột Không Dây
+...     Ốp    Thuốc Lá    Tivi    Sạc Laptop    Máy Xay Sinh Tố    Main    Iphone    Nokia    Cáp    Nồi Cơm Điện    Tủ Lạnh    Cpu    Bộ Nồi    Oppo    Cb    Chuột    Vỏ Case
+...    Sạc    Quạt Sưởi    Bóng Đèn    Linh Kiện Máy Tính    Samsung    Panasonic    Mainboard    Máy Tính    Dầu Gội    Lõi Lọc    Apple    Bàn Phím Laptop    Sữa Rửa Mặt
+...    Pin Laptop    Bút Trình Chiếu    Dây Sạc    Đồ Gia Dụng    Tủ Đông    Linh Kiện    Mic    Máy Giặt    Bóng Điện    Phụ Kiện Điện Thoại    Ssd    Sữa Tắm    Nồi Áp Suất
+...    Nguồn    Đồ Uống    Nồi Chiên Không Dầu    Dây Vga    Tản Nhiệt Cpu    Ốp Điện Thoại    Cốc Sạc Ô Tô    Phụ Kiện Máy Tính    Âm Thanh    Dịch Vụ    Chuột Có Dây
+...    Switch    Cable Hdmi    Tẩy Trang    Nồi Cơm    Phụ Kiện Camera    Nước Ngọt    Cáp Sạc Iphone    Bàn Phím Chuột    Bàn Ủi    Vivo    Tai Nghe Bluetooth    Linh Kiện Laptop
+...    Mainboard Pc    Loa Vi Tính    Dầu Ăn    Mỹ Phẩm    Ấm Siêu Tốc    Bình Thủy Điện    Phần Mềm    Ipad    Sam Sung    Màn Hình    Ốp Lưng    Đầu Đọc Thẻ Nhớ    Điều Hòa
+...    Webcam    Bánh Kẹo    Pin Iphone    Bàn Là    Vật Tư    Laptop    Titan    Quạt Trần    Wide P hụ Kiện Xiaomi    Xiaomi    Linh Kiện Máy Tính, Phụ Kiện Máy Tính
+...    Cáp Lightning    Bình Nóng Lạnh    Realme    Ram    Dây Điện    Giá Đỡ Ôtô    Vpp    Quạt    Nồi Inox    Điện    Phụ Kiện Lọc Nước    Máy Đánh Trứng    Linh Kiện Máy In
+...    Phụ Kiện Khác    Sạc - Cáp Điện Thoại    Cáp Sạc Lightning    Cáp Chuyển Đổi    Mouse    Điện Thoại Xiaomi    Pin Dự Phòng    Robot Hút Bụi Lau Nhà    Bosch    Bếp Từ
+...    Full    Keo    Phích Nước    Lăn Khử Mùi    Hoco    Tivi Lg    Bàn Phím, Chuột    Siêu Tốc    Chảo    Wifi    Baseus    Máy Sấy Tóc    Quả Lọc    Tạp Hóa    Vga    Máy Lọc Nước
+...    Ổ Cứng    Lk Máy Tính    Phần Mềm Diệt Virus    Linh Kiện Pc    Cường Lực Full    Phụ Kiện Ô Tô    Ốp Đt    Dây Hdmi    Phụ Kiện Apple    Router Wifi & Router Usb 3g
+...    Tẩu Sạc    Bàn Chải Đánh Răng    Máy Lọc Không Khí    Sinh Tố    Đèn Học    Bình Giữ Nhiệt    Máy Khoan    Xịt Khử Mùi    Tv    Khò Ga    Bếp Ga
 *** Test Cases ***
 Kiểm tra đồng bộ tồn theo chi nhánh
     [Tags]    retail    dev    staging    live     branch_sync     branch_sync_01
@@ -31,6 +45,21 @@ Tạo chi nhánh mới và kiếm tra đồng bộ khi sửa, xóa chi nhánh
     Kiểm tra tên chi nhánh mới đổi đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb    ${new_branch_name}
     Xóa chi nhánh    ${new_branch_name}
     Kiểm tra tên chi nhánh đã xóa không còn bên Thiết lập đồng bộ KVWeb    ${new_branch_name}
+
+Case tạo mới 10k hàng hóa
+    [Tags]    retail    dev    staging    live     create_product
+    FOR    ${i}    IN RANGE    5000
+        ${length}    get length    ${list_nhom_hh_dien_may}
+        ${length}    evaluate    ${length}-1
+        ${i}    Evaluate    random.sample(range(0, ${length}), 1)    random
+        ${i}    set variable    ${i}[0]
+        ${nhom_hang}    set variable    ${list_nhom_hh_dien_may}[${i}]
+        ${ma_hang}      generate random string     10     [LETTERS][NUMBERS]
+        ${ma_hang}    catenate    auto${ma_hang}
+        ${ten_hang}    generate random string     10     [LETTERS][NUMBERS]
+        ${ten_hang}    catenate    auto${ten_hang}
+        Kiểm tra hàng hóa KV đã được tạo     ${ma_hang}     ${ten_hang}     ${nhom_hang}    10000    1000
+    END
 
 *** Keywords ***
 Tạo chi nhánh mới
