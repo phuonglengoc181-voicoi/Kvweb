@@ -26,6 +26,17 @@ Check màn home hiển thị đúng UI
     [Teardown]  run keywords    capture page screenshot
     ...    AND    close all browsers
 
+Kiểm tra thẻ OG để hiện thị nội dung khi chia sẻ trên các mạng xã hội
+    [Tags]    theme     Theme_01.1    retail    dev    staging    live
+    Mở website      ${website}    ${browser}
+    kiểm tra sự tồn tại của các thẻ og để hiển thị nội dung khi chia sẽ trên các mạng xã hội
+    Đi đến trang danh mục sản phẩm bằng việc click vào tên danh mục trong danh mục sản phẩm    ${ten_danh_muc}
+    kiểm tra sự tồn tại của các thẻ og để hiển thị nội dung khi chia sẽ trên các mạng xã hội
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                ${ten_hh_kv}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm    ${ten_hh_kv}
+    kiểm tra sự tồn tại của các thẻ og để hiển thị nội dung khi chia sẽ trên các mạng xã hội
+    [Teardown]    close all browsers
+
 Check luồng tìm kiếm - nhập tìm kiếm hàng hóa - Check tìm kiếm gần đây
     [Tags]    theme     Theme_02    Theme_03    Theme_04    retail    dev    staging    live
     Mở website      ${website}    ${browser}

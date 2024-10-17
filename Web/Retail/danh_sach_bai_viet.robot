@@ -5,12 +5,12 @@ Resource    ../../Web/Kiot_viet/thiet_lap_website.robot
 
 *** Variables ***
 ${button_tao_bai_viet}                          //*[text()='Tạo bài viết']
-${button_luu_thay_doi_danh_sach_bai_viet}       //*[text()='Lưu thay đổi']
+${button_luu_thay_doi_danh_sach_bai_viet}       //*[text()='Lưu']
 ${textbox_nhap_tieu_de}                         //*[@placeholder='Nhập tiêu đề']
 ${iframe_noi_dung_bai_viet}                     //iframe[@id='content-blog_ifr']
 ${textbox_nhap_noi_dung_bai_viet}               //*[@data-mce-placeholder='Nhập nội dung']
 ${button_confirm_xoa_bai_viet}                  //p[text()='Xóa']
-
+${popup_xoa_bai_viet_thanh_cong}                //p[text()='Xóa bài viết thành công']
 *** Keywords ***
 Click button tạo bài viết
     wait element and click    ${button_tao_bai_viet}
@@ -55,12 +55,13 @@ Sửa tên bài viết
     Clear text using JS       ${textbox_nhap_tieu_de}
     wait element and input text    ${textbox_nhap_tieu_de}       ${ten_bai_viet_moi}
     Click button lưu thay đổi danh sách bài viết
+    set test variable    ${ten_bai_viet_moi}    ${ten_bai_viet_moi}
 
-#Xóa danh mục bài viết theo tên danh mục
-#    [Arguments]    ${ten_danh_muc}
-#    wait element and click    //p[text()='${ten_danh_muc}']/ancestor::tr/td//*[text()='Xóa']
-#    wait element and click    ${button_xoa}
-#    page should contain element    ${popup_xoa_danh_muc_bai_viet_thanh_cong}
+Xóa bài viết theo tên bài viết
+    [Arguments]    ${ten_bai_viet}
+    wait element and click    //p[text()='${ten_bai_viet}']/ancestor::tr/td/div/button[1]
+    wait element and click    ${button_confirm_xoa_bai_viet}
+    wait until page contains element    ${popup_xoa_bai_viet_thanh_cong}
 
 Click trạng thái ẩn/hiện của bài viết đầu tiên trong danh sách
     wait element and click    (//tr)[2]//*[text()='Hiển thị'] | (//tr)[2]//*[text()='Ẩn']

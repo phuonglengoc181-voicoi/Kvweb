@@ -24,6 +24,11 @@ Kiểm tra website load giao diện thành công
         reload page
     END
 
+kiểm tra sự tồn tại của các thẻ og để hiển thị nội dung khi chia sẽ trên các mạng xã hội
+    wait until page contains element            ${xpath_meta_property_title}
+    wait until page contains element            ${xpath_meta_property_og:image}
+    wait until page contains element            ${xpath_meta_property_og:description}
+
 Kiểm tra giao diện hiển thị đúng UI
 #    Kiểm tra banner top hiển thị đúng UI
     Kiểm tra UI header
@@ -572,3 +577,6 @@ ${button_xem_them_san_pham_dau_tien_homepage}   (//button[contains(text(),'Xem t
 ${button_doc_them_noi_dung}             //*[text()="Đọc thêm nội dung"]
 ${button_he_thong_cua_hang}             //*[text()='Hệ thống cửa hàng']
 ${section_banner_tren_theme}            //div[@id="section-banner"]
+${xpath_meta_property_title}            //meta[@property="title" and @content]
+${xpath_meta_property_og:image}         //meta[@property="og:image" and @content]
+${xpath_meta_property_og:description}   //meta[@property="og:description" and @content]
