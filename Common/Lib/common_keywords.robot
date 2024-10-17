@@ -53,3 +53,12 @@ Check test run condition
     ${is_important}    run keyword and return status        should contain          ${TEST TAGS}    important
     run keyword if    '${is_important}'=='True'             set suite variable      ${skip}         FAIL
     run keyword if    '${skip}'=='PASS'    fail   SKIP TEST
+
+Get First Character And Capitalize
+    [Documentation]    lấy ký tự đầu tiên và chuyển thành viết hoa
+    [Arguments]    ${input_text}
+    ${first_char}    Evaluate    '${input_text}'[0].upper()
+    ${rest}    Evaluate    '${input_text}'[1:]
+    ${capitalized_string}    Set Variable    ${first_char}${rest}
+    Log    Capitalized String: ${capitalized_string}
+    [Return]    ${capitalized_string}

@@ -416,6 +416,7 @@ Xem tất cả danh mục sản phẩm và kiểm tra danh mục sản phẩm hi
 Kiểm tra danh mục sản phẩm hiển thị trên website bằng cách xem tất cả danh mục
     [Arguments]    ${ten_danh_muc}
     FOR    ${i}    IN RANGE    ${retry}
+        wait until page finish loading
         Capture Page Screenshot
         ${check}    run keyword and return status   page should contain element    (//p[text()='${ten_danh_muc}'])[1]
         exit for loop if    ${check}
