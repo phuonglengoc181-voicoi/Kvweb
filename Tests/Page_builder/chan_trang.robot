@@ -73,7 +73,7 @@ Chỉnh sửa thông tin liên hệ pattern chân trang salon + hotel
     [Teardown]    close all browsers
 
 Chỉnh sửa bản quyền pattern chân trang
-#    [Tags]    page_builder    chan_trang     chan_trang_03    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    chan_trang     chan_trang_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu chân trang
     Sửa bản quyền pattern chân trang
@@ -83,7 +83,7 @@ Chỉnh sửa bản quyền pattern chân trang
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Kiểm tra footer hiển thị thông tin bản quyền mới sau khi sửa bản quyền pattern chân trang       ${ban_quyen}
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 Kiểm tra bật/tắt menu điều hướng, thêm/xóa điều hướng và chỉnh sửa tiêu đề menu điều hướng trong pattern chân trang
     [Tags]    page_builder    chan_trang     chan_trang_04    retail     dev    staging    live

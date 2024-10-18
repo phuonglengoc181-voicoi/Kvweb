@@ -5,7 +5,8 @@ Resource           ../../Web/Page_builder/dich_vu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${pattern_dich_vu_tren_website}                     //div[contains(@id,'section-service')]/div/div/div
-${dich_vu_icon_1}                                   (//div[contains(@id,'section-service')]/div//div[@style])[1]/*
+#${dich_vu_icon_1}                                   (//div[contains(@id,'section-service')]/div//div[@style])[1]/*
+${dich_vu_icon_1}                                   //div[contains(@id,'section-service')]//*[@alt="Ảnh service 1"]
 ${pattern_dich_vu_kieu_1}                           //div[@id='section-service-1']
 ${pattern_dich_vu_kieu_2}                           //div[@id='section-service-2']
 
@@ -24,7 +25,7 @@ Bật/Tắt pattern dịch vụ
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     Click menu dịch vụ
-    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
+    Kiểm tra pattern dịch vụ đang tắt thì click togger để bật pattern dịch vụ
     Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công

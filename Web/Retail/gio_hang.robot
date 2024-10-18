@@ -11,12 +11,13 @@ Kiểm tra hiển thị sản phẩm không có sẵn trong giỏ hàng
     [Arguments]    ${ten_sp}
     wait element and click         ${menu_gio_hang}
     wait until page finish loading
-    page should contain element    ${title_san_pham_khong_co_san}
-    page should contain element    //p[text()="Sản phẩm ngừng bán"]/preceding-sibling::p[text()="${ten_sp}"]
+    wait until page contains element    ${title_san_pham_khong_co_san}
+    wait until page contains element    //p[text()="Sản phẩm ngừng bán"]/preceding-sibling::p[text()="${ten_sp}"]
 
 Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm
     [Arguments]    ${ten_sp}
     FOR    ${i}    IN RANGE    ${retry}
+        wait until page contains element    //p[text()='${ten_sp}']/parent::div/parent::div/parent::div/preceding-sibling::div/span
         Click element using JS          //p[text()='${ten_sp}']/parent::div/parent::div/parent::div/preceding-sibling::div/span
         capture page screenshot
 #        ${check}    run keyword and return status    page should contain element    //p[text()="${ten_sp}"]/parent::div/parent::div/parent::div/preceding-sibling::div//input[@checked]

@@ -267,7 +267,7 @@ Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng 
     run keyword if      '${check}'=='False'      wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
     wait element and click    ${menu_gio_hang}
     wait until page finish loading
-    page should contain element      //p[text()="${ten_sp}"]
+    wait until page contains element    //p[text()="${ten_sp}"]
 
 Click chọn mua sản phẩm ngoài trang chủ
     [Arguments]    ${ten_sp}

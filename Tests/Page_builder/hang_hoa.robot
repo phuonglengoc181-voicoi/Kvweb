@@ -138,7 +138,8 @@ Kiểm tra website hiển thị đúng số lượng nhóm hàng hóa
     ...    ELSE IF    '${so_luong}'=='10'     page should contain element    ${nhom_hh_so_6}
     ...    ELSE     page should contain element    ${nhom_hh_so_11}
     run keyword if    '${so_luong}'=='5'    page should not contain element       ${nhom_hh_so_6}
-    ...    ELSE     '${so_luong}'=='10'     page should not contain element       ${nhom_hh_so_11}
+    ...    ELSE IF    '${so_luong}'=='10'     page should not contain element       ${nhom_hh_so_11}
+    ...    ELSE     page should contain element    ${nhom_hh_so_11}
 
 Kiểm tra website hiển thị bố cục hàng hóa kiểu 1
     wait until page finish loading

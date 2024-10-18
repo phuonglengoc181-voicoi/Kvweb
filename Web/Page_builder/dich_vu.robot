@@ -56,7 +56,7 @@ Kiểm tra pattern dịch vụ đang bật thì click togger để tắt pattern
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click Toggle bật/tắt dịch vụ
 
-Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
+Kiểm tra pattern dịch vụ đang tắt thì click togger để bật pattern dịch vụ
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    wait element and click    ${button_bat_noi_dung}
 
