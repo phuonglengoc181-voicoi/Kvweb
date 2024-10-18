@@ -32,6 +32,7 @@ ${RETAILER_NAME}            onboardingwebretail
 ${retailer_id}              14068
 ${api_gateway_url}          https://gateway.stg-kiotvietweb.fun/api
 ${api_gateway_kvw}          https://gateway.stg-kiotvietweb.fun/api
+${merchant_name}            onboardingwebretail
 ${platform}                 retail
 #Data
 ${id_category_nuoc_ngot}    48884cfe40db89cb5ff45f269a6c9556
