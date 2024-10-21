@@ -17,10 +17,12 @@ ${toast_luu_thay_doi_thanh_cong}                            //*[text()='Lưu tha
 Kiểm tra toggle phí vận chuyển đồng giá đang bật
     ${check}    run keyword and return status    page should contain element    ${toggle_phi_van_chuyen_dong_gia_enable}
     run keyword if    '${check}'=='False'       click element    ${toggle_phi_van_chuyen_dong_gia}
+    run keyword and ignore error    Click button lưu thay đổi thiết lập phí vận chuyển
 
 Kiểm tra toggle phí vận chuyển đồng giá đang tắt
     ${check}    run keyword and return status    page should contain element    ${toggle_phi_van_chuyen_dong_gia_enable}
     run keyword if    '${check}'=='True'       click element    ${toggle_phi_van_chuyen_dong_gia_enable}
+    run keyword and ignore error    Click button lưu thay đổi thiết lập phí vận chuyển
 
 Để trống phí vận chuyển và click lưu thay đổi
     Press Keys      ${textbox_nhap_so_tien_phi_van_chuyen}      CTRL+a

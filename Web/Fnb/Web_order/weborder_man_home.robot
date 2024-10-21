@@ -95,7 +95,7 @@ Kiểm tra hiển thị màn giỏ hàng đúng số lượng và thông tin s�
 
 Lấy giá của sản phẩm trong giỏ hàng
     [Arguments]    ${ten_hang_hoa}
-    ${price}    get text    (//*[text()='Giỏ hàng']/ancestor::div)[last()]//p[text()='${ten_hang_hoa}']/parent::*/following-sibling::div/p/span
+    ${price}    get text    //p[text()='${ten_hang_hoa}']/parent::*/following-sibling::div/p/span
     ${price}    convert to string    ${price}
     ${price}    remove string    ${price}    .    đ
     [Return]    ${price}

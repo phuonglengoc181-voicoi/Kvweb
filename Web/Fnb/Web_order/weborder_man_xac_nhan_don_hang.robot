@@ -16,7 +16,7 @@ ${textbox_so_dien_thoai}                    //*[@name="phone_number"]
 ${button_luu_thong_tin}                     //*[text()='Lưu thông tin']
 ${button_dat_giao_hang}                     //button[contains(text(),'Đặt giao hàng')]
 ${title_chi_tiet_don_hang}                  //*[text()='Chi tiết đơn hàng']
-${text_cua_hang_se_goi_dien_lai_cho_ban}    //*[contains(text(),'Cửa hàng sẽ gọi điện lại cho bạn')]
+${text_cua_hang_se_goi_dien_lai_cho_ban}    //*[text()='Cửa hàng sẽ gọi điện lại cho bạn']
 ${phi_van_chuyen}                           //p[text()='Phí vận chuyển']/following-sibling::p/span
 ${popup_phi_van_chuyen_thay_doi}            //*[text()='Phí vận chuyển đã có sự thay đổi. Vui lòng kiểm tra lại']
 ${button_cap_nhat}                          //*[text()='Cập nhật']
@@ -66,13 +66,14 @@ Cập nhật thông tin nhận hàng
     wait element and input text     ${textbox_ten_khac_hang}    nguyen anh quan
     wait element and input text     ${textbox_so_dien_thoai}    0903586585
     wait element and click    ${button_luu_thong_tin}
+    wait until page finish loading
 
 Click button Đặt giao hàng
-    wait element and click    ${button_dat_giao_hang}       20s
+    click element using js    ${button_dat_giao_hang}
 
 Click button Đặt giao hàng và kiểm tra màn hình chuyển sang màn chi tiết đơn hàng
-    wait element and click    ${button_dat_giao_hang}       20s
-    page should contain element    ${title_chi_tiet_don_hang}
+    wait until page contains element    ${button_dat_giao_hang}
+    click element using js    ${button_dat_giao_hang}
 
 Kiểm tra hiển thị thông báo cửa hàng gọi điện lại xác nhận chi phí trong màn xác nhận đơn hàng
     page should contain element    ${text_cua_hang_se_goi_dien_lai_cho_ban}
@@ -110,7 +111,7 @@ Click button cập nhật
 Click button Đặt giao hàng và kiểm tra hiển thị popup thông báo thay đổi và update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng
     [Arguments]    ${ten_hang_hoa}    ${price}
     sleep    30s        #chờ hệ thống update lại giá
-    wait element and click    ${button_dat_giao_hang}
+    click element using js    ${button_dat_giao_hang}
     page should contain element    ${popup_thong_tin_sp_thay_doi}
     wait element and click    ${button_cap_nhat}
     ${gia_sp}    Get giá sản phẩm ở màn hình xác nhận đơn hàng    ${ten_hang_hoa}

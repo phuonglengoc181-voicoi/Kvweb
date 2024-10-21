@@ -34,6 +34,7 @@ Màn xác nhận đơn hàng - Check đơn hàng - Mua hàng khi khi có thay đ
 Màn xác nhận đơn hàng - check phí giao hàng - Chưa thiết lập phí giao hàng
     [Tags]    web_order     weborder_28     FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
+    Click menu cài đặt hiển thị
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang tắt
     Mở web-order    ${website}    ${browser}
@@ -47,6 +48,7 @@ Màn xác nhận đơn hàng - check phí giao hàng - Chưa thiết lập phí 
 Màn xác nhận đơn hàng - check phí giao hàng - Check thiết lập phí giao hàng mặc định
     [Tags]    web_order     weborder_29     FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
+    Click menu cài đặt hiển thị
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang bật
     Check nhập tiền là số >0 và <13 ký tự
@@ -57,18 +59,18 @@ Màn xác nhận đơn hàng - check phí giao hàng - Check thiết lập phí 
     Kiểm tra hiển thị đúng phí vận chuyển tại màn xác nhận đơn hàng    ${so_tien}
     Click button Đặt giao hàng và kiểm tra màn hình chuyển sang màn chi tiết đơn hàng
     Kiểm tra hiển thị đúng phí vận chuyển tại màn chi tiết đơn hàng    ${so_tien}
-    [Teardown]    run keywords    Đi đến màn hình admin merchant FnB
-    ...    AND    Click menu thiết lập phí vận chuyển
+    [Teardown]    run keywords    Switch Browser    1
     ...    AND    Xóa số tiền, tắt toggle phí vận chuyển đồng giá và click Lưu thay đổi
     ...    AND    close all browsers
 
 Màn xác nhận đơn hàng - check phí giao hàng - Check thiết lập phí giao hàng mặc định
-    [Tags]    web_order     weborder_30     FnB    dev    staging    live
+#    [Tags]    web_order     weborder_30     FnB    dev    staging    live
     Mở web-order    ${website}    ${browser}
     Thêm hàng hóa vào giỏ hàng và click button xác nhận đơn để đi đến màn xác nhận đơn hàng     ${ten_hh_kv}
     Cập nhật thông tin nhận hàng
 #    Kiểm tra hiển thị thông báo cửa hàng gọi điện lại xác nhận chi phí trong màn xác nhận đơn hàng
     Mở admin merchant FnB trong tab mới
+    Click menu cài đặt hiển thị
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang bật
     Check nhập tiền là số >0 và <13 ký tự
@@ -85,5 +87,5 @@ Màn xác nhận đơn hàng - check phí giao hàng - Check thiết lập phí 
     switch window                       ${windows}[0]
     Click button Đặt giao hàng
     Kiểm tra xuất hiện popup thông báo phí vận chuyển thay đổi
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 

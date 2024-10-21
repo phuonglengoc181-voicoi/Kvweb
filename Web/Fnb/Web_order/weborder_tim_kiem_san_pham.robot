@@ -38,8 +38,8 @@ Tìm kiếm sản phẩm theo tên danh mục và kiểm tra hiển thị đúng
 Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết món
     [Arguments]    ${ten_sp_tim_kiem}
     wait element and click    //*[text()='${ten_sp_tim_kiem}']
-    page should contain element    ${title_chi_tiet_mon}
-    page should contain element    ${button_them}
+    wait until page contains element    ${title_chi_tiet_mon}
+    wait until page contains element    ${button_them}
 
 Kiểm tra hiển thị popup cho phép chọn thuộc tính màu sắc
     page should contain element     ${thuoc_tinh_mau_sac}
