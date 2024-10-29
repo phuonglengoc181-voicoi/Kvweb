@@ -91,3 +91,46 @@ Thay đổi giá sản phẩm
     log    ${response.json()}
     Log    ${response.cookies}
     Should Be Equal As Strings    ${response.status_code}    200
+
+API Tạo nhóm hàng FnB
+    [Arguments]    ${ten_nhom_hang}=random
+    ${random}     generate random string     10     [LETTERS][NUMBERS]
+    ${ten_nhom_hang}     set variable if        '${ten_nhom_hang}'=='random'    ${random}       ${ten_nhom_hang}
+    ${ten_nhom_hang}    run keyword if    '${ten_nhom_hang}'=='${random}'    catenate    A${random}
+    ${headers}        Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    ${body}           set variable         {"Category":{"Id":0,"Name":"${ten_nhom_hang}","ParentId":0},"CompareCateName":""}
+    log               ${body}
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session    /categories    ${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    set test variable    ${ten_nhom_hang}   ${ten_nhom_hang}
+    [Return]    ${response}
+
+Get thông tin nhóm hàng FnB
+    ${headers}        Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session    /categories
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+        
+API Xóa nhóm hàng FnB
+    [Arguments]    ${ten_nhom_hang}
+    ${resp}    Get thông tin nhóm hàng FnB
+    ${category_id}    get value from json    ${resp.json()}     $..Data[?(@.Name=="${ten_nhom_hang}")].Id
+    ${category_id}    set variable    ${category_id}[0]
+    ${headers}        Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Delete request    session    /categories?Id=${category_id}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Kiểm tra nhóm hàng FnB đã được xóa
+    [Arguments]     ${ten_nhom_hang}
+    ${resp}    Get thông tin nhóm hàng FnB
+    ${category_id}    get value from json    ${resp.json()}     $..Data[?(@.Name=="${ten_nhom_hang}")].Id
+    ${check}    run keyword and return status     log   ${category_id}[0]
+    ${category_id}    set variable if    '${check}'=='True'     ${category_id}[0]    0
+    run keyword if    '${category_id}'!='0'    API Xóa nhóm hàng FnB    ${ten_nhom_hang}    

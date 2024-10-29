@@ -13,7 +13,7 @@ Suite Setup        run keyword    Get accessToken login by FnB as suite variable
 Mẫu hiển thị giao diện - Kho giao diện - Check hiển thị
     [Tags]    admin_fnb     AD_FNB_07    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
-    Click menu mẫu hiển thị giao diện FnB
+    Click menu kho giao diện FnB
     Check hiển thị theme đã áp dụng thì button 'Đang áp dụng' bị disable
     [Teardown]    close all browsers
 
@@ -21,7 +21,7 @@ Mẫu hiển thị giao diện - Kho giao diện - theme đã áp dụng - Check
     [Tags]    admin_fnb     AD_FNB_08   AD_FNB_09   AD_FNB_10    FnB    dev    staging    live
     API áp dụng theme Thực Đơn Cơ Bản KV
     Đi đến màn hình admin merchant FnB
-    Click menu mẫu hiển thị giao diện FnB
+    Click menu kho giao diện FnB
     Click xem theme đang áp dụng
     Kiểm tra hiển thị button Tùy chỉnh giao diện và button Đang áp dụng bị disable
     Click button tùy chỉnh giao diện và kiểm tra hiển thị trang xem thử với btn 'Áp dụng' bị disable
@@ -33,7 +33,7 @@ Mẫu hiển thị giao diện - Kho giao diện - theme chưa áp dụng - Chec
     [Tags]    admin_fnb     AD_FNB_11   AD_FNB_12   AD_FNB_13    FnB    dev    staging    live
     API áp dụng theme Thực Đơn Cơ Bản KV
     Đi đến màn hình admin merchant FnB
-    Click menu mẫu hiển thị giao diện FnB
+    Click menu kho giao diện FnB
     Click button xem thử theme Thực Đơn Cà Phê KV
     Kiểm tra hiển thị màu sắc mặc định của theme Thực Đơn Cà Phê KV
     Chọn màu sắc chủ đề là màu xanh blue và kiểm tra theme hiển thị màu như đã chọn

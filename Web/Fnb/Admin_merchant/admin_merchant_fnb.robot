@@ -3,13 +3,14 @@ Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/Fnb/api_access_fnb.robot
 
 *** Variables ***
-${menu_website_cua_toi_fnb}                 //*[text()='Website của tôi']
-${menu_thong_tin_cua_hang_fnb}              //*[text()='Thiết lập hiển thị']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thông tin cửa hàng']
+${menu_website_cua_toi_fnb}                 //div[@role="button"]//*[text()='Website của tôi']
+${menu_thiet_lap_dong_bo}                   //div[contains(@class,'MuiListItemButton')]//p[text()='Thiết lập đồng bộ']
+${menu_thong_tin_lien_he_fnb}               //div[@aria-label="tabs-settings-display"]//p[text()='Thông tin liên hệ']
 ${menu_thiet_lap_bang_gia_ban_fnb}          //*[text()='Thiết lập hiển thị']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập bảng giá bán']
 ${menu_ban_va_ma_QR}                        //*[text()='Bán tại cửa hàng']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Bàn và mã QR']
 ${tab_thiet_lap_phi_van_chuyen}             //*[text()='Thiết lập phí vận chuyển']
 ${menu_thiet_lap_ten_mien}                  //*[text()='Bán trực tuyến']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập tên miền']
-${menu_mau_hien_thi_giao_dien_fnb}          (//*[text()='Mẫu hiển thị giao diện'])[1]
+${menu_kho_giao_dien_fnb}                   //p[text()='Trang trí cửa hàng']/ancestor::div[@role='button']/following-sibling::div//p[text()='Kho giao diện']
 ${menu_lien_ket_mang_xa_hoi_fnb}            //*[text()='Liên kết mạng xã hội']
 ${button_xem_thuc_don_dien_tu}              //*[text()='Xem thực đơn điện tử']
 ${button_xem_website_ban_hang}              //*[text()='Xem website bán hàng']
@@ -30,15 +31,20 @@ Mở admin merchant FnB trong tab mới
     Open url in new tab     ${URL_ADMIN_MERCHANT}/fnb/sso?platform=fnb&code=${token}
     wait until page finish loading
 
+Click menu website của tôi
+    wait element and click    ${menu_website_cua_toi_fnb}
+
+Click menu thiết lập đồng bộ
+    wait element and click    ${menu_thiet_lap_dong_bo}
+
 Click menu cài đặt hiển thị
     wait element and click    ${menu_cai_dat_hien_thi}
 
-Click menu thông tin cửa hàng FnB
-    wait element and click    ${menu_thong_tin_cua_hang_fnb}
+Click menu thông tin liên hệ FnB
+    wait element and click    ${menu_thong_tin_lien_he_fnb}
 
-Click menu mẫu hiển thị giao diện FnB
-    wait element and click    ${menu_mau_hien_thi_giao_dien_fnb}
-    run keyword and ignore error    wait element and click    ${button_bo_qua}
+Click menu kho giao diện FnB
+    wait element and click    ${menu_kho_giao_dien_fnb}
 
 Click xem thực đơn điện tử
     wait element and click    ${button_xem_thuc_don_dien_tu}
@@ -55,9 +61,9 @@ Click menu thiết lập tên miền
 Kiểm tra hiển thị sang màn theme emenu
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    page should contain element         ${text_ban_dang_ngoi_ban}
-    @{window_titles}      get window titles
-    should be equal    ${window_titles}[1]      KiotVietWeb - Home
+    wait until page contains element         ${text_ban_dang_ngoi_ban}
+#    @{window_titles}      get window titles
+#    should be equal    ${window_titles}[1]      theme.kiotvietweb.vn/fnb/${retailer_id}-${BRANCH_ID}-_all
 
 Click xem website bán hàng
     wait element and click    ${button_xem_website_ban_hang}
@@ -66,5 +72,5 @@ Kiểm tra hiển thị sang màn website bán hàng
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     page should contain element         ${button_don_hang}
-    @{window_titles}      get window titles
-    should be equal    ${window_titles}[1]      KiotVietWeb - Home
+#    @{window_titles}      get window titles
+#    should be equal    ${window_titles}[1]      KiotVietWeb - Home

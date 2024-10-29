@@ -12,6 +12,7 @@ Suite Setup        run keyword    Get accessToken login by FnB as suite variable
 Bán trực tuyến - Thiết lập phí vận chuyển - Check ON phí vận chuyển + để trống số tiền
     [Tags]    admin_fnb     AD_FNB_19    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
+    Click menu cài đặt hiển thị
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang bật
     Để trống phí vận chuyển và click lưu thay đổi
@@ -21,6 +22,7 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check ON phí vận ch
 Bán trực tuyến - Thiết lập phí vận chuyển - Check validate nhập số tiền
     [Tags]    admin_fnb     AD_FNB_20   AD_FNB_21   AD_FNB_22   AD_FNB_23   AD_FNB_24   FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
+    Click menu cài đặt hiển thị
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang bật
     Check nhập tiền là số >0 và <13 ký tự
@@ -36,6 +38,7 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check validate nhập 
 Bán trực tuyến - Thiết lập phí vận chuyển - Check nhập chữ, kí tự đặc biệt, thẻ html
     [Tags]    admin_fnb     AD_FNB_26    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
+    Click menu cài đặt hiển thị
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang bật
     Check không cho nhập chữ, kí tự đặc biệt, thẻ html
@@ -45,6 +48,7 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check nhập chữ, k�
 Bán trực tuyến - Thiết lập phí vận chuyển - Check action OFF phí vận chuyển + lưu
     [Tags]    admin_fnb     AD_FNB_27    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
+    Click menu cài đặt hiển thị
     Click menu thiết lập phí vận chuyển
     Kiểm tra toggle phí vận chuyển đồng giá đang bật
     Check nhập tiền là số >0 và <13 ký tự
