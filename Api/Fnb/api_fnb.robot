@@ -95,3 +95,21 @@ API lấy thông tin bảng giá
     Log    ${resp.json()}
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]    ${resp}
+
+API upgrade website lên Ver 2.0
+    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=${bearertoken}
+    Create Session    ali    ${api_gateway_kvw}    headers=${headers1}       timeout=${timeout}     max_retries=${max_retries}
+    ${body}    set variable    {"retailerId": ${retailer_id}}
+    ${resp}=    Post Request    ali   /v2/merchants/fnb/upgrade-to-v2    headers=${headers1}    data=${body}
+    Log    ${resp.json()}
+    Should Be Equal As Strings    ${resp.status_code}    201
+    [Return]    ${resp}
+
+API downgrade website về Ver 1.0
+    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=${bearertoken}
+    ${body}    set variable    {"retailerId": ${retailer_id}}
+    Create Session    ali    ${api_gateway_kvw}    headers=${headers1}       timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    ali   /v2/merchants/fnb/downgrade-to-v1       headers=${headers1}    data=${body}
+    Log    ${resp.json()}
+    Should Be Equal As Strings    ${resp.status_code}    201
+    [Return]    ${resp}

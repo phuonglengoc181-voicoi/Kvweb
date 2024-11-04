@@ -1,6 +1,7 @@
 *** Settings ***
 Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/import_api.robot
+Resource    ../../../Api/Fnb/api_fnb.robot
 Resource    ../../../Api/Fnb/api_access_fnb.robot
 Resource    ../../../Web/Fnb/Admin_merchant/admin_merchant_fnb.robot
 Resource    ../../../Web/Fnb/Admin_merchant/fnb_website_cua_toi.robot
@@ -66,6 +67,11 @@ V1 - Kiểm tra button copy link
     Click menu website của tôi
     Click button copy link ở giao diện V1 và kiểm tra sao chép thành công
     [Teardown]    close all browsers
+
+V1 - Kiểm tra upgrade website lên V2
+    [Tags]    admin_fnb     AD_FNB_07.4    FnB    dev    staging    live
+    API upgrade website lên Ver 2.0
+    [Teardown]    run keyword and ignore error    API downgrade website về Ver 1.0
 
 *** Keywords ***
 Kiểm tra hiển thị text thông báo quy trình đồng bộ đang được xử lý
