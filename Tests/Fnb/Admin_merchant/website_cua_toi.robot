@@ -48,13 +48,13 @@ V1 - Bật/tắt Bán tại cửa hàng - Bán hàng trực tuyến - check đi�
     Click menu website của tôi
     V1 - Kiểm tra tính năng Bán tại cửa hàng đang tắt
     V1 - Kiểm tra tính năng Bán tại cửa hàng đang bật
-    Kiểm tra click button 'Bảng giá bán' tại phần Emenu/Bán tại cửa hàng sẽ điều hướng sang menu Cài đặt hiển thị - Thiết lập bảng giá bán
+    Kiểm tra click button 'Bảng giá bán' ở trên sẽ điều hướng sang menu Cài đặt hiển thị - Thiết lập bảng giá bán
     Click menu website của tôi
     Kiểm tra click button 'Bàn và mã QR' sẽ điều hướng sang menu Cài đặt hiển thị - Thiết lập bảng giá bán
     Click menu website của tôi
     V1 - Kiểm tra tính năng Bán hàng trực tuyến đang tắt
     V1 - Kiểm tra tính năng Bán hàng trực tuyến đang bật
-    Kiểm tra click button 'Bảng giá bán' tại phần Weborder/Bán hàng trực tuyến sẽ điều hướng sang menu Cài đặt hiển thị - Thiết lập bảng giá bán
+    Kiểm tra click button 'Bảng giá bán' ở dưới sẽ điều hướng sang menu Cài đặt hiển thị - Thiết lập bảng giá bán
     Click menu website của tôi
     Kiểm tra click button 'Phí vận chuyển' sẽ điều hướng sang menu Cài đặt hiển thị - Thiết lập phí vận chuyển
     Click menu website của tôi

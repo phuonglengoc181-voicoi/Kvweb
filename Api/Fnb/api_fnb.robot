@@ -113,3 +113,12 @@ API downgrade website về Ver 1.0
     Log    ${resp.json()}
     Should Be Equal As Strings    ${resp.status_code}    201
     [Return]    ${resp}
+
+API get thông tin gói của merchant fnb
+    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=${bearertoken}
+    Create Session    ali    ${api_gateway_kvw}    headers=${headers1}       timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Get Request    ali   /v2/merchants/package/state       headers=${headers1}
+    Log    ${resp.text}
+    Log    ${resp.json()}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}

@@ -14,8 +14,10 @@ ${menu_kho_giao_dien_fnb}                   //p[text()='Trang trí cửa hàng']
 ${menu_lien_ket_mang_xa_hoi_fnb}            //*[text()='Liên kết mạng xã hội']
 ${button_xem_thuc_don_dien_tu}              //*[text()='Xem thực đơn điện tử']
 ${button_xem_website_ban_hang}              //*[text()='Xem website bán hàng']
+${button_xem_website_truc_tuyen}            //*[text()='Xem website trực tuyến']
 ${text_ban_dang_ngoi_ban}                   //*[contains(text(),'Bạn đang ngồi bàn')]
 ${button_don_hang}                          (//*[text()='Đơn hàng'])[last()]
+${button_thuc_don}                          //*[text()='Thực đơn']
 ${button_bo_qua}                            //*[text()='Bỏ qua']
 ${menu_cai_dat_hien_thi}                    //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Cài đặt hiển thị']
 *** Keywords ***
@@ -61,12 +63,15 @@ Click menu thiết lập tên miền
 Kiểm tra hiển thị sang màn theme emenu
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    wait until page contains element         ${text_ban_dang_ngoi_ban}
+    wait until page contains element         ${text_ban_dang_ngoi_ban}    30s
 #    @{window_titles}      get window titles
 #    should be equal    ${window_titles}[1]      theme.kiotvietweb.vn/fnb/${retailer_id}-${BRANCH_ID}-_all
 
 Click xem website bán hàng
     wait element and click    ${button_xem_website_ban_hang}
+
+Click xem website trực tuyến
+    wait element and click    ${button_xem_website_truc_tuyen}
 
 Kiểm tra hiển thị sang màn website bán hàng
     @{windows}                          get window handles
@@ -74,3 +79,8 @@ Kiểm tra hiển thị sang màn website bán hàng
     page should contain element         ${button_don_hang}
 #    @{window_titles}      get window titles
 #    should be equal    ${window_titles}[1]      KiotVietWeb - Home
+
+Kiểm tra hiển thị sang màn website trực tuyến
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    page should contain element         ${button_thuc_don}
