@@ -11,7 +11,7 @@ Suite Setup        run keyword    Get accessToken login by FnB as suite variable
 
 *** Test Cases ***
 V2 - Thông tin cửa hàng - Xem thực đơn điện tử
-    [Tags]    admin_fnb     AD_FNB_07.5    FnB    dev    staging    live
+    [Tags]    admin_fnb_v2     AD_FNB_07.5    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu website của tôi
     Click xem thực đơn điện tử
@@ -19,7 +19,7 @@ V2 - Thông tin cửa hàng - Xem thực đơn điện tử
     [Teardown]    close all browsers
 
 V2 - Thông tin cửa hàng - Xem Website trực tuyến
-    [Tags]    admin_fnb     AD_FNB_07.6    FnB    dev    staging    live
+    [Tags]    admin_fnb_v2     AD_FNB_07.6    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu website của tôi
     Click xem website trực tuyến
@@ -27,7 +27,7 @@ V2 - Thông tin cửa hàng - Xem Website trực tuyến
     [Teardown]    close all browsers
 
 V2 - Kiểm tra hiển thị banner chỉnh sửa giao diện và button chỉnh sửa giao diện
-    [Tags]    admin_fnb     AD_FNB_07.7    FnB    dev    staging    live
+    [Tags]    admin_fnb_v2     AD_FNB_07.7    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu website của tôi
     Kiểm tra hiển thị banner chỉnh sửa giao diện v2
@@ -35,7 +35,7 @@ V2 - Kiểm tra hiển thị banner chỉnh sửa giao diện và button chỉnh
     [Teardown]    close all browsers
 
 V2 - Bật/tắt Thực đơn điện tử - Website trực tuyến - check điều hướng
-    [Tags]    admin_fnb     AD_FNB_07.8    FnB    dev    staging    live
+    [Tags]    admin_fnb_v2     AD_FNB_07.8    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu website của tôi
     V2 - Kiểm tra tính năng Thực đơn điện tử đang tắt
@@ -54,7 +54,7 @@ V2 - Bật/tắt Thực đơn điện tử - Website trực tuyến - check đi�
     [Teardown]    close all browsers
 
 V2 - Kiểm tra button copy link
-    [Tags]    admin_fnb     AD_FNB_07.9    FnB    dev    staging    live
+    [Tags]    admin_fnb_v2     AD_FNB_07.9    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu website của tôi
     Click button copy link ở giao diện V2 và kiểm tra sao chép thành công
