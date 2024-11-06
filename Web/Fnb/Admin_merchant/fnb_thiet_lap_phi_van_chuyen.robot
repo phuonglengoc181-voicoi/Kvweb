@@ -56,9 +56,9 @@ Xóa số tiền, tắt toggle phí vận chuyển đồng giá và click Lưu t
     Kiểm tra toggle phí vận chuyển đồng giá đang tắt
     run keyword and ignore error    Click button lưu thay đổi thiết lập phí vận chuyển
 
-Kiểm tra số tiền ngăn cách phần nghìn bằng dấu .
+Kiểm tra số tiền ngăn cách phần nghìn bằng dấu ,
     ${money}    get value    ${textbox_nhap_so_tien_phi_van_chuyen}
-    should contain    ${money}    .
+    should contain    ${money}    ,
 
 Kiểm tra nhập số tiền <0 và hiển thị thông báo Vui lòng nhập phí vận chuyển lớn hơn 0
     Press Keys      ${textbox_nhap_so_tien_phi_van_chuyen}      CTRL+a
@@ -99,12 +99,12 @@ Check không cho nhập chữ, kí tự đặc biệt, thẻ html
     press keys    None    BACKSPACE
     ${so_tien}    set variable    !@#$%^&*
     wait element and input text    ${textbox_nhap_so_tien_phi_van_chuyen}    ${so_tien}
-    Click button lưu thay đổi thiết lập phí vận chuyển
+    wait element and click    ${btn_luu_thay_doi_thiet_lap_phi_van_chuyen}
     Kiểm tra btn Lưu thay đổi disable và textbox số tiền báo 'Vui lòng nhập phí vận chuyển lớn hơn 0'
 
 Kiểm tra số tiền disable và giữ nguyên giá trị update gần nhất
     [Arguments]    ${so_tien_update_gan_nhat}
     page should contain element    ${btn_luu_thay_doi_thiet_lap_phi_van_chuyen_disable}
     ${value}    get value    ${textbox_nhap_so_tien_phi_van_chuyen}
-    ${value}    remove string    ${value}    .
+    ${value}    remove string    ${value}    .    ,
     should be equal as strings    ${value}      ${so_tien_update_gan_nhat}

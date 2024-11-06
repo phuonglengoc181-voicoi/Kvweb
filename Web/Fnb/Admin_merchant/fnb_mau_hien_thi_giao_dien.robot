@@ -4,7 +4,7 @@ Resource    ../../../Api/Fnb/api_access_fnb.robot
 Resource    ../../../Api/Fnb/api_thong_tin_cua_hang_fnb.robot
 
 *** Variables ***
-${button_xem_thu_theme_thuc_don_ca_phe_KV}      //*[text()='Thực Đơn Cà Phê KV']/parent::div/parent::div/parent::div/following-sibling::div/*[text()='Xem thử']
+${button_xem_thu_theme_thuc_don_ca_phe_KV}      //*[text()='Thực Đơn Cà Phê KV']/parent::div/parent::div/parent::div/parent::div/following-sibling::div/*[text()='Xem thử']
 ${button_tuy_chinh_giao_dien}                   //button[text()='Tùy chỉnh giao diện']
 ${button_dang_ap_dung_disable}                  //button[text()='Đang áp dụng' and @disabled]
 ${title_chon_mau_sac_chu_de}                    //*[text()='Chọn màu sắc chủ đề']
@@ -24,7 +24,7 @@ Get tên theme FnB đang áp dụng
 
 Check hiển thị theme đã áp dụng thì button 'Đang áp dụng' bị disable
     ${theme_name}   Get tên theme FnB đang áp dụng
-    page should contain element    //*[text()='${theme_name}']/parent::div/parent::div/parent::div/following-sibling::div/button[text()='Đang áp dụng' and @disabled]
+    page should contain element    //*[text()='${theme_name}']/parent::div/parent::div/parent::div/parent::div/following-sibling::div/button[text()='Đang áp dụng' and @disabled]
 
 Click xem theme đang áp dụng
     ${theme_name}   Get tên theme FnB đang áp dụng

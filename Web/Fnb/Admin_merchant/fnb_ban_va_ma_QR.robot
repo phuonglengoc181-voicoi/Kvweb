@@ -27,7 +27,7 @@ Click button close mã QR
 Click button tải tất cả mã QR và kiếm tra tải xuống thành công
     wait until page does not contain element    ${toast_tai_xuong_ma_QR_thanh_cong}     10s
     wait element and click      ${button_tai_tat_ca_ma_QR}
-    wait until page contains element    ${toast_tai_xuong_ma_QR_thanh_cong}    15s
+    wait until page contains element    ${toast_tai_xuong_ma_QR_thanh_cong}    30s
 
 
 

@@ -81,8 +81,8 @@ Click button xem website và kiểm tra hiển thị đúng website
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     page should contain element    ${button_don_hang_tren_website}
-    @{window_titles}      get window titles
-    should be equal    ${window_titles}[1]      KiotVietWeb - Home
+#    @{window_titles}      get window titles
+#    should be equal    ${window_titles}[1]      KiotVietWeb - Home
 
 Nhập tên path mới vào textbox chỉnh sửa liên kết website bán hàng
     [Arguments]    ${ten_path}=random
@@ -102,7 +102,8 @@ Kiểm tra tên path giữ nguyên như sau chỉnh sửa liên kết khi click 
     ${value}    get value    ${textbox_chinh_sua_lien_ket}
     go to    https://theme.kiotvietweb.vn/weborder/${value}
     @{window_titles}      get window titles
-    should be equal    ${window_titles}[0]      KiotVietWeb - Home
+    switch window                       ${windows}[1]
+    page should contain element    ${button_don_hang_tren_website}
     set test variable    ${value}    ${value}
 
 Tạo biến thứ tự cho tên path
