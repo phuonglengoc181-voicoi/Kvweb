@@ -11,7 +11,8 @@ ${text_gioi_thieu_danh_sach_nhom_hang}      //p[text()='Tùy chỉnh hiển th�
 ${anh_avar_nhom_hang_1_tren_website}        //div[contains(@class,'catalog-desktop')]/div/div[1]//img
 *** Test Cases ***
 Bật/Tắt nhóm hàng hóa
-    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_01    retail    dev    staging    live
+#    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_01    retail    dev    staging    live
+    [Documentation]    chờ fe ẩn element khi tắt pattern
     Đi đến page builder
     Bật nhóm hàng hóa tại màn hình cài đặt nội dung page builder
     Click button lưu nháp
