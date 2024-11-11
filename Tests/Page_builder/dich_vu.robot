@@ -38,7 +38,7 @@ Thay đổi bố cục kiểu dịch vụ
     [Tags]    page_builder    pb_dich_vu    dich_vu_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
-    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
+    Kiểm tra pattern dịch vụ đang tắt thì click togger để bật pattern dịch vụ
     Chọn bố cục là pattern dịch vụ 1
     Click button back trong phần chọn bố cục
     Click button lưu nháp
@@ -64,7 +64,7 @@ Kiểm tra bật tắt hiển thị mô tả dịch vụ
     [Tags]    page_builder    pb_dich_vu    dich_vu_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
-    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
+    Kiểm tra pattern dịch vụ đang tắt thì click togger để bật pattern dịch vụ
     Bỏ tích chọn checkbox hiển thị mô tả dịch vụ
     Sửa mô tả đầu tiên trong pattern dịch vụ
     Sửa tiêu đề đầu tiên trong pattern dịch vụ
@@ -92,7 +92,7 @@ Thay đổi màu nền pattern dịch vụ
     [Tags]    page_builder    pb_dich_vu    dich_vu_04    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
-    Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern dịch vụ
+    Kiểm tra pattern dịch vụ đang tắt thì click togger để bật pattern dịch vụ
     Đổi màu nền
     Click button lưu nháp
     Click button áp dụng trong page builder
