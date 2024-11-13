@@ -12,3 +12,14 @@ ${account}                  admin
 ${password}                 123
 
 #Api
+${API_URL}                  https://gateway.dev-kiotvietweb.fun/api
+${BRANCH_ID}                5456
+${URL}                      https://dev.kvfnb.vip
+${URL_ADMIN_MERCHANT}       https://admin-fnb.dev-kiotvietweb.fun
+${API_PARTNER_FNB}          https://fnb-partner.kiotviet.vn
+${USER_ADMIN}               admin
+${USER_ND}                  admin
+${USER_PASSWORD}            123
+${RETAILER_NAME}            devkvwebfnbtestauto
+${retailer_id}              471522
+${api_gateway_kvw}          https://gateway.dev-kiotvietweb.fun/api

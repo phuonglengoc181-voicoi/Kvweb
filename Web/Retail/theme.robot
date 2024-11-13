@@ -161,10 +161,10 @@ Hover button danh mục sản phẩm
     FOR    ${i}    IN RANGE    ${retry}
         wait element and click          ${button_danh_muc_san_pham}
         mouse over                      ${button_danh_muc_san_pham}
-        wait until element is visible    //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
-        mouse over                      //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
-        click element using js          //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//p[text()='${ten_danh_muc}']
-        ${check}    run keyword and return status    wait until element is visible        //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc}"]
+        wait until element is visible    //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//*[text()='${ten_danh_muc}']
+        mouse over                      //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//*[text()='${ten_danh_muc}']
+        click element using js          //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//*[text()='${ten_danh_muc}']
+        ${check}    run keyword and return status    wait until element is visible        //*[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc}"]
         exit for loop if    ${check}
         reload page
     END
@@ -179,7 +179,7 @@ Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
     FOR    ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status     scroll element into view     //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+        ${check}    run keyword and return status     scroll element into view     //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
         exit for loop if    ${check}
         run keyword if    '${check}'=='False'    scroll element into view  ${button_xem_them}
         run keyword if    '${check}'=='False'    wait element and click    ${button_xem_them}
@@ -195,7 +195,7 @@ Nhập tìm kiếm hàng hóa và kiểm tra không có sản phẩm muốn tìm
     press keys                              ${textbox_tim_kiem_san_pham}     ENTER
     wait until page finish loading
     page should contain element             ${title_ket_qua_tim_kiem}
-    page should not contain element         //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    page should not contain element         //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
 
 Kiểm tra hệ thống đồng bộ và không có sản phẩm muốn tìm kiếm được hiển thị
     [Arguments]    ${ten_hh_kv}
@@ -207,21 +207,21 @@ Kiểm tra hệ thống đồng bộ và không có sản phẩm muốn tìm ki�
 
 Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm
     [Arguments]    ${ten_sp}
-    wait element and click                  //p[text()="${ten_sp}"]/preceding-sibling::div
-    Wait for element to appear on page      //p[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//p[text()="Trang chủ"]
-    Wait for element to appear on page      //p[text()="${ten_sp}"]/parent::div/following-sibling::div//button[text()="Thêm giỏ hàng"]
+    wait element and click                  //*[text()="${ten_sp}"]/preceding-sibling::div
+    Wait for element to appear on page      //*[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//*[text()="Trang chủ"]
+    Wait for element to appear on page      //*[text()="${ten_sp}"]/parent::div/following-sibling::div//button[text()="Thêm giỏ hàng"]
 
 Chọn mua sản phẩm tìm kiếm và kiểm tra sản phẩm đã được thêm vào giỏ hàng
     [Arguments]    ${ten_sp}
     Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả        ${ten_sp}
     FOR    ${i}    IN RANGE    ${retry}
-        wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+        wait element and click    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
         ${check}    run keyword and return status    Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
         exit for loop if    ${check}
         reload page
     END
     wait element and click    ${menu_gio_hang}
-    Wait for element to appear on page      //p[text()="${ten_sp}"]
+    Wait for element to appear on page      //*[text()="${ten_sp}"]
     wait until page finish loading
 
 Tìm kiếm gần đây và kiểm tra hiển thị đúng kết quả
@@ -231,7 +231,7 @@ Tìm kiếm gần đây và kiểm tra hiển thị đúng kết quả
     wait until page finish loading
     wait element and click              ${textbox_tim_kiem_san_pham}
     page should contain element         ${title_tim_kiem_gan_day}
-    page should contain element         //p[text()="Tìm kiếm gần đây"]/parent::div/following-sibling::div//p[text()="${text_tim_kiem_gan_day}"]
+    page should contain element         //*[text()="Tìm kiếm gần đây"]/parent::div/following-sibling::div//*[text()="${text_tim_kiem_gan_day}"]
 
 CLick Tìm kiếm phổ biến và kiểm tra hiển thị danh sách hàng hóa thuộc danh mục đã chọn
     wait element and click              ${textbox_tim_kiem_san_pham}
@@ -246,8 +246,8 @@ Click xem chi tiết hệ thống cửa hàng
 
 Kiểm tra hiển thị đúng thông tin gian hàng được đồng bộ qua giống với thông tin ở admin merchant
     [Arguments]    ${address}       ${phone}
-    page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="${address}"]/parent::div/following-sibling::div/p/p
+    page should contain element    //*[text()="${address}"]
+    ${sdt}    wait element and get text      //*[text()="${address}"]/parent::div/following-sibling::div/p/p
     should be equal as numbers    ${sdt}    ${phone}
 
 Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home
@@ -255,55 +255,56 @@ Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home
     ${info}    Lấy thông tin hàng hóa KV    ${ten_sp}
     ${gia_sp}    get value from json        ${info}    $..BasePrice
     ${gia_sp}    set variable    ${gia_sp}[0]
-    page should contain element    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
-    ${text_gia_sp}    wait element and get text    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p/span
+    page should contain element    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    ${text_gia_sp}    wait element and get text    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//*/span
     ${text_gia_sp}    remove string    ${text_gia_sp}    .    đ
     should be equal as numbers    ${gia_sp}    ${text_gia_sp}
 
 Kiểm tra đúng luồng chọn mua khi click chọn mua hàng hóa còn hàng ở màn home
     [Arguments]    ${ten_sp}
-    wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    scroll element into view    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    wait element and click    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
     ${check}    run keyword and return status    page should contain element      ${toast_sp_duoc_them_vao_gio_hang}
-    run keyword if      '${check}'=='False'      wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    run keyword if      '${check}'=='False'      wait element and click    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
     wait element and click    ${menu_gio_hang}
     wait until page finish loading
-    wait until page contains element    //p[text()="${ten_sp}"]
+    wait until page contains element    //*[text()="${ten_sp}"]
 
 Click chọn mua sản phẩm ngoài trang chủ
     [Arguments]    ${ten_sp}
-    scroll element into view    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
-    wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    scroll element into view    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    wait element and click    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
 
 Kiểm tra hiển thị màn detail khi click card sản phẩm còn hàng ở màn home
     [Arguments]    ${ten_sp}
 #    ${title_retailer_name}    Convert To Title Case    ${RETAILER_NAME}
 #    Wait Element And Click    //img[@alt="${title_retailer_name}"]
     Đi đến trang chủ
-    scroll element into view                //p[text()="${ten_sp}"]/preceding-sibling::div
-    wait element and click                  //p[text()="${ten_sp}"]/preceding-sibling::div
-    Wait for element to appear on page      //p[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//p[text()="Trang chủ"]
-    Wait for element to appear on page      //p[text()="${ten_sp}"]/parent::div/following-sibling::div//button[text()="Thêm giỏ hàng"]
+    scroll element into view                //*[text()="${ten_sp}"]/preceding-sibling::div
+    wait element and click                  //*[text()="${ten_sp}"]/preceding-sibling::div
+    Wait for element to appear on page      //*[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//*[text()="Trang chủ"]
+    Wait for element to appear on page      //*[text()="${ten_sp}"]/parent::div/following-sibling::div//button[text()="Thêm giỏ hàng"]
 
 Lấy số lượng của sản phẩm trong giỏ hàng theo tên sản phẩm
     [Arguments]    ${ten_sp}
-    ${so_luong}    Get value    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[4]//input
+    ${so_luong}    Get value    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[4]//input
     [Return]    ${so_luong}
 
 Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản phẩm
     [Arguments]    ${ten_sp}
-    ${thanh_tien}    Get text    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[5]//span
+    ${thanh_tien}    Get text    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"cart-item")]/div[5]//span
     [Return]    ${thanh_tien}
 
 Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào
     [Arguments]    ${ten_sp}    ${sl_sp_trong_gio_hang}
-    scroll element into view                //p[text()="${ten_sp}"]/preceding-sibling::div
-    wait element and click                  //p[text()="${ten_sp}"]/preceding-sibling::div
+    scroll element into view                //*[text()="${ten_sp}"]/preceding-sibling::div
+    wait element and click                  //*[text()="${ten_sp}"]/preceding-sibling::div
     wait until page finish loading
     wait element and click    ${button_+}
     wait element and click    ${button_them_gio_hang}
     Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
     wait element and click    ${menu_gio_hang}
-    wait until element is visible       //p[text()='Giỏ hàng']/parent::div/following-sibling::div//p[text()='${ten_sp}']    30s
+    wait until element is visible       //*[text()='Giỏ hàng']/parent::div/following-sibling::div//*[text()='${ten_sp}']    30s
     ${so_luong}     Lấy số lượng của sản phẩm trong giỏ hàng theo tên sản phẩm     ${ten_sp}
     should be equal as numbers    ${so_luong}    ${sl_sp_trong_gio_hang}
     ${thanh_tien}    Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản phẩm    ${ten_sp}
@@ -320,12 +321,12 @@ Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản 
 #    ${check}    run keyword and return status   page should contain element    ${button_xem_tat_ca_danh_muc}
 #    run keyword if    ${check}                  wait element and click         ${button_xem_tat_ca_danh_muc}
 #    run keyword if    ${check}                  wait until page finish loading
-#    run keyword if    ${check}                  wait element and click          (//p[text()="Tất cả nhóm hàng"]/following-sibling::div/div)[2]//p[text()="${ten_danh_muc}"]
+#    run keyword if    ${check}                  wait element and click          (//*[text()="Tất cả nhóm hàng"]/following-sibling::div/div)[2]//*[text()="${ten_danh_muc}"]
 #    run keyword if    '${check}'=='False'       Đi đến màn category khi không có button xem tất cả danh mục    ${ten_danh_muc}
 
 Đi đến màn category khi không có button xem tất cả danh mục
     [Arguments]    ${ten_danh_muc}
-    mouse over    (//button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="${ten_danh_muc}"])[1]
+    mouse over    (//button[text()="Danh mục sản phẩm"]/following-sibling::div//*[text()="${ten_danh_muc}"])[1]
     wait element and click     ${button_xem_tat_ca}
     wait until page finish loading
 
@@ -333,7 +334,7 @@ Check hiển thị đúng UI trong màn category detail
     [Arguments]    ${ten_danh_muc_sp}
     Wait for element to appear on page     ${category_trang_chu_nuoc_ngot}
     page should contain element    ${muibox_root_header}
-    page should contain element    //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc_sp}"]
+    page should contain element    //*[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc_sp}"]
     page should contain element    ${muibox_root_footer}
 
 Check đúng luồng chọn mua sản phẩm
@@ -342,14 +343,14 @@ Check đúng luồng chọn mua sản phẩm
 
 Click sản phẩm theo tên sản phẩm
     [Arguments]    ${ten_sp}
-    scroll element into view    //p[text()="${ten_sp}"]
-    wait element and click    //p[text()="${ten_sp}"]
+    scroll element into view    //*[text()="${ten_sp}"]
+    wait element and click    //*[text()="${ten_sp}"]
     wait until page finish loading
 
 Check hiển thị màn detail sản phẩm được chọn
     [Arguments]    ${ten_sp}
     page should contain element      //div[@aria-label="${ten_sp}"]
-    page should contain element      //p[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//p[text()="Trang chủ"]
+    page should contain element      //*[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//*[text()="Trang chủ"]
     page should contain element      ${button_+}
     page should contain element      ${button_them_gio_hang}
 
@@ -388,16 +389,16 @@ Kiểm tra màn hình tìm kiếm đúng UI khi không có kết quả tìm ki�
 
 Kiểm tra hiển thị đúng luồng chọn mua khi click chọn mua ở màn hình tìm kiếm
     [Arguments]    ${ten_sp}
-    wait element and click    //p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+    wait element and click    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
     Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
     wait element and click    ${menu_gio_hang}
-    Wait for element to appear on page      //p[text()="${ten_sp}"]
+    Wait for element to appear on page      //*[text()="${ten_sp}"]
 
 Kiểm tra giá hàng hóa đã update
     [Arguments]    ${ten_sp}        ${gia_sp}
     FOR    ${i}    IN RANGE    ${retry}
         reload page
-        ${get_price}    wait element and get text    (//p[text()="${ten_sp}"]/ancestor::div)[last()]/following-sibling::div/p/span
+        ${get_price}    wait element and get text    (//*[text()="${ten_sp}"]/ancestor::div)[last()]/following-sibling::div/p/span
         ${get_price}    remove string    ${get_price}    .    đ
         ${check}    run keyword and return status    should be equal as numbers    ${get_price}    ${gia_sp}
         exit for loop if    ${check}
@@ -418,7 +419,7 @@ Kiểm tra danh mục sản phẩm hiển thị trên website bằng cách xem t
     FOR    ${i}    IN RANGE    ${retry}
         wait until page finish loading
         Capture Page Screenshot
-        ${check}    run keyword and return status   page should contain element    (//p[text()='${ten_danh_muc}'])[1]
+        ${check}    run keyword and return status   wait until page contains element    (//*[text()='${ten_danh_muc}'])[1]
         exit for loop if    ${check}
         run keyword if     '${i}'=='3'    fail
         sleep    ${retry_interval}
@@ -428,7 +429,7 @@ Kiểm tra danh mục sản phẩm hiển thị trên website bằng cách xem t
 Kiểm tra danh mục sản phẩm hiển thị trên website
     [Arguments]    ${ten_danh_muc}
     FOR    ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status   page should contain element    (//p[text()='${ten_danh_muc}'])[1]
+        ${check}    run keyword and return status   wait until page contains element    (//*[text()='${ten_danh_muc}'])[1]
         exit for loop if    ${check}
         run keyword if     '${i}'=='3'    fail
         sleep    ${retry_interval}
@@ -451,7 +452,7 @@ Kiểm tra danh mục sản phẩm không có trên website
     FOR    ${i}    IN RANGE    ${retry}
         scroll down on page
         Capture Page Screenshot
-        ${check}    run keyword and return status     page should not contain element   (//p[text()="${ten_danh_muc}"])[1]
+        ${check}    run keyword and return status     page should not contain element   (//*[text()="${ten_danh_muc}"])[1]
         exit for loop if    ${check}
         run keyword if     '${i}'=='3'    fail
         sleep    ${retry_interval}
@@ -461,7 +462,7 @@ Kiểm tra danh mục sản phẩm không có trên website
 Kiểm tra danh mục sản phẩm trong dropdown-list danh mục sản phẩm không có trên website
     [Arguments]    ${ten_danh_muc}
     FOR    ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status   page should not contain element   (//p[text()="${ten_danh_muc}"])[1]
+        ${check}    run keyword and return status   page should not contain element   (//*[text()="${ten_danh_muc}"])[1]
         exit for loop if    ${check}
         run keyword if     '${i}'=='3'    fail
         sleep    ${retry_interval}
@@ -472,8 +473,8 @@ Kiểm tra danh mục sản phẩm trong dropdown-list danh mục sản phẩm k
 
 Click xem chi tiết hàng hóa trên trang homepage
     [Arguments]    ${ten_sp}
-    scroll element into view    //p[text()="${ten_sp}"]
-    wait element and click      //p[text()="${ten_sp}"]
+    scroll element into view    //*[text()="${ten_sp}"]
+    wait element and click      //*[text()="${ten_sp}"]
     wait until page finish loading
 
 Kiểm tra hiển thị giá khuyến mại, gạch giá bán
@@ -482,10 +483,10 @@ Kiểm tra hiển thị giá khuyến mại, gạch giá bán
     ${gia_sp}    get value from json        ${info}    $..BasePrice
     ${gia_sp}    set variable    ${gia_sp}[0]
     ${gia_km}    evaluate    ${gia_sp}-(${gia_sp}*${%_giam_gia}/100)
-    ${text_gia_sp}    wait element and get text    (//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p/span)[1]
+    ${text_gia_sp}    wait element and get text    (//*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//*/span)[1]
     ${text_gia_sp}    remove string    ${text_gia_sp}    .    đ
     should be equal as numbers    ${gia_km}    ${text_gia_sp}
-#    ${attribute}    Get Element Attribute   (//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p)[3]    text-decoration-line
+#    ${attribute}    Get Element Attribute   (//*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//*)[3]    text-decoration-line
 #    should be equal    ${attribute}     line-through
 
 Kiểm tra hiển thị giá bán, không hiển thị giá khuyến mại
@@ -493,7 +494,7 @@ Kiểm tra hiển thị giá bán, không hiển thị giá khuyến mại
     ${info}    Lấy thông tin hàng hóa KV    ${ten_sp}
     ${gia_sp}    get value from json        ${info}    $..BasePrice
     ${gia_sp}    set variable    ${gia_sp}[0]
-    ${text_gia_sp}    wait element and get text    (//p[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p/span)[1]
+    ${text_gia_sp}    wait element and get text    (//*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//*/span)[1]
     ${text_gia_sp}    remove string    ${text_gia_sp}    .    đ
     should be equal as numbers    ${gia_sp}    ${text_gia_sp}
 
@@ -531,19 +532,19 @@ Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm
     [Return]    ${sl_co_san}
 
 *** Variables ***
-${so_luong_sp_co_san}                   //p[contains(text(),'Có sẵn')]/span
+${so_luong_sp_co_san}                   //*[contains(text(),'Có sẵn')]/span
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${title_ket_qua_tim_kiem}               //*[text()[contains(.,'phù hợp với từ khóa')]]
-${title_xac_nhan_don_hang}              //p[text()="Xác nhận đơn hàng"]
-${input_sl_man_hinh_detail}             //p[text()="Số lượng"]/following-sibling::div//input
+${title_xac_nhan_don_hang}              //*[text()="Xác nhận đơn hàng"]
+${input_sl_man_hinh_detail}             //*[text()="Số lượng"]/following-sibling::div//input
 ${button_them_gio_hang}                 //button[text()="Thêm giỏ hàng"]
 ${button_mua_ngay}                      //button[text()="Mua ngay"]
-${button_+}                             //p[text()="Số lượng"]/parent::div//button[@btntype="outlined"][last()]
-${button_-}                             //p[text()="Số lượng"]/parent::div//button[@btntype="outlined"][1]
+${button_+}                             //*[text()="Số lượng"]/parent::div//button[@btntype="outlined"][last()]
+${button_-}                             //*[text()="Số lượng"]/parent::div//button[@btntype="outlined"][1]
 ${menu_gio_hang}                        //span/following-sibling::p[text()="Giỏ hàng"]
 #${menu_gio_hang}                        (//div[@id="header-pattern"]//button[contains(@class,"textPrimary")])[last()]
-${toast_sp_duoc_them_vao_gio_hang}      //p[text()="Sản phẩm được thêm vào giỏ hàng"]
-${title_tim_kiem_gan_day}               //p[text()="Tìm kiếm gần đây"]
+${toast_sp_duoc_them_vao_gio_hang}      //*[text()="Sản phẩm được thêm vào giỏ hàng"]
+${title_tim_kiem_gan_day}               //*[text()="Tìm kiếm gần đây"]
 ${textbox_tim_kiem_san_pham}            //input[@placeholder="Tìm kiếm sản phẩm"]
 ${button_tim_kiem}                      //button[text()="Tìm kiếm"]
 ${logo}                                 ///div[contains(@class,"MuiBox-root")]/img[contains(@style,"box-sizing: border-box")]
@@ -556,8 +557,8 @@ ${muibox_root_list_brand}               //div[contains(@id,"section-banner-brand
 ${muibox_root_product_list}             //div[contains(@id,"section-product-list")]
 ${muibox_root_banner_sub}               //div[contains(@id,'section-banner-extra')]
 ${muibox_root_footer}                   //div[contains(@id,"section-footer")]
-${title_nuoc_ngot}                      //p[text()="Nước ngọt"]
-${danh_muc_sp_nuoc_ngot}                //button[text()="Danh mục sản phẩm"]/following-sibling::div//p[text()="Nước ngọt" and @texttype="text16R"]
+${title_nuoc_ngot}                      //*[text()="Nước ngọt"]
+${danh_muc_sp_nuoc_ngot}                //button[text()="Danh mục sản phẩm"]/following-sibling::div//*[text()="Nước ngọt" and @texttype="text16R"]
 ${button_xem_them_sp_dien_cong_nghiep}  //div[@aria-label="Điện công nghiệp"]/parent::div/parent::div/following-sibling::div/button[text()="Xem thêm "]
 ${danh_muc_san_pham_dau_tien}           //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[1]/p
 ${danh_muc_san_pham_thu_2}              //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[2]/p
@@ -565,10 +566,10 @@ ${button_xem_tat_ca_danh_muc_dau_tien}  (//button[text()="Xem tất cả"])[1]
 ${button_danh_muc_san_pham}             //button[text()="Danh mục"]
 ${button_xem_tat_ca_danh_muc}           (//button[text()="Xem tất cả danh mục"])[1]
 ${button_xem_tat_ca}                    //button[text()="Xem tất cả"]
-${button_xem_tat_ca_nuoc_ngot}          //p[text()="Nước ngọt"]/following-sibling::button[text()="Xem tất cả"]
-${category_trang_chu_nuoc_ngot}         //p[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="Nước ngọt"]
-${tim_kiem_pho_bien_dau_tien}           //p[text()="Tìm kiếm phổ biến"]/following-sibling::div/p[1]
-${button_chon_mua_item_dau_tien}        (//p[text()="Trang chủ"]/ancestor::nav/following-sibling::div//div[contains(@class,"MuiGrid-item")])[1]//button[text()="Chọn mua"]
+${button_xem_tat_ca_nuoc_ngot}          //*[text()="Nước ngọt"]/following-sibling::button[text()="Xem tất cả"]
+${category_trang_chu_nuoc_ngot}         //*[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="Nước ngọt"]
+${tim_kiem_pho_bien_dau_tien}           //*[text()="Tìm kiếm phổ biến"]/following-sibling::div/p[1]
+${button_chon_mua_item_dau_tien}        (//*[text()="Trang chủ"]/ancestor::nav/following-sibling::div//div[contains(@class,"MuiGrid-item")])[1]//button[text()="Chọn mua"]
 ${button_xem_them}                      //button[contains(text(),"Xem thêm")]
 ${sdt_homepage}                         (//*[contains(@href,"tel:")])[1]
 ${link_fb_homepage}                     (//*[contains(text(),'facebook')])[1]

@@ -191,6 +191,7 @@ Kiểm tra tính năng button preview page builder giao diện PC
     unselect frame
     wait element and click    ${button_PC}
     select frame    ${iframe_pb_preview}
+    wait until page contains element    ${header_pattern}
     ${width_pc}    Get CSS Property Value      ${header_pattern}      width
     ${check1}    run keyword and return status    should contain    ${width_pc}    1550px
     ${check2}    run keyword and return status    should contain    ${width_pc}    1566px
@@ -200,6 +201,7 @@ Kiểm tra tính năng button preview page builder giao diện Mobile
     unselect frame
     wait element and click    ${button_mobile}
     select frame    ${iframe_pb_preview}
+    wait until page contains element    ${header_pattern}
     ${width_mobile}    Get CSS Property Value      ${header_pattern}      width
     should contain    ${width_mobile}    424px
 
