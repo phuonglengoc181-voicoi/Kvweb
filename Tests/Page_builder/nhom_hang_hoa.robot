@@ -114,7 +114,7 @@ Kiểm tra tên nhóm hàng ở đúng thứ tự hàng trong bảng danh sách 
 
 Kiểm tra nhóm hàng hiển thị đúng thứ tự trên website
     [Arguments]    ${so_thu_tu}     ${ten_nhom_hang}
-    ${ten_nhom_hang_tren_web}       wait element and get text    (//div[@id="section-product-list"]//p[@texttype="text20S"])[${so_thu_tu}]
+    ${ten_nhom_hang_tren_web}       wait element and get text    (//div[@id="section-product-list"]//*[@texttype="text20S"])[${so_thu_tu}]
     should be equal     ${ten_nhom_hang_tren_web}    ${ten_nhom_hang}
 
 Kiểm tra khi click button thiết lập nhóm hàng hóa sẽ mở thêm tab Danh sách nhóm hàng
