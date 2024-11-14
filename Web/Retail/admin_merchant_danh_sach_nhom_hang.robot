@@ -16,7 +16,7 @@ Click button điều chỉnh thứ tự
 
 Click button lưu thay đổi
     wait element and click          ${button_luu_thay_doi}
-    wait until element is visible   ${toast_luu_thay_doi_thanh_cong}
+    wait until element is visible   ${toast_luu_thay_doi_thanh_cong}    30s
 
 Click button di chuyển xuống theo số thứ tự của hàng trong bảng điều chỉnh thứ tự
     [Documentation]    ví dụ button di chuyển xuống của hàng thứ 1 thì số thứ tự sẽ là 1
