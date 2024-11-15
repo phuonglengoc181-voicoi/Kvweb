@@ -48,7 +48,7 @@ Get promotion_formula_id theo tên bảng giá khuyến mại
     [Arguments]    ${ten_bang_gia}
     FOR    ${i}    IN RANGE    ${retry}
         ${response}    get pricebook info trong thiết lập hàng hóa
-        ${promotion_formula_id}     get value from json    ${response.json()}    $.response[?(@.name=="${ten_bang_gia}")].id
+        ${promotion_formula_id}     get value from json    ${response.json()}    $.response.*[?(@.name=="${ten_bang_gia}")].id
         ${check}    ${promotion_formula_id}    run keyword and ignore error     set variable     ${promotion_formula_id}[0]
         run keyword if     '${i}'=='4'    fail
         exit for loop if   '${check}'=='PASS'
@@ -82,7 +82,7 @@ Kiểm tra chưa chọn bảng giá khuyến mại trong thiết lập hàng hó
 API Chọn bảng giá khuyến mại trong thiết lập hàng hóa
     [Arguments]     ${ten_bang_gia}
     ${response}    get pricebook info trong thiết lập hàng hóa
-    ${promotion_formula_id}    get value from json       ${response.json()}    $..response[?(@.name=="${ten_bang_gia}")].id
+    ${promotion_formula_id}    get value from json       ${response.json()}    $..response.*[?(@.name=="${ten_bang_gia}")].id
     ${promotion_formula_id}    set variable    ${promotion_formula_id}[0]
     ${headers}     Create Dictionary    Authorization=${bearer_token}    content-type=application/json;charset=utf-8
     ${body}    catenate    {"is_stocked":false,"price_formula_id":"","promotion_formula_id":"${promotion_formula_id}","amount_sale":"tonkho_dathang","product_type_displayed":[2,3],"branch_sync_ref_id":${BRANCH_ID},"allow_order_when_out_stock":true}

@@ -137,6 +137,7 @@ Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả dịch 
 
 Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề
     [Arguments]    ${noi_dung_tieu_de}
+    ${noi_dung_tieu_de}    convert to upper case    ${noi_dung_tieu_de}
     page should contain element    //p[text()='${noi_dung_tieu_de}']
 
 Kiểm tra website hiển thị pattern dịch vụ kiểu 1
