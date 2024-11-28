@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123
+${password}                 Citigo@123
 ${iframe}                   //iframe[contains(@src,"newadmin")]
 
 #Api
@@ -20,7 +20,7 @@ ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
 
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123
+${USER_PASSWORD}            Citigo@123
 ${RETAILER_NAME}            trackingga
 ${retailer_id}              500298502
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
