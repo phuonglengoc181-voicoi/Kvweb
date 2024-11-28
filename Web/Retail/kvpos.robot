@@ -4,7 +4,7 @@ Resource    ../../Api/import_api.robot
 *** Keywords ***
 Đi đến màn hình admin merchant
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
-    ${Subdirectory}    set variable if      '${platform}'=='retail'    sso?        sso?platform=${platform}&
+    ${Subdirectory}    set variable if      '${platform}'=='retail'     sso?        sso?platform=${platform}&
     Open browser url       ${URL_ADMIN_MERCHANT}/${platform}/${Subdirectory}code=${token}    ${browser}
     wait until page finish loading
 #    Kiểm tra hiển thị popup hướng dẫn và click button bỏ qua hướng dẫn

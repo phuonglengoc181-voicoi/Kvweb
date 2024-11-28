@@ -27,7 +27,7 @@ Kiểm tra toggle phí vận chuyển đồng giá đang tắt
 Để trống phí vận chuyển và click lưu thay đổi
     Press Keys      ${textbox_nhap_so_tien_phi_van_chuyen}      CTRL+a
     press keys    None    BACKSPACE
-    Click button lưu thay đổi thiết lập phí vận chuyển
+    wait element and click    ${btn_luu_thay_doi_thiet_lap_phi_van_chuyen}
 
 Click button lưu thay đổi thiết lập phí vận chuyển
     wait element and click    ${btn_luu_thay_doi_thiet_lap_phi_van_chuyen}

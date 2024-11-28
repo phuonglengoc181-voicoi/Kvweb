@@ -4,12 +4,13 @@ Resource    ../../../Api/import_api.robot
 Resource    ../../../Api/Fnb/api_access_fnb.robot
 Resource    ../../../Web/Fnb/Admin_merchant/admin_merchant_fnb.robot
 Resource    ../../../Web/Fnb/Admin_merchant/fnb_thiet_lap_phi_van_chuyen.robot
+Resource    ../../../Web/Fnb/Web_order/web_order.robot
 Suite Setup        run keyword    Get accessToken login by FnB as suite variable    admin
 
 *** Variables ***
 
 *** Test Cases ***
-Bán trực tuyến - Thiết lập phí vận chuyển - Check ON phí vận chuyển + để trống số tiền
+Thiết lập phí vận chuyển - Check ON phí vận chuyển + để trống số tiền
     [Tags]    admin_fnb     AD_FNB_19    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu cài đặt hiển thị
@@ -19,7 +20,7 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check ON phí vận ch
     Kiểm tra btn Lưu thay đổi disable và textbox số tiền báo 'Vui lòng nhập phí vận chuyển lớn hơn 0'
     [Teardown]    close all browsers
 
-Bán trực tuyến - Thiết lập phí vận chuyển - Check validate nhập số tiền
+Thiết lập phí vận chuyển - Check validate nhập số tiền
     [Tags]    admin_fnb     AD_FNB_20   AD_FNB_21   AD_FNB_22   AD_FNB_23   AD_FNB_24   FnB    dev    staging    live
     [Documentation]    đang lỗi Check không cho nhập số tiền tới kí tự thứ 15 [M2-15602]
     Đi đến màn hình admin merchant FnB
@@ -36,7 +37,7 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check validate nhập 
     [Teardown]    run keywords    Xóa số tiền, tắt toggle phí vận chuyển đồng giá và click Lưu thay đổi
     ...    AND    close all browsers
 
-Bán trực tuyến - Thiết lập phí vận chuyển - Check nhập chữ, kí tự đặc biệt, thẻ html
+Thiết lập phí vận chuyển - Check nhập chữ, kí tự đặc biệt, thẻ html
     [Tags]    admin_fnb     AD_FNB_26    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu cài đặt hiển thị
@@ -46,7 +47,7 @@ Bán trực tuyến - Thiết lập phí vận chuyển - Check nhập chữ, k�
     [Teardown]    run keywords    Xóa số tiền, tắt toggle phí vận chuyển đồng giá và click Lưu thay đổi
     ...    AND    close all browsers
 
-Bán trực tuyến - Thiết lập phí vận chuyển - Check action OFF phí vận chuyển + lưu
+Thiết lập phí vận chuyển - Check action OFF phí vận chuyển + lưu
     [Tags]    admin_fnb     AD_FNB_27    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu cài đặt hiển thị

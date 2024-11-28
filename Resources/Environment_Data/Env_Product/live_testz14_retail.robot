@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 12345678
+${password}                 Citigo@123
 ${iframe}                   //iframe[contains(@src,"newadmin")]
 
 #GA
@@ -32,9 +32,10 @@ ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
 
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            12345678
+${USER_PASSWORD}            Citigo@123
 ${RETAILER_NAME}            kvweb
 ${retailer_id}              500379569
+${mykiot_merchant_id}       6e671ae6b69f3f92bd52d6d90d3f16e5
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${location_id_chi_nhanh_trung_tam}              637edc45189d847eb109dd13

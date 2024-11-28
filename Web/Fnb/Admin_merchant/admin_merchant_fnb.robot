@@ -6,7 +6,9 @@ Resource    ../../../Api/Fnb/api_access_fnb.robot
 ${menu_website_cua_toi_fnb}                 //div[@role="button"]//*[text()='Website của tôi']
 ${menu_thiet_lap_dong_bo}                   //div[contains(@class,'MuiListItemButton')]//p[text()='Thiết lập đồng bộ']
 ${menu_thong_tin_lien_he_fnb}               //div[@aria-label="tabs-settings-display"]//p[text()='Thông tin liên hệ']
-${menu_thiet_lap_bang_gia_ban_fnb}          //*[text()='Thiết lập hiển thị']/ancestor::*[@id="panel1a-header"]/following-sibling::div//*[text()='Thiết lập bảng giá bán']
+${menu_thiet_lap_bang_gia_ban_fnb}          //div[@aria-label="tabs-settings-display"]//p[text()='Thiết lập bảng giá bán']
+${menu_ngon_ngu_va_tien_te_fnb}             //div[@aria-label="tabs-settings-display"]//p[text()='Ngôn ngữ & tiền tệ']
+${menu_lien_ket_mang_xa_hoi_fnb}            //div[@aria-label="tabs-settings-display"]//p[text()='Liên kết mạng xã hội']
 ${menu_ban_va_ma_QR}                        //*[text()='Thiết lập chung']/ancestor::div[@role='button']/following-sibling::div//p[text()='Bàn và mã QR']
 ${tab_thiet_lap_phi_van_chuyen}             //*[text()='Thiết lập phí vận chuyển']
 ${menu_thiet_lap_ten_mien}                  //*[text()='Thiết lập chung']/ancestor::div[@role='button']/following-sibling::div//p[text()='Tên miền']
@@ -44,6 +46,15 @@ Click menu cài đặt hiển thị
 
 Click menu thông tin liên hệ FnB
     wait element and click    ${menu_thong_tin_lien_he_fnb}
+
+Click menu thiết lập bảng giá bán
+    wait element and click    ${menu_thiet_lap_bang_gia_ban_fnb}
+
+Click menu ngôn ngữ và tiền tệ
+    wait element and click    ${menu_ngon_ngu_va_tien_te_fnb}
+
+Click menu liên kết mạng xã hội
+    wait element and click    ${menu_lien_ket_mang_xa_hoi_fnb}
 
 Click menu kho giao diện FnB
     wait element and click    ${menu_kho_giao_dien_fnb}

@@ -9,7 +9,7 @@ Suite Setup        run keyword    Get accessToken login by FnB as suite variable
 *** Variables ***
 
 *** Test Cases ***
-Thông tin cửa hàng - check thay đổi thông tin cửa hàng
+Thông tin liên hệ - check thay đổi thông tin cửa hàng
     [Tags]    admin_fnb     AD_FNB_01    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu cài đặt hiển thị
@@ -18,7 +18,7 @@ Thông tin cửa hàng - check thay đổi thông tin cửa hàng
     Get thông tin cửa hàng FnB và kiểm tra các thông tin đã được thay dổi đúng      ${ten_cua_hang}    ${ten_chi_nhanh}     ${so_dien_thoai}     ${dia_chi_cua_hang}
     [Teardown]    close all browsers
 
-Thông tin cửa hàng - Section Lưu thay đổi
+Thông tin liên hệ - Section Lưu thay đổi
     [Tags]    admin_fnb     AD_FNB_02    AD_FNB_03    AD_FNB_04    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu cài đặt hiển thị

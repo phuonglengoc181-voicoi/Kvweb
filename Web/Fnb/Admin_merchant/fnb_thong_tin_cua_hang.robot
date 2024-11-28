@@ -54,11 +54,13 @@ Nhập thông tin địa chỉ cửa hàng
     sleep    1s
     press keys    None    BACKSPACE
     wait element and input text    ${fnb_textbox_dia_chi_cua_hang}    ${dia_chi_cua_hang}
+    click element    ${fnb_textbox_dia_chi_cua_hang}
+    press keys    None    SPACE
     set test variable    ${dia_chi_cua_hang}    ${dia_chi_cua_hang}
 
 Chờ button lưu thay đổi enable và click lưu thay đổi
     wait element and click    ${fnb_button_luu_thay_doi_enable}
-    page should contain element    ${fnb_toast_luu_thay_doi_thanh_cong}
+    wait until page contains element    ${fnb_toast_luu_thay_doi_thanh_cong}
 
 Thay đổi thông tin liên hệ
     [Arguments]    ${ten_cua_hang}=random   ${ten_chi_nhanh}=random     ${so_dien_thoai}=random     ${dia_chi_cua_hang}=random

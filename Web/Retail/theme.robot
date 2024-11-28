@@ -256,7 +256,7 @@ Kiểm tra hiển thị đúng UI hàng hóa còn hàng trên màn home
     ${gia_sp}    get value from json        ${info}    $..BasePrice
     ${gia_sp}    set variable    ${gia_sp}[0]
     page should contain element    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
-    ${text_gia_sp}    wait element and get text    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//*/span
+    ${text_gia_sp}    wait element and get text    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//p/span
     ${text_gia_sp}    remove string    ${text_gia_sp}    .    đ
     should be equal as numbers    ${gia_sp}    ${text_gia_sp}
 

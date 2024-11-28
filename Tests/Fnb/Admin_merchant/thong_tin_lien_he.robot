@@ -1,0 +1,29 @@
+*** Settings ***
+Resource    ../../../Common/Lib/import.robot
+Resource    ../../../Api/import_api.robot
+Resource    ../../../Api/Fnb/api_access_fnb.robot
+Resource    ../../../Web/Fnb/Admin_merchant/admin_merchant_fnb.robot
+Resource    ../../../Web/Fnb/Admin_merchant/fnb_thong_tin_cua_hang.robot
+Suite Setup        run keyword    Get accessToken login by FnB as suite variable    admin
+
+*** Variables ***
+
+*** Test Cases ***
+Thông tin liên hệ - check thay đổi thông tin cửa hàng
+    [Tags]    admin_fnb     AD_FNB_01    FnB    dev    staging    live
+    Đi đến màn hình admin merchant FnB
+    Click menu cài đặt hiển thị
+    Click menu thông tin liên hệ FnB
+    Thay đổi thông tin liên hệ
+    Get thông tin cửa hàng FnB và kiểm tra các thông tin đã được thay dổi đúng      ${ten_cua_hang}    ${ten_chi_nhanh}     ${so_dien_thoai}     ${dia_chi_cua_hang}
+    [Teardown]    close all browsers
+
+Thông tin liên hệ - Section Lưu thay đổi
+    [Tags]    admin_fnb     AD_FNB_02       FnB    dev    staging    live
+    Đi đến màn hình admin merchant FnB
+    Click menu cài đặt hiển thị
+    Click menu thông tin liên hệ FnB
+    Kiểm tra hiển thị text thay đổi lần cuối
+    Thay đổi tên cửa hàng và kiểm tra lưu thay đổi thành công
+    Kiểm tra lưu lại thời gian lần cuối thay đổi thông tin cửa hàng
+    [Teardown]    close all browsers
