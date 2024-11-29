@@ -10,7 +10,7 @@ ${button_search}                                                //div[@id='heade
 ${header_pattern}                                               //div[@id='header-pattern']
 ${logo_anh_header}                                              //div[@id="section-header"]//img
 ${hotline_header}                                               //div[@id="header-pattern"]//a[@href]/p
-${hotline_header_salon_hotel}                                   //*[contains(text(),'Hotline')]
+${hotline_header_salon_hotel}                                   //p[contains(text(),'Hotline')]
 ${background_color_header2_theme_tap_hoa_MINIMARK}              rgba(0, 86, 218, 1)
 *** Test Cases ***
 Thay đổi bố cục đầu trang
