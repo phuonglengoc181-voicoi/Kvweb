@@ -18,7 +18,7 @@ Nhập 'Mật khẩu'
 
 Đăng nhập quản lý trên Kiotviet
     [Arguments]     ${URL}    ${user_name}    ${password}
-    Open browser url      ${URL}/man/   ${browser}
+    Open browser url      ${URL}   ${browser}
     Wait until page finish loading
     Nhập 'Tên đăng nhập'    ${user_name}
     Nhập 'Mật khẩu'         ${password}
@@ -81,19 +81,27 @@ Click vào thiết lập kênh bán trên popup
 Kiểm tra đi tới màn hình thiết lập
     wait until element is visible       ${label_tich_hop_kenh_ban}
 
+Click menu Website bán hàng
+    mouse over    ${label_ban_online}
+    wait element and click              ${menu_website_ban_hang}
+    wait until page finish loading
+
+Kiểm tra hiển thị iframe trên MHQL Retail
+    [Arguments]    ${iframe}
+    page should contain element    ${iframe}
 *** Variables ***
 ${textbox_ten_dang_nhap}             //*[@id='UserName']
 ${textbox_password}                  //*[@id='Password']
 ${button_quan_ly}                    //input[@type='submit' and @name='quan-ly']
-${title_kiotviet}                    //img[@title='KiotViet']
-${label_tong_quan}                   //a[text()='Tổng quan']
+${title_kiotviet}                    //img[@title='Phần mềm quản lý bán hàng']
+${label_tong_quan}                   //span[text()='Tổng quan']
 ${button_xem_ngay}                   //button[text()='Xem ngay']
 ${button_nguoi_dung}                 //*[@id="mainHeader"]//a[@class="dpib userName"]
 ${button_dang_xuat}                  (//a[@ng-click="logout()"])[1]
 ${popup_quang_cao}                   //label[text()=' Không hiển thị lần sau']
 ${button_close_qc}                   //span[@class='vodal-close']
 ${button_hoan_thanh}                 //a[@ng-click='confirmIntitialData()']
-${label_ban_online}                  //span[normalize-space()='Bán online']
+${label_ban_online}                  (//span[normalize-space()='Bán Online'])[1]
 ${button_dung_thu_ngay_ban_onl}      (//a[normalize-space()='Dùng thử ngay'])[1]
 ${button_dung_thu_ngay_popup}        //omni-channel-popup-register-trial//button[text()=' Dùng thử ngay ']
 ${label_dang_ky_dung_thu_success}    //span[text()='Đăng kí dùng thử thành công']
@@ -104,3 +112,4 @@ ${radio_sap_mo}                      //label[text()='Sắp mở']
 ${combo_box_tai_cua_hang}            //label[text()='Tại cửa hàng']
 ${radio_it_hon_5}                    //label[text()='Ít hơn 5']
 ${button_hoan_thanh_data_mau}        //a[normalize-space()='Hoàn thành']
+${menu_website_ban_hang}             //a[normalize-space()='Website bán hàng']

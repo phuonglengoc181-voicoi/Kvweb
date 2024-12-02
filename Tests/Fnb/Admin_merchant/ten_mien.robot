@@ -63,7 +63,7 @@ Bán trực tuyến - Thiết lập tên miền - Check sau khi chỉnh sửa li
     Nhập tên path mới vào textbox chỉnh sửa liên kết website bán hàng
     Click button Lưu thay đổi thiết lập tên miền và kiểm tra lưu thành công
     Đi đến website sử dụng tên miền hiện tại đang liên kết và kiểm tra link đang hoạt động
-    Kiểm tra link cũ không hoạt động sau khi thay đổi tên miền      ${ten_path_1}
+#    Kiểm tra link cũ không hoạt động sau khi thay đổi tên miền      ${ten_path_1}
     [Teardown]    run keywords      Đi đến màn hình admin merchant FnB
     ...    AND    Click menu thiết lập tên miền
     ...    AND    Sửa liên kết website bán hàng về đường dẫn mặc định

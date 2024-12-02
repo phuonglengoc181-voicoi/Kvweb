@@ -3,6 +3,7 @@ Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/import_api.robot
 Resource    ../../../Web/Retail/kvpos.robot
 Resource    ../../../Web/Retail/theme.robot
+Resource    ../../../Web/Kiot_viet/dang_nhap.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}         ${ten_hh_kv}         Nước ngọt    7000    6500
@@ -19,6 +20,13 @@ ${ten_hh_het_hang}      Pepsi chai 390ml
 ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 *** Test Cases ***
+Check iframe trên MHQL Retail
+    [Tags]    kvpos     Pos_01    retail    dev    staging    live    smoke
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Click menu Website bán hàng
+    Kiểm tra hiển thị iframe trên MHQL Retail        ${iframe}
+    [Teardown]    close all browsers
+
 Check phần chung - check gian hàng đã xuất bản - check hiển thị
     [Tags]    kvpos     Pos_05    retail    dev    staging    live
     Mở website      ${website}    ${browser}

@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-#${web_url}                  https://kvweb.kiotviet.vn/man/#
+${web_url}                  https://fnb.kiotviet.vn/quankvweb#/DashBoard
 ${website}                  https://theme.kiotvietweb.vn/weborder/quankvweb-500410340-253965
 ${e_menu}                   https://theme.kiotvietweb.vn/fnb/500410340-253965-_all
 ${retry}                    5
@@ -30,3 +30,5 @@ ${merchant_id}              2563697c9fd0fb3b83f6e3a23f89de33
 ${branch_id_theme}          0db58ff16035a3f746b1c372412ae6da
 #branch_id_theme (ko phải theme_id) lấy trong api by-merchant-id khi load weborder
 ${id_theme_thuc_don_co_ban_KV}          645a1d5da0e9490d7c075912
+${platform}                 fnb
+${merchant_name}            quankvweb

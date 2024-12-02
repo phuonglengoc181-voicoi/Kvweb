@@ -10,7 +10,7 @@ ${max_retries}              3
 #KV
 ${account}                  admin
 ${password}                 Citigo@123
-${iframe}                   //iframe[contains(@src,"newadmin")]
+${iframe}                   //iframe[contains(@src,"admin")]
 
 #GA
 ${account_GA}               kvwebanalytics@gmail.com

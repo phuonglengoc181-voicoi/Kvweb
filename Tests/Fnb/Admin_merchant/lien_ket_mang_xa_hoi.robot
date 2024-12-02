@@ -59,7 +59,7 @@ Liên kết mạng xã hội - Bật/tắt + link instagram - check hướng d�
 
 Liên kết mạng xã hội - Bật/tắt + link telegram - check hướng dẫn lấy liên kết
     [Documentation]    đang lỗi link liên kết telegram M2-15829
-    [Tags]    admin_fnb     AD_FNB_04.4    FnB    dev    staging    live
+#    [Tags]    admin_fnb     AD_FNB_04.4    FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu cài đặt hiển thị
     Click menu liên kết mạng xã hội

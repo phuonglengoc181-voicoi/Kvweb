@@ -80,7 +80,7 @@ Click button xem website và kiểm tra hiển thị đúng website
     wait element and click    ${button_xem_website}
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    page should contain element    ${button_don_hang_tren_website}
+    wait until page contains element    ${button_don_hang_tren_website}
 #    @{window_titles}      get window titles
 #    should be equal    ${window_titles}[1]      KiotVietWeb - Home
 
@@ -101,9 +101,8 @@ Kiểm tra tên path giữ nguyên như sau chỉnh sửa liên kết khi click 
 Đi đến website sử dụng tên miền hiện tại đang liên kết và kiểm tra link đang hoạt động
     ${value}    get value    ${textbox_chinh_sua_lien_ket}
     go to    https://theme.kiotvietweb.vn/weborder/${value}
-    @{window_titles}      get window titles
-    switch window                       ${windows}[1]
-    page should contain element    ${button_don_hang_tren_website}
+#    @{window_titles}      get window titles
+    wait until page contains element    ${button_don_hang_tren_website}
     set test variable    ${value}    ${value}
 
 Tạo biến thứ tự cho tên path
