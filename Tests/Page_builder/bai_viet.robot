@@ -122,4 +122,4 @@ Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề b
 Kiểm tra button 'quản lý danh sách bài viết' có hoạt động
     page should contain element     ${title_cho_phep_thiet_lap_bai_viet_tren_website}
     ${current_url}    get current url
-    should be equal     ${current_url}     https://admin.kiotvietweb.vn/retail/admin-merchant/blogs
+    should be equal     ${current_url}     ${URL_ADMIN_MERCHANT}/retail/admin-merchant/blogs
