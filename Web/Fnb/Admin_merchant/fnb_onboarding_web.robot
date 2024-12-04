@@ -13,6 +13,8 @@ ${popup_chuc_mung_website_khoi_tao_thanh_cong}      //p[text()='Website cửa h�
 ${title_dang_dong_bo_san_pham}                      //*[contains(text(),'Đang đồng bộ sản phẩm')]
 ${button_xem_website}                               //button[text()='Xem website']
 ${button_thiet_lap_website}                         //button[contains(text(),'Thiết lập website')]
+${button_tiep_theo}                                 //button[text()='Tiếp theo']
+${title_chon_mau_giao_dien_ban_thich}               //*[contains(text(),'Chọn mẫu giao diện bạn thích')]
 
 *** Keywords ***
 Reset merchant fnb về trạng thái chưa onboard
