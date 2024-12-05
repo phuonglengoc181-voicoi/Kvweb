@@ -7,9 +7,8 @@ Resource    ../../../Api/Fnb/api_thong_tin_cua_hang_fnb.robot
 ${button_dong_bo_thu_cong}                  //button[text()='Đồng bộ thủ công']
 ${xpath_anh_banner_cap_nhat_v2}             //*[text()='Chúng tôi đã có bản cập nhật Ver 2.0']/parent::div/parent::div
 ${banner_cap_nhat_ver2}                     //*[text()='Chúng tôi đã có bản cập nhật Ver 2.0']
-${banner_chinh_sua_giao_dien_ver2}          //*[text()='Chỉnh sửa giao diện nhanh chóng & dễ dàng']
+${banner_chinh_sua_giao_dien_ver2}          //*[@class="swiper-slide swiper-slide-active"]//*[@src="https://kvweb-cdn-dev.citigo.net/page_builder/my_website/fnb/banner_01_pc.png"]
 ${text_quang_cao_chinh_sua_giao_dien}       //*[text()='Hãy tạo ra ấn tượng tốt với khách hàng và thúc đẩy họ thực hiện hành động trên trang web của bạn.']
-${xpath_anh_banner_chinh_sua_giao_dien_v2}  //*[text()='Hãy tạo ra ấn tượng tốt với khách hàng và thúc đẩy họ thực hiện hành động trên trang web của bạn.']/parent::div/parent::div/parent::div
 ${text_quang_cao_ver2}                      //*[text()='Cập nhật các tính năng, giao diện website hoàn toàn mới. Đem đến trải nghiệm tốt hơn ']
 ${button_trai_nghiem_ngay}                  //button[text()='Trải nghiệm ngay']
 ${button_chinh_sua_giao_dien}               //button[text()='Chỉnh sửa giao diện']
@@ -49,15 +48,9 @@ Kiểm tra button trải nghiệm ngay trên banner quảng cáo website ver2.0
 
 Kiểm tra hiển thị banner chỉnh sửa giao diện v2
     wait until page contains element    ${banner_chinh_sua_giao_dien_ver2}
-    wait until page contains element    ${text_quang_cao_chinh_sua_giao_dien}
-    ${property_value}    Get CSS Property Value    ${xpath_anh_banner_chinh_sua_giao_dien_v2}    background-image
-    should contain    ${property_value}    https://cdn.kiotvietweb.vn/public/production/admin-merchant/static/media/banner-edit-theme.0c128bfd25c9ffe80cc3.png
 
 Kiểm tra button chỉnh sửa giao diện trên banner quảng cáo chỉnh sửa giao diện
-    page should contain element    ${button_chinh_sua_giao_dien}
-    click element    ${button_chinh_sua_giao_dien}
-    @{windows}                          get window handles
-    switch window                       ${windows}[1]
+    click element    ${banner_chinh_sua_giao_dien_ver2}
     wait until page contains element    ${title_chinh_sua_giao_dien}
 
 Chờ cho đến khi trang admin FnB load xong
