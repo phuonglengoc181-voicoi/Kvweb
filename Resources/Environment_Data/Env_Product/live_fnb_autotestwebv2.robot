@@ -1,8 +1,8 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://fnb.kiotviet.vn/autotestwebv2#/DashBoard
-#${website}                  https://theme.kiotvietweb.vn/weborder/quankvweb-500410340-253965
-#${e_menu}                   https://theme.kiotvietweb.vn/fnb/500410340-253965-_all
+${website}                  https://autotestwebv2.kiotvietweb.vn/
+${e_menu}                   https://theme.kiotvietweb.vn/fnb/500708647-255160-_all
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
