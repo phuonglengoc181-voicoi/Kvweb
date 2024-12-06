@@ -23,6 +23,7 @@ Get mã đơn hàng trên màn chi tiết đơn hàng
     [Return]    ${ma_don_hang}
 
 Get thời gian đặt đơn hàng trên màn chi tiết đơn hàng
+    wait until page contains element    ${element_thoi_gian_order}
     ${order_time}    get text    ${element_thoi_gian_order}
     set test variable    ${order_time}    ${order_time}
     [Return]    ${order_time}

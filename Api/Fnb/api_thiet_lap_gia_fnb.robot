@@ -87,7 +87,7 @@ Thiết lập bảng giá bán tại cửa hàng (emenu}
 Thiết lập bảng giá bán trực tuyến (weborder)
     [Arguments]     ${ten_bang_gia}
     ${id_bang_gia}    Get id bảng giá theo tên bảng giá trên weborder    ${ten_bang_gia}
-    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
+    ${headers1}=    Create Dictionary    Content-Type=application/json      Authorization=${access_token}
     ${body}    set variable    {"web_order_price_formula_id":${id_bang_gia},"web_order_price_formula_name":"${ten_bang_gia}"}
     Create Session    ali    ${api_gateway_kvw}    headers=${headers1}       timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    ali   /v2/merchants/fnb/price-formula/update       headers=${headers1}    data=${body}
