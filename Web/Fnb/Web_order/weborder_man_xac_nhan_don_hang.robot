@@ -110,7 +110,7 @@ Click button cập nhật
 
 Click button Đặt giao hàng và kiểm tra hiển thị popup thông báo thay đổi và update sản phẩm về đúng thông tin đã thay đổi ở màn giỏ hàng
     [Arguments]    ${ten_hang_hoa}    ${price}
-    sleep    30s        #chờ hệ thống update lại giá
+    sleep    60s        #chờ hệ thống update lại giá
     click element using js    ${button_dat_giao_hang}
     page should contain element    ${popup_thong_tin_sp_thay_doi}
     wait element and click    ${button_cap_nhat}

@@ -31,6 +31,7 @@ kiểm tra sự tồn tại của các thẻ og để hiển thị nội dung kh
 
 Kiểm tra giao diện hiển thị đúng UI
 #    Kiểm tra banner top hiển thị đúng UI
+    wait until page finish loading
     Kiểm tra UI header
     Kiểm tra UI banner main
     Kiểm tra UI pattern service

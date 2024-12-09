@@ -7,8 +7,11 @@ Resource    ../../Api/import_api.robot
     ${Subdirectory}    set variable if      '${platform}'=='retail'     sso?        sso?platform=${platform}&
     Open browser url       ${URL_ADMIN_MERCHANT}/${platform}/${Subdirectory}code=${token}    ${browser}
     wait until page finish loading
-#    Kiểm tra hiển thị popup hướng dẫn và click button bỏ qua hướng dẫn
-#    run keyword and ignore error    wait element and click    ${button_bo_qua_huong_dan}
+    Kiểm tra nếu hiển thị tourguide xuất bản website thì click button hoàn thành để bỏ qua
+
+Kiểm tra nếu hiển thị tourguide xuất bản website thì click button hoàn thành để bỏ qua
+    ${check}    run keyword and return status    page should contain element    ${tourguide_xuat_ban_website}
+    run keyword if    ${check}      click element    ${button_hoan_thanh}
 
 Click chia sẻ website
     wait element and click    ${button_chia_se_website}     30s
@@ -17,23 +20,49 @@ Click chia sẻ website
 Kiểm tra đúng luồng chia sẻ website
     page should contain element    ${title_chia_se_website_ban_hang}
     page should contain element    ${button_sao_chep}
+    wait element and click         ${button_sao_chep}
+    wait until page contains element    ${toast_sao_chep_thanh_cong_lien_ket_website}
     page should contain element    ${button_tai_xuong_pdf}
 
 Click button xem website
     wait element and click          ${button_xem_website_admin_merchant}
+
+Testdown xuất bản website
+    Đi đến màn hình admin merchant
+    Click menu website của tôi
+    ${check}    run keyword and return status    page should contain element    ${button_xuat_ban_website}
+    run keyword if    ${check}    Xuất bản website
 
 Kiểm tra hiển thị website bán hàng
     wait until page finish loading
     page should contain element     ${menu_gio_hang}
     page should contain element     ${textbox_tim_kiem_san_pham}
 
-Click đồng bộ sản phẩm và kiểm tra đang đồng bộ lên website
-    wait element and click         ${button_dong_bo_san_pham}
-    page should contain element    ${button_dang_dong_bo}
+Kiểm tra website đang active và ấn ngừng xuất bản website
+    ${check}    run keyword and return status    page should not contain element    ${button_xuat_ban_website}
+    run keyword if    ${check}    Ngừng xuất bản website
 
-Click button đồng bộ và kiểm tra đang đồng bộ lên website
-    wait element and click         ${button_dong_bo}
-    wait until element is visible  ${text_dang_dong_bo}
+Ngừng xuất bản website
+    wait element and click      ${button_...}
+    wait element and click      ${button_ngung_xuat_ban}
+    wait element and click      ${button_xac_nhan_ngung_xuat_ban}
+    wait until page finish loading
+
+Click button ngừng xuất bản
+    wait element and click      ${button_ngung_xuat_ban}
+
+Xuất bản website
+    wait element and click      ${button_xuat_ban_website}
+    page should contain element    ${text_website_da_xuat_ban}
+    wait until page finish loading
+
+Click button đồng bộ
+    wait element and click          ${button_dong_bo}
+
+Kiểm tra Btn đồng bộ disable + chạy % và Đồng bộ xong thì enable btn
+    wait until page contains element            ${button_dong_bo_disable}
+    wait until page does not contain element    ${button_dong_bo_disable}
+    page should contain element                 ${button_dong_bo}
 
 Click menu website của tôi
     wait element and click          ${menu_website_cua_toi}
@@ -255,17 +284,16 @@ ${dropdown_list_chon_bang_gia_km}           //p[text()='Bảng giá khuyến m�
 ${option_chua_chon_bang_gia}                //li[text()="Chưa chọn bảng giá"]
 ${bang_gia_thu_2_trong_dropdown_list}       (//li[text()="Chưa chọn bảng giá"]/following-sibling::li)[1]
 ${button_luu_thay_doi}                      //button[text()="Lưu thay đổi"]
-${button_xem_website_admin_merchant}        //button[text()="Xem website"]
+${button_xem_website_admin_merchant}        (//button[text()="Xem website"])[last()]
 ${title_chia_se_website_ban_hang}           //p[text()="Chia sẻ website"]
 ${title_copy_link_website_ban_hang}         //p[text()="Copy link website bán hàng"]
 ${button_sao_chep}                          //*[text()="Sao chép"]
 ${button_tai_xuong_pdf}                     //*[text()="Tải ảnh"]
 ${button_chia_se_website}                   //*[text()="Chia sẻ website"]
 ${button_close_share}                       //*[@data-testid="CloseIcon"]
-${button_dong_bo_san_pham}                  //button[text()="Đồng bộ sản phẩm "]
-${button_dong_bo}                           //button[text()="Đồng bộ"]
+${button_dong_bo}                           //span[text()="Đồng bộ"]/ancestor::button
+${button_dong_bo_disable}                   //span[contains(normalize-space(),'Đang đồng bộ')]/parent::button[@disabled]
 ${button_dang_dong_bo}                      //button[text()="Đang đồng bộ..."]
-${text_dang_dong_bo}                        //p[text()="Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau"]
 ${popup_luu_thay_doi_thanh_cong}            //p[text()="Lưu thay đổi thành công"]
 ${theme_dang_ap_dung}                       //button[text()="Đang áp dụng"]/parent::div/preceding-sibling::div
 ${button_chinh_sua_giao_dien}               //button[text()="Chỉnh sửa giao diện"]
@@ -295,3 +323,11 @@ ${button_thay_anh_tieu_de_trang}            //p[text()='Thay ảnh']
 ${input_text_tieu_de_trang}                 //*[@placeholder="Nhập tiêu đề trang"]
 ${button_bo_qua_huong_dan}                  //*[text()='Bỏ qua']
 ${btn_he_thong_cua_hang}                    //*[text()='Hệ thống cửa hàng:']/following-sibling::*/a
+${toast_sao_chep_thanh_cong_lien_ket_website}                //*[text()='Sao chép thành công']
+${text_website_da_xuat_ban}                 //p[text()="Website của bạn đã được xuất bản và đang hoạt động Online"]
+${button_ngung_xuat_ban}                    (//*[text()="Ngừng xuất bản"])[1]
+${button_xac_nhan_ngung_xuat_ban}           (//*[text()="Ngừng xuất bản"])[last()]
+${button_...}                               //p[text()='...']
+${button_xuat_ban_website}                  //button[text()="Xuất bản website"]
+${tourguide_xuat_ban_website}               //*[contains(text(),'Kiểm tra lại thông tin trên website']
+${button_hoan_thanh}                        //*[text()='Hoàn thành']
