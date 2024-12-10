@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-#${web_url}                  https://kvweb.kiotviet.vn/man/#
+${web_url}                  https://staging.kvfnb.vip/stagingkvwebfnbtestauto/#/DashBoard
 ${website}                  https://theme.stg-kiotvietweb.fun/weborder/stagingkvwebfnbtestauto-484078-9624
 ${e_menu}                   https://theme.stg-kiotvietweb.fun/fnb/484078-9624-_all
 ${retry}                    5
