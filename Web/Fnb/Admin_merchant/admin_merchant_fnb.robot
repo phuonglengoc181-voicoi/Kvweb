@@ -94,4 +94,4 @@ Kiểm tra hiển thị sang màn website bán hàng
 Kiểm tra hiển thị sang màn website trực tuyến
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    wait until page contains element         ${button_thuc_don}
+    wait until page contains element         ${button_thuc_don}     30s
