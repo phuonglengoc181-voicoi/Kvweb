@@ -156,12 +156,10 @@ Lấy thông tin tên, địa chỉ và sdt của gian hàng
     set test variable    ${name}         ${name}[0]
 
 Kiểm tra thông tin được đồng bộ từ retail sang khi kích hoạt website
-    [Arguments]    ${name}      ${address}       ${phone}
+    [Arguments]    ${name}             ${phone}
     ${ten_cua_hang}     get value    ${input_textbox_ten_cua_hang}
     ${sdt}              get value    ${input_textbox_so_dien_thoai}
-    ${dia_chi}          get value    ${input_textbox_dia_chi_cua_hang}
     should be equal as strings    ${ten_cua_hang}    ${name}
-    should be equal as strings    ${dia_chi}    ${address}
     should be equal as strings    ${sdt}    ${phone}
 
 Click button thay ảnh tiêu đề trang
@@ -194,7 +192,6 @@ Thay đổi thông tin cửa hàng
 #    should be equal as strings      ${get_ten_cua_hang}    ${ten_cua_hang}
 
 Click xem hệ thống cửa hàng
-    scroll element into view    ${btn_he_thong_cua_hang}
     wait element and click      ${btn_he_thong_cua_hang}
     wait until page finish loading
 
@@ -204,10 +201,9 @@ Kiểm tra hiển thị zalo lên website
     ${get_zalo}      replace string    ${get_zalo}    ${space}   ${empty}
     should be equal as numbers    ${get_zalo}    ${zalo}
 
-Kiểm tra hiển thị địa chỉ và sdt lên website
-    [Arguments]    ${address}    ${phone}
-    page should contain element    //p[text()="${address}"]
-    ${sdt}    wait element and get text      //p[text()="Hotline: "]/p
+Kiểm tra hiển thị sdt lên header website
+    [Arguments]    ${phone}
+    ${sdt}    wait element and get text      ${hotline_header}
     should be equal as numbers    ${sdt}    ${phone}
 
 Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
@@ -322,7 +318,7 @@ ${hdsd_xem_chi_tiet_matbao.vn}              (//a[text()="xem chi tiết"])[1]
 ${button_thay_anh_tieu_de_trang}            //p[text()='Thay ảnh']
 ${input_text_tieu_de_trang}                 //*[@placeholder="Nhập tiêu đề trang"]
 ${button_bo_qua_huong_dan}                  //*[text()='Bỏ qua']
-${btn_he_thong_cua_hang}                    //*[text()='Hệ thống cửa hàng:']/following-sibling::*/a
+${btn_he_thong_cua_hang}                    //*[@id="section-header"]//*[text()='Hệ thống cửa hàng']
 ${toast_sao_chep_thanh_cong_lien_ket_website}                //*[text()='Sao chép thành công']
 ${text_website_da_xuat_ban}                 //p[text()="Website của bạn đã được xuất bản và đang hoạt động Online"]
 ${button_ngung_xuat_ban}                    (//*[text()="Ngừng xuất bản"])[1]
@@ -331,3 +327,4 @@ ${button_...}                               //p[text()='...']
 ${button_xuat_ban_website}                  //button[text()="Xuất bản website"]
 ${tourguide_xuat_ban_website}               //*[contains(text(),'Kiểm tra lại thông tin trên website']
 ${button_hoan_thanh}                        //*[text()='Hoàn thành']
+${hotline_header}                           //*[@id="header-pattern"]//*[contains(@href,"tel")]/p

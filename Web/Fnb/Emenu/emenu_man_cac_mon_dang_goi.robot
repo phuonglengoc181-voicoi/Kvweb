@@ -7,7 +7,7 @@ Resource    ../../../Api/Fnb/api_thiet_lap_gia_fnb.robot
 Resource    emenu_man_home.robot
 
 *** Variables ***
-${so_tien_tong_cong}                            //*[text()='Tổng cộng']/following-sibling::p/span
+${so_tien_tong_cong}                            //*[text()='Tổng tiền']/following-sibling::p/span
 ${location_name}                                //*[text()='Gọi món tại bàn']/following-sibling::*/div/p/p
 ${dia_chi_cua_hang}                             (//*[text()='Gọi món tại bàn']/following-sibling::*/div/p)[last()]
 ${btn_gui_yeu_cau_goi_mon}                      //button[text()='Gửi yêu cầu gọi món']

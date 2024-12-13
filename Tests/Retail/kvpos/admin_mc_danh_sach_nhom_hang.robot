@@ -50,7 +50,7 @@ Kiểm tra có hiển thị nhóm hàng hóa trên website
     [Arguments]    ${ten_nhom_hang}
     reload page
     wait until page finish loading
-    page should contain element    //p[text()='${ten_nhom_hang}']
+    page should contain element    //*[text()='${ten_nhom_hang}']
 
 Kiểm tra hiển thị danh sách hàng hóa sau khi click xem hàng hóa theo tên nhóm hàng
     [Arguments]    ${ten_hh}

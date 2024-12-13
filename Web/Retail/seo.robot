@@ -9,7 +9,7 @@ ${button_thay_anh}                          //*[text()='Thay ảnh']
 ${button_luu_thay_doi_seo}                  //*[text()='Lưu thay đổi']
 ${toast_luu_thay_doi_thanh_cong_seo}        //p[text()='Lưu thay đổi thành công']
 ${title_toi_uu_hoa_tim_kiem}                //p[text()='Tối ưu hóa tìm kiếm (SEO)']
-${title_gioi_thieu_seo}                     //p[text()='Tối ưu hóa trang web này cho các công cụ tìm kiếm để nhiều người có thể tìm thấy bạn trên mạng hơn']
+${title_gioi_thieu_seo}                     //p[text()='Nâng cao sự hiện diện trên mạng và thu hút nhiều khách hàng hơn với chiến lược SEO hiệu quả.']
 ${title_thiet_lap_seo_theo_trang_web}       //p[text()='Thiết lập SEO theo trang website']
 ${input_textbox_tieu_de_lien_ket}           //input[@placeholder="Nhập tiêu đề liên kết"]
 *** Keywords ***

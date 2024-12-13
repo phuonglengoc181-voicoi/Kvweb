@@ -29,7 +29,8 @@ ${API_URL}                  https://api-man1.kiotviet.vn/api
 ${BRANCH_ID}                149658
 ${URL}                      https://api-man1.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
-
+${URL_CDN}                  https://cdn.kiotvietweb.vn
+${environment}              production
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            Citigo@123

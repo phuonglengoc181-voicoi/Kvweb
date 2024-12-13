@@ -63,7 +63,8 @@ Click button xem website trên popup và Kiểm tra website đã được thay �
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     ${url}    Get current URL
-    should be equal    https://kvweb.gicungban.vn/   ${url}
+    run keyword if    '${environment}'=='production'    should be equal    https://${RETAILER_NAME}.gicungban.vn/   ${url}
+    ...    ELSE    should be equal    https://${RETAILER_NAME}.stg.gicungban.vn/   ${url}
 
 Kiểm tra UI tên miền xuất hiện tên miền hiện tại là tên miền vừa kết nối
     [Arguments]    ${ten_mien}
@@ -82,7 +83,7 @@ Kiểm tra khi thay đổi tên website thì đề xuất tên miền thay đổ
     sleep    1s
     press keys    None    BACKSPACE
     input text      ${input_textbox_domain}    ${ten_web}
-    page should contain element    //p[text()="${ten_web}"]/p[text()="gicungban.vn"]
+    page should contain element     //p[text()="${ten_web}"]/p[contains(normalize-space(),"gicungban.vn")]
 
 Check hiển thị đúng UI phần tên miền miễn phí do Kiotviet cung cấp
     page should contain element    ${title_ten_mien_mien_phi_do_kiotviet_cung_cap}
@@ -101,7 +102,7 @@ Check hiển thị đúng UI phần tên miền miễn phí do Kiotviet cung c�
     page should contain element    ${input_textbox_subdomain_defaut}
 *** Variables ***
 ${popup_canh_bao_thay_doi_ten_mien}                 //p[contains(text(),"Website của bạn sẽ không thể sử dụng địa chỉ")]
-${anh_minh_hoa_domain_free}                         //img[@src="https://cdn.kiotvietweb.vn/public/production/admin-merchant/static/media/domain-sample.f2a08358d46ff693912f.png"]
+${anh_minh_hoa_domain_free}                         //img[@src="${URL_CDN}/public/${environment}/admin-merchant/static/media/domain-sample.f2a08358d46ff693912f.png"]
 ${input_textbox_domain}                             //input[@placeholder]
 ${input_textbox_subdomain_defaut}                   //input[@placeholder and @value="${RETAILER_NAME}"]
 ${title_de_xuat}                                    //p[text()="Đề xuất"]
@@ -117,14 +118,14 @@ ${button_thay_doi_ten_mien_hien_tai}                //button[text()="Thay đổi
 ${anh_quang_cao_ten_mien}                           //img[@src="https://cdn.kiotvietweb.vn/public/production/admin-merchant/static/media/contact-banner-pc.67747e6abe03fcd0088c.png"]
 ${link_ten_mien}                                    //*[text()="Tên miền hiện tại:"]/following-sibling::div//a
 ${button_tiep_tuc}                                  //button[text()="Tiếp tục"]
-${domain_gicungban.vn}                              //p[text()="gicungban.vn"]
-${domain_nhathuocchoban.vn}                         //p[text()="nhathuocchoban.vn"]
-${domain_myphamuytin.vn}                            //p[text()="myphamuytin.vn"]
-${domain_thoitrangonline.vn}                        //p[text()="thoitrangonline.vn"]
-${domain_foodtuoi.com}                              //p[text()="foodtuoi.com"]
-${domain_thucphamtuoisach.com}                      //p[text()="thucphamtuoisach.com"]
-${domain_danhchobe.vn}                              //p[text()="danhchobe.vn"]
-${button_ket_noi_gicungban.vn}                      //p[text()="gicungban.vn"]/parent::*/parent::*/following-sibling::*/button
+${domain_gicungban.vn}                              (//p[contains(normalize-space(),"gicungban.vn")])[last()]
+${domain_nhathuocchoban.vn}                         (//p[contains(normalize-space(),"nhathuocchoban.vn")])[last()]
+${domain_myphamuytin.vn}                            (//p[contains(normalize-space(),"myphamuytin.vn")])[last()]
+${domain_thoitrangonline.vn}                        (//p[contains(normalize-space(),"thoitrangonline.vn")])[last()]
+${domain_foodtuoi.com}                              (//p[contains(normalize-space(),"foodtuoi.com")])[last()]
+${domain_thucphamtuoisach.com}                      (//p[contains(normalize-space(),"thucphamtuoisach.com")])[last()]
+${domain_danhchobe.vn}                              (//p[contains(normalize-space(),"danhchobe.vn")])[last()]
+${button_ket_noi_gicungban.vn}                      (//p[contains(normalize-space(),"gicungban.vn")])[last()]/parent::*/parent::*/following-sibling::*/button
 ${popup_ket_noi_thanh_cong}                         //p[text()="Kết nối thành công"]
 ${button_xem_website}                               //button[text()="Xem website"]
 ${button_thay_doi_tren_popup_doi_ten_mien}          //button[text()='Thay đổi']

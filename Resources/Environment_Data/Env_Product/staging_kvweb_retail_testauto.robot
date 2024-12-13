@@ -24,6 +24,8 @@ ${API_URL}                  https://api-man.kvpos.com/api
 ${BRANCH_ID}                996
 ${URL}                      https://api-man.kvpos.com
 ${URL_ADMIN_MERCHANT}       https://admin.stg-kiotvietweb.fun
+${URL_CDN}                  https://kvweb-cdn-stg.citigo.net
+${environment}              staging
 ${ENV_SRC}                  env=staging
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
