@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  0936380937
-${password}                 12345678
+${password}                 Abc@12345
 ${iframe}                   //iframe[contains(@src,"newadmin")]
 
 #GA
@@ -32,7 +32,7 @@ ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
 
 ${USER_ADMIN}               0936380937
 ${USER_ND}                  0936380937
-${USER_PASSWORD}            12345678
+${USER_PASSWORD}            Abc@12345
 ${RETAILER_NAME}            kvwebconvert
 ${retailer_id}              500386685
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api

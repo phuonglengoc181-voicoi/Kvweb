@@ -87,7 +87,7 @@ Click xem website trực tuyến
 Kiểm tra hiển thị sang màn website bán hàng
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    page should contain element         ${button_don_hang}
+    wait until page contains element         ${button_don_hang}     30s
 #    @{window_titles}      get window titles
 #    should be equal    ${window_titles}[1]      KiotVietWeb - Home
 

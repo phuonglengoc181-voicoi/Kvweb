@@ -89,6 +89,11 @@ Liên kết mạng xã hội - Bật/tắt Hotline + Kiểm tra sdt mặc địn
 Kiểm tra có liên kết mxh trên website
     [Documentation]    ${mxh} truyền vào messenger, zalo, instagram, telegram, hotline
     [Arguments]    ${mxh}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    wait until page contains element    ${outline_icon}    15s
+        exit for loop if    ${check}
+        reload page
+    END
     mouse over    ${outline_icon}
     run keyword if    '${mxh}'!='hotline'    page should contain element    //*[@alt="${mxh}"]    ELSE    page should contain element    ${hotline}
 

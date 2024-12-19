@@ -25,6 +25,6 @@ ${api_gateway_url}          https://gateway.dev-kiotvietweb.fun/api
 ${URL_ADMIN_MERCHANT}       https://admin.dev-kiotvietweb.fun
 ${merchant_name}            devkvwebretailtestauto
 ${platform}                 retail
-
+${api_gateway_kvw}          https://gateway.dev-kiotvietweb.fun/api
 #web
 ${header_pattern}                               //div[@id='header-pattern']
