@@ -41,7 +41,7 @@ Kiểm tra hiển thị banner quảng cáo website ver2.0
     wait until page contains element    ${banner_cap_nhat_ver2}
     wait until page contains element    ${text_quang_cao_ver2}
     ${property_value}    Get CSS Property Value    ${xpath_anh_banner_cap_nhat_v2}    background-image
-    should contain    ${property_value}    https://cdn.kiotvietweb.vn/public/production/admin-merchant/static/media/banner-upgrade-theme.b75efda96a8484464558.png
+    should contain    ${property_value}    ${URL_CDN}/public/${environment}/admin-merchant/static/media/banner-upgrade-theme.b75efda96a8484464558.png
 
 Kiểm tra button trải nghiệm ngay trên banner quảng cáo website ver2.0
     page should contain element    ${button_trai_nghiem_ngay}

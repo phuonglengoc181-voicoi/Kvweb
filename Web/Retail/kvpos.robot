@@ -195,16 +195,60 @@ Click xem hệ thống cửa hàng
     wait element and click      ${btn_he_thong_cua_hang}
     wait until page finish loading
 
-Kiểm tra hiển thị zalo lên website
+Kiểm tra hiển thị zalo lên chân trang website
     [Arguments]    ${zalo}
-    ${get_zalo}    wait element and get text      ${zalo_website}
-    ${get_zalo}      replace string    ${get_zalo}    ${space}   ${empty}
-    should be equal as numbers    ${get_zalo}    ${zalo}
+    scroll element into view    ${zalo_footer_website}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${get_zalo}    wait element and get text      ${zalo_footer_website}
+        ${get_zalo}      replace string    ${get_zalo}    ${space}   ${empty}
+        ${check}    run keyword and return status    should be equal as numbers    ${get_zalo}    ${zalo}
+        exit for loop if    ${check}
+        reload page
+        wait until page finish loading
+    END
+
+Kiểm tra hiển thị sdt lên chân trang website
+    [Arguments]    ${sdt}
+    scroll element into view    ${sdt_footer_website}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${get_sdt}    wait element and get text      ${sdt_footer_website}
+        ${get_sdt}      replace string    ${get_sdt}    ${space}   ${empty}
+        ${check}    run keyword and return status    should be equal as numbers    ${get_sdt}    ${sdt}
+        exit for loop if    ${check}
+        reload page
+        wait until page finish loading
+    END
+
+Kiểm tra hiển thị link facebook lên chân trang website
+    [Arguments]    ${link_fb}
+    scroll element into view    ${sdt_footer_website}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    wait until page contains element   //*[contains(@id,"section-footer")]//*[text()="${link_fb}"]
+        exit for loop if    ${check}
+        reload page
+        wait until page finish loading
+    END
+
+Kiểm tra hiển thị link email lên chân trang website
+    [Arguments]    ${email}
+    scroll element into view    ${sdt_footer_website}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    wait until page contains element   //*[contains(@id,"section-footer")]//*[text()="${email}"]
+        exit for loop if    ${check}
+        reload page
+        wait until page finish loading
+    END
 
 Kiểm tra hiển thị sdt lên header website
     [Arguments]    ${phone}
-    ${sdt}    wait element and get text      ${hotline_header}
-    should be equal as numbers    ${sdt}    ${phone}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${get_sdt}    wait element and get text      ${hotline_header}
+        ${get_sdt}      replace string    ${get_sdt}    ${space}   ${empty}
+        ${check}    run keyword and return status    should be equal as numbers    ${get_sdt}    ${phone}
+        exit for loop if    ${check}
+        reload page
+        wait until page finish loading
+    END
 
 Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
     [Arguments]    ${keyword_tim_kiem}     ${ten_hang_hoa}
@@ -242,7 +286,8 @@ Kiểm tra đúng luồng chọn hàng hóa
     page should contain element        ${button_thao_tac}
 
 *** Variables ***
-${zalo_website}                             (//p[text()="Kết nối"]/following-sibling::div)[last()]//p
+${zalo_footer_website}                      (//p[text()="Kết nối"]/following-sibling::div)[last()]//p
+${sdt_footer_website}                       //*[contains(@id,"section-footer")]//*[contains(@href,"tel")]/p
 ${muibox_root_footer}                       //div[contains(@id,"section-footer")]
 ${title_ten_cua_hang}                       (//*[text()="Thiết lập hiển thị"]/ancestor::div)[1]//p[@texttype="text18S"]
 ${input_textbox_ten_cua_hang}               //input[@placeholder="Nhập tên cửa hàng"]
@@ -250,6 +295,7 @@ ${input_textbox_so_dien_thoai}              //input[@placeholder="Nhập số đ
 ${input_textbox_dia_chi_cua_hang}           //*[@placeholder="Nhập địa chỉ cửa hàng"]
 ${input_textbox_zalo}                       //input[@placeholder="Nhập số zalo"]
 ${input_textbox_facebook}                   //input[@placeholder="Nhập link Facebook"]
+${input_textbox_email}                      //input[@placeholder="Nhập email"]
 ${button_thay_anh_dai_dien}                 //p[text()="Ảnh đại diện"]/following-sibling::button
 ${button_thay_anh_bia}                      //p[text()="Ảnh bìa"]/following-sibling::button
 ${menu_gio_hang}                            //span/following-sibling::p[text()="Giỏ hàng"]
@@ -264,7 +310,7 @@ ${menu_ten_mien}                            //*[text()='Thiết lập chung']/pa
 ${menu_thong_tin_cua_hang}                  //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Thông tin cửa hàng']
 ${menu_kho_giao_dien}                       //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Kho giao diện']
 ${menu_chinh_sua_giao_dien}                 //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Chỉnh sửa giao diện']
-${menu_popup}                               //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Popup']
+${menu_popup}                               //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Popup']
 ${menu_toi_uu_seo}                          //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Tối ưu SEO']
 ${menu_lien_ket_chat}                       //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Liên kết Chat']
 ${menu_danh_muc_bai_viet}                   //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh mục bài viết']

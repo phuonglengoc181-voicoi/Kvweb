@@ -18,6 +18,8 @@ ${API_URL}                  https://fnb.kiotviet.vn/api
 ${BRANCH_ID}                253965
 ${URL}                      https://fnb.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin-fnb.kiotvietweb.vn
+${URL_CDN}                  https://cdn.kiotvietweb.vn
+${environment}              production
 ${API_PARTNER_FNB}          https://fnb-partner.kiotviet.vn
 ${USER_ADMIN}               0902197710
 ${USER_ND}                  0902197710

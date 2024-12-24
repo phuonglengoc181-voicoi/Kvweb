@@ -35,6 +35,7 @@ ${retailer_id}              2737
 ${api_gateway_url}          https://gateway.stg-kiotvietweb.fun/api
 ${api_gateway_kvw}          https://gateway.stg-kiotvietweb.fun/api
 ${platform}                 retail
+${merchant_name}            stagingkvwebretailtestauto
 #Data
 ${id_category_nuoc_ngot}    48884cfe40db89cb5ff45f269a6c9556
 #web
