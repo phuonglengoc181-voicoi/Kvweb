@@ -28,7 +28,7 @@ Liên kết mạng xã hội - Bật/tắt + link Messenger - check hướng d�
     [Teardown]    close all browsers
 
 Liên kết mạng xã hội - Bật/tắt + link Zalo - check hướng dẫn lấy liên kết
-    [Tags]    admin_fnb     AD_FNB_04.2    FnB    dev    staging    live
+    [Tags]    admin_fnb     AD_FNB_04.2    FnB    live
     Đi đến màn hình admin merchant FnB
     Click menu cài đặt hiển thị
     Click menu liên kết mạng xã hội

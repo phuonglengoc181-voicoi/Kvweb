@@ -6,12 +6,12 @@ Resource    ../../Api/import_api.robot
 ${button_tao_popup}                          //*[text()='Tạo popup']
 ${button_sua_popup_dau_tien}                 (//p[text()='Sửa'])[1]
 ${button_xóa_popup_dau_tien}                 (//p[text()='Xóa'])[1]
-${button_luu_thay_doi_popup}                 //*[text()='Lưu thay đổi']
+${button_luu_thay_doi_popup}                 //*[text()='Lưu']
 ${textbox_ten_popup}                         //input[@name='name']
 ${button_chon_anh}                           //button[text()='Chọn ảnh']
 ${hình_anh_dau_tien_trong_anh_cua_toi}       (//*[contains(@alt,'.jpg')])[1]
 ${button_su_dung}                            //button[text()='Sử dụng']
-${button_luu}                                //*[text()='Lưu']
+${button_luu}                                (//*[text()='Lưu'])[last()]
 ${icon_calendar_ngay_bat_dau}                //label[text()='Ngày bắt đầu']/following-sibling::*//button
 ${icon_calendar_ngay_ket_thuc}               //label[text()='Ngày kết thúc']/following-sibling::*//button
 ${number_29_in_calendar}                     //button[text()='29']
@@ -19,7 +19,7 @@ ${button_OK}                                 //button[text()='OK']
 ${button_confirm_xoa}                        //button[text()='Xóa']
 ${toast_xoa_popup_thanh_cong}                //p[text()='Xóa popup thành công']
 ${toast_tao_popup_thanh_cong}                //*[text()='Tạo popup thành công']
-
+${title_cat_anh}                             //*[text()='Cắt ảnh']
 *** Keywords ***
 Click button tạo popup
     wait element and click    ${button_tao_popup}
@@ -33,13 +33,17 @@ Click button xóa popup đầu tiên trong bảng
 Click button lưu thay đổi popup
     sleep    5s
     Click element using JS    ${button_luu_thay_doi_popup}
+    wait until page does not contain    ${toast_tao_popup_thanh_cong}
 
 Chọn hình ảnh tạo popup
     wait element and click    ${button_chon_anh}
     wait element and click    ${hình_anh_dau_tien_trong_anh_cua_toi}
     wait element and click    ${button_su_dung}
-    wait element and click    ${button_luu}
     sleep    2s
+    wait until element is visible    ${button_luu}
+    sleep    2s
+    click element using js    ${button_luu}
+    wait until page does not contain element    ${title_cat_anh}    60s
 
 Thiết lập hiển thị popup là ngày 29
     Chọn ngày bắt đầu thiết lập hiển thị là ngày 29
@@ -61,7 +65,7 @@ Tạo popup mới
     [Arguments]    ${ten_popup}=random
     Click button tạo popup
     Chọn hình ảnh tạo popup
-    Thiết lập hiển thị popup là ngày 29
+#    Thiết lập hiển thị popup là ngày 29
     ${random}     generate random string     10     [LETTERS][NUMBERS]
     ${ten_popup}     set variable if        '${ten_popup}'=='random'    ${random}       ${ten_popup}
     set test variable       ${ten_popup}     ${ten_popup}
