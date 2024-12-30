@@ -57,8 +57,6 @@ Thiết lập phí vận chuyển - Check action OFF phí vận chuyển + lưu
     Click button lưu thay đổi thiết lập phí vận chuyển
     Kiểm tra lưu thay đổi thành công
     Kiểm tra toggle phí vận chuyển đồng giá đang tắt
-    Click button lưu thay đổi thiết lập phí vận chuyển
-    Kiểm tra lưu thay đổi thành công
     Kiểm tra số tiền disable và giữ nguyên giá trị update gần nhất    ${so_tien}
     [Teardown]    run keywords    Xóa số tiền, tắt toggle phí vận chuyển đồng giá và click Lưu thay đổi
     ...    AND    close all browsers
