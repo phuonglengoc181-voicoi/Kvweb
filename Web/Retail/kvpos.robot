@@ -254,6 +254,9 @@ Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
     [Arguments]    ${keyword_tim_kiem}     ${ten_hang_hoa}
     wait element and input text         ${textbox_nhap_ten_ma_san_pham}     ${keyword_tim_kiem}
     press keys                          ${textbox_nhap_ten_ma_san_pham}     ENTER
+    sleep    2s
+    click element                       ${textbox_nhap_ten_ma_san_pham}
+    press keys                          ${textbox_nhap_ten_ma_san_pham}     ENTER
     wait until page finish loading
     ${ten_hang_hoa}    convert to lower case    ${ten_hang_hoa}
     page should contain element         //p[text()="${ten_hang_hoa}"]
@@ -286,7 +289,7 @@ Kiểm tra đúng luồng chọn hàng hóa
     page should contain element        ${button_thao_tac}
 
 *** Variables ***
-${zalo_footer_website}                      (//p[text()="Kết nối"]/following-sibling::div)[last()]//p
+${zalo_footer_website}                      ((//*[contains(text(),'Kết nối')]/following-sibling::div)//p[contains(text(),'0')])[last()]
 ${sdt_footer_website}                       //*[contains(@id,"section-footer")]//*[contains(@href,"tel")]/p
 ${muibox_root_footer}                       //div[contains(@id,"section-footer")]
 ${title_ten_cua_hang}                       (//*[text()="Thiết lập hiển thị"]/ancestor::div)[1]//p[@texttype="text18S"]

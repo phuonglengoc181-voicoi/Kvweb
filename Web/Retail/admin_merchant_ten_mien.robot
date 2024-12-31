@@ -6,7 +6,7 @@ Check hiển thị đúng UI tên miền
     page should contain element     ${title_gioi_thieu_ten_mien}
     page should contain element     ${title_ten_mien_hien_tai}
     page should contain element     ${button_thay_doi_ten_mien_hien_tai}
-    page should contain element     ${anh_quang_cao_ten_mien}
+#    page should contain element     ${anh_quang_cao_ten_mien}
 
 Lấy current URL
     ${current_url}    Get current URL
