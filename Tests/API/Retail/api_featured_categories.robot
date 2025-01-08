@@ -4,7 +4,7 @@ Resource    ../../../Api/import_api.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Variables ***
-${ten_hh_kv}        coca chai 500ml
+${ten_hh_kv}        Coca chai 500ml
 ${ten_hh_them}      sp mô tả
 *** Test Cases ***
 Get danh sách tất cả các danh mục nổi bật
