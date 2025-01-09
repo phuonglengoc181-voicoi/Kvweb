@@ -22,6 +22,7 @@ ${environment}              staging
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
+${API_PARTNER_FNB}          https://partner-staging.kvfnb.vip
 ${RETAILER_NAME}            stagingkvwebfnbtestauto
 ${retailer_id}              484078
 ${api_gateway_kvw}          https://gateway.stg-kiotvietweb.fun/api

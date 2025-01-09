@@ -16,7 +16,7 @@ ${ten_hh_thuoc_tinh}                        Coca chai 390ml
 ${ten_hh_km}                                CUBA LIBRE
 *** Test Cases ***
 Kết quả đặt hàng - Check hiển thị
-    [Tags]    web_order     weborder_31     weborder_32     weborder_33     weborder_34     weborder_35     weborder_36    eborder_37    FnB    dev    staging    live
+    [Tags]    web_order     weborder_31     weborder_32     weborder_33     weborder_34     weborder_35     weborder_36    weborder_37    FnB    dev    staging    live
     Mở web-order    ${website}    ${browser}
     Thêm hàng hóa vào giỏ hàng và click button xác nhận đơn để đi đến màn xác nhận đơn hàng     ${ten_hh_kv}
     Cập nhật thông tin nhận hàng

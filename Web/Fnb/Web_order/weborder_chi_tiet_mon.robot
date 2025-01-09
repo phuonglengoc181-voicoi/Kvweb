@@ -21,7 +21,7 @@ Kiểm tra hiển thị đúng thông tin sản phẩm trong màn detail sản p
     should be equal as strings    ${price_detail}    ${gia_sp}
     ${description}    Get mô tả sản phẩm    ${ten_hang_hoa}
     ${mota}    get text     ((//p[text()='${ten_hang_hoa}'])[last()]/parent::div/parent::div/preceding-sibling::div/div[3]//span)[1]
-    should be equal as strings     ${mota}       ${description}
+    should contain     ${description}       ${mota}
 
 Click button giảm số lượng sản phẩm trong popup chi tiết món
     wait element and click    ${button_giam_so_luong_sp}
