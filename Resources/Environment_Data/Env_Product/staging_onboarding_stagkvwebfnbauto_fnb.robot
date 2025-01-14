@@ -17,7 +17,7 @@ ${API_URL}                  https://staging.kvfnb.vip/api
 ${BRANCH_ID}                11346
 ${URL}                      https://staging.kvfnb.vip
 ${URL_ADMIN_MERCHANT}       https://admin.stg-kiotvietweb.fun
-
+${URL_CDN}                  https://kvweb-cdn-dev.citigo.net
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123

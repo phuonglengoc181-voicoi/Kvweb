@@ -65,6 +65,7 @@ Kiểm tra hiển thị và bỏ qua hướng dẫn thiết lập chung
 
 Kiểm tra kích hoạt website thành công
     wait until page finish loading
+    wait until page does not contain element    ${button_thiet_lap_website}
     Click xem website trực tuyến
     Kiểm tra hiển thị sang màn website trực tuyến
 

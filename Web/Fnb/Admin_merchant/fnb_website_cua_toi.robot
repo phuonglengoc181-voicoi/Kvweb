@@ -7,7 +7,7 @@ Resource    ../../../Api/Fnb/api_thong_tin_cua_hang_fnb.robot
 ${button_dong_bo_thu_cong}                  //button[text()='Đồng bộ thủ công']
 ${xpath_anh_banner_cap_nhat_v2}             //*[text()='Chúng tôi đã có bản cập nhật Ver 2.0']/parent::div/parent::div
 ${banner_cap_nhat_ver2}                     //*[text()='Chúng tôi đã có bản cập nhật Ver 2.0']
-${banner_chinh_sua_giao_dien_ver2}          //*[@class="swiper-slide swiper-slide-active"]//*[@src="https://kvweb-cdn-dev.citigo.net/page_builder/my_website/fnb/banner_01_pc.png"]
+${banner_chinh_sua_giao_dien_ver2}          //*[@class="swiper-slide swiper-slide-active"]//*[@src="${URL_CDN}/page_builder/my_website/fnb/banner_02_pc.png"]
 ${text_quang_cao_chinh_sua_giao_dien}       //*[text()='Hãy tạo ra ấn tượng tốt với khách hàng và thúc đẩy họ thực hiện hành động trên trang web của bạn.']
 ${text_quang_cao_ver2}                      //*[text()='Cập nhật các tính năng, giao diện website hoàn toàn mới. Đem đến trải nghiệm tốt hơn ']
 ${button_trai_nghiem_ngay}                  //button[text()='Trải nghiệm ngay']
