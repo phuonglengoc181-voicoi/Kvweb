@@ -20,6 +20,7 @@ Kiểm tra màn home hiển thị đúng UI
 
 Click sản phẩm ở màn home theo tên sản phẩm
     [Arguments]    ${ten_hang_hoa}
+    wait until page contains element    //*[text()='${ten_hang_hoa}']    30s
     scroll element into view    //*[text()='${ten_hang_hoa}']
     Click element using JS    //*[text()='${ten_hang_hoa}']
     sleep    2s

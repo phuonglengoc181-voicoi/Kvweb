@@ -67,6 +67,7 @@ Cập nhật thông tin nhận hàng
     wait element and input text     ${textbox_so_dien_thoai}    0903586585
     wait element and click    ${button_luu_thong_tin}
     wait until page finish loading
+    set test variable               ${sdt}     0903586585
 
 Click button Đặt giao hàng
     click element using js    ${button_dat_giao_hang}
@@ -74,6 +75,7 @@ Click button Đặt giao hàng
 Click button Đặt giao hàng và kiểm tra màn hình chuyển sang màn chi tiết đơn hàng
     wait until page contains element    ${button_dat_giao_hang}
     click element using js    ${button_dat_giao_hang}
+    wait until page contains element    ${title_chi_tiet_don_hang}    30s
 
 Kiểm tra hiển thị thông báo cửa hàng gọi điện lại xác nhận chi phí trong màn xác nhận đơn hàng
     page should contain element    ${text_cua_hang_se_goi_dien_lai_cho_ban}
