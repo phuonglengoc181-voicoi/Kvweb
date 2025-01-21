@@ -8,6 +8,7 @@ Resource    ../../../Web/Fnb/Admin_merchant/fnb_ngon_ngu_va_tien_te.robot
 Resource    ../../../Web/Fnb/Web_order/weborder_man_xac_nhan_don_hang.robot
 Resource    ../../../Web/Fnb/Web_order_v2/tra_cuu_don_hang.robot
 Resource    ../../../Web/Fnb/Web_order/weborder_man_chi_tiet_don_hang.robot
+Resource    ../../../Web/Fnb/Web_order_v2/menu_v2.robot
 Suite Setup        run keyword    Get accessToken login by FnB as suite variable    admin
 
 *** Variables ***
@@ -19,7 +20,7 @@ Check truy cập theme weborder
     Kiểm tra truy cập website thành công
     [Teardown]    close all browsers
 
-Check icon đổi chi nhánh trên header
+Check icon đổi chi nhánh trên header + ấn thực đơn
     [Tags]    web_order_v2     web_order_v2_02     FnB    dev    staging    live     system
     Mở web-order v2    ${website}    ${browser}
     Click button chi nhánh trên theme v2
@@ -36,6 +37,7 @@ Check đổi ngôn ngữ trên theme
     Chọn ngôn ngữ English
     Kiểm tra đổi ngôn ngữ thì trên theme ăn luôn theo đúng ngôn ngữ đó
     [Teardown]    close all browsers
+...    AND    Chọn ngôn ngữ và tiền tệ
 
 Check ấn icon tra cứu đơn
     [Tags]    web_order_v2     web_order_v2_04     FnB    dev    staging    live     system
@@ -50,6 +52,21 @@ Check ấn icon tra cứu đơn
     Kiểm tra tra cứu đơn thành công + trả về đúng kết quả đơn hàng đã đặt theo thời gian      ${order_time}
     [Teardown]    close all browsers
 
+Check tìm kiếm
+    [Tags]    web_order_v2     web_order_v2_05     FnB    dev    staging    live     system
+    Mở web-order v2    ${website}    ${browser}
+    Click button thực đơn trên theme v2
+    Tìm kiếm sản phẩm trên Weborder V2      ${ten_hh_kv}
+
+Check ấn icon thực đơn màu đen
+    [Tags]    web_order_v2     web_order_v2_06     FnB    dev    staging    live     system
+    Mở web-order v2    ${website}    ${browser}
+    Click button thực đơn trên theme v2
+    Click icon thực đơn và kiểm tra hiển thị popup danh mục sản phẩm + đủ số danh mục
+
+Check ấn icon chat social
+    [Tags]    web_order_v2     web_order_v2_07     FnB    dev    staging    live     system
+    Mở web-order v2    ${website}    ${browser}
 *** Keywords ***
 Kiểm tra truy cập website thành công
     wait until page contains element        ${button_thuc_don}
