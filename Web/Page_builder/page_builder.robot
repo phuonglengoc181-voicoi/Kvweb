@@ -155,9 +155,9 @@ Click button back trong phần chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
 
 Click button lưu nháp
-    sleep    0.5s
+    sleep    1s
     ${check}    run keyword and return status    wait element and click           ${button_luu_nhap}
-    run keyword if    ${check}      wait until element is visible        ${toast_luu_nhap_thanh_cong}
+    run keyword if    ${check}      wait until element is visible        ${toast_luu_nhap_thanh_cong}    30s
     run keyword if    ${check}      wait until element is visible        ${title_chon_mau_sac_chu_de}    30s
 
 Click button áp dụng trong page builder

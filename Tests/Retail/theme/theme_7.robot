@@ -45,6 +45,7 @@ Tạo chi nhánh mới và kiếm tra đồng bộ khi sửa, xóa chi nhánh
     Kiểm tra tên chi nhánh mới đổi đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb    ${new_branch_name}
     Xóa chi nhánh    ${new_branch_name}
     Kiểm tra tên chi nhánh đã xóa không còn bên Thiết lập đồng bộ KVWeb    ${new_branch_name}
+    [Teardown]    run keyword and ignore error    Xóa chi nhánh    ${new_branch_name}
 
 Case tạo mới 10k hàng hóa
     [Tags]    retail    dev    staging    live     create_product
@@ -61,7 +62,47 @@ Case tạo mới 10k hàng hóa
         Kiểm tra hàng hóa KV đã được tạo     ${ma_hang}     ${ten_hang}     ${nhom_hang}    10000    1000
     END
 
+#Case đổi tên sản phẩm
+#    [Tags]    retail    dev    staging    live     job_sync_01
+#    ${list_ma_hh}    Get toàn bộ sản phẩm và lấy ra list mã hàng hóa    10
+#    ${list_ma_hh_thay_doi}    create list
+#    ${list_gia_hh_thay_doi}    create list
+#    ${length}    get length    ${list_ma_hh}
+#    FOR    ${i}    IN RANGE    ${length}
+#        ${gia_ban}    Thay đổi giá sản phẩm KV       ${list_ma_hh}[${i}]
+#        append to list    ${list_ma_hh_thay_doi}    ${list_ma_hh}[${i}]
+#        append to list    ${list_gia_hh_thay_doi}   ${gia_ban}
+#    END
+#    log    ${list_ma_hh_thay_doi}
+#    log    ${list_gia_hh_thay_doi}
+#    ${response}    API get danh sách hàng hóa kvweb
+
 *** Keywords ***
+API get danh sách hàng hóa kvweb
+    [Arguments]    ${perPage}=10000
+    ${headers}     Create Dictionary        Authorization=${bearer_token}    Content-Type=application/json
+    ${body}    set variable    {"filters":{},"perPage":${perPage}}
+    Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
+    ${response}=     Post Request    API    /v2/merchants/retail/products    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    201
+    [Return]      ${response}
+
+Get toàn bộ sản phẩm và lấy ra list mã hàng hóa
+    [Arguments]    ${so_luong_hh}=1000
+    ${response}    Lấy toàn bộ thông tin sản phẩm trong phần danh mục hàng hóa Retail    ${so_luong_hh}
+    ${list_ma_hh}    get value from json    ${response.json()}    $..Code
+    log    ${list_ma_hh}
+    [Return]    ${list_ma_hh}
+
+Thay đổi giá sản phẩm KV
+    [Arguments]     ${ma_sp_kv}     ${gia_ban}=random
+    ${price}                  generate random string      2    12345
+    ${gia_ban}    set variable if     '${gia_ban}'!='random'     ${gia_ban}    ${price}
+    set test variable           ${gia_ban}     ${gia_ban}000
+    Update product thr API      none  ${ma_sp_kv}  none  ${gia_ban}   none
+    [Return]    ${gia_ban}
+
 Tạo chi nhánh mới
     [Arguments]    ${branch_name}=random        ${sdt}=random       ${email}=random     ${address}=1A Yết Kiêu       ${khu_vuc}=Hà Nội - Quận Hoàn Kiếm     ${phuong_xa}=Phường Trần Hưng Đạo
     ${response}    ${branch_name}    API create branch       ${branch_name}        ${sdt}       ${email}     ${address}        ${khu_vuc}     ${phuong_xa}
