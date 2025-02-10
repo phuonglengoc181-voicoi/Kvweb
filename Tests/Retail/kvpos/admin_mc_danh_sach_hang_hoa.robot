@@ -5,6 +5,7 @@ Resource    ../../../Web/Retail/kvpos.robot
 Resource    ../../../Web/Retail/theme.robot
 Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 Resource    ../../../Web/Retail/gio_hang.robot
+Resource    ../../../Api/api_retail_products.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
 ...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
@@ -78,7 +79,7 @@ Thiết lập hiển thị - Chọn bảng giá - Đúng luồng chọn bảng g
     ...    AND    Xóa bảng giá qua API                  ${ten_bang_gia}
 
 Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
-    [Tags]    kvpos     Pos_28      Pos_30     retail    dev    staging    live
+    [Tags]    kvpos     Pos_28      retail    dev    staging    live
     Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     ${ma_hh_kv}            ${ten_hh_kv}
@@ -91,6 +92,17 @@ Quản lý hiển thị - Tìm kiếm hàng hóa - Ẩn hiện hàng hóa
     [Teardown]    run keywords    close all browsers
     ...    AND    Ẩn/hiện sản phẩm lên website         coca     ${ten_hh_kv}      true
 
+Quản lý hiển thị - Check thiết lập giá liên hệ
+    [Tags]    kvpos     Pos_30     retail    dev    staging    live
+    API hiển thị giá liên hệ                                        ${ten_hh_kv}
+    Mở website                                                      ${website}    ${browser}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả        ${ten_hh_kv}
+    Kiểm tra sản phẩm hiển thị giá liên hệ trên website             ${ten_hh_kv}
+    API hiển thị giá bán         ${ten_hh_kv}
+    reload page
+    Kiểm tra sản phẩm hiển thị giá bán trên website                 ${ten_hh_kv}
+    [Teardown]    close all browsers
+
 Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
     [Tags]    kvpos     Pos_29      Pos_31     retail    dev    staging    live
     Đi đến màn hình admin merchant
@@ -100,3 +112,12 @@ Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
     Chọn bộ lọc theo trạng thái             Bị ẩn khỏi website
     Chọn bộ lọc theo trạng thái             Tất cả
     [Teardown]    close all browsers
+
+*** Keywords ***
+Kiểm tra sản phẩm hiển thị giá liên hệ trên website
+    [Arguments]    ${ten_sp}
+    wait until page contains element    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Liên hệ"]       30s
+
+Kiểm tra sản phẩm hiển thị giá bán trên website
+    [Arguments]    ${ten_sp}
+    wait until page contains element    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]      30s

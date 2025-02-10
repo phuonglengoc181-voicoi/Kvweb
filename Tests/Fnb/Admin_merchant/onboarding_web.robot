@@ -26,9 +26,10 @@ Kiểm tra luồng Onboard Website và Kiểm tra tất cả sản phẩm đã �
     [Teardown]    close all browsers
 
 Check iframe trên MHQL FnB
-#    [Tags]     admin_fnb     AD_FNB_00    fnb    dev    staging    live
-    Đăng nhập quản lý trên Kiotviet    ${web_url}     ${merchant_name}     ${account}    ${password}
+    [Tags]     admin_fnb     AD_FNB_00    fnb    dev    staging    live    smoke
+    Đăng nhập quản lý FnB trên Kiotviet    ${web_url}     ${merchant_name}     ${account}    ${password}
     Kiểm tra đi tới iframe website bán hàng
+    [Teardown]    close all browsers
 
 *** Keywords ***
 

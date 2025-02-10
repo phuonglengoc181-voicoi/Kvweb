@@ -181,7 +181,9 @@ Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả
     page should contain element             ${title_ket_qua_tim_kiem}
     FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status     scroll element into view     //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Chọn mua"]
+        ${check_lien_he}    run keyword and return status     scroll element into view     //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Liên hệ"]
         exit for loop if    ${check}
+        exit for loop if    ${check_lien_he}
         run keyword if    '${check}'=='False'    scroll element into view  ${button_xem_them}
         run keyword if    '${check}'=='False'    wait element and click    ${button_xem_them}
         wait until page finish loading

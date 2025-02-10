@@ -10,8 +10,18 @@ ${button_tao_bai_viet}                              //button[text()='Tạo bài 
 ${title_hinh_anh_dai_dien_bai_viet}                 //p[text()='Hình ảnh đại diện bài viết']
 ${noti}                                             //div[@class="tox-notifications-container"]
 *** Test Cases ***
+Check truy cập vào Page Build khi ngừng xuất bản website
+    [Tags]    page_builder      cai_dat_chung     page_builder_01    retail     salon     hotel    dev    staging    live       system    smoke
+    Đi đến màn hình admin merchant
+    Kiểm tra website đang active và ấn ngừng xuất bản website
+    Đi đến page builder
+    Kiểm tra Page Builder hiển thị thông tin như bình thường để chỉnh sửa sau khi ngừng xuất bản website
+    Đi đến màn hình admin merchant
+    Xuất bản website
+    [Teardown]    close all browsers
+
 Kiểm tra theme thay đổi màu sắc theo màu sắc chủ đề
-#    [Tags]    page_builder     cai_dat_chung     page_builder_01    retail     salon     hotel    dev    staging    live
+#    [Tags]    page_builder     cai_dat_chung     page_builder_02.1    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Chọn màu sắc chủ đề trong page builder và kiểm tra theme thay đổi theo màu sắc vừa chọn    ${mau_sac_chu_de_da_cam}    ${mau_da_cam}
     [Teardown]    close all browsers
@@ -64,3 +74,8 @@ Testcase f5 trang danh sách bài viết xử lý việc edit Blog bị hết h�
     END
     capture page screenshot
     [Teardown]    close all browsers
+
+*** Keywords ***
+Kiểm tra Page Builder hiển thị thông tin như bình thường để chỉnh sửa sau khi ngừng xuất bản website
+    Kiểm tra đang ở giao diện Page Builder
+    wait until page contains element    ${iframe_pb_preview}    30s

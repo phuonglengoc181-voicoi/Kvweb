@@ -312,3 +312,13 @@ Lấy tất cả thông tin sản phẩm trong phần danh mục hàng hóa Reta
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Lấy toàn bộ thông tin sản phẩm trong phần danh mục hàng hóa Retail
+    [Documentation]    API này get ra tất cả hàng hóa trong gian hàng, param max = 2099
+    [Arguments]    ${so_luong_hh}=1000
+    ${headers}        Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session    /branchs/${BRANCH_ID}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&BranchId=-1&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&isNewFilter=true&take=${so_luong_hh}&skip=0&page=1&pageSize=${so_luong_hh}&filter%5Blogic%5D=and
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
