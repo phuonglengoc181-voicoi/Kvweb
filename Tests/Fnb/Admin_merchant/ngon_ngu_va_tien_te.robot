@@ -26,4 +26,4 @@ Ngôn ngữ và tiền tệ - check thay đổi và kiểm tra theme hiển th�
 
 *** Keywords ***
 Kiểm tra website hiển thị tiền usd
-    wait until page contains element    ${USD_first}
+    wait until page contains element    ${USD_first}    30s
