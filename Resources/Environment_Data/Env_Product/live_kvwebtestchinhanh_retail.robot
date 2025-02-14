@@ -34,7 +34,7 @@ ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
 
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            Citigo@123
+${USER_PASSWORD}            Citigo@12345
 ${RETAILER_NAME}            kvwebtestchinhanh
 ${retailer_id}              500614161
 ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
