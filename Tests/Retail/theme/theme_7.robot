@@ -183,4 +183,6 @@ Chọn bố cục và kiểm tra hiển thị header là đầu trang kiểu 1
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
+    reload page
+    wait until page finish loading
     page should contain element                      ${button_tim_kiem}

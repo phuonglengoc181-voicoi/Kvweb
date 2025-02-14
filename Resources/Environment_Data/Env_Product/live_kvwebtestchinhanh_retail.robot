@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 Citigo@123
+${password}                 Citigo@12345
 ${iframe}                   //iframe[contains(@src,"newadmin")]
 
 #GA

@@ -16,9 +16,9 @@ Check truy cập vào Page Build khi ngừng xuất bản website
     Kiểm tra website đang active và ấn ngừng xuất bản website
     Đi đến page builder
     Kiểm tra Page Builder hiển thị thông tin như bình thường để chỉnh sửa sau khi ngừng xuất bản website
-    Đi đến màn hình admin merchant
-    Xuất bản website
-    [Teardown]    close all browsers
+    [Teardown]      run keywords    Đi đến màn hình admin merchant
+...    AND    Xuất bản website
+...    AND    close all browsers
 
 Kiểm tra theme thay đổi màu sắc theo màu sắc chủ đề
 #    [Tags]    page_builder     cai_dat_chung     page_builder_02.1    retail     salon     hotel    dev    staging    live
