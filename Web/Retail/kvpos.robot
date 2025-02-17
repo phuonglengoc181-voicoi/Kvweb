@@ -13,6 +13,10 @@ Kiểm tra nếu hiển thị tourguide xuất bản website thì click button h
     ${check}    run keyword and return status    page should contain element    ${tourguide_xuat_ban_website}
     run keyword if    ${check}      click element    ${button_hoan_thanh}
 
+Kiểm tra vào được iframe thành công
+    wait until page contains element    ${button_chia_se_website}
+    wait until page contains element    ${button_xem_website_admin_merchant}
+
 Click chia sẻ website
     wait element and click    ${button_chia_se_website}     30s
     wait until page finish loading
@@ -27,7 +31,7 @@ Kiểm tra đúng luồng chia sẻ website
 Click button xem website
     wait element and click          ${button_xem_website_admin_merchant}
 
-Testdown xuất bản website
+Teardown xuất bản website
     Đi đến màn hình admin merchant
     Click menu website của tôi
     ${check}    run keyword and return status    page should contain element    ${button_xuat_ban_website}

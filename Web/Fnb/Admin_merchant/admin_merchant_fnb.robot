@@ -10,6 +10,8 @@ ${menu_thiet_lap_bang_gia_ban_fnb}          //div[@aria-label="tabs-settings-dis
 ${menu_ngon_ngu_va_tien_te_fnb}             //div[@aria-label="tabs-settings-display"]//p[text()='Ngôn ngữ & tiền tệ']
 ${menu_lien_ket_mang_xa_hoi_fnb}            //div[@aria-label="tabs-settings-display"]//p[text()='Liên kết mạng xã hội']
 ${menu_ban_va_ma_QR}                        //*[text()='Thiết lập chung']/ancestor::div[@role='button']/following-sibling::div//p[text()='Bàn và mã QR']
+${menu_chinh_sua_giao_dien}                 //p[text()='Trang trí cửa hàng']/ancestor::div[@role='button']/following-sibling::div//p[text()='Chỉnh sửa giao diện']
+${button_chinh_sua_giao_dien}               //button[text()='Chỉnh sửa giao diện']
 ${tab_thiet_lap_phi_van_chuyen}             //*[text()='Thiết lập phí vận chuyển']
 ${menu_thiet_lap_ten_mien}                  //*[text()='Thiết lập chung']/ancestor::div[@role='button']/following-sibling::div//p[text()='Tên miền']
 ${menu_kho_giao_dien_fnb}                   //p[text()='Trang trí cửa hàng']/ancestor::div[@role='button']/following-sibling::div//p[text()='Kho giao diện']
@@ -64,6 +66,12 @@ Click xem thực đơn điện tử
 
 Click menu bàn và mã QR
     wait element and click    ${menu_ban_va_ma_QR}
+
+Click menu chỉnh sửa giao diện
+    wait element and click    ${menu_chinh_sua_giao_dien}
+
+Click button chỉnh sửa giao diện
+    wait element and click    ${button_chinh_sua_giao_dien}
 
 Click menu thiết lập phí vận chuyển
     wait element and click    ${tab_thiet_lap_phi_van_chuyen}

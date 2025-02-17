@@ -13,6 +13,12 @@ Suite Setup        run keyword    Get accessToken login by FnB as suite variable
 ${ten_danh_muc}                             CLASSIC COCKTAILS
 ${ten_hh_kv}                                MILANO
 *** Test Cases ***
+Check truy cập theme emenu
+    [Tags]    emenu     emenu_00    FnB    dev    staging    live    smoke
+    Mở e-menu       ${e_menu}       ${browser}
+    Kiểm tra màn home emenu hiển thị đúng UI
+    [Teardown]    close all browsers
+
 Consumer thông tin cửa hàng - Check tên cửa hàng + địa chỉ < 2 dòng
     [Tags]    emenu     emenu_01    emenu_06    emenu_10    FnB    dev    staging    live
     Lấy thông tin liên hệ của cửa hàng
@@ -42,3 +48,7 @@ Consumer tìm kiếm - Màn tìm kiếm sản phẩm - Check hiển thị - clic
     Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết món        ${ten_hh_kv}
     Click thêm món tại popup chi tiết món và kiểm tra hiển thị toast đã thêm thành công, quay trở lại trang chủ      ${ten_hh_kv}
     [Teardown]    close all browsers
+
+*** Keywords ***
+Kiểm tra truy cập website thành công
+    wait until page contains element        ${button_thuc_don}

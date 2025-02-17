@@ -17,7 +17,7 @@ ${API_URL}                  https://hotel.kiotviet.vn/api
 ${BRANCH_ID}                12872
 ${URL}                      https://hotel.kiotviet.vn
 ${URL_ADMIN_MERCHANT}       https://admin.kiotvietweb.vn
-
+${URL_CDN}                  https://cdn.kiotvietweb.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
@@ -30,3 +30,6 @@ ${platform}                 hotel
 
 #web
 ${header_pattern}           //div[@id='section-header']
+
+#Domain custom
+${ten_mien_so_huu}          autohotelprod.hoapornhub.site

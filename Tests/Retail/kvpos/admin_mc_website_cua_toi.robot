@@ -50,7 +50,7 @@ Check màn website của tôi - Check ngừng hoạt động website và xuất 
     @{windows}                          get window handles
     switch window                       ${windows}[2]
     Kiểm tra hiển thị website bán hàng
-    [Teardown]      run keywords    Testdown xuất bản website
+    [Teardown]      run keywords    Teardown xuất bản website
     ...    AND    close all browsers
 
 Check màn website của tôi - Check ấn btn đồng bộ
