@@ -8,7 +8,7 @@ ${button_dong_bo_lai}                           //button[text()='Đồng bộ l�
 ${button_them_nhom_hang}                        //button[text()='Thêm nhóm hàng']
 ${icon_loading_dong_bo_lai}                     //span[contains(@class,'MuiButton-startIcon')]
 ${tab_ban_tai_cua_hang}                         //button[text()='Bán tại cửa hàng']
-${tab_ban_truc_tuyen}                           //button[text()='Bán trực tuyến']
+${tab_ban_truc_tuyen}                           //button[text()='Bán hàng trực tuyến']
 ${xpath_con_nhom_hang_chua_dong_bo}             //*[text()[contains(.,'chưa đồng bộ')]]
 ${checkbox_all_nhom_hang_dong_bo}               (//p[text()='Nhóm hàng đồng bộ'])[last()]/parent::*/preceding-sibling::*//input
 ${checkbox_all_nhom_hang_dong_bo_checked}       (//p[text()='Nhóm hàng đồng bộ'])[last()]/parent::*/preceding-sibling::*//input[@checked]

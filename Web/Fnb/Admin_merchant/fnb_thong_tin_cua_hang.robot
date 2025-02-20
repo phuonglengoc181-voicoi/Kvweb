@@ -10,7 +10,7 @@ ${fnb_textbox_so_dien_thoai}            //*[@placeholder='Nhập số điện th
 ${fnb_textbox_dia_chi_cua_hang}         //*[@placeholder='Nhập địa chỉ cửa hàng']
 ${fnb_button_luu_thay_doi_enable}       //*[text()='Lưu thay đổi'and@tabindex="0"]
 ${fnb_toast_luu_thay_doi_thanh_cong}    //*[text()='Lưu thay đổi thành công']
-${text_thay_doi_lan_cuoi}               //*[text()='Thay đổi lần cuối ']
+${text_thay_doi_lan_cuoi}               //*[contains(text(),'Thay đổi lần cuối ')]
 
 *** Keywords ***
 Nhập thông tin tên cửa hàng

@@ -8,7 +8,7 @@ Resource    ../../../Web/Fnb/Admin_merchant/fnb_website_cua_toi.robot
 Suite Setup        run keyword    Get accessToken login by FnB as suite variable    admin
 
 *** Variables ***
-${text_thong_bao_dang_dong_bo}             //*[text()='Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau']
+${text_thong_bao_dang_dong_bo}             //*[contains(text(),'Quá trình đồng bộ đang được xử lý. Vui lòng kiểm tra lại sau')]
 *** Test Cases ***
 V1 - Website của tôi - Check button đồng bộ
     [Tags]    admin_fnb     AD_FNB_05    FnB    dev    staging    live
