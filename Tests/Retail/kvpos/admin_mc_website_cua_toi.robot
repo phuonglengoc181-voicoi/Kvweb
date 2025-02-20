@@ -54,7 +54,7 @@ Check màn website của tôi - Check ngừng hoạt động website và xuất 
     ...    AND    close all browsers
 
 Check màn website của tôi - Check ấn btn đồng bộ
-    [Tags]    kvpos     Pos_08    retail    dev    staging    livesystem
+    [Tags]    kvpos     Pos_08    retail    dev    staging    live    system
     Đi đến màn hình admin merchant
     Click menu website của tôi
     Click button đồng bộ
