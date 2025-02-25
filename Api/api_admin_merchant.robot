@@ -100,3 +100,25 @@ Chọn bảng giá khuyến mại trong thiết lập hàng hóa
         exit for loop if    ${check}
         sleep    ${retry_interval}
     END
+
+API Chọn bảng giá bán từ chi nhánh đồng bộ trong thiết lập đồng bộ
+    [Arguments]     ${ten_bang_gia}
+    ${response}    get pricebook info trong thiết lập hàng hóa
+    ${price_formula_id}    get value from json       ${response.json()}    $..response.*[?(@.name=="${ten_bang_gia}")].id
+    ${price_formula_id}    set variable    ${price_formula_id}[0]
+    ${headers}     Create Dictionary    Authorization=${bearer_token}    content-type=application/json;charset=utf-8
+    ${body}    catenate    {"is_stocked":true,"price_formula_id":"${price_formula_id}","promotion_formula_id":"","amount_sale":"tonkho_dathang","product_type_displayed":[2,3],"branch_sync_ref_id":${BRANCH_ID},"allow_order_when_out_stock":false}
+    log    ${body}
+    Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
+    ${response}=     Put Request    API     /v2/merchants/branch/retail/settings    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Chọn bảng giá bán từ chi nhánh đồng bộ trong thiết lập đồng bộ
+    [Arguments]     ${ten_bang_gia}
+    FOR  ${i}  IN RANGE    ${retry}
+        ${check}    run keyword and return status    API Chọn bảng giá bán từ chi nhánh đồng bộ trong thiết lập đồng bộ    ${ten_bang_gia}
+        exit for loop if    ${check}
+        sleep    ${retry_interval}
+    END

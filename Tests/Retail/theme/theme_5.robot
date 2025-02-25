@@ -76,6 +76,19 @@ Thêm, sửa, xóa bảng giá
     ...    AND    Kiểm tra bảng giá đã được xóa    ${ten_bang_gia}
     ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia_1
 
+Check thay đổi bảng giá bán
+    [Tags]    theme     Theme_73.1    retail    dev    staging    live    sync    pricebook
+    Tạo bảng giá áp dụng toàn bộ hệ thống
+    Thêm mới hàng hóa vào bảng giá qua API              ${ten_bang_gia}      ${ma_hh_km_web}
+    Mở website      ${website}    ${browser}
+    Nhập tìm kiếm hàng hóa và kiểm tra hiển thị đúng kết quả                 ${ten_hh_km_web}
+    Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm     ${ten_hh_km_web}
+    Lấy giá của sản phẩm hiển thị ở màn hình detail sản phẩm                 ${ten_hh_km_web}
+    Chọn bảng giá bán từ chi nhánh đồng bộ trong thiết lập đồng bộ           ${ten_bang_gia}
+    Kiểm tra gía bán sản phẩm trên hiển thị ở màn hình detail sản phẩm thay đổi theo bảng giá thiết lập    ${ten_hh_km_web}    ${price}
+    [Teardown]    run keywords      close all browsers
+    ...    AND    Kiểm tra bảng giá đã được xóa    ${ten_bang_gia}
+
 Áp dụng bảng giá km < giá bán
     [Tags]    theme     Theme_74    retail    dev        live    sync    pricebook
     Tạo bảng giá áp dụng toàn bộ hệ thống
@@ -118,3 +131,19 @@ Sửa trạng thái hàng hóa
     [Documentation]    ${status}=false : không tích chọn bán trực tiếp
     [Arguments]    ${ma_sp_kv}    ${status}
     Update product thr API      none  ${ma_sp_kv}  none  none   none      ban_truc_tiep=${status}
+
+Lấy giá của sản phẩm hiển thị ở màn hình detail sản phẩm
+    [Arguments]    ${ten_sp}
+    ${price}    wait element and get text    //*[text()='${ten_sp}']/parent::div/following-sibling::div/p/span
+    set test variable    ${price}     ${price}
+
+Kiểm tra gía bán sản phẩm trên hiển thị ở màn hình detail sản phẩm thay đổi theo bảng giá thiết lập
+    [Arguments]    ${ten_sp}        ${price}
+    FOR    ${i}    IN RANGE    ${retry}
+        reload page
+        wait until page finish loading
+        ${price_new}    wait element and get text    //*[text()='${ten_sp}']/parent::div/following-sibling::div/p/span
+        ${check}    run keyword and return status    should not be equal    ${price_new}    ${price}
+        exit for loop if    ${check}
+        run keyword if      '${i}'=='4'    fail    giá sản phẩm không đồng bộ theo bảng giá mới
+    END
