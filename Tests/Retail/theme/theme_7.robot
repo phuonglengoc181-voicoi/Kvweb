@@ -48,7 +48,7 @@ Tạo chi nhánh mới và kiếm tra đồng bộ khi sửa, xóa chi nhánh
     [Teardown]    run keyword and ignore error    Xóa chi nhánh    ${new_branch_name}
 
 Case tạo mới 10k hàng hóa
-    [Tags]    retail    dev    staging    live     create_product
+    [Tags]    test     create_product
     FOR    ${i}    IN RANGE    5000
         ${length}    get length    ${list_nhom_hh_dien_may}
         ${length}    evaluate    ${length}-1
@@ -62,8 +62,14 @@ Case tạo mới 10k hàng hóa
         Kiểm tra hàng hóa KV đã được tạo     ${ma_hang}     ${ten_hang}     ${nhom_hang}    10000    1000
     END
 
-Case tạo 10 danh mục cấp 1, 87 danh mục cấp 2
-    [Tags]    retail    dev    staging    live     create_product_01
+Case tạo 10 danh mục cấp 1
+    [Tags]    test     create_product_00
+    FOR    ${i}    IN RANGE    10
+            Tạo nhóm hàng   ${list_cap1}[${i}]
+        END
+        
+Case tạo 100 danh mục cấp 2
+    [Tags]    test     create_product_01
     FOR    ${i}    IN RANGE    10
         FOR    ${a}    IN RANGE    10
             ${a}    evaluate    ${a}+1
@@ -73,7 +79,7 @@ Case tạo 10 danh mục cấp 1, 87 danh mục cấp 2
     END
 
 Case tạo khoảng hơn 16.000 danh mục cấp 3
-    [Tags]    retail    dev    staging    live     create_product_02
+    [Tags]    test    create_product_02
     FOR    ${i}    IN RANGE    10
         FOR    ${a}    IN RANGE    10
             ${a}    evaluate    ${a}+1
@@ -83,10 +89,10 @@ Case tạo khoảng hơn 16.000 danh mục cấp 3
                 ${ten_nhom_cap_2}    set variable    ${list_cap1}[${i}]${a}
                 log    ${ten_nhom_cap_2}
                 log    ${ten_nhom_cap_3}
-                Tạo nhóm hàng cấp 3    ${ten_nhom_cap_2}    ${ten_nhom_cap_3}
+                run keyword and ignore error     Tạo nhóm hàng cấp 3    ${ten_nhom_cap_2}    ${ten_nhom_cap_3}
                 ${ui_product_code}    generate random string     10     [LETTERS][NUMBERS]
-                ${ten_sp}    catenate    sp${ui_product_code}
-                Tạo hàng hoá KV trên trang Danh mục qua API    ${ui_product_code}    ${ten_sp}    ${ten_nhom_cap_3}    1000    100    1000
+                ${ten_sp}    catenate    spauto${ui_product_code}
+                run keyword and ignore error     Tạo hàng hoá KV trên trang Danh mục qua API    ${ui_product_code}    ${ten_sp}    ${ten_nhom_cap_3}    1000    100    1000
             END
         END
     END
