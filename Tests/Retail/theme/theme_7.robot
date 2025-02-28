@@ -63,13 +63,13 @@ Case tạo mới 10k hàng hóa
     END
 
 Case tạo 10 danh mục cấp 1
-    [Tags]    test     create_product_00
+#    [Tags]    test     create_product_00
     FOR    ${i}    IN RANGE    10
             Tạo nhóm hàng   ${list_cap1}[${i}]
         END
-        
+
 Case tạo 100 danh mục cấp 2
-    [Tags]    test     create_product_01
+#    [Tags]    test     create_product_01
     FOR    ${i}    IN RANGE    10
         FOR    ${a}    IN RANGE    10
             ${a}    evaluate    ${a}+1
@@ -79,7 +79,7 @@ Case tạo 100 danh mục cấp 2
     END
 
 Case tạo khoảng hơn 16.000 danh mục cấp 3
-    [Tags]    test    create_product_02
+#    [Tags]    test    create_product_02
     FOR    ${i}    IN RANGE    10
         FOR    ${a}    IN RANGE    10
             ${a}    evaluate    ${a}+1
@@ -97,7 +97,23 @@ Case tạo khoảng hơn 16.000 danh mục cấp 3
         END
     END
 
+Case tạo khoảng hơn 16.000 danh mục cấp 3
+    [Tags]    test    create_product_03
+    FOR    ${i}    IN RANGE    2
+        FOR    ${a}    IN RANGE    160
+            ${a}  evaluate    ${a}+1
+            ${ten_nhom_cap_3}       catenate    ${list_cap2}[${i}].${a}
+            log    ${ten_nhom_cap_3}
+            FOR    ${n}    IN RANGE    100
+                    ${ui_product_code}    generate random string     10     [LETTERS][NUMBERS]
+                    ${ten_sp}    catenate    spauto${ui_product_code}
+                    run keyword and ignore error     Tạo hàng hoá KV trên trang Danh mục qua API    ${ui_product_code}    ${ten_sp}    ${ten_nhom_cap_3}    1000    100    1000
+            END
+        END
+    END
+
 *** Variables ***
+@{list_cap2}    A1    A2
 @{list_cap1}        A    B    C    D    E    F    G    H    I    K
 #Case đổi tên sản phẩm
 #    [Tags]    retail    dev    staging    live     job_sync_01
