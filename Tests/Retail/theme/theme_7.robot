@@ -62,6 +62,37 @@ Case tạo mới 10k hàng hóa
         Kiểm tra hàng hóa KV đã được tạo     ${ma_hang}     ${ten_hang}     ${nhom_hang}    10000    1000
     END
 
+Case tạo 10 danh mục cấp 1, 87 danh mục cấp 2
+    [Tags]    retail    dev    staging    live     create_product_01
+    FOR    ${i}    IN RANGE    10
+        FOR    ${a}    IN RANGE    10
+            ${a}    evaluate    ${a}+1
+            ${ten_nhom_cap_2}       catenate    ${list_cap1}[${i}]${a}
+            Tạo nhóm hàng cấp 2    ${list_cap1}[${i}]    ${ten_nhom_cap_2}
+        END
+    END
+
+Case tạo khoảng hơn 16.000 danh mục cấp 3
+    [Tags]    retail    dev    staging    live     create_product_02
+    FOR    ${i}    IN RANGE    10
+        FOR    ${a}    IN RANGE    10
+            ${a}    evaluate    ${a}+1
+            FOR    ${n}    IN RANGE    160
+                ${n}    evaluate    ${n}+1
+                ${ten_nhom_cap_3}       catenate    ${list_cap1}[${i}]${a}.${n}
+                ${ten_nhom_cap_2}    set variable    ${list_cap1}[${i}]${a}
+                log    ${ten_nhom_cap_2}
+                log    ${ten_nhom_cap_3}
+                Tạo nhóm hàng cấp 3    ${ten_nhom_cap_2}    ${ten_nhom_cap_3}
+                ${ui_product_code}    generate random string     10     [LETTERS][NUMBERS]
+                ${ten_sp}    catenate    sp${ui_product_code}
+                Tạo hàng hoá KV trên trang Danh mục qua API    ${ui_product_code}    ${ten_sp}    ${ten_nhom_cap_3}    1000    100    1000
+            END
+        END
+    END
+
+*** Variables ***
+@{list_cap1}        A    B    C    D    E    F    G    H    I    K
 #Case đổi tên sản phẩm
 #    [Tags]    retail    dev    staging    live     job_sync_01
 #    ${list_ma_hh}    Get toàn bộ sản phẩm và lấy ra list mã hàng hóa    10

@@ -90,7 +90,7 @@ Tạo nhóm hàng
     [Arguments]    ${ten_nhom_hang}=random
     ${random}     generate random string     10     [LETTERS][NUMBERS]
     ${ten_nhom_hang}     set variable if        '${ten_nhom_hang}'=='random'    ${random}       ${ten_nhom_hang}
-    ${ten_nhom_hang}    run keyword if    '${ten_nhom_hang}'=='${random}'    catenate    A${random}
+    ${ten_nhom_hang}    run keyword if    '${ten_nhom_hang}'=='${random}'    catenate    A${random}    ELSE    set variable    ${ten_nhom_hang}
     ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
     ${body}           set variable         {"Category":{"Id":0,"Name":"${ten_nhom_hang}","ParentId":0},"CompareCateName":""}
     log               ${body}
@@ -100,6 +100,41 @@ Tạo nhóm hàng
     Should Be Equal As Strings    ${response.status_code}    200
     set test variable    ${ten_nhom_hang}   ${ten_nhom_hang}
     [Return]    ${response}
+
+Tạo nhóm hàng cấp 2
+    [Arguments]    ${ten_nhom_hang_cap_1}     ${ten_nhom_hang_cap_2}=random
+    ${random}     generate random string     10     [LETTERS][NUMBERS]
+    ${ten_nhom_hang_cap_2}     set variable if        '${ten_nhom_hang_cap_2}'=='random'    ${random}       ${ten_nhom_hang_cap_2}
+    ${ten_nhom_hang_cap_2}    run keyword if    '${ten_nhom_hang_cap_2}'=='${random}'    catenate    A${random}    ELSE    set variable    ${ten_nhom_hang_cap_2}
+    ${resp}    Get thông tin nhóm hàng
+    ${id_nhom_hang_cap_1}    get value from json    ${resp.json()}    $..Data[?(@.Name=='${ten_nhom_hang_cap_1}')].Id
+    ${id_nhom_hang_cap_1}    set variable    ${id_nhom_hang_cap_1}[0]
+    ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    ${body}           set variable         {"Category":{"Id":0,"Name":"${ten_nhom_hang_cap_2}","ParentId":${id_nhom_hang_cap_1}},"CompareCateName":""}
+    log               ${body}
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session    /categories    ${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${ten_nhom_hang_cap_2}
+
+Tạo nhóm hàng cấp 3
+    [Arguments]    ${ten_nhom_hang_cap_2}     ${ten_nhom_hang_cap_3}=random
+    ${random}     generate random string     10     [LETTERS][NUMBERS]
+    ${ten_nhom_hang_cap_3}     set variable if        '${ten_nhom_hang_cap_3}'=='random'    ${random}       ${ten_nhom_hang_cap_3}
+    ${ten_nhom_hang_cap_3}    run keyword if    '${ten_nhom_hang_cap_3}'=='${random}'    catenate    A${random}    ELSE    set variable    ${ten_nhom_hang_cap_3}
+    ${resp}    Get thông tin nhóm hàng
+    ${id_nhom_hang_cap_2}    get value from json    ${resp.json()}    $..Data[?(@.Name=='${ten_nhom_hang_cap_2}')].Id
+    ${id_nhom_hang_cap_2}    set variable    ${id_nhom_hang_cap_2}[0]
+    ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    ${body}           set variable         {"Category":{"Id":0,"Name":"${ten_nhom_hang_cap_3}","ParentId":${id_nhom_hang_cap_2}},"CompareCateName":""}
+    log               ${body}
+    Create Session    session     ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session    /categories    ${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${ten_nhom_hang_cap_3}
+
 
 Get thông tin nhóm hàng
     ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json

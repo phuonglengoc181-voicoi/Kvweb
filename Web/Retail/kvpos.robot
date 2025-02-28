@@ -132,6 +132,9 @@ Click menu danh sách nhóm hàng
     wait element and click          ${menu_danh_sach_nhom_hang}
     wait until page finish loading
 
+Click menu cài đặt hiển thị
+    wait element and click    ${menu_cai_dat_hien_thi}
+
 Click menu kho hình ảnh
     wait element and click          ${menu_kho_hinh_anh}
     wait until page finish loading
@@ -309,6 +312,7 @@ ${menu_gio_hang}                            //span/following-sibling::p[text()="
 ${textbox_tim_kiem_san_pham}                //input[@placeholder="Tìm kiếm sản phẩm"]
 ${title_kho_giao_dien}                      //p[text()="Kho giao diện" and @texttype="text20S"]
 ${menu_website_cua_toi}                     (//*[text()='Website của tôi'])[1]
+${menu_cai_dat_hien_thi}                    //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Cài đặt hiển thị']
 ${menu_giao_dien_cua_hang}                  //p[text()="Giao diện cửa hàng"]
 ${menu_hang_hoa_va_gia_ban}                 //*[text()="Hàng hoá & giá bán"]
 ${menu_hinh_thuc_ban_hang}                  //*[text()="Hình thức bán hàng"]
@@ -319,7 +323,7 @@ ${menu_kho_giao_dien}                       //*[text()='Trang trí cửa hàng']
 ${menu_chinh_sua_giao_dien}                 //*[text()='Trang trí cửa hàng']/parent::div/parent::div/following-sibling::div//*[text()='Chỉnh sửa giao diện']
 ${menu_popup}                               //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Popup']
 ${menu_toi_uu_seo}                          //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Tối ưu SEO']
-${menu_lien_ket_chat}                       //*[text()='Tiện ích']/parent::div/parent::div/following-sibling::div//*[text()='Liên kết Chat']
+${menu_lien_ket_chat}                       //*[text()='Liên kết chat']
 ${menu_danh_muc_bai_viet}                   //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh mục bài viết']
 ${menu_danh_sach_bai_viet}                  //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách bài viết']
 ${menu_danh_sach_hang_hoa}                  //*[text()='Hàng hoá']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách hàng hoá']
