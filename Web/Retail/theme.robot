@@ -162,9 +162,9 @@ Hover button danh mục sản phẩm
     FOR    ${i}    IN RANGE    ${retry}
         wait element and click          ${button_danh_muc_san_pham}
         mouse over                      ${button_danh_muc_san_pham}
-        wait until element is visible    //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//*[text()='${ten_danh_muc}']
-        mouse over                      //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//*[text()='${ten_danh_muc}']
-        click element using js          //button[text()='Xem tất cả danh mục']/parent::div/following-sibling::div//*[text()='${ten_danh_muc}']
+        wait until element is visible   //button[text()='Xem tất cả danh mục']/ancestor::div/following-sibling::div//p[text()='${ten_danh_muc}']
+        mouse over                      //button[text()='Xem tất cả danh mục']/ancestor::div/following-sibling::div//p[text()='${ten_danh_muc}']
+        click element using js          //button[text()='Xem tất cả danh mục']/ancestor::div/following-sibling::div//p[text()='${ten_danh_muc}']
         ${check}    run keyword and return status    wait until element is visible        //*[text()="Trang chủ"]/ancestor::li/following-sibling::li/a/p[text()="${ten_danh_muc}"]
         exit for loop if    ${check}
         reload page
@@ -210,7 +210,7 @@ Kiểm tra hệ thống đồng bộ và không có sản phẩm muốn tìm ki�
 
 Click sản phẩm tìm kiếm và kiểm tra hiển thị màn detail của sản phẩm
     [Arguments]    ${ten_sp}
-    wait element and click                  //*[text()="${ten_sp}"]/preceding-sibling::div
+    wait element and click                  //a[text()="${ten_sp}"]
     Wait for element to appear on page      //*[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//*[text()="Trang chủ"]
     Wait for element to appear on page      //*[text()="${ten_sp}"]/parent::div/following-sibling::div//button[text()="Thêm giỏ hàng"]
 

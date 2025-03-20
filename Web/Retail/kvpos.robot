@@ -92,6 +92,10 @@ Click menu liên kết chat
     wait element and click          ${menu_lien_ket_chat}
     wait until page finish loading
 
+Click menu bộ công thương
+    wait element and click          ${menu_bo_cong_thuong}
+    wait until page finish loading
+
 Click menu popup
     wait element and click          ${menu_popup}
     wait until page finish loading
@@ -324,6 +328,7 @@ ${menu_chinh_sua_giao_dien}                 //*[text()='Trang trí cửa hàng']
 ${menu_popup}                               //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Popup']
 ${menu_toi_uu_seo}                          //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Tối ưu SEO']
 ${menu_lien_ket_chat}                       //*[text()='Liên kết chat']
+${menu_bo_cong_thuong}                      //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Bộ Công Thương']
 ${menu_danh_muc_bai_viet}                   //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh mục bài viết']
 ${menu_danh_sach_bai_viet}                  //*[text()='Bài viết']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách bài viết']
 ${menu_danh_sach_hang_hoa}                  //*[text()='Hàng hoá']/parent::div/parent::div/following-sibling::div//*[text()='Danh sách hàng hoá']
