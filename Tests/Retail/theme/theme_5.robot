@@ -77,6 +77,7 @@ Thêm, sửa, xóa bảng giá
     ...    AND    Kiểm tra bảng giá đã được xóa    doi_ten_bang_gia_1
 
 Check thay đổi bảng giá bán
+    [Documentation]    Testcase này check thay đổi giá sản phẩm khi áp dụng bảng giá bán khác từ chi nhánh đồng bộ
     [Tags]    theme     Theme_73.1    retail    dev    staging    live    sync    pricebook
     Tạo bảng giá áp dụng toàn bộ hệ thống
     Thêm mới hàng hóa vào bảng giá qua API              ${ten_bang_gia}      ${ma_hh_km_web}
