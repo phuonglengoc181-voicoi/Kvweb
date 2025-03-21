@@ -25,7 +25,7 @@ Mẫu hiển thị giao diện - Kho giao diện - theme đã áp dụng - Check
     Click xem theme đang áp dụng
     Kiểm tra hiển thị button Tùy chỉnh giao diện và button Đang áp dụng bị disable
     Click button tùy chỉnh giao diện và kiểm tra hiển thị trang xem thử với btn 'Áp dụng' bị disable
-    Chọn màu sắc chủ để khác với màu sắc chủ đề hiện tại
+    Chọn màu sắc chủ đề khác với màu sắc chủ đề hiện tại
     Kiểm tra button 'Áp dụng' enable và click áp dụng thành công
     [Teardown]    close all browsers
 

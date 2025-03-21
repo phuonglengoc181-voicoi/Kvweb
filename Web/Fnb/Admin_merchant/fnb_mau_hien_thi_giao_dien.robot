@@ -48,7 +48,7 @@ Click button xem thử theme Thực Đơn Cà Phê KV
     @{windows}                          get window handles
     switch window                       ${windows}[1]
 
-Chọn màu sắc chủ để khác với màu sắc chủ đề hiện tại
+Chọn màu sắc chủ đề khác với màu sắc chủ đề hiện tại
     ${check}    run keyword and return status    wait element and click    (//div[contains(@class,'active selected')]/following-sibling::div)[last()]
     run keyword if    '${check}'=='False'    wait element and click    (//div[contains(@class,'active selected')]/preceding-sibling::div)[1]
 
