@@ -283,8 +283,8 @@ Kiểm tra hiển thị màn detail khi click card sản phẩm còn hàng ở m
 #    ${title_retailer_name}    Convert To Title Case    ${RETAILER_NAME}
 #    Wait Element And Click    //img[@alt="${title_retailer_name}"]
     Đi đến trang chủ
-    scroll element into view                //*[text()="${ten_sp}"]/preceding-sibling::div
-    wait element and click                  //*[text()="${ten_sp}"]/preceding-sibling::div
+    scroll element into view                //h3[text()="${ten_sp}"]/preceding-sibling::div
+    wait element and click                  //h3[text()="${ten_sp}"]/preceding-sibling::div
     Wait for element to appear on page      //*[text()="${ten_sp}"]/ancestor::li/preceding-sibling::li//*[text()="Trang chủ"]
     Wait for element to appear on page      //*[text()="${ten_sp}"]/parent::div/following-sibling::div//button[text()="Thêm giỏ hàng"]
 
@@ -346,8 +346,8 @@ Check đúng luồng chọn mua sản phẩm
 
 Click sản phẩm theo tên sản phẩm
     [Arguments]    ${ten_sp}
-    scroll element into view    //*[text()="${ten_sp}"]
-    wait element and click    //*[text()="${ten_sp}"]
+    scroll element into view    //h3[text()="${ten_sp}"]
+    wait element and click    //h3[text()="${ten_sp}"]
     wait until page finish loading
 
 Check hiển thị màn detail sản phẩm được chọn
