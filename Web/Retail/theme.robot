@@ -300,8 +300,8 @@ Lấy số thành tiền của sản phẩm trong giỏ hàng theo tên sản ph
 
 Kiểm tra hiển thị màn giỏ hàng đúng số lượng, thông tin sản phẩm đã được thêm vào
     [Arguments]    ${ten_sp}    ${sl_sp_trong_gio_hang}
-    scroll element into view                //*[text()="${ten_sp}"]/preceding-sibling::div
-    wait element and click                  //*[text()="${ten_sp}"]/preceding-sibling::div
+    scroll element into view                //h3[text()="${ten_sp}"]/preceding-sibling::div
+    wait element and click                  //h3[text()="${ten_sp}"]/preceding-sibling::div
     wait until page finish loading
     wait element and click    ${button_+}
     wait element and click    ${button_them_gio_hang}
@@ -341,13 +341,15 @@ Check hiển thị đúng UI trong màn category detail
     page should contain element    ${muibox_root_footer}
 
 Check đúng luồng chọn mua sản phẩm
-    wait element and click     ${button_chon_mua_item_dau_tien}
+    [Arguments]    ${ten_sp}
+    wait element and click     //a[text()='${ten_sp}']/parent::*/parent::div/following-sibling::div//button
     Wait for element to appear on page      ${toast_sp_duoc_them_vao_gio_hang}
 
 Click sản phẩm theo tên sản phẩm
     [Arguments]    ${ten_sp}
-    scroll element into view    //h3[text()="${ten_sp}"]
-    wait element and click    //h3[text()="${ten_sp}"]
+    ${check}    run keyword and return status    scroll element into view    //h3[text()="${ten_sp}"]
+    run keyword if    ${check}    wait element and click    //h3[text()="${ten_sp}"]
+    run keyword if    '${check}'=='False'    wait element and click    //*[text()="${ten_sp}"]
     wait until page finish loading
 
 Check hiển thị màn detail sản phẩm được chọn
@@ -476,8 +478,8 @@ Kiểm tra danh mục sản phẩm trong dropdown-list danh mục sản phẩm k
 
 Click xem chi tiết hàng hóa trên trang homepage
     [Arguments]    ${ten_sp}
-    scroll element into view    //*[text()="${ten_sp}"]
-    wait element and click      //*[text()="${ten_sp}"]
+    scroll element into view    //h3[text()="${ten_sp}"]
+    wait element and click      //h3[text()="${ten_sp}"]
     wait until page finish loading
 
 Kiểm tra hiển thị giá khuyến mại, gạch giá bán
