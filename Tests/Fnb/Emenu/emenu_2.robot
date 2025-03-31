@@ -15,9 +15,11 @@ ${ten_danh_muc}                             CLASSIC COCKTAILS
 ${ten_hh_kv}                                MILANO
 ${ten_hh_thuoc_tinh}                        Coca chai 390ml
 ${category_sup}                             SÚP
+${hh_co_topping}                            trà sữa auto
+${topping}                                  trân châu
 *** Test Cases ***
 Consumer chọn sản phẩm - Màn home - Check luồng tìm kiếm - Hàng hóa có sku
-    [Tags]    emenu     emenu_07    emenu_08    emenu_09    FnB    dev    staging    live
+    [Tags]    emenu     emenu_07    FnB    dev    staging    live
     Mở e-menu       ${e_menu}       ${browser}
     Tìm kiếm sản phẩm và kiểm tra hiển thị đúng kết quả                         ${ten_hh_thuoc_tinh}
     Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết món        ${ten_hh_thuoc_tinh}
@@ -25,10 +27,11 @@ Consumer chọn sản phẩm - Màn home - Check luồng tìm kiếm - Hàng hó
     Click thêm món tại popup chi tiết món và kiểm tra hiển thị toast đã thêm thành công, quay trở lại trang chủ      ${ten_hh_thuoc_tinh}
     [Teardown]    close all browsers
 
-#Consumer chọn sản phẩm - Màn home - Check list danh mục - Click tên danh mục
-#    [Tags]    emenu     emenu_11    FnB    dev    staging    live
-#    Mở e-menu       ${e_menu}       ${browser}
-#    Click danh mục trên màn home và kiểm tra màn hình scroll đến danh mục đó    ${category_sup}
+Consumer chọn sản phẩm - Màn home - Check xem chi tiết sản phẩm - Hàng có topping
+    [Tags]    emenu     emenu_08     FnB    dev    staging    live
+    Mở e-menu       ${e_menu}       ${browser}
+    Tìm kiếm sản phẩm và kiểm tra hiển thị đúng kết quả                         ${hh_co_topping}
+
 
 Consumer chọn sản phẩm - Màn home - Check sản phẩm ở màn home
     [Tags]    emenu     emenu_12    emenu_13    emenu_15    FnB    dev    staging    live

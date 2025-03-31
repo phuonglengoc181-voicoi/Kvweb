@@ -36,7 +36,7 @@ Check đổi ngôn ngữ trên theme
     Click button ngôn ngữ trên theme v2
     Chọn ngôn ngữ English
     Kiểm tra đổi ngôn ngữ thì trên theme ăn luôn theo đúng ngôn ngữ đó
-    [Teardown]    close all browsers
+    [Teardown]      run keywords    close all browsers
 ...    AND    Chọn ngôn ngữ và tiền tệ
 
 Check ấn icon tra cứu đơn

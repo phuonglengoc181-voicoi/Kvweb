@@ -7,6 +7,7 @@ Resource    ../../../Web/Fnb/Emenu/emenu.robot
 Resource    ../../../Web/Fnb/Emenu/emenu_thong_tin_cua_hang.robot
 Resource    ../../../Web/Fnb/Emenu/emenu_man_home.robot
 Resource    ../../../Web/Fnb/Emenu/emenu_tim_kiem_san_pham.robot
+Resource    ../../../Web/Fnb/Admin_merchant/fnb_ngon_ngu_va_tien_te.robot
 Suite Setup        run keyword    Get accessToken login by FnB as suite variable    admin
 
 *** Variables ***
@@ -42,13 +43,33 @@ Consumer tìm kiếm - Màn tìm kiếm sản phẩm - Check hiển thị - Hi�
     [Teardown]    close all browsers
 
 Consumer tìm kiếm - Màn tìm kiếm sản phẩm - Check hiển thị - click card sản phẩm và kiểm tra hiển thị đúng luồng chọn mua
-    [Tags]    emenu     emenu_04    emenu_05    FnB    dev    staging    live
+    [Tags]    emenu     emenu_04     FnB    dev    staging    live
     Mở e-menu       ${e_menu}       ${browser}
     Tìm kiếm sản phẩm và kiểm tra hiển thị đúng kết quả                         ${ten_hh_kv}
     Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết món        ${ten_hh_kv}
     Click thêm món tại popup chi tiết món và kiểm tra hiển thị toast đã thêm thành công, quay trở lại trang chủ      ${ten_hh_kv}
     [Teardown]    close all browsers
 
+Check đổi ngôn ngữ trên theme
+    [Tags]    emenu     emenu_05    FnB    dev    staging    live
+    Chọn ngôn ngữ và tiền tệ    en
+    Mở e-menu       ${e_menu}       ${browser}
+    Click button ngôn ngữ trên eMenu
+    Chọn ngôn ngữ English trên eMenu
+    Kiểm tra đổi ngôn ngữ thì trên eMenu ăn luôn theo đúng ngôn ngữ đó
+    [Teardown]      run keywords    close all browsers
+...    AND    Chọn ngôn ngữ và tiền tệ
+
 *** Keywords ***
 Kiểm tra truy cập website thành công
     wait until page contains element        ${button_thuc_don}
+
+Chọn ngôn ngữ English trên eMenu
+    wait element and click                  ${ngon_ngu_english}
+
+Kiểm tra đổi ngôn ngữ thì trên eMenu ăn luôn theo đúng ngôn ngữ đó
+    wait until page contains element        ${title_you_are_seated_at_table}
+
+*** Variables ***
+${ngon_ngu_english}                                 //*[text()='English (US)']
+${title_you_are_seated_at_table}                    //*[text()='You are seated at table']
