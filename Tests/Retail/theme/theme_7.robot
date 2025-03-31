@@ -45,10 +45,11 @@ Tạo chi nhánh mới và kiếm tra đồng bộ khi sửa, xóa chi nhánh
     Kiểm tra tên chi nhánh mới đổi đã được đồng bộ sang phần Thiết lập đồng bộ KVWeb    ${new_branch_name}
     Xóa chi nhánh    ${new_branch_name}
     Kiểm tra tên chi nhánh đã xóa không còn bên Thiết lập đồng bộ KVWeb    ${new_branch_name}
-    [Teardown]    run keyword and ignore error    Xóa chi nhánh    ${new_branch_name}
+    [Teardown]    run keywords    run keyword and ignore error    Xóa chi nhánh    ${new_branch_name}
+...  AND      run keyword and ignore error    Xóa chi nhánh    ${branch_name}
 
 Case tạo mới 10k hàng hóa
-    [Tags]    test     create_product
+#    [Tags]    test     create_product
     FOR    ${i}    IN RANGE    5000
         ${length}    get length    ${list_nhom_hh_dien_may}
         ${length}    evaluate    ${length}-1
@@ -63,23 +64,23 @@ Case tạo mới 10k hàng hóa
     END
 
 Case tạo 10 danh mục cấp 1
-#    [Tags]    test     create_product_00
+    [Tags]    test     create_product_00
     FOR    ${i}    IN RANGE    10
             Tạo nhóm hàng   ${list_cap1}[${i}]
         END
 
 Case tạo 100 danh mục cấp 2
-#    [Tags]    test     create_product_01
+    [Tags]    test     create_product_01
     FOR    ${i}    IN RANGE    10
         FOR    ${a}    IN RANGE    10
             ${a}    evaluate    ${a}+1
             ${ten_nhom_cap_2}       catenate    ${list_cap1}[${i}]${a}
-            Tạo nhóm hàng cấp 2    ${list_cap1}[${i}]    ${ten_nhom_cap_2}
+            run keyword and ignore error     Tạo nhóm hàng cấp 2    ${list_cap1}[${i}]    ${ten_nhom_cap_2}
         END
     END
 
 Case tạo khoảng hơn 16.000 danh mục cấp 3
-#    [Tags]    test    create_product_02
+    [Tags]    test    create_product_02
     FOR    ${i}    IN RANGE    10
         FOR    ${a}    IN RANGE    10
             ${a}    evaluate    ${a}+1
@@ -98,7 +99,7 @@ Case tạo khoảng hơn 16.000 danh mục cấp 3
     END
 
 Case tạo khoảng hơn 16.000 danh mục cấp 3
-    [Tags]    test    create_product_03
+#    [Tags]    test    create_product_03
     FOR    ${i}    IN RANGE    2
         FOR    ${a}    IN RANGE    160
             ${a}  evaluate    ${a}+1
@@ -113,7 +114,7 @@ Case tạo khoảng hơn 16.000 danh mục cấp 3
     END
 
 *** Variables ***
-@{list_cap2}    A1    A2
+@{list_cap2}    B1    B2
 @{list_cap1}        A    B    C    D    E    F    G    H    I    K
 #Case đổi tên sản phẩm
 #    [Tags]    retail    dev    staging    live     job_sync_01

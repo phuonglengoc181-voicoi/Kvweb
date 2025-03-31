@@ -5,6 +5,7 @@ Resource    ../../Api/api_merchants.robot
 
 *** Variables ***
 ${title_chon_mau_sac_chu_de}                    //*[text()='Chọn màu sắc chủ đề:']
+${title_cai_dat_chung}                          //p[text()='Cài đặt chung']
 ${mau_chu_de_dau_tien}                          //*[text()='Chọn màu sắc chủ đề:']/following-sibling::*[1]/div[1]
 ${button_xem_truoc}                             //button[text()='Xem trước']
 ${button_xuat_ban}                              //button[text()='Xuất bản']
@@ -158,7 +159,7 @@ Click button lưu nháp
     sleep    1s
     ${check}    run keyword and return status    wait element and click           ${button_luu_nhap}
     run keyword if    ${check}      wait until element is visible        ${toast_luu_nhap_thanh_cong}    30s
-    run keyword if    ${check}      wait until element is visible        ${title_chon_mau_sac_chu_de}    30s
+    run keyword if    ${check}      wait until element is visible        ${title_cai_dat_chung}          30s
 
 Click button áp dụng trong page builder
     FOR    ${i}    IN RANGE    ${retry}
