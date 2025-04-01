@@ -28,10 +28,14 @@ Consumer chọn sản phẩm - Màn home - Check luồng tìm kiếm - Hàng hó
     [Teardown]    close all browsers
 
 Consumer chọn sản phẩm - Màn home - Check xem chi tiết sản phẩm - Hàng có topping
-    [Tags]    emenu     emenu_08     FnB    dev    staging    live
+    [Tags]    emenu     emenu_08    emenu_09     FnB    dev    staging    live
     Mở e-menu       ${e_menu}       ${browser}
     Tìm kiếm sản phẩm và kiểm tra hiển thị đúng kết quả                         ${hh_co_topping}
-
+    Click thêm món nhanh sau khi tìm kiếm sản phẩm
+    Kiểm tra hiển thị toast đã thêm sản phẩm sau khi click button thêm món nhanh ở màn tìm kiếm sản phẩm
+    Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết món        ${hh_co_topping}
+    Kiểm tra hiển thị đúng chi tiết sản phẩm hàng có topping
+    [Teardown]    close all browsers
 
 Consumer chọn sản phẩm - Màn home - Check sản phẩm ở màn home
     [Tags]    emenu     emenu_12    emenu_13    emenu_15    FnB    dev    staging    live

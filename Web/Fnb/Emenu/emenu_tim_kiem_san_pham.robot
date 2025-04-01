@@ -10,6 +10,10 @@ ${button_goi_mon}                           //*[contains(text(),'Gọi món')]
 ${button_xac_nhan_don}                      //button[contains(text(),'Xác nhận đơn')]
 ${button_back_tim_kiem}                     (//input[@placeholder='Bạn đang cần tìm kiếm gì?'])[last()]/parent::div/parent::div/preceding-sibling::button
 ${thuoc_tinh_mau_sac}                       //*[text()='MÀU SẮC']
+${button_them_nhanh}                        //p[text()='Tìm thấy']/parent::div/following-sibling::div//button
+${toast_da_them_sp}                         //p[contains(text(),'Đã thêm')]
+${label_topping}                            //label[text()='Topping']
+${homepage_text_ban_dang_ngoi_ban}          //*[contains(text(),'Bạn đang ngồi bàn')]
 *** Keywords ***
 Tìm kiếm sản phẩm trên emenu
     [Arguments]    ${ten_sp}
@@ -44,10 +48,22 @@ Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết
 Kiểm tra hiển thị popup cho phép chọn thuộc tính màu sắc
     page should contain element     ${thuoc_tinh_mau_sac}
 
+Kiểm tra hiển thị đúng chi tiết sản phẩm hàng có topping
+    page should contain element    ${label_topping}
+
 Click thêm món tại popup chi tiết món và kiểm tra hiển thị toast đã thêm thành công, quay trở lại trang chủ
     [Arguments]    ${ten_hh_kv}
     wait element and click         ${button_them}
     page should contain element    //*[text()='Đã thêm ${ten_hh_kv}']
+    page should contain element    ${button_goi_mon}
+    wait until page contains element    ${homepage_text_ban_dang_ngoi_ban}
+
+Click thêm món nhanh sau khi tìm kiếm sản phẩm
+    wait element and click         ${button_them_nhanh}
+
+Kiểm tra hiển thị toast đã thêm sản phẩm sau khi click button thêm món nhanh ở màn tìm kiếm sản phẩm
+    [Arguments]    ${ten_hh_kv}
+    wait until page contains element    //*[text()='Đã thêm ${ten_hh_kv}']
     page should contain element    ${button_goi_mon}
 
 Click button back màn tìm kiếm

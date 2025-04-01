@@ -10,6 +10,7 @@ ${text_ban_dang_ngoi_ban}                   //*[text()='Bạn đang ngồi bàn'
 ${category_content}                         (//*[contains(@id,'category-content')])[1]
 ${button_goi_mon}                           //*[contains(text(),'Gọi món')]
 ${text_cac_mon_dang_chon}                   //*[text()='Các món đang chọn']
+${button_ngon_ngu}                          //input[@placeholder]/parent::div/parent::div/parent::div/parent::div/following-sibling::div//button
 *** Keywords ***
 Kiểm tra màn home emenu hiển thị đúng UI
     page should contain element    ${textbox_tim_kiem}
@@ -85,3 +86,7 @@ Kiểm tra hiển thị màn gọi món đúng số lượng và thông tin sả
     ${price}    Lấy giá của sản phẩm trong màn hình gọi món    ${ten_hang_hoa}
     should be equal as strings    ${so_luong_sp}    ${quantity_in_cart}
     should be equal as strings    ${gia_sp}         ${price}
+
+Click button ngôn ngữ trên eMenu
+    wait until page contains element    ${button_ngon_ngu}
+    click element using js              ${button_ngon_ngu}
