@@ -23,4 +23,6 @@ ${USER_PASSWORD}            123
 ${RETAILER_NAME}            devkvwebfnbtestauto
 ${retailer_id}              471522
 ${api_gateway_kvw}          https://gateway.dev-kiotvietweb.fun/api
+${api_gateway_url}          https://gateway.dev-kiotvietweb.fun/api
 ${URL_CDN}                  https://kvweb-cdn-dev.citigo.net
+${platform}                 fnb

@@ -34,7 +34,11 @@ ${menu_hang_phong_va_phong}                     //*[text()='Hạng phòng & Phò
 ${menu_tien_ich}                                //*[text()='Tiện ích']
 ${menu_video}                                   //*[text()='Video']
 ${iframe_pb_preview}                            //iframe[@id='frameEle']
+${iframe_pb_preview_fullwidth}                  //iframe[@id='frameEle' and @width="100%"]
+${iframe_pb_preview_fixwidth}                   //iframe[@id='frameEle' and @width="98%"]
 ${button_xem_website}                           //button[text()='Xem Website']
+${link_website_tren_popup}                      //p[text()='Áp dụng thành công']/parent::div/following-sibling::div//a[@href]
+${button_sao_chep_link_website_tren_popup_ap_dung_thanh_cong}    //div[@aria-label="Sao chép"]
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
 ${anh_unsplash_1}                               (//div[contains(@id,'unsplash')]//img)[1]
 ${button_su_dung_anh}                           //button[text()='Sử dụng ảnh']
@@ -171,22 +175,39 @@ Click button áp dụng trong page builder
         wait until page finish loading
     END
 
+Kiểm tra hiển thị poppup Áp dụng thành công kèm button Xem website
+    page should contain element    ${popup_ap_dung_thanh_cong}
+    page should contain element    ${button_xem_website}
+
+Kiểm tra hiển thị link website trong popup
+    page should contain element    ${link_website_tren_popup}
+
 Click button xem website sau khi áp dụng thành công
     Wait Element And Click      ${button_xem_website}
     Kiểm tra website load giao diện thành công
+
+Click button sao chép
+    wait element and click    ${button_sao_chep_link_website_tren_popup_ap_dung_thanh_cong}
 
 Tắt popup áp dụng thành công
     Wait Element And Click      ${button_close_popup_ap_dung_thanh_cong}
     wait until element is not visible    ${popup_ap_dung_thanh_cong}
 
 Kiểm tra đang ở giao diện Page Builder
-    page should contain element    ${title_chinh_sua_giao_dien}
+    page should contain element    ${title_cai_dat_chung}
     page should contain element    ${button_xem_truoc}
     page should contain element    ${button_ap_dung}
+    wait until page contains element    ${iframe_pb_preview}    30s
 
 Kiểm tra tính năng xem trước có hoạt động
     page should contain element     ${button_tiep_tuc_chinh_sua}
     page should not contain element    ${title_chinh_sua_giao_dien}
+
+Click button tiếp tục chỉnh sửa
+    wait element and click    ${button_tiep_tuc_chinh_sua}
+
+Kiểm tra màn hình quay về màn thiết lập ban đầu khi click button tiếp tục chỉnh sửa
+    page should contain element    ${iframe_pb_preview_fixwidth}
 
 Kiểm tra tính năng button preview page builder giao diện PC
     unselect frame

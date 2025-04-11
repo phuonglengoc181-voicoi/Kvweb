@@ -26,6 +26,7 @@ ${API_PARTNER_FNB}          https://partner-staging.kvfnb.vip
 ${RETAILER_NAME}            stagingkvwebfnbtestauto
 ${retailer_id}              484078
 ${api_gateway_kvw}          https://gateway.stg-kiotvietweb.fun/api
+${api_gateway_url}          https://gateway.stg-kiotvietweb.fun/api
 ${merchant_id}              db755390620f9756054b974a1063f58a
 #merchant_id lấy trong api by-merchant-id khi load weborder
 ${branch_id_theme}          d9ba014b330181963383a4a695b2e9d6
