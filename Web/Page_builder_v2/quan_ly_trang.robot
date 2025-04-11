@@ -67,7 +67,7 @@ Click Xóa trên popup xóa trang và kiểm tra thoát popup, trang sẽ mất 
 
 Kiểm tra hiển thị bản xem trước của Banner theo đúng nội dung đã nhập
     [Arguments]    ${ten_trang}
-    page should contain element    //a[@rel="noreferrer"]/p[text()='${ten_trang}]
+    page should contain element    //a[@rel="noreferrer"]/p[text()='${ten_trang}']
 
 Xóa trang trong quản lý trang
     [Arguments]    ${ten_trang}

@@ -19,7 +19,7 @@ ${noi_dung_danh_gia}                                    //p[text()='Đánh giá'
 ${noi_dung_chan_trang}                                  //p[text()='Chân trang']
 ${noi_dung_thu_vien_anh}                                //p[text()='Thư viện ảnh']
 ${count_noi_dung}                                       //p[text()='Nội dung:']/following-sibling::ul/li
-${dropdown_list_quan_ly_trang}                          //input[@value="homepage"]
+${dropdown_list_quan_ly_trang}                          //p[text()='Cài đặt trang']/following-sibling::div/div
 ${button_quan_ly_trang}                                 //p[text()='Quản lý trang']
 
 *** Keywords ***
@@ -63,7 +63,7 @@ Kiểm tra hiển thị màn thiết lập trang Về chúng tôi bao gồm 5 n�
     page should contain element     ${noi_dung_danh_gia}
     page should contain element     ${noi_dung_chan_trang}
     ${count}    get element count    ${count_noi_dung}
-    should be equal    ${count}    5
+    should be equal as strings    ${count}    5
 
 Kiểm tra hiển thị màn cài đặt trang với tên trang vừa thêm mới
     [Arguments]    ${ten_trang_moi}
@@ -81,7 +81,7 @@ Kiểm tra hiển thị màn thiết lập trang Thư viện ảnh bao gồm 4 n
     page should contain element     ${noi_dung_thu_vien_anh}
     page should contain element     ${noi_dung_chan_trang}
     ${count}    get element count    ${count_noi_dung}
-    should be equal    ${count}    4
+    should be equal as strings    ${count}    4
 
 Click dropdown-list quản lý trang
     wait element and click    ${dropdown_list_quan_ly_trang}

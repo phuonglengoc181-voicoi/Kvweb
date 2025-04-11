@@ -71,17 +71,19 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     Click vào Quản lý trang để sang màn Quản lý trang
     Click vào dấu ... ứng với tên section    Trang chủ
     Kiểm tra section trang chủ chỉ được đổi tên không được xóa
+    Click button đổi tên, hiển thị popup Đổi tên trang
+    Click Hủy hoặc icon X trên popup đổi tên, thoát ra màn Quản lý trang và thông tin vẫn giữ nguyên    Trang chủ
     Click vào dấu ... ứng với tên section    Thư viện ảnh 1
     Kiểm tra section ngoài trang chủ hiển thị option đổi tên và xóa trang
     Click button đổi tên, hiển thị popup Đổi tên trang
     Đổi tên trang
     Kiểm tra màn Quản lý trang được cập nhật thông tin    ${ten_trang_moi}
-
+    Click vào dấu ... ứng với tên section    ${ten_trang_moi}
     Click button đổi tên, hiển thị popup Đổi tên trang
     Click Hủy hoặc icon X trên popup đổi tên, thoát ra màn Quản lý trang và thông tin vẫn giữ nguyên    ${ten_trang_moi}
     Click vào dấu ... ứng với tên section    ${ten_trang_moi}
     Click button xóa trang, hiển thị popup Xóa trang
-    Click Hủy hoặc icon X trên popup đổi tên, thoát ra màn Quản lý trang và thông tin vẫn giữ nguyên
+    Click Hủy hoặc icon X trên popup đổi tên, thoát ra màn Quản lý trang và thông tin vẫn giữ nguyên    ${ten_trang_moi}
     Click vào dấu ... ứng với tên section    ${ten_trang_moi}
     Click button xóa trang, hiển thị popup Xóa trang
     Click Xóa trên popup xóa trang và kiểm tra thoát popup, trang sẽ mất khỏi màn Quản lý trang    ${ten_trang_moi}
@@ -110,7 +112,7 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     Kiểm tra link trên popup áp dụng thành công đã được sao chép
     @{windows}                          get window handles
     switch window                       ${windows}[0]
-#    Tắt popup áp dụng thành công
+    Tắt popup áp dụng thành công
     [Teardown]      run keywords    Đi đến page builder
     ...    AND    Click dropdown-list quản lý trang
     ...    AND    Click vào Quản lý trang để sang màn Quản lý trang
@@ -120,7 +122,6 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh 1
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    ${ten_trang_moi}
     ...    AND    close all browsers
-
 *** Keywords ***
 Kiểm tra website mở trong tab mới, hiển thị đúng màu sắc và font chữ vừa thiết lập
     [Arguments]    ${background_color}    ${font_name}
@@ -140,5 +141,5 @@ Kiểm tra link trên popup áp dụng thành công đã được sao chép
 
 KIểm tra website mở trong tab mới, hiển thị đúng nội dung vừa thiết lập thêm trang con
     [Arguments]    ${ten_trang}
-    page should contain element    //a[@rel="noreferrer"]/p[text()='${ten_trang}]
+    page should contain element    //a[@rel="noreferrer"]/p[text()='${ten_trang}']
 
