@@ -7,6 +7,8 @@ Resource           ../../Web/Page_builder/banner_top.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${background_banner_top_hinh_anh}                     //div[@id='section-banner-top']/div[2]
+${background_banner_top_van_ban}                      //div[@id='section-banner-top']/div[2]/div
+${text_color_banner_top_van_ban}                      //div[@id='section-banner-top']/div[2]/div//p
 *** Test Cases ***
 Kiểm tra Lefmenu
     [Tags]    page_builder_v2     page_builder_v2_05    retail    dev    staging    live
@@ -40,7 +42,7 @@ Kiểm tra Thiết lập Ban đầu + Bố cục Hình ảnh + Bố cục Văn b
     Click button back trong phần chọn bố cục
     Kiểm tra Hiển thị mặc định các nội dung thiết lập banner hình ảnh
     Đổi màu nền
-    Kiểm tra ở màn preview màu nền của Banner thay đổi theo màu đã chọn    ${background_color_pb}
+    Kiểm tra ở màn preview màu sắc thay đổi theo màu đã chọn    ${background_banner_top_hinh_anh}   background-color   ${background_color_pb}
     Click button chọn ảnh banner top
     Kiểm tra hiển thị popup Chọn hình ảnh có đủ các tab và button Tải ảnh
     Tắt popup Chọn hình ảnh
@@ -51,15 +53,16 @@ Kiểm tra Thiết lập Ban đầu + Bố cục Hình ảnh + Bố cục Văn b
 
     Chọn bố cục hiển thị là banner văn bản
     Click button back trong phần chọn bố cục
+    Kiểm tra Hiển thị mặc định các nội dung thiết lập banner văn bản
+    Đổi màu nền
+    Kiểm tra ở màn preview màu sắc thay đổi theo màu đã chọn    ${background_banner_top_van_ban}   background-color   ${background_color_pb}
+
+    Click button đổi màu văn bản
+    Đổi màu nền
+    Kiểm tra ở màn preview màu sắc thay đổi theo màu đã chọn    ${text_color_banner_top_van_ban}   color   ${background_color_pb}
+
 
 *** Keywords ***
-Kiểm tra ở màn preview màu nền của Banner thay đổi theo màu đã chọn
-    [Arguments]    ${mau_nen_trong_pb}
-    select frame    ${iframe_pb_preview}
-    ${background_banner_top_theme}     Get CSS Property Value       ${background_banner_top_hinh_anh}       background-color
-    should be equal    ${background_banner_top_theme}    ${mau_nen_trong_pb}
-    unselect frame
-
 Kiểm tra click vào banner top trong màn preview sẽ mở đường dẫn trong tab mới
     [Arguments]    ${link}
     select frame    ${iframe_pb_preview}

@@ -32,3 +32,5 @@ ${merchant_id}              db755390620f9756054b974a1063f58a
 ${branch_id_theme}          d9ba014b330181963383a4a695b2e9d6
 #branch_id_theme (ko phải theme_id) lấy trong api by-merchant-id khi load weborder
 ${id_theme_thuc_don_co_ban_KV}          645487cea069291024064da2
+${platform}                 fnb
+${merchant_name}            stagingkvwebfnbtestauto

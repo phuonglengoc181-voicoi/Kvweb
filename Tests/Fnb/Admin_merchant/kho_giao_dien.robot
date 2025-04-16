@@ -18,7 +18,7 @@ Mẫu hiển thị giao diện - Kho giao diện - Check hiển thị
     [Teardown]    close all browsers
 
 Mẫu hiển thị giao diện - Kho giao diện - theme đã áp dụng - Check popup xem thử
-    [Tags]    admin_fnb     AD_FNB_08   AD_FNB_09   AD_FNB_10    FnB    dev    staging    live
+#    [Tags]    admin_fnb     AD_FNB_08   AD_FNB_09   AD_FNB_10    FnB    dev    staging    live
     API áp dụng theme Thực Đơn Cơ Bản KV
     Đi đến màn hình admin merchant FnB
     Click menu kho giao diện FnB

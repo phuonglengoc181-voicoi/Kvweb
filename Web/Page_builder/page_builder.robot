@@ -313,6 +313,13 @@ Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     Press Keys    None   ESC
     set test variable    ${background_color_pb}    ${background_color_pb}
 
+Kiểm tra ở màn preview màu sắc thay đổi theo màu đã chọn
+    [Arguments]     ${location}   ${attribute}    ${mau_nen_trong_pb}
+    select frame    ${iframe_pb_preview}
+    ${color}     Get CSS Property Value       ${location}       ${attribute}    background-color
+    should be equal    ${color}    ${mau_nen_trong_pb}
+    unselect frame
+
 Click Toggle bật/tắt menu điều hướng
     wait element and click    ${toggle_menu_dieu_huong}
 

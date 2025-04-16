@@ -18,6 +18,7 @@ ${section_banner_top}                           //div[@id='section-banner-top']
 ${checkbox_chay_slide_checked}                  //p[text()='Chạy slide']/preceding-sibling::span/input[@checked]
 ${checkbox_chay_slide}                          //p[text()='Chạy slide']/preceding-sibling::span/input
 ${button_chon_mau_van_ban}                      //p[text()='Màu văn bản']/following-sibling::div//button
+${button_chon_mau_van_ban}                      //p[text()='Màu văn bản']/following-sibling::div//button
 ${background_color}                             //div[@class="rcp-saturation"]
 ${con_tro_chon_mau_background}                  //div[@class='rcp-saturation-cursor']
 ${mau_nen_banner_top}                           //p[text()='Màu nền']/following-sibling::div/div[1]
@@ -26,7 +27,8 @@ ${input_textbox_noi_dung_banner_top}            //*[text()='Nội dung']/followi
 ${input_textbox_nhap_duong_dan_banner_top}      //input[@placeholder='Nhập đường dẫn https']
 ${button_pb_topbanner_back}                     //*[text()='Banner top']/preceding-sibling::button
 ${button_chon_anh_banner_top}                   //button[text()='Chọn ảnh']
-${button_chon_mau_banner_top}                   //button[text()='Chọn màu']
+${button_chon_mau_banner_top}                   //*[text()='Màu nền']/following-sibling::*//button[text()='Chọn màu']
+${button_chon_mau_van_ban}                      //*[text()='Màu văn bản']/following-sibling::*//button[text()='Chọn màu']
 ${button_chon_anh}                              //button[text()='Chọn ảnh']
 ${dropdown_button_hinh_anh}                     //p[text()='Hình ảnh']/following-sibling::div//button
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
@@ -69,8 +71,9 @@ Kiểm tra Hiển thị mặc định các nội dung thiết lập banner hình
 
 Kiểm tra Hiển thị mặc định các nội dung thiết lập banner văn bản
     page should contain element    ${input_textbox_noi_dung_banner_top}
-    page should contain element    ${button_chon_mau_banner_top}
+    page should contain element    ${button_chon_mau_van_ban}
     page should contain element    ${input_textbox_nhap_duong_dan_banner_top}
+    page should contain element    ${button_chon_mau_banner_top}
 
 Click button đổi màu nền
     wait element and click    ${button_chon_mau_banner_top}
