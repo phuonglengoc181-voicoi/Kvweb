@@ -15,7 +15,6 @@ ${button_xem_website}                               //button[text()='Xem website
 ${button_thiet_lap_website}                         //button[contains(text(),'Thiết lập website')]
 ${button_tiep_theo}                                 //button[text()='Tiếp theo']
 ${title_chon_mau_giao_dien_ban_thich}               //*[contains(text(),'Chọn mẫu giao diện bạn thích')]
-
 *** Keywords ***
 Reset merchant fnb về trạng thái chưa onboard
     [Arguments]    ${merchant_name}     ${platform}
@@ -66,9 +65,9 @@ Kiểm tra hiển thị và bỏ qua hướng dẫn thiết lập chung
 Kiểm tra kích hoạt website thành công
     wait until page finish loading
     wait until page does not contain element    ${button_thiet_lap_website}
+    Kiểm tra có popup new feature và đóng popup
     Click xem website trực tuyến
     Kiểm tra hiển thị sang màn website trực tuyến
-
 
 
 

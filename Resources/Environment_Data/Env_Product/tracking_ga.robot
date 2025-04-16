@@ -1,3 +1,4 @@
+# Gian hàng để test Page Builder
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://trackingga.kiotviet.vn/man/#

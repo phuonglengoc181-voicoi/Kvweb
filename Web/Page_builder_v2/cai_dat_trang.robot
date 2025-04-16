@@ -23,7 +23,7 @@ ${dropdown_list_quan_ly_trang}                          //p[text()='Cài đặt 
 ${button_quan_ly_trang}                                 //p[text()='Quản lý trang']
 
 *** Keywords ***
-Click button thêm trang mới
+Click button add thêm trang mới
     wait element and click    ${button_add_them_trang_moi}
     wait until element is visible    ${title_popup_them_trang_moi}
 

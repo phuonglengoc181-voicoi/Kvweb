@@ -40,6 +40,9 @@ ${button_xem_website}                           //button[text()='Xem Website']
 ${link_website_tren_popup}                      //p[text()='Áp dụng thành công']/parent::div/following-sibling::div//a[@href]
 ${button_sao_chep_link_website_tren_popup_ap_dung_thanh_cong}    //div[@aria-label="Sao chép"]
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
+${tab_anh_cua_toi}                              //button[text()='Ảnh của tôi']
+${tab_mau_thiet_ke_banner}                      //button[text()='Mẫu thiết kế Banner']
+${button_tai_anh}                               (//div[text()='Tải ảnh'])[1]
 ${anh_unsplash_1}                               (//div[contains(@id,'unsplash')]//img)[1]
 ${button_su_dung_anh}                           //button[text()='Sử dụng ảnh']
 ${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
@@ -68,7 +71,10 @@ ${button_pb_bai_viet_back}                      //*[text()='Bài viết']/preced
 ${button_pb_hang_phong_va_phong_back}           //*[text()='Hạng phòng & Phòng']/preceding-sibling::button
 ${button_pb_tien_ich_back}                      //*[text()='Tiện ích']/preceding-sibling::button
 ${button_pb_video_back}                         //*[text()='Video']/preceding-sibling::button
-
+${toggle_banner_top}                            //*[text()='Banner top']/ancestor::div[@role="button"]/following-sibling::div//input
+${xpath_banner_top_iframe_status_on}            //div[@id="section-banner-top"]/div[2]
+${banner_top_in_iframe_pb_preview}              //div[@id="section-banner-top"]
+${button_close_popup_chon_hinh_anh}             //*[text()='Chọn hình ảnh']/following-sibling::button
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -95,6 +101,48 @@ Click button xuất bản
 Click menu banner top
     wait element and click           ${menu_banner_top}
     wait until element is visible    ${button_pb_topbanner_back}        30s
+
+Hover vào banner top hiển thị toggle On/off
+    mouse over   ${menu_banner_top}
+    page should contain element    ${toggle_banner_top}
+
+Tắt toggle On/off Banner top, kiểm tra màn preview không hiển thị pattern
+    select frame    ${iframe_pb_preview}
+    ${check}    run keyword and return status    page should contain element    ${xpath_banner_top_iframe_status_on}
+    unselect frame
+    mouse over    ${menu_banner_top}
+    run keyword if    ${check}    click element    ${toggle_banner_top}
+    select frame    ${iframe_pb_preview}
+    page should not contain element    ${xpath_banner_top_iframe_status_on}
+    unselect frame
+
+Bật toggle On/off Banner top, kiểm tra màn preview hiển thị pattern
+    select frame    ${iframe_pb_preview}
+    ${check}    run keyword and return status    page should not contain element    ${xpath_banner_top_iframe_status_on}
+    unselect frame
+    mouse over    ${menu_banner_top}
+    run keyword if    ${check}    click element    ${toggle_banner_top}
+    select frame    ${iframe_pb_preview}
+    page should contain element    ${xpath_banner_top_iframe_status_on}
+    unselect frame
+
+Kiểm tra màn preview hiển thị khung chứa section
+    [Arguments]    ${section_name}
+    ${section_name}    convert to upper case    ${section_name}
+    select frame    ${iframe_pb_preview}
+    ${value}    Get CSS Property Value    //p[text()='${section_name}']/parent::div/parent::div    border
+    should not contain    ${value}    0px
+    unselect frame
+
+Kiểm tra Màn Xem trước không hiển thị Banner top
+    select frame    ${iframe_pb_preview}
+    page should not contain element    ${xpath_banner_top_iframe_status_on}
+    unselect frame
+
+Kiểm tra Màn Xem trước hiển thị Banner top
+    select frame    ${iframe_pb_preview}
+    page should contain element    ${xpath_banner_top_iframe_status_on}
+    unselect frame
 
 Click menu đầu trang
     wait element and click           ${menu_dau_trang}
@@ -226,6 +274,15 @@ Kiểm tra tính năng button preview page builder giao diện Mobile
     wait until page contains element    ${header_pattern}
     ${width_mobile}    Get CSS Property Value      ${header_pattern}      width
     should contain    ${width_mobile}    424px
+
+Kiểm tra hiển thị popup Chọn hình ảnh có đủ các tab và button Tải ảnh
+    page should contain element    ${tab_kho_anh_mau}
+    page should contain element    ${tab_anh_cua_toi}
+    page should contain element    ${tab_mau_thiet_ke_banner}
+    page should contain element    ${button_tai_anh}
+
+Tắt popup Chọn hình ảnh
+    wait element and click    ${button_close_popup_chon_hinh_anh}
 
 Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     wait element and click               ${tab_kho_anh_mau}

@@ -34,7 +34,7 @@ Kiểm tra màu sắc và font chữ trong cài đặt chung
 Kiểm tra thêm mới trang trong Cài đặt trang
     [Tags]    page_builder_v2     page_builder_v2_03    retail    fnb    salon    hotel    dev    staging    live
     Đi đến page builder
-    Click button thêm trang mới
+    Click button add thêm trang mới
     Kiểm tra giao diện ban đầu của popup Thêm trang mới
     Click vào trang về chúng tôi
     Kiểm tra Button Thêm và checkbox Thêm vào menu điều hướng ở đầu trang enable
@@ -42,7 +42,7 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     Kiểm tra hiển thị màn cài đặt trang với tên trang vừa thêm mới      Về chúng tôi
     Kiểm tra hiển thị màn thiết lập trang Về chúng tôi bao gồm 5 nội dung
 
-    Click button thêm trang mới
+    Click button add thêm trang mới
     Kiểm tra giao diện ban đầu của popup Thêm trang mới
     Click vào trang về chúng tôi
     Kiểm tra Button Thêm và checkbox Thêm vào menu điều hướng ở đầu trang enable
@@ -50,7 +50,7 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     Kiểm tra hiển thị màn cài đặt trang với tên trang vừa thêm mới      Về chúng tôi 1
     Kiểm tra hiển thị màn thiết lập trang Về chúng tôi bao gồm 5 nội dung
 
-    Click button thêm trang mới
+    Click button add thêm trang mới
     Kiểm tra giao diện ban đầu của popup Thêm trang mới
     Click vào trang thư viện ảnh
     Kiểm tra Button Thêm và checkbox Thêm vào menu điều hướng ở đầu trang enable
@@ -58,7 +58,7 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     Kiểm tra hiển thị màn cài đặt trang với tên trang vừa thêm mới      Thư viện ảnh
     Kiểm tra hiển thị màn thiết lập trang Thư viện ảnh bao gồm 4 nội dung
 
-    Click button thêm trang mới
+    Click button add thêm trang mới
     Kiểm tra giao diện ban đầu của popup Thêm trang mới
     Click vào trang thư viện ảnh
     Kiểm tra Button Thêm và checkbox Thêm vào menu điều hướng ở đầu trang enable
@@ -121,6 +121,84 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh 1
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    ${ten_trang_moi}
+    ...    AND    close all browsers
+
+Kiểm tra Thêm trang mới trong Quản lý trang
+    [Tags]    page_builder_v2     page_builder_v2_04    retail    fnb    salon    hotel    dev    staging    live
+    Đi đến page builder
+    Click dropdown-list quản lý trang
+    Click vào Quản lý trang để sang màn Quản lý trang
+    Click button thêm trang mới trong quản lý trang
+    Kiểm tra giao diện ban đầu của popup Thêm trang mới
+    Click vào trang về chúng tôi
+    Kiểm tra Button Thêm và checkbox Thêm vào menu điều hướng ở đầu trang enable
+    Click button Thêm
+    Kiểm tra hiển thị trang vừa thêm mới ở màn quản lý trang      Về chúng tôi
+    Click vào tên trang trong màn hình quản lý trang              Về chúng tôi
+    Kiểm tra hiển thị màn thiết lập trang Về chúng tôi bao gồm 5 nội dung
+
+    Click dropdown-list quản lý trang
+    Click vào Quản lý trang để sang màn Quản lý trang
+    Click button thêm trang mới trong quản lý trang
+    Click vào trang về chúng tôi
+    Click button Thêm
+    Kiểm tra hiển thị trang vừa thêm mới ở màn quản lý trang      Về chúng tôi 1
+    Click vào tên trang trong màn hình quản lý trang              Về chúng tôi 1
+    Kiểm tra hiển thị màn thiết lập trang Về chúng tôi bao gồm 5 nội dung
+
+    Click dropdown-list quản lý trang
+    Click vào Quản lý trang để sang màn Quản lý trang
+    Click button thêm trang mới trong quản lý trang
+    Click vào trang thư viện ảnh
+    Kiểm tra Button Thêm và checkbox Thêm vào menu điều hướng ở đầu trang enable
+    Click button Thêm
+    Kiểm tra hiển thị trang vừa thêm mới ở màn quản lý trang      Thư viện ảnh
+    Click vào tên trang trong màn hình quản lý trang              Thư viện ảnh
+    Kiểm tra hiển thị màn thiết lập trang Thư viện ảnh bao gồm 4 nội dung
+
+    Click dropdown-list quản lý trang
+    Click vào Quản lý trang để sang màn Quản lý trang
+    Click button thêm trang mới trong quản lý trang
+    Click vào trang thư viện ảnh
+    Click button Thêm
+    Kiểm tra hiển thị trang vừa thêm mới ở màn quản lý trang      Thư viện ảnh 1
+    Click vào tên trang trong màn hình quản lý trang              Thư viện ảnh 1
+    Kiểm tra hiển thị màn thiết lập trang Thư viện ảnh bao gồm 4 nội dung
+
+    Click button xem trước
+    select frame    ${iframe_pb_preview}
+    Kiểm tra hiển thị bản xem trước của Banner theo đúng nội dung đã nhập    Về chúng tôi
+    Kiểm tra hiển thị bản xem trước của Banner theo đúng nội dung đã nhập    Về chúng tôi 1
+    Kiểm tra hiển thị bản xem trước của Banner theo đúng nội dung đã nhập    Thư viện ảnh
+    Kiểm tra hiển thị bản xem trước của Banner theo đúng nội dung đã nhập    Thư viện ảnh 1
+    unselect frame
+    Click button tiếp tục chỉnh sửa
+    Kiểm tra màn hình quay về màn thiết lập ban đầu khi click button tiếp tục chỉnh sửa
+    Click button áp dụng trong page builder
+    Kiểm tra hiển thị poppup Áp dụng thành công kèm button Xem website
+    Kiểm tra hiển thị link website trong popup
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    KIểm tra website mở trong tab mới, hiển thị đúng nội dung vừa thiết lập thêm trang con    Về chúng tôi
+    KIểm tra website mở trong tab mới, hiển thị đúng nội dung vừa thiết lập thêm trang con    Về chúng tôi 1
+    KIểm tra website mở trong tab mới, hiển thị đúng nội dung vừa thiết lập thêm trang con    Thư viện ảnh
+    KIểm tra website mở trong tab mới, hiển thị đúng nội dung vừa thiết lập thêm trang con    Thư viện ảnh 1
+    @{windows}                          get window handles
+    switch window                       ${windows}[0]
+    Click button sao chép
+    Switch Window    NEW
+    Kiểm tra link trên popup áp dụng thành công đã được sao chép
+    @{windows}                          get window handles
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    [Teardown]      run keywords    Đi đến page builder
+    ...    AND    Click dropdown-list quản lý trang
+    ...    AND    Click vào Quản lý trang để sang màn Quản lý trang
+    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi
+    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi 1
+    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh
+    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh 1
     ...    AND    close all browsers
 *** Keywords ***
 Kiểm tra website mở trong tab mới, hiển thị đúng màu sắc và font chữ vừa thiết lập

@@ -74,3 +74,14 @@ Xóa trang trong quản lý trang
     Click vào dấu ... ứng với tên section    ${ten_trang}
     Click button xóa trang, hiển thị popup Xóa trang
     Click Xóa trên popup xóa trang và kiểm tra thoát popup, trang sẽ mất khỏi màn Quản lý trang    ${ten_trang}
+
+Click button thêm trang mới trong quản lý trang
+    wait element and click    ${button_them_trang_moi}
+
+Kiểm tra hiển thị trang vừa thêm mới ở màn quản lý trang
+    [Arguments]    ${ten_trang_moi}
+    page should contain element     //p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p[text()='${ten_trang_moi}']
+
+Click vào tên trang trong màn hình quản lý trang
+    [Arguments]    ${ten_trang}
+    wait element and click     //p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p[text()='${ten_trang}']

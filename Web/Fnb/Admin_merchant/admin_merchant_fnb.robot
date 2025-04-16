@@ -24,18 +24,29 @@ ${button_don_hang}                          (//*[text()='Đơn hàng'])[last()]
 ${button_thuc_don}                          //*[text()='Thực đơn']
 ${button_bo_qua}                            //*[text()='Bỏ qua']
 ${menu_cai_dat_hien_thi}                    //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Cài đặt hiển thị']
+${img-feature-release}                      //*[contains(@src,'admin_merchant/img-new-feature-mobile.png')]
+${button_close_img-feature-release}         //*[contains(@src,'admin_merchant/img-new-feature-mobile.png')]/following-sibling::button
 *** Keywords ***
 Đi đến màn hình admin merchant FnB
     [Arguments]    ${token}=${access_token}
     ${token}    remove string    ${token}    Bearer    ${SPACE}
     Open browser url       ${URL_ADMIN_MERCHANT}/fnb/sso?platform=fnb&code=${token}    ${browser}
     wait until page finish loading
+    Kiểm tra có popup new feature và đóng popup
 
 Mở admin merchant FnB trong tab mới
     [Arguments]    ${token}=${access_token}
     ${token}    remove string    ${token}    Bearer    ${SPACE}
     Open url in new tab     ${URL_ADMIN_MERCHANT}/fnb/sso?platform=fnb&code=${token}
     wait until page finish loading
+    Kiểm tra có popup new feature và đóng popup
+
+Kiểm tra có popup new feature và đóng popup
+    run keyword and ignore error    page should contain element    ${img-feature-release}
+    run keyword and ignore error    Đóng popup new feature
+
+Đóng popup new feature
+    wait element and click    ${button_close_img-feature-release}
 
 Click menu website của tôi
     wait element and click    ${menu_website_cua_toi_fnb}

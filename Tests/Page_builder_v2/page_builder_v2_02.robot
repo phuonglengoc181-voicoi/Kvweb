@@ -3,10 +3,70 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder_v2/cai_dat_chung.robot
 Resource           ../../Web/Page_builder_v2/cai_dat_trang.robot
 Resource           ../../Web/Page_builder_v2/quan_ly_trang.robot
+Resource           ../../Web/Page_builder/banner_top.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-
+${background_banner_top_hinh_anh}                     //div[@id='section-banner-top']/div[2]
 *** Test Cases ***
-Kiểm tra Thêm trang mới trong Quản lý trang
-    [Tags]    page_builder_v2     page_builder_v2_04    retail    fnb    salon    hotel    dev    staging    live
+Kiểm tra Lefmenu
+    [Tags]    page_builder_v2     page_builder_v2_05    retail    dev    staging    live
     Đi đến page builder
+    Tắt toggle On/off Banner top, kiểm tra màn preview không hiển thị pattern
+    Click button xem trước
+    select frame    ${iframe_pb_preview}
+    Kiểm tra Màn Xem trước không hiển thị Banner top
+    unselect frame
+    Click button tiếp tục chỉnh sửa
+    Bật toggle On/off Banner top, kiểm tra màn preview hiển thị pattern
+    Hover vào banner top hiển thị toggle On/off
+    Kiểm tra màn preview hiển thị khung chứa section    BANNER TOP
+    [Teardown]    close all browsers
+
+Kiểm tra Thiết lập Ban đầu + Bố cục Hình ảnh + Bố cục Văn bản
+    [Tags]    page_builder_v2     page_builder_v2_06    retail    dev    staging    live
+    Đi đến page builder
+    Click menu banner top
+    Kiểm tra hiển thị toggle On/Off và Button Thay đổi
+    Kiểm tra banner top đang bật thì click togger để tắt banner top
+    Kiểm tra Màn Xem trước không hiển thị Banner top
+    Kiểm tra xuất hiện button Bật nội dung và Button Lưu Nháp, toggle Off bị disable
+    Click button bật nội dung
+    Kiểm tra không có button Bật nội dung
+    Kiểm tra Màn Xem trước hiển thị Banner top
+    Click button thay đổi bố cục hiển thị
+    Kiểm tra hiển thị Bố cục Văn bản và Bố cục Hình ảnh
+    Click button back trong phần chọn bố cục
+    Chọn bố cục hiển thị là banner hình ảnh
+    Click button back trong phần chọn bố cục
+    Kiểm tra Hiển thị mặc định các nội dung thiết lập banner hình ảnh
+    Đổi màu nền
+    Kiểm tra ở màn preview màu nền của Banner thay đổi theo màu đã chọn    ${background_color_pb}
+    Click button chọn ảnh banner top
+    Kiểm tra hiển thị popup Chọn hình ảnh có đủ các tab và button Tải ảnh
+    Tắt popup Chọn hình ảnh
+    Nhập link đường dẫn không hợp lệ và kiểm tra hệ thống báo lỗi: "Đường dẫn không đúng định dạng"
+    Nhập link đường dẫn trong banner top
+    Kiểm tra click vào banner top trong màn preview sẽ mở đường dẫn trong tab mới    ${link}
+    Click button lưu
+
+    Chọn bố cục hiển thị là banner văn bản
+    Click button back trong phần chọn bố cục
+
+*** Keywords ***
+Kiểm tra ở màn preview màu nền của Banner thay đổi theo màu đã chọn
+    [Arguments]    ${mau_nen_trong_pb}
+    select frame    ${iframe_pb_preview}
+    ${background_banner_top_theme}     Get CSS Property Value       ${background_banner_top_hinh_anh}       background-color
+    should be equal    ${background_banner_top_theme}    ${mau_nen_trong_pb}
+    unselect frame
+
+Kiểm tra click vào banner top trong màn preview sẽ mở đường dẫn trong tab mới
+    [Arguments]    ${link}
+    select frame    ${iframe_pb_preview}
+    wait element and click    ${banner_top_image_preview}
+    unselect frame
+    @{windows}          get window handles
+    switch window       ${windows}[1]
+    ${url}    Get current URL
+    should be equal    ${link}   ${url}
+    switch window       ${windows}[0]
