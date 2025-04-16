@@ -24,8 +24,8 @@ ${button_don_hang}                          (//*[text()='Đơn hàng'])[last()]
 ${button_thuc_don}                          //*[text()='Thực đơn']
 ${button_bo_qua}                            //*[text()='Bỏ qua']
 ${menu_cai_dat_hien_thi}                    //*[text()='Thiết lập chung']/parent::div/parent::div/following-sibling::div//*[text()='Cài đặt hiển thị']
-${img-feature-release}                      //*[contains(@src,'admin_merchant/img-new-feature-mobile.png')]
-${button_close_img-feature-release}         //*[contains(@src,'admin_merchant/img-new-feature-mobile.png')]/following-sibling::button
+${img-feature-release}                      //*[contains(@src,'admin_merchant/img-new-feature')]
+${button_close_img-feature-release}         //*[contains(@src,'admin_merchant/img-new-feature')]/following-sibling::button
 *** Keywords ***
 Đi đến màn hình admin merchant FnB
     [Arguments]    ${token}=${access_token}
