@@ -2,6 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../../Api/import_api.robot
 Resource    ../../Api/api_onboard_web.robot
+Resource    ../../Web/Retail/kvpos.robot
 *** Variables ***
 @{list_theme_name_retail}      Tạp hóa Hoa Mai     Thực phẩm xanh    Tạp hóa Grown     Tạp hóa thiên nhiên    Tạp hóa MINIMARK    Trang sức KVJ    Men’s Underwear    Fashion-Street
 ...    PINEAPPLE MOON    Elessi.Kid    Young-Club     KV SPORT        Bikini sweet    Cửa hàng quần áo Beute    Cửa hàng thời trang Shin    Thời trang Shine
@@ -66,6 +67,7 @@ Kiểm tra kích hoạt website thành công
     ${check}    run keyword and return status    page should contain element    ${button_thiet_lap_website}
     run keyword if    '${check}'=='True'    wait element and click    ${button_thiet_lap_website}
     page should contain element      ${button_xem_website}
+    Kiểm tra có popup new feature và đóng popup
     wait element and click           ${button_xuat_ban_website}
     wait until element is visible    ${title_chuc_mung_xuat_ban_website}
 

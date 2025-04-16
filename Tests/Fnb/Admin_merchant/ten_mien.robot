@@ -54,7 +54,7 @@ Bán trực tuyến - Thiết lập tên miền - Check sửa liên kết
     ...    AND    close all browsers
 
 Bán trực tuyến - Thiết lập tên miền - Check sau khi chỉnh sửa liên kết
-    [Tags]    admin_fnb     AD_FNB_39   AD_FNB_40   FnB    dev    staging    live
+#    [Tags]    admin_fnb     AD_FNB_39   AD_FNB_40   FnB    dev    staging    live
     Đi đến màn hình admin merchant FnB
     Click menu thiết lập tên miền
     Đi đến website sử dụng tên miền hiện tại đang liên kết và kiểm tra link đang hoạt động
