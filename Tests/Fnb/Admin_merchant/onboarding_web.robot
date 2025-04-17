@@ -20,6 +20,7 @@ Kiểm tra luồng Onboard Website và Kiểm tra tất cả sản phẩm đã �
     Chọn 1 theme fnb bất kỳ làm giao diện website
     Kiểm tra pass qua màn đồng bộ sản phẩm
     Kiểm tra pass qua màn chúc mừng khởi tạo website thành công
+    Kiểm tra có popup new feature và đóng popup
     Kiểm tra hiển thị popup website khởi tạo thành công
     Kiểm tra hiển thị và bỏ qua hướng dẫn thiết lập chung
     Kiểm tra kích hoạt website thành công
