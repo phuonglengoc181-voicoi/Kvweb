@@ -145,6 +145,7 @@ Get BearerToken as suite variable
     ${token_value}    ${resp.cookies}    wait until keyword succeeds    ${retry}x   1s    Get BearerToken from API   ${account}
     Set Suite Variable    \${bearertoken}    ${token_value}
     Set Suite Variable    \${resp.cookies}    ${resp.cookies}
+    log    ${RETAILER_NAME}
 
 Lấy bearer token khi login
     ${data}         Catenate    {"model":{"UserName":"${USER_ADMIN}","Password":"${USER_PASSWORD}","LatestBranchId":${BRANCH_ID}},"IsManageSide":true,"FingerPrintKey":"c703ff02ce837f9352ad02c321c14f3a_Chrome_Desktop_Máy "}

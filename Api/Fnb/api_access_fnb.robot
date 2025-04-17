@@ -60,3 +60,4 @@ Get accessToken login by FnB as suite variable
     ${access_token_value}    ${resp.cookies}    wait until keyword succeeds    ${retry}x   1s    Get accessToken login by FnB from API   ${bearertoken}
     Set Suite Variable    \${access_token}    ${access_token_value}
     Set Suite Variable    \${resp.cookies}    ${resp.cookies}
+    log    ${RETAILER_NAME}

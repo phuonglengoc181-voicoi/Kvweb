@@ -118,7 +118,7 @@ API thay đổi thứ tự hiển thị của các danh mục nổi bật
     ${list_categories_id}    replace string    ${list_categories_id}    '    "
     log    ${list_categories_id}
     ${headers}     Create Dictionary        Authorization=${bearer_token}    Accept=*/*            Content-Type=application/json
-    ${body}    catenate    {"featured_product_category":${list_categories_id}}
+    ${body}    catenate    {"featured_product_category":${list_categories_id},"page":"homepage"}
     log    ${body}
     Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
     ${response}=     Put Request    API    /v2/merchants/featured-categories/re-order     data=${body}
