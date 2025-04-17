@@ -32,7 +32,7 @@ Consumer chọn sản phẩm - Màn home - Check xem chi tiết sản phẩm - H
     Mở e-menu       ${e_menu}       ${browser}
     Tìm kiếm sản phẩm và kiểm tra hiển thị đúng kết quả                         ${hh_co_topping}
     Click thêm món nhanh sau khi tìm kiếm sản phẩm
-    Kiểm tra hiển thị toast đã thêm sản phẩm sau khi click button thêm món nhanh ở màn tìm kiếm sản phẩm
+    Kiểm tra hiển thị toast đã thêm sản phẩm sau khi click button thêm món nhanh ở màn tìm kiếm sản phẩm    ${hh_co_topping}
     Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết món        ${hh_co_topping}
     Kiểm tra hiển thị đúng chi tiết sản phẩm hàng có topping
     [Teardown]    close all browsers
