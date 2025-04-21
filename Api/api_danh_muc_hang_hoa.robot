@@ -86,6 +86,12 @@ Delete product thr API
     Should Be Equal As Strings    ${resp1.status_code}    200
     log to console     Xóa dữ liệu thành công "${input_prd_code}"
 
+Kiểm tra nhóm hàng đã được tạo
+    [Arguments]    ${ten_nhom_hang}
+    ${status}  run keyword and return status    api_danh_muc_hang_hoa.Get category ID    ${ten_nhom_hang}
+    run keyword if    '${status}'=='False'    Tạo nhóm hàng    ${ten_nhom_hang}
+    [Return]    ${ten_nhom_hang}
+
 Tạo nhóm hàng
     [Arguments]    ${ten_nhom_hang}=random
     ${random}     generate random string     10     [LETTERS][NUMBERS]

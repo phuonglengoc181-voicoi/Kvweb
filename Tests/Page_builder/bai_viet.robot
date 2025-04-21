@@ -117,7 +117,7 @@ Kiểm tra hiển thị màu nền mới trên website
 
 Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề bài viết
     [Arguments]    ${tieu_de}
-    scroll element into view    //div[contains(@id,'section_blogpost')]//p[text()='${tieu_de}']
+    scroll element into view    //div[contains(@id,'section_blogpost')]//*[text()='${tieu_de}']
 
 Kiểm tra button 'quản lý danh sách bài viết' có hoạt động
     page should contain element     ${title_cho_phep_thiet_lap_bai_viet_tren_website}
