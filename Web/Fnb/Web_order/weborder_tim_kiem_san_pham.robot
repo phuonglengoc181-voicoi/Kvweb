@@ -26,14 +26,14 @@ Tìm kiếm sản phẩm không tồn tại và kiểm tra hiển thị đúng U
 Tìm kiếm sản phẩm và kiểm tra hiển thị đúng kết quả
     [Arguments]    ${ten_sp_tim_kiem}
     Tìm kiếm sản phẩm trên weborder     ${ten_sp_tim_kiem}
-    page should contain element    //*[text()='Tìm thấy']
-    page should contain element    //*[text()='${ten_sp_tim_kiem}']
+    wait until page contains element    //*[text()='Tìm thấy']
+    wait until page contains element    //*[text()='${ten_sp_tim_kiem}']
 
 Tìm kiếm sản phẩm theo tên danh mục và kiểm tra hiển thị đúng kết quả
     [Arguments]    ${ten_danh_muc}      ${ten_hh_kv}
     Tìm kiếm sản phẩm trên weborder     ${ten_danh_muc}
-    page should contain element    //*[text()='Tìm thấy']
-    page should contain element    //*[text()='${ten_hh_kv}']
+    wait until page contains element    //*[text()='Tìm thấy']
+    wait until page contains element    //*[text()='${ten_hh_kv}']
 
 Click card sản phẩm tìm kiếm và kiểm tra hiển thị popup chi tiết món
     [Arguments]    ${ten_sp_tim_kiem}

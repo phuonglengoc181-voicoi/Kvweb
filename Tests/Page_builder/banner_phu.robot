@@ -4,11 +4,10 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/banner_phu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${banner_phu_tren_website}                   (//*[contains(@alt,'Banner phụ')])[1]
-${anh_banner_phu_1}                          (//div[contains(@id,"section-banner-extra")]//img)[1]
-${anh_banner_phu_2}                          (//div[contains(@id,"section-banner-extra")]//img)[2]
-${anh_banner_phu_3}                          (//div[contains(@id,"section-banner-extra")]//img)[3]
-${anh_banner_phu_4}                          (//div[contains(@id,"section-banner-extra")]//img)[4]
+${anh_banner_phu_1}                          (//div[contains(@id,"section-banner-extra")]//span/span)[1]/following-sibling::img
+${anh_banner_phu_2}                          (//div[contains(@id,"section-banner-extra")]//span/span)[2]/following-sibling::img
+${anh_banner_phu_3}                          (//div[contains(@id,"section-banner-extra")]//span/span)[3]/following-sibling::img
+${anh_banner_phu_4}                          (//div[contains(@id,"section-banner-extra")]//span/span)[4]/following-sibling::img
 ${background_banner_phu}                     //p[text()='BANNER PHỤ']/parent::div/following-sibling::div/div
 *** Test Cases ***
 Bật/Tắt banner top
