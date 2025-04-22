@@ -11,7 +11,7 @@ ${background_banner_top_van_ban}                      //div[@id='section-banner-
 ${text_color_banner_top_van_ban}                      //div[@id='section-banner-top']/div[2]/div//p
 *** Test Cases ***
 Kiểm tra Lefmenu
-    [Tags]    page_builder_v2     page_builder_v2_05    retail    dev    staging    live
+    [Tags]    page_builder    page_builder_v2     page_builder_v2_05    retail    dev    staging    live
     Đi đến page builder
     Tắt toggle On/off Banner top, kiểm tra màn preview không hiển thị pattern
     Click button xem trước
@@ -25,7 +25,7 @@ Kiểm tra Lefmenu
     [Teardown]    close all browsers
 
 Kiểm tra Thiết lập Ban đầu + Bố cục Hình ảnh + Bố cục Văn bản
-    [Tags]    page_builder_v2     page_builder_v2_06    retail    dev    staging    live
+    [Tags]    page_builder    page_builder_v2     page_builder_v2_06    retail     dev    staging    live
     Đi đến page builder
     Click menu banner top
     Kiểm tra hiển thị toggle On/Off và Button Thay đổi

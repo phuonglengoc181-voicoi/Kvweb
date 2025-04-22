@@ -8,7 +8,7 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 Kiểm tra màu sắc và font chữ trong cài đặt chung
-    [Tags]    page_builder_v2     page_builder_v2_02    retail    fnb    salon    hotel    dev    staging    live
+    [Tags]    page_builder    page_builder_v2     page_builder_v2_02    retail    fnb    salon    hotel    dev    staging    live
     Đi đến page builder
     Chọn random 1 màu sắc trong cài đặt chung và lấy ra mã màu
     Chọn font chữ trong cài đặt chung và lấy ra tên font chữ
@@ -32,7 +32,7 @@ Kiểm tra màu sắc và font chữ trong cài đặt chung
     [Teardown]    close all browsers
 
 Kiểm tra thêm mới trang trong Cài đặt trang
-    [Tags]    page_builder_v2     page_builder_v2_03    retail    fnb    salon    hotel    dev    staging    live
+    [Tags]    page_builder    page_builder_v2     page_builder_v2_03    retail    fnb    salon    hotel    dev    staging    live
     Đi đến page builder
     Click button add thêm trang mới
     Kiểm tra giao diện ban đầu của popup Thêm trang mới
@@ -124,7 +124,7 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     ...    AND    close all browsers
 
 Kiểm tra Thêm trang mới trong Quản lý trang
-    [Tags]    page_builder_v2     page_builder_v2_04    retail    fnb    salon    hotel    dev    staging    live
+    [Tags]    page_builder    page_builder_v2     page_builder_v2_04    retail    fnb    salon    hotel    dev    staging    live
     Đi đến page builder
     Click dropdown-list quản lý trang
     Click vào Quản lý trang để sang màn Quản lý trang
