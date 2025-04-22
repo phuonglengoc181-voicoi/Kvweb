@@ -115,6 +115,9 @@ Sửa nội dung văn bản banner top
     ${text}                  generate random string      20    [LETTERS][NUMBERS]
     ${noi_dung}    set variable if     '${noi_dung}'!='random'      ${noi_dung}     ${text}
     set test variable           ${noi_dung}     ${noi_dung}
+    Press Keys      ${input_textbox_noi_dung_banner_top}      CTRL+a
+    sleep    0.5s
+    press keys    None    BACKSPACE
     wait element and input text    ${input_textbox_noi_dung_banner_top}    ${noi_dung}
 
 Nhập link đường dẫn không hợp lệ và kiểm tra hệ thống báo lỗi: "Đường dẫn không đúng định dạng"

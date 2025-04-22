@@ -35,7 +35,7 @@ Bật/Tắt đánh giá
     Kiểm tra có pattern đánh giá hiển thị trên website
     [Teardown]    close all browsers
 
-Thay đổi bố cục thư viện ảnh
+Thay đổi bố cục pattern đánh giá
     [Documentation]    chờ Nam fix id section_review4
 #    [Tags]    page_builder    danh_gia     danh_gia_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder

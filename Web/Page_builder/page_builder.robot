@@ -59,10 +59,10 @@ ${button_pb_subbanner_back}                     //*[text()='Banner phụ']/prece
 ${button_pb_chan_trang_back}                    //*[text()='Chân trang']/preceding-sibling::button
 ${button_pb_dich_vu_back}                       //*[text()='Dịch vụ']/preceding-sibling::button
 ${button_pb_introduction_back}                  //*[text()='Giới thiệu']/preceding-sibling::button
-${button_pb_productlist_back}                   //*[text()='Hàng hoá']/preceding-sibling::button
+${button_pb_productlist_back}                   //*[text()='Hàng hóa']/preceding-sibling::button
 ${button_pb_thuong_hieu_back}                   //*[text()='Thương hiệu']/preceding-sibling::button
 ${button_pb_nhom_hang_hoa_back}                 //*[text()='Nhóm hàng hoá']/preceding-sibling::button
-${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
+${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button[not(@disabled)]
 ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
 ${button_back_chon_bo_cuc}                      //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_pb_thu_vien_anh_back}                  //*[text()='Thư viện ảnh']/preceding-sibling::button
@@ -75,6 +75,7 @@ ${toggle_banner_top}                            //*[text()='Banner top']/ancesto
 ${xpath_banner_top_iframe_status_on}            //div[@id="section-banner-top"]/div[2]
 ${banner_top_in_iframe_pb_preview}              //div[@id="section-banner-top"]
 ${button_close_popup_chon_hinh_anh}             //*[text()='Chọn hình ảnh']/following-sibling::button
+${button_da_hieu_tren_popup_AI}                 //*[text()='Đã hiểu']
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -144,6 +145,9 @@ Kiểm tra Màn Xem trước hiển thị Banner top
     page should contain element    ${xpath_banner_top_iframe_status_on}
     unselect frame
 
+Click button đã hiểu trên popup AI
+    run keyword and ignore error    wait element and click    ${button_da_hieu_tren_popup_AI}
+
 Click menu đầu trang
     wait element and click           ${menu_dau_trang}
     wait until element is visible    ${button_pb_header_back}           30s
@@ -163,10 +167,12 @@ Click menu hàng hóa
 Click menu giới thiệu
     wait element and click           ${menu_gioi_thieu}
     wait until element is visible    ${button_pb_introduction_back}     30s
+    Click button đã hiểu trên popup AI
 
 Click menu dịch vụ
     wait element and click           ${menu_dich_vu}
     wait until element is visible    ${button_pb_dich_vu_back}          30s
+    Click button đã hiểu trên popup AI
 
 Click menu banner phụ
     wait element and click           ${menu_banner_phu}
@@ -183,6 +189,7 @@ Click menu thư viện ảnh
 Click menu đánh giá
     wait element and click           ${menu_danh_gia}
     wait until element is visible    ${button_pb_danh_gia_back}      30s
+    Click button đã hiểu trên popup AI
 
 Click menu bài viết
     wait element and click           ${menu_bai_viet}
@@ -208,7 +215,6 @@ Click button back trong phần chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
 
 Click button lưu nháp
-    sleep    1s
     ${check}    run keyword and return status    wait element and click           ${button_luu_nhap}
     run keyword if    ${check}      wait until element is visible        ${toast_luu_nhap_thanh_cong}    30s
     run keyword if    ${check}      wait until element is visible        ${title_cai_dat_chung}          30s

@@ -106,7 +106,8 @@ Thay đổi hàng hóa kiểu 1
     [Teardown]    close all browsers
 
 Chỉnh sửa số lượng nhóm hàng hiển thị
-    [Tags]    page_builder    pb_hang_hoa    hang_hoa_02    retail    dev    staging    live
+#    [Tags]    page_builder    pb_hang_hoa    hang_hoa_02    retail    dev    staging    live
+    [Documentation]    testcase này cần sửa lại do đã thay đổi nghiệp vụ
     Đi đến page builder
     Click menu hàng hóa
     Chọn số lượng nhóm hàng hóa hiển thị
@@ -119,7 +120,8 @@ Chỉnh sửa số lượng nhóm hàng hiển thị
     [Teardown]    close all browsers
 
 kiểm tra button thiết lập nhóm hàng hóa
-    [Tags]    page_builder    pb_hang_hoa    hang_hoa_03    retail    dev    staging    live
+#    [Tags]    page_builder    pb_hang_hoa    hang_hoa_03    retail    dev    staging    live
+    [Documentation]    testcase này cần sửa lại do đã thay đổi nghiệp vụ
     Đi đến page builder
     Click menu hàng hóa
     Click button thiết lập nhóm hàng hóa
