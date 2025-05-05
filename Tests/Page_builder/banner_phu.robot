@@ -4,6 +4,7 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/banner_phu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
+${anh_banner_phu_1_theme}                    //*[@alt="Banner phụ 1"]
 ${anh_banner_phu_1}                          (//div[contains(@id,"section-banner-extra")]//span/span)[1]/following-sibling::img
 ${anh_banner_phu_2}                          (//div[contains(@id,"section-banner-extra")]//span/span)[2]/following-sibling::img
 ${anh_banner_phu_3}                          (//div[contains(@id,"section-banner-extra")]//span/span)[3]/following-sibling::img
@@ -134,5 +135,6 @@ Kiểm tra hiển thị màu nền mới trên website
 
 Kiểm tra link hình ảnh banner phụ trên website giống với link ảnh trong page builder
     [Arguments]    ${link}
-    ${link_anh}    get element attribute          ${anh_banner_phu_1}     src
+    scroll element into view    ${anh_banner_phu_1_theme}
+    ${link_anh}    get element attribute          ${anh_banner_phu_1_theme}     src
     should contain    ${link_anh}     ${link}

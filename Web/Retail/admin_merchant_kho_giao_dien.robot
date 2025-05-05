@@ -12,7 +12,8 @@ Click theme chưa áp dụng đầu tiên trong kho giao diện
     wait element and click                  ${theme_chua_ap_dung_dau_tien}
 
 Click button xem thử
-    wait element and click                  ${button_xem_thu}
+    wait until element is visible           ${button_xem_thu}
+    click element at coordinates    ${button_xem_thu}    10    10      #button này phải click bằng tọa độ chứ click bằng JS ko ra
 
 Click button áp dụng giao diện
     wait element and click                  ${button_ap_dung_giao_dien}
@@ -260,7 +261,7 @@ Kiểm tra hiển thị đúng thông tin chi tiết ngành hàng phù hợp v�
 @{list_theme_spa_salon}       Sofia Spa       Xinh Spa         Spa Khai Tâm        Wellness Spa        Cream Spa       Renata Spa
 @{list_theme_nails_mi_salon}        Nails-Mi
 @{list_theme_hair_salon_salon}          30’Luxcut
-${button_xem_thu}                                   //button[text()="Xem thử"]
+${button_xem_thu}                                   //button[text()='Xem thử']
 ${menu_giao_dien_cua_hang}                          //*[text()="QUẢN LÝ CỬA HÀNG"]/following-sibling::div[1]//*[text()="Giao diện cửa hàng"]
 ${button_xem_thu_dau_tien}                          (//button[text()="Xem thử"])[1]
 ${theme_chua_ap_dung_dau_tien}                      (//button[text()="Xem thử"])[1]/parent::*/preceding-sibling::*

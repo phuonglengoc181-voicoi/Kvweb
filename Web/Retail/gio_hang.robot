@@ -28,8 +28,12 @@ Tích chọn hàng hóa mua trong giỏ hàng theo tên sản phẩm
     END
 
 Click mua hàng và kiểm tra hiển thị màn hình xác nhận đơn hàng
-    wait element and click      ${button_mua_hang}
-    wait for element to appear on page    ${title_xac_nhan_don_hang}
+    FOR    ${i}    IN RANGE    ${retry}
+        wait element and click      ${button_mua_hang}
+        ${check}    run keyword and return status    wait for element to appear on page    ${title_xac_nhan_don_hang}    5
+        exit for loop if   '${check}'=='True'
+        run keyword if     '${i}'=='4'    fail
+    END
 
 Xóa tất cả sản phẩm trong giỏ hàng
     wait element and click      ${checkbox_all_san_pham}

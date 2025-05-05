@@ -15,7 +15,7 @@ Kiểm tra có popup new feature và đóng popup
     run keyword and ignore error    Đóng popup new feature
 
 Đóng popup new feature
-    wait element and click    ${button_close_img-feature-release}
+    wait element and click    ${button_close_img-feature-release}    1s
 
 Kiểm tra nếu hiển thị tourguide xuất bản website thì click button hoàn thành để bỏ qua
     ${check}    run keyword and return status    page should contain element    ${tourguide_xuat_ban_website}
