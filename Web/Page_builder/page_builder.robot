@@ -94,6 +94,7 @@ Click màu sắc chủ đề đầu tiên
     wait element and click    ${mau_chu_de_dau_tien}
 
 Click button xem trước
+    wait until page finish loading
     wait element and click    ${button_xem_truoc}
 
 Click button xuất bản

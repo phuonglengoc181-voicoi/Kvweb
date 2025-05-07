@@ -16,6 +16,10 @@ Kho lưu trữ giao diện - Chưa có GD nào được add vào - Kiểm tra đ
     Click menu chỉnh sửa giao diện
     Xóa tất cả theme đang có trong kho lưu trữ giao diện
     Kiểm tra danh sách trống hiển thị đúng text note như design
+    Đặt theme làm giao diện chính theo tên theme    ${theme_tap_hoa_mini}
+    reload page
+    Kiểm tra giao diện đang sử dụng theo tên giao diện    ${theme_tap_hoa_mini}
+    Xóa tất cả theme đang có trong kho lưu trữ giao diện
     Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện            ${theme_name_dien_may_dunk}
     Kiểm tra đúng theme được add vào kho lưu trữ giao diện      ${theme_name_dien_may_dunk}
     Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện            ${theme_add_lan_2}
@@ -28,6 +32,7 @@ Kho lưu trữ giao diện - Có giao diện dc thêm vào
     Đi đến màn hình admin merchant
     Add tối đa 3 theme vào kho lưu trữ giao diện
     Kiểm tra không add được nhiều hơn 3 themes vào kho lưu trữ giao diện
+    Đóng popup cảnh báo chỉ có thể thêm tối đa 3 giao diện
     Click menu chỉnh sửa giao diện
     Click button xóa giao diện đầu tiên trong kho lưu trữ giao diện để hiển thị popup xóa (kiểm tra Click Xóa - Click Hủy - Click X)
     Xóa tất cả theme đang có trong kho lưu trữ giao diện
@@ -89,11 +94,13 @@ Màn chi tiết giao diện - Thêm giao diện vào Kho lưu trữ giao diện
     Đi đến màn hình admin merchant
     Click menu chỉnh sửa giao diện
     Xóa tất cả theme đang có trong kho lưu trữ giao diện
-    Đặt theme tạp hóa MINIMARK làm giao diện chính
-    Click menu chỉnh sửa giao diện
+    Đặt theme làm giao diện chính theo tên theme    ${theme_tap_hoa_mini}
+    reload page
     Kiểm tra giao diện đang sử dụng theo tên giao diện    ${theme_tap_hoa_mini}
     Xóa tất cả theme đang có trong kho lưu trữ giao diện
     Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện     ${theme_name_dien_may_dunk}
+    Click button đặt làm giao diện chính
+    Kiểm tra button Hủy trên popup đặt làm GD chính, Hủy thành công thao tác đặt làm GD chính và GD phụ ko trở thành GD chính
     Đặt làm giao diện chính
     Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)    ${theme_name_dien_may_dunk}    ${theme_tap_hoa_mini}
 
@@ -102,10 +109,11 @@ Màn chi tiết giao diện - Thêm giao diện vào Kho lưu trữ giao diện
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     Đặt làm giao diện chính
+    Kiểm tra Với màn Page Builder | Chỉnh sửa giao diện: Button CTA đổi thành “Áp dụng”
     switch window                       ${windows}[0]
     reload page
     wait until page finish loading
-    Kiểm tra giao diện đang sử dụng theo tên giao diện     ${theme_young_club}
+    Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)    ${theme_young_club}    ${theme_name_dien_may_dunk}
 
     Xóa tất cả theme đang có trong kho lưu trữ giao diện
     Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện     ${theme_name_dien_may_dunk}
@@ -118,12 +126,20 @@ Màn chi tiết giao diện - Thêm giao diện vào Kho lưu trữ giao diện
     switch window                       ${windows}[0]
     reload page
     wait until page finish loading
-    Kiểm tra giao diện đang sử dụng theo tên giao diện     ${theme_name_dien_may_dunk}
-#    [Teardown]    close all browsers
+    Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)     ${theme_name_dien_may_dunk}    ${theme_young_club}
+    [Teardown]    close all browsers
+
+Xem trước giao diện
+#    [Tags]     test_theme_new     test_theme_new_07    retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu chỉnh sửa giao diện
 
 *** Keywords ***
-Đặt theme tạp hóa MINIMARK làm giao diện chính
-    run keyword and ignore error    Tìm theo tên và thêm giao diện trong kho giao diện và kho lưu trữ    ${theme_tap_hoa_mini}
+Đặt theme làm giao diện chính theo tên theme
+    [Arguments]    ${theme_name}
+    ${check}    run keyword and return status    Kiểm tra giao diện đang sử dụng theo tên giao diện    ${theme_name}
+    run keyword if    ${check}    return from keyword
+    run keyword and ignore error    Tìm theo tên và thêm giao diện trong kho giao diện và kho lưu trữ    ${theme_name}
     run keyword and ignore error    Đặt làm giao diện chính
 
 

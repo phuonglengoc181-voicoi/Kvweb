@@ -10,7 +10,8 @@ Resource    ../../Web/Retail/admin_merchant_kho_giao_dien.robot
 ${text_hien_thi_khi_danh_sach_trong}                   //p[text()='Thêm nhiều giao diện để chỉnh sửa linh hoạt và có thể xuất bản bất cứ lúc nào']
 ${list_draft_theme}                                    //div[@id="list-draft-theme"]/div/div/div
 ${button_..._cua_theme_dau_tien}                       ((//div[@id="list-draft-theme"]/div/div)[1]//button)[1]
-${button_xoa_giao_dien}                                //button[text()='Xóa']
+${button_xoa_trong_button_...}                         //button[text()='Xem trước']/following-sibling::button[text()='Xóa']
+${button_xoa_giao_dien}                                //div[@aria-labelledby='customized-dialog-title']//button[text()='Xóa']
 ${button_huy_tren_popup}                               //button[text()='Hủy']
 ${button_X}                                            //p[contains(text(),'Xóa giao diện')]/following-sibling::button
 ${popup_xoa_giao_dien}                                 //p[contains(text(),'Xóa giao diện')]
@@ -20,6 +21,7 @@ ${toast_ap_dung_giao_dien_chinh_thanh_cong}            //p[text()='Áp dụng gi
 ${button_them_tren_theme_mau_trong_kho_giao_dien}      (//button[text()='Thêm'])[1]
 ${theme_dau_tien_co_btn_them_enable}                   (//button[text()='Thêm'])[1]/../../preceding-sibling::*
 ${popup_chi_them_toi_da_3_giao_dien}                   //p[text()='Bạn chỉ có thể thêm tối đa 3 giao diện']
+${button_close_popup_chi_them_toi_da_3_giao_dien}      //p[text()='Bạn chỉ có thể thêm tối đa 3 giao diện']/following-sibling::button
 ${xpath_theme_add_lastest}                             (//*[text()='Kho lưu trữ giao diện']/../following-sibling::div//p[@texttype="text16S"])[1]
 ${button_them_giao_dien}                               //button[text()='Thêm giao diện']
 ${ten_theme_trong_man_hình_chi_tiet_theme}             //button[text()='Thêm giao diện']/../../p[1]
@@ -67,28 +69,31 @@ Xóa theme đã được add trong kho lưu trữ giao diện
     [Arguments]    ${theme_name}=null
     run keyword if    '${theme_name}'!='null'    wait element and click    //div[@id="list-draft-theme"]//p[text()='${theme_name}']/../../following-sibling::div/div/button[1]
     run keyword if    '${theme_name}'=='null'    wait element and click    ${button_..._cua_theme_dau_tien}
-    wait element and click    ${button_xoa_giao_dien}
+    wait element and click    ${button_xoa_trong_button_...}
     wait until element is visible    ${popup_xoa_giao_dien}
     Wait Until Keyword Succeeds    10x    1s    wait element and click    ${button_xoa_giao_dien}
     wait until element is visible    ${toast_xoa_giao_dien_thanh_cong}
+    wait until page does not contain element    ${toast_xoa_giao_dien_thanh_cong}
 
 Click button xóa giao diện đầu tiên trong kho lưu trữ giao diện để hiển thị popup xóa (kiểm tra Click Xóa - Click Hủy - Click X)
     wait element and click    ${button_..._cua_theme_dau_tien}
-    wait element and click    ${button_xoa_giao_dien}
+    wait element and click    ${button_xoa_trong_button_...}
     wait until element is visible    ${popup_xoa_giao_dien}
     wait element and click    ${button_huy_tren_popup}
     page should not contain element    ${popup_xoa_giao_dien}
+
     wait element and click    ${button_..._cua_theme_dau_tien}
-    wait element and click    ${button_xoa_giao_dien}
+    wait element and click    ${button_xoa_trong_button_...}
     wait until element is visible    ${popup_xoa_giao_dien}
-    wait element and click    ${button_xoa_giao_dien}
     wait element and click    ${button_X}
     page should not contain element    ${popup_xoa_giao_dien}
+
     wait element and click    ${button_..._cua_theme_dau_tien}
-    wait element and click    ${button_xoa_giao_dien}
+    wait element and click    ${button_xoa_trong_button_...}
     wait until element is visible    ${popup_xoa_giao_dien}
     wait element and click    ${button_xoa_giao_dien}
     page should contain element    ${toast_xoa_giao_dien_thanh_cong}
+    wait until page does not contain element    ${toast_xoa_giao_dien_thanh_cong}
 
 Add tối đa 3 theme vào kho lưu trữ giao diện
     FOR    ${i}    IN RANGE    3
@@ -104,6 +109,10 @@ Kiểm tra không add được nhiều hơn 3 themes vào kho lưu trữ giao di
     Click menu kho giao diện
     wait element and click         ${button_them_tren_theme_mau_trong_kho_giao_dien}
     page should contain element    ${popup_chi_them_toi_da_3_giao_dien}
+
+Đóng popup cảnh báo chỉ có thể thêm tối đa 3 giao diện
+    wait element and click      ${button_close_popup_chi_them_toi_da_3_giao_dien}
+    wait until page does not contain element    ${popup_chi_them_toi_da_3_giao_dien}
 
 Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện
     [Arguments]    ${theme_name}
@@ -186,6 +195,9 @@ Click button Đóng để close popup "Thêm giao diện mới thành công"
     wait element and click    ${button_xac_nhan}
     wait until element is visible    ${toast_ap_dung_giao_dien_chinh_thanh_cong}
 
+Click button đặt làm giao diện chính
+    wait element and click    ${button_dat_lam_giao_dien_chinh}
+
 Click button chỉnh sửa theo tên giao diện
     [Arguments]    ${theme_name}
     wait element and click    //p[text()='${theme_name}']/../../following-sibling::div//button[text()='Chỉnh sửa']
@@ -204,7 +216,13 @@ Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí 
     should be equal    ${theme_phu_1}    ${theme_xuong_lam_theme_phu}
 
 Kiểm tra Với màn Page Builder | Chỉnh sửa giao diện: Button CTA đổi thành “Áp dụng”
-
+    reload page
+    wait until page finish loading
+    wait until page contains element    ${button_ap_dung}
 
 Kiểm tra Với màn “Xem trước”: Button CTA đổi thành “Đang là giao diện chính” & disable
     wait until page contains element    ${button_dang_la_gd_chinh_disabled}
+
+Kiểm tra button Hủy trên popup đặt làm GD chính, Hủy thành công thao tác đặt làm GD chính và GD phụ ko trở thành GD chính
+    wait element and click    ${button_huy_tren_popup}
+    page should not contain element    ${popup_dat_lam_giao_dien_chinh}
