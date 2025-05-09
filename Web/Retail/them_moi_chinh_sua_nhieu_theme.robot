@@ -226,3 +226,19 @@ Kiểm tra Với màn “Xem trước”: Button CTA đổi thành “Đang là 
 Kiểm tra button Hủy trên popup đặt làm GD chính, Hủy thành công thao tác đặt làm GD chính và GD phụ ko trở thành GD chính
     wait element and click    ${button_huy_tren_popup}
     page should not contain element    ${popup_dat_lam_giao_dien_chinh}
+
+Tìm theo tên và click xem thử giao diện trong menu Kho giao diện
+    [Arguments]    ${theme_name}
+    Click menu kho giao diện
+    FOR    ${i}    IN RANGE    6
+        ${n}    evaluate    ${i} + 1
+        wait element and click     //div[@role="tablist"]/button[${n}]
+        ${check}    run keyword and return status    scroll element into view    //p[text()='${theme_name}']
+        run keyword if    ${check}    wait element and click    //p[text()='${theme_name}']/../../../../following-sibling::div//button[@btntype='outlined']
+        exit for loop if    ${check}
+    END
+
+Kiểm tra đang ở màn xem thử theme
+    wait until page finish loading
+    wait until page contains element    ${button_them_giao_dien}
+    wait until page contains element    ${iframe_pb_preview}

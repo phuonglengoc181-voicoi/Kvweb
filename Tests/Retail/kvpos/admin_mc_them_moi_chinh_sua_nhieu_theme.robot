@@ -130,9 +130,14 @@ Màn chi tiết giao diện - Thêm giao diện vào Kho lưu trữ giao diện
     [Teardown]    close all browsers
 
 Xem trước giao diện
-#    [Tags]     test_theme_new     test_theme_new_07    retail    dev    staging    live
+    [Tags]     test_theme_new     test_theme_new_07    retail    dev    staging    live
     Đi đến màn hình admin merchant
-    Click menu chỉnh sửa giao diện
+    Click menu kho giao diện
+    Tìm theo tên và click xem thử giao diện trong menu Kho giao diện    ${theme_name_dien_may_dunk}
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra đang ở màn xem thử theme
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Đặt theme làm giao diện chính theo tên theme
