@@ -19,12 +19,13 @@ ${URL}                      https://api-man.kvpos.com:8443
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            1
-${RETAILER_NAME}            devkvwebretailtestauto
+${RETAILER_NAME}            quetester1
 ${retailer_id}              8321
 ${api_gateway_url}          https://gateway.dev-kiotvietweb.fun/api
 ${URL_ADMIN_MERCHANT}       https://admin.dev-kiotvietweb.fun
 ${merchant_name}            quetester1
 ${platform}                 retail
 ${api_gateway_kvw}          https://gateway.dev-kiotvietweb.fun/api
+${api_sale_url}             https://api-sale.kvpos.com:8443/api
 #web
 ${header_pattern}                               //div[@id='header-pattern']

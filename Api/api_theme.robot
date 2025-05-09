@@ -51,8 +51,9 @@ Get theme info
 
 Get current theme id
     ${response}  Get theme info
-    ${current_theme_id}    get value from json    ${response.json()}      $..current_theme_id
-    ${current_theme_id}    set variable    ${current_theme_id}[0]
+    ${current_theme_id_retail}    get value from json    ${response.json()}      $..current_theme_id
+    ${current_theme_id_fnb}    run keyword if    '${platform}'=='fnb'    get value from json    ${response.json()}      $..current_theme_id_weborder
+    ${current_theme_id}    Run Keyword If    '${platform}'=='fnb'    Set Variable        ${current_theme_id_fnb}[0]      ELSE      Set Variable    ${current_theme_id_retail}[0]
     [Return]    ${current_theme_id}
 
 Get current theme code
@@ -62,3 +63,19 @@ Get current theme code
     ${theme_code}    get value from json    ${response.json()}      $.themes.v2[?(@._id=="${current_theme_id}")].code
     ${theme_code}    set variable    ${theme_code}[0]
     [Return]    ${theme_code}
+
+Get thông tin giao diện mới nhất trong page builder
+    ${header}    Create Dictionary    Authorization=${bearertoken}    Accept=application/json, text/plain, */*
+    Create Session    lolo    ${api_gateway_url}         verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    RequestsLibrary.Get Request    lolo    /v2/page-builder/themes    headers=${header}
+    Log   ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Get thông tin themes trong kho lưu trữ giao diện page builder
+    ${header}    Create Dictionary    Authorization=${bearertoken}    Accept=application/json, text/plain, */*
+    Create Session    lolo    ${api_gateway_url}         verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    RequestsLibrary.Get Request    lolo    /v2/page-builder/storage    headers=${header}
+    Log   ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}

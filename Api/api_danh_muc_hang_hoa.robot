@@ -69,9 +69,19 @@ Tạo hàng hoá KV trên trang Danh mục qua API
 
 Lấy thông tin hàng hóa KV
     [Arguments]    ${search_key}
+#    ${search_key}    Evaluate    urllib.parse.quote('''${search_key}''')    urllib
     ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${search_key}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     [Return]    ${resp}
+
+Lấy mã hàng hóa trên KV theo tên hàng hóa
+    [Arguments]    ${ten_hh}
+    ${resp}    Lấy thông tin hàng hóa KV      ${ten_hh}
+    ${ma_hh}    get value from json    ${resp}    $..MasterProductAttrCode
+    run keyword if    ${ma_hh}    return from keyword   ${ma_hh}[0]    #nếu ${ma_hh} ko rỗng sẽ trả ra giá trị true -> return
+    ${ma_hh}    get value from json    ${resp}    $..Code    #vì api trên trả ra ${resp} là một dict (tức response JSON đã được parse sẵn), nên ko cần gọi .json() nữa
+    ${ma_hh}    set variable    ${ma_hh}[0]
+    [Return]    ${ma_hh}
 
 Delete product thr API
     [Arguments]    ${input_prd_code}
@@ -223,3 +233,19 @@ Lấy thông tin tồn kho hh KV qua API
     ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
 #   run keyword if    '${ton_kho}'=='0'    run keyword and warn on failure     Hàng hóa có tồn bằng 0
     Return From Keyword     ${ton_kho}
+
+Lấy id hàng hóa trên KV
+    [Arguments]    ${input_product}
+    ${resp1}   Get product kv Info thr API    ${input_product}
+    ${id_sp_KV}        Get Value From Json    ${resp1.json()}   $..Data[?(@.Code=="${input_product}")].Id
+    ${id_sp_KV}    set variable if      ${id_sp_KV}      ${id_sp_KV}[0]     0
+    run keyword if     '${id_sp_KV}'=='0'    fail    Không có ID sản phẩm
+    set test variable    ${id_sp_KV}    ${id_sp_KV}
+    [Return]    ${id_sp_KV}
+
+Lấy giá hàng hóa trên KV
+    [Arguments]     ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${gia_sp_kv}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
+    set test variable    ${gia_sp_kv}   ${gia_sp_kv}[0]
+    [Return]    ${gia_sp_kv}

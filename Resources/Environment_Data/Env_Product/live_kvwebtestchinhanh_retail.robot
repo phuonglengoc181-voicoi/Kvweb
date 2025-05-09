@@ -41,6 +41,7 @@ ${api_gateway_url}          https://gateway.kiotvietweb.vn/api
 ${api_gateway_kvw}          https://gateway.kiotvietweb.vn/api
 ${merchant_name}            kvwebtestchinhanh
 ${platform}                 retail
+${api_sale_url}             https://api-sale.kiotviet.vn/api
 
 #web
 ${header_pattern}           //div[@id='header-pattern']
