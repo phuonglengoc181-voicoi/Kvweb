@@ -208,15 +208,6 @@ Kiểm tra website mở trong tab mới, hiển thị đúng màu sắc và font
     Kiểm tra màu sắc header trên theme giống với màu sắc chủ đề đã chọn    ${background_color}
     Kiểm tra font chữ trên theme giống với font đã chọn                    ${font_name}
 
-Kiểm tra link trên popup áp dụng thành công đã được sao chép
-    #Paste URL in Address Bar
-    Press Keys    NONE    CTRL+L    # Chọn thanh địa chỉ
-    Press Keys    NONE    CTRL+V    # Dán URL từ clipboard
-    Press Keys    NONE    ENTER     # Nhấn Enter để truy cập
-    wait until page finish loading
-    ${current_url}    get current url
-    should contain    ${current_url}    ${website}
-
 KIểm tra website mở trong tab mới, hiển thị đúng nội dung vừa thiết lập thêm trang con
     [Arguments]    ${ten_trang}
     page should contain element    //a[@rel="noreferrer"]/p[text()='${ten_trang}']

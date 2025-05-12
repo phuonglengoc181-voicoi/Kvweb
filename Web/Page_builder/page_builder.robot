@@ -61,7 +61,7 @@ ${button_pb_dich_vu_back}                       //*[text()='Dịch vụ']/preced
 ${button_pb_introduction_back}                  //*[text()='Giới thiệu']/preceding-sibling::button
 ${button_pb_productlist_back}                   //*[text()='Hàng hóa']/preceding-sibling::button
 ${button_pb_thuong_hieu_back}                   //*[text()='Thương hiệu']/preceding-sibling::button
-${button_pb_nhom_hang_hoa_back}                 //*[text()='Nhóm hàng hoá']/preceding-sibling::button
+${button_pb_nhom_hang_hoa_back}                 //*[text()='Nhóm hàng hóa']/preceding-sibling::button
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button[not(@disabled)]
 ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
 ${button_back_chon_bo_cuc}                      //*[text()='Chọn bố cục']/preceding-sibling::button
@@ -76,6 +76,10 @@ ${xpath_banner_top_iframe_status_on}            //div[@id="section-banner-top"]/
 ${banner_top_in_iframe_pb_preview}              //div[@id="section-banner-top"]
 ${button_close_popup_chon_hinh_anh}             //*[text()='Chọn hình ảnh']/following-sibling::button
 ${button_da_hieu_tren_popup_AI}                 //*[text()='Đã hiểu']
+${popup_thay_doi_cua_ban_chua_duoc_luu}         //*[text()='Thay đổi của bạn chưa được lưu']
+${button_thoat_ma_khong_luu}                    //*[text()='Thoát mà không lưu']
+${button_luu_ban_nhap}                          //*[text()='Lưu bản nháp']
+${button_X_dong_popup}                          //*[text()='Thay đổi của bạn chưa được lưu']/following-sibling::button
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -261,6 +265,9 @@ Kiểm tra tính năng xem trước có hoạt động
 Click button tiếp tục chỉnh sửa
     wait element and click    ${button_tiep_tuc_chinh_sua}
 
+Kiểm tra màn hình preview hiển thị fullwidth
+    page should contain element    ${iframe_pb_preview_fullwidth}
+
 Kiểm tra màn hình quay về màn thiết lập ban đầu khi click button tiếp tục chỉnh sửa
     page should contain element    ${iframe_pb_preview_fixwidth}
 
@@ -398,6 +405,34 @@ Xóa điều hướng
     wait until element is visible       ${popup_xoa_dieu_huong}
     wait element and click              ${button_xoa_tren_popup_dieu_huong}
     wait until element is not visible   //p[text()='Menu điều hướng']/parent::div/parent::div/following-sibling::div//p[text()='${ten_dieu_huong}']
+
+Kiểm tra hiển thị popup "Thay đổi của bạn chưa được lưu" khi click button back
+    page should contain element    ${popup_thay_doi_cua_ban_chua_duoc_luu}
+    page should contain element    ${button_thoat_ma_khong_luu}
+    page should contain element    ${button_luu_ban_nhap}
+
+Ấn button X đóng popup và kiểm tra Popup sẽ đóng lại, các thiết lập được giữ nguyên
+    wait element and click    ${button_X_dong_popup}
+    wait until element is not visible    ${popup_thay_doi_cua_ban_chua_duoc_luu}
+
+Ấn button Thoát mà không lưu và kiểm tra các thiết lập được hủy bỏ
+    wait element and click    ${button_thoat_ma_khong_luu}
+    wait until element is not visible    ${popup_thay_doi_cua_ban_chua_duoc_luu}
+    wait until element is visible    ${title_cai_dat_chung}
+
+Ấn vào Button Lưu nháp và kiểm tra hiển thị toast Lưu Nháp thành công
+    wait element and click    ${button_luu_ban_nhap}
+    wait until element is visible        ${toast_luu_nhap_thanh_cong}    30s
+    wait until element is visible        ${title_cai_dat_chung}          30s
+
+Kiểm tra link trên popup áp dụng thành công đã được sao chép
+    #Paste URL in Address Bar
+    Press Keys    NONE    CTRL+L    # Chọn thanh địa chỉ
+    Press Keys    NONE    CTRL+V    # Dán URL từ clipboard
+    Press Keys    NONE    ENTER     # Nhấn Enter để truy cập
+    wait until page finish loading
+    ${current_url}    get current url
+    should contain    ${current_url}    ${website}
 
 *** Variables ***
 ${title_menu_dieu_huong}                                    //p[text()='Menu điều hướng']

@@ -10,7 +10,7 @@ ${toggle_bat_tat_nhom_hang_hoa}                 //p[text()='Nhóm hàng hóa']/p
 ${toggle_nhom_hang_hoa_in_menu}                 //p[text()='Nhóm hàng hoá']/parent::div/following-sibling::span
 ${toast_thao_tac_thanh_cong}                    //p[text()='Thao tác thành công']
 ${button_bat_noi_dung}                          //*[text()='Bật nội dung']
-${button_thiet_lap_nhom_hang_hoa}               //button[text()=' Thiết lập nhóm hàng hoá']
+${button_thiet_lap_nhom_hang_hoa}               //button[text()='Thiết lập nhóm hàng hóa']
 ${dropdown_button_chon_mau_nen}                 //p[text()='Màu nền']/following-sibling::div//button
 ${button_chon_mau}                              //p[text()='Màu nền']/parent::div/following-sibling::div//button
 ${background_color}                             //div[@class="rcp-saturation"]
@@ -23,6 +23,12 @@ ${anh_unsplash_1}                               (//div[contains(@id,'unsplash')]
 ${button_su_dung_anh}                           //button[text()='Sử dụng ảnh']
 ${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
 ${button_luu}                                   //*[text()='Lưu']
+${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
+${button_bo_cuc_loai_1}                         //*[text()='Bố cục loại 1']
+${button_bo_cuc_loai_2}                         //*[text()='Bố cục loại 2']
+${nhom_hh_thu_2_trong_left_menu}                //*[text()='Danh sách nhóm hàng']/following-sibling::div[2]/div[2]
+${button_chon_anh_trong_nhom_hh_thu_2}          //*[text()='Danh sách nhóm hàng']/following-sibling::div[2]/div[2]//button[text()='Chọn ảnh']
+
 *** Keywords ***
 Click button back nhóm hàng hóa
     wait element and click    ${button_pb_nhom_hang_hoa_back}
@@ -79,3 +85,28 @@ Thay ảnh nhóm hàng hóa đầu tiên bằng ảnh trong kho ảnh mẫu
 Lấy link hình ảnh nhóm hàng hóa đầu tiên trong page builder
     ${link}     get element attribute    ${anh_avar_nhom_hang_1}     src
     set test variable       ${link}      ${link}
+
+Click button thay đổi bố cục
+    wait element and click    ${button_thay_doi_bo_cuc_hien_thi}
+
+Kiểm tra hiển thị danh sách 2 kiểu bố cục
+    wait until page contains element    ${button_bo_cuc_loai_1}
+    wait until page contains element    ${button_bo_cuc_loai_2}
+
+Click chọn bố cục nhóm hàng hóa loại 1
+    wait element and click    ${button_bo_cuc_loai_1}
+
+Click chọn bố cục nhóm hàng hóa loại 2
+    wait element and click    ${button_bo_cuc_loai_2}
+
+Click vào danh mục nhóm hàng hóa bất kỳ hiển thị ra button Chọn ảnh
+    [Documentation]    click vào nhóm hh thứ 2 vì nhóm đầu tiên mặc định show button chọn ảnh
+    ${property_value}    Get CSS Property Value    ${button_chon_anh_trong_nhom_hh_thu_2}    visibility
+    should be equal   ${property_value}    hidden
+    wait element and click    ${nhom_hh_thu_2_trong_left_menu}
+    page should contain element    ${button_chon_anh_trong_nhom_hh_thu_2}
+    ${property_value}    Get CSS Property Value    ${button_chon_anh_trong_nhom_hh_thu_2}    visibility
+    should be equal   ${property_value}    visible
+
+Click button chọn ảnh vừa hiển thị
+    wait element and click    ${button_chon_anh_trong_nhom_hh_thu_2}

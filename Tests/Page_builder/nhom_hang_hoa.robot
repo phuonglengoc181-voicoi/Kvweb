@@ -9,6 +9,8 @@ ${parttern_nhom_hang_hoa_theme}             //p[text()='Nhóm hàng hoá']
 ${background_color_nhom_hang_hoa_theme}     (//div[@id="section_catalog1"]/div)[last()]
 ${text_gioi_thieu_danh_sach_nhom_hang}      //p[text()='Tùy chỉnh hiển thị nhóm hàng lên website theo nhu cầu của bạn']
 ${anh_avar_nhom_hang_1_tren_website}        //div[contains(@class,'catalog-desktop')]/div/div[1]//img
+${nhom_hh_loai_1_preview}                       //*[@data-section-name="Catalog1"]
+${nhom_hh_loai_2_preview}                       //*[@data-section-name="Catalog2"]
 *** Test Cases ***
 Bật/Tắt nhóm hàng hóa
 #    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_01    retail    dev    staging    live
@@ -100,7 +102,57 @@ Thay ảnh nhóm hàng hóa
     Kiểm tra link hình ảnh nhóm hàng hóa đầu tiên trên website giống với link ảnh trong page builder    ${link}
     [Teardown]    close all browsers
 
+Testcase nhóm hàng hóa
+    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_05    retail    dev    staging    live
+    Đi đến page builder
+    Click menu nhóm hàng hóa
+    Click button thay đổi bố cục
+    Kiểm tra hiển thị danh sách 2 kiểu bố cục
+    Click chọn bố cục nhóm hàng hóa loại 1
+    select frame    ${iframe_pb_preview}
+    Kiểm tra hiển thị đúng bố cục ở màn preview khi chọn bố cục    ${nhom_hh_loai_1_preview}
+    unselect frame
+    Click chọn bố cục nhóm hàng hóa loại 2
+    select frame    ${iframe_pb_preview}
+    Kiểm tra hiển thị đúng bố cục ở màn preview khi chọn bố cục    ${nhom_hh_loai_2_preview}
+    unselect frame
+    Click button back trong phần chọn bố cục
+    Click vào danh mục nhóm hàng hóa bất kỳ hiển thị ra button Chọn ảnh
+    Click button chọn ảnh vừa hiển thị
+    Kiểm tra hiển thị popup Chọn hình ảnh có đủ các tab và button Tải ảnh
+    Tắt popup Chọn hình ảnh
+    Click button thiết lập nhóm hàng hóa
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra khi click button thiết lập nhóm hàng hóa sẽ mở thêm tab Danh sách nhóm hàng
+    switch window                       ${windows}[0]
+    Click button back nhóm hàng hóa
+    Kiểm tra hiển thị popup "Thay đổi của bạn chưa được lưu" khi click button back
+    Ấn button X đóng popup và kiểm tra Popup sẽ đóng lại, các thiết lập được giữ nguyên
+    Click button back nhóm hàng hóa
+    Ấn button Thoát mà không lưu và kiểm tra các thiết lập được hủy bỏ
+
+    Click menu nhóm hàng hóa
+    Click button xem trước
+    Kiểm tra màn hình preview hiển thị fullwidth
+    Click button tiếp tục chỉnh sửa
+    Kiểm tra màn hình quay về màn thiết lập ban đầu khi click button tiếp tục chỉnh sửa
+
+    Click button áp dụng trong page builder
+    Kiểm tra hiển thị poppup Áp dụng thành công kèm button Xem website
+    Kiểm tra hiển thị link website trong popup
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[0]
+    Click button sao chép
+    Switch Window    NEW
+    Kiểm tra link trên popup áp dụng thành công đã được sao chép
+    [Teardown]    close all browsers
 *** Keywords ***
+Kiểm tra hiển thị đúng bố cục ở màn preview khi chọn bố cục
+    [Arguments]    ${bo_cuc}
+    page should contain element    ${bo_cuc}
+
 Kiểm tra link hình ảnh nhóm hàng hóa đầu tiên trên website giống với link ảnh trong page builder
     [Arguments]    ${link}
     ${link_anh}     get element attribute    ${anh_avar_nhom_hang_1_tren_website}     src
