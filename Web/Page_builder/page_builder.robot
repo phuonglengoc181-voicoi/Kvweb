@@ -23,6 +23,7 @@ ${menu_banner_chinh}                            //*[text()='Banner chính']
 ${menu_dich_vu}                                 //*[text()='Dịch vụ']
 ${menu_nhom_hang_hoa}                           //*[text()='Nhóm hàng hóa']
 ${menu_hang_hoa}                                //*[text()='Hàng hóa']
+${menu_hang_hoa_noi_bat}                        //*[text()='Hàng hóa nổi bật']
 ${menu_gioi_thieu}                              //*[text()='Giới thiệu']
 ${menu_banner_phu}                              //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}                        //*[text()='Logo thương hiệu']
@@ -60,6 +61,7 @@ ${button_pb_chan_trang_back}                    //*[text()='Chân trang']/preced
 ${button_pb_dich_vu_back}                       //*[text()='Dịch vụ']/preceding-sibling::button
 ${button_pb_introduction_back}                  //*[text()='Giới thiệu']/preceding-sibling::button
 ${button_pb_productlist_back}                   //*[text()='Hàng hóa']/preceding-sibling::button
+${button_pb_featuredproduct_back}               //*[text()='Hàng hóa nổi bật']/preceding-sibling::button
 ${button_pb_thuong_hieu_back}                   //*[text()='Thương hiệu']/preceding-sibling::button
 ${button_pb_nhom_hang_hoa_back}                 //*[text()='Nhóm hàng hóa']/preceding-sibling::button
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button[not(@disabled)]
@@ -168,6 +170,10 @@ Click menu nhóm hàng hóa
 Click menu hàng hóa
     wait element and click           ${menu_hang_hoa}
     wait until element is visible    ${button_pb_productlist_back}      30s
+
+Click menu hàng hóa nổi bật
+    wait element and click           ${menu_hang_hoa_noi_bat}
+    wait until element is visible    ${button_pb_featuredproduct_back}      30s
 
 Click menu giới thiệu
     wait element and click           ${menu_gioi_thieu}

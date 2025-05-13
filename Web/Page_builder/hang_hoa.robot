@@ -33,14 +33,6 @@ Chọn bố cục hiển thị là nhóm hàng hóa 6
     run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${nhom_hh_6}
 
-Chọn bố cục hiển thị là nhóm hàng hóa 7
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
-    wait element and click    ${nhom_hh_7}
-
-Chọn bố cục hiển thị là nhóm hàng hóa 8
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
-    wait element and click    ${nhom_hh_8}
-
 Chọn số lượng nhóm hàng hóa hiển thị
     [Arguments]    ${so_luong}=random
     ${random}    Evaluate          random.sample((5, 10, 15), 1)    random
@@ -64,7 +56,5 @@ ${nhom_hh_3}                                    //*[text()='Nhóm hàng hóa 3']
 ${nhom_hh_4}                                    //*[text()='Nhóm hàng hóa 4']
 ${nhom_hh_5}                                    //*[text()='Nhóm hàng hóa 5']
 ${nhom_hh_6}                                    //*[text()='Nhóm hàng hóa 6']
-${nhom_hh_7}                                    //*[text()='Nhóm hàng hóa 7']
-${nhom_hh_8}                                    //*[text()='Nhóm hàng hóa 8']
 ${sl_hien_thi}                                  //div[contains(text(),'nhóm hàng')]
 ${title_chon_bo_cuc}                            //p[text()='Chọn bố cục']

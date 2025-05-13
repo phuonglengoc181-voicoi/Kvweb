@@ -7,8 +7,7 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 Thay đổi hàng hóa kiểu 1
-    [Documentation]    chờ FE update id theo section trên theme
-#    [Tags]    page_builder    pb_hang_hoa    hang_hoa_01    retail    dev    staging    live
+    [Tags]    page_builder    pb_hang_hoa    hang_hoa_01    retail    dev    staging    live
     Đi đến page builder
     Click menu hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 1
@@ -79,30 +78,6 @@ Thay đổi hàng hóa kiểu 1
     @{windows}                          get window handles
     switch window                       ${windows}[6]
     Kiểm tra website hiển thị bố cục hàng hóa kiểu 6
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-
-    Click menu hàng hóa
-    Chọn bố cục hiển thị là nhóm hàng hóa 7
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[7]
-    Kiểm tra website hiển thị bố cục hàng hóa kiểu 7
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-
-    Click menu hàng hóa
-    Chọn bố cục hiển thị là nhóm hàng hóa 8
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[8]
-    Kiểm tra website hiển thị bố cục hàng hóa kiểu 8
     [Teardown]    close all browsers
 
 Chỉnh sửa số lượng nhóm hàng hiển thị
@@ -167,24 +142,13 @@ Kiểm tra website hiển thị bố cục hàng hóa kiểu 6
     wait until page finish loading
     page should contain element         ${section_hh_kieu_6}
 
-Kiểm tra website hiển thị bố cục hàng hóa kiểu 7
-    wait until page finish loading
-    page should contain element         ${section_hh_kieu_7}
-
-Kiểm tra website hiển thị bố cục hàng hóa kiểu 8
-    wait until page finish loading
-    page should contain element         ${section_hh_kieu_8}
-
 *** Variables ***
-${ten_nhom_hh}                  Bàn Phím Laptop
-${section_hh_kieu_1}            //div[@id='section-product-list-1']
-${section_hh_kieu_2}            //div[@id='section-product-list-2']
-${section_hh_kieu_3}            //div[@id='section-product-list-3']
-${section_hh_kieu_4}            //div[@id='section-product-list-4']
-${section_hh_kieu_5}            //div[@id='section-product-list-5']
-${section_hh_kieu_6}            //div[@id='section-product-list-6']
-${section_hh_kieu_7}            //div[@id='section-product-list-7']
-${section_hh_kieu_8}            //div[@id='section-product-list-8']
+${section_hh_kieu_1}            //div[@data-section-name="ProductList3"]
+${section_hh_kieu_2}            //div[@data-section-name="ProductList1"]
+${section_hh_kieu_3}            //div[@data-section-name="ProductList2"]
+${section_hh_kieu_4}            //div[@data-section-name="ProductList4"]
+${section_hh_kieu_5}            //div[@data-section-name="ProductList7"]
+${section_hh_kieu_6}            //div[@data-section-name="ProductList8"]
 ${nhom_hh_so_5}                 //div[@id='productList-4']
 ${nhom_hh_so_6}                 //div[@id='productList-5']
 ${nhom_hh_so_11}                //div[@id='productList-10']
