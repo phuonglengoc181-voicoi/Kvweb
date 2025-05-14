@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123
+${password}                 Kiotviet123456
 ${iframe}                   //iframe[contains(@src,"admin.stg")]
 
 #GA
@@ -27,7 +27,7 @@ ${URL_ADMIN_MERCHANT}       https://admin.stg-kiotvietweb.fun
 ${ENV_SRC}                  env=staging
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123
+${USER_PASSWORD}            Kiotviet123456
 ${RETAILER_NAME}            onboardingwebretail
 ${retailer_id}              14068
 ${api_gateway_url}          https://gateway.stg-kiotvietweb.fun/api
