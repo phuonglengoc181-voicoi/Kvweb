@@ -85,7 +85,7 @@ ${button_hien_thi}                                  //button[text()="Hiển th�
 ${button_an}                                        //button[text()="Ẩn"]
 ${toast_nhom_hang_da_an_tren_website}               //*[contains(text(),"đã ẩn trên website")]
 ${toast_nhom_hang_da_hien_thi_tren_website}         //*[contains(text(),"đã hiển thị trên website")]
-${title_gioi_thieu_popup_dieu_chinh_thu_tu}         //*[text()="Di chuyển lên, di chuyển xuống hoặc kéo thả để sắp xếp thứ tự nhóm hàng hiển thị lên website"]
+${title_gioi_thieu_popup_dieu_chinh_thu_tu}         //*[contains(text(),"Thứ tự sắp xếp ở đây sẽ hiển thị trên menu danh mục của website")]
 ${ten_nhom_hang_dau_tien_trong_bang}                (//tbody/tr[1]//div[@aria-label])[1]/p
 ${button_luu_thay_doi}                              //button[text()="Lưu thay đổi"]
 ${toast_luu_thay_doi_thanh_cong}                    //*[text()='Lưu thay đổi thành công']

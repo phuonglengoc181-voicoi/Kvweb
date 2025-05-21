@@ -2,12 +2,14 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
-${button_pb_nhom_hang_hoa_back}                 //*[text()='Nhóm hàng hoá']/preceding-sibling::button
+${parttern_nhom_hang_hoa_theme_on}              //div[contains(@data-section-name,'Catalog') and @data-section-active="true"]
+${parttern_nhom_hang_hoa_theme_off}             //div[contains(@data-section-name,'Catalog') and @data-section-active="false"]
+${button_pb_nhom_hang_hoa_back}                 //*[text()='Nhóm hàng hóa']/preceding-sibling::button
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
-${tooltip_bat_noi_dung_nhom_hang_hoa}           //p[text()='Nhóm hàng hóa']/parent::span/parent::div/parent::div/following-sibling::div/div[@aria-label="Bật nội dung"]
 ${toggle_bat_tat_nhom_hang_hoa}                 //p[text()='Nhóm hàng hóa']/parent::span/parent::div/parent::div/following-sibling::div
-${toggle_nhom_hang_hoa_in_menu}                 //p[text()='Nhóm hàng hoá']/parent::div/following-sibling::span
+${toggle_nhom_hang_hoa_in_menu}                 //p[text()='Nhóm hàng hóa']/parent::div/following-sibling::span
 ${toast_thao_tac_thanh_cong}                    //p[text()='Thao tác thành công']
 ${button_bat_noi_dung}                          //*[text()='Bật nội dung']
 ${button_thiet_lap_nhom_hang_hoa}               //button[text()='Thiết lập nhóm hàng hóa']
@@ -42,7 +44,9 @@ Click button thiết lập nhóm hàng hóa
     wait element and click          ${button_thiet_lap_nhom_hang_hoa}
 
 Bật nhóm hàng hóa tại màn hình cài đặt nội dung page builder
-    ${check}    run keyword and return status    page should contain element    ${tooltip_bat_noi_dung_nhom_hang_hoa}
+    select frame    ${iframe_pb_preview}
+    ${check}    run keyword and return status    page should contain element    ${parttern_nhom_hang_hoa_theme_off}
+    unselect frame
     run keyword if    ${check}    Click toggle bật tắt nhóm hàng hóa và kiểm tra toast xác nhận thao tác thành công
 
 Click toggle bật tắt nhóm hàng hóa và kiểm tra toast xác nhận thao tác thành công
@@ -51,7 +55,9 @@ Click toggle bật tắt nhóm hàng hóa và kiểm tra toast xác nhận thao 
     wait until element is visible    ${toast_thao_tac_thanh_cong}
 
 Tắt nhóm hàng hóa tại màn hình cài đặt nội dung page builder
-    ${check}    run keyword and return status    page should not contain element    ${tooltip_bat_noi_dung_nhom_hang_hoa}
+    select frame    ${iframe_pb_preview}
+    ${check}    run keyword and return status    page should not contain element    ${parttern_nhom_hang_hoa_theme_on}
+    unselect frame
     run keyword if    ${check}      Click toggle bật tắt nhóm hàng hóa và kiểm tra toast xác nhận thao tác thành công
 
 Click Toggle bật/tắt nhóm hàng hóa trong màn hình menu nhóm hàng hóa

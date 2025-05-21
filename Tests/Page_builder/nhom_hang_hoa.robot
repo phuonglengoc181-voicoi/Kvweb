@@ -5,7 +5,6 @@ Resource           ../../Web/Page_builder/nhom_hang_hoa.robot
 Resource           ../../Web/Retail/admin_merchant_danh_sach_nhom_hang.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${parttern_nhom_hang_hoa_theme}             //p[text()='Nhóm hàng hoá']
 ${background_color_nhom_hang_hoa_theme}     (//div[@id="section_catalog1"]/div)[last()]
 ${text_gioi_thieu_danh_sach_nhom_hang}      //p[text()='Tùy chỉnh hiển thị nhóm hàng lên website theo nhu cầu của bạn']
 ${anh_avar_nhom_hang_1_tren_website}        //div[contains(@class,'catalog-desktop')]/div/div[1]//img
@@ -13,7 +12,7 @@ ${nhom_hh_loai_1_preview}                       //*[@data-section-name="Catalog1
 ${nhom_hh_loai_2_preview}                       //*[@data-section-name="Catalog2"]
 *** Test Cases ***
 Bật/Tắt nhóm hàng hóa
-#    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_01    retail    dev    staging    live
+    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_01    retail    dev    staging    live
     [Documentation]    chờ fe ẩn element khi tắt pattern
     Đi đến page builder
     Bật nhóm hàng hóa tại màn hình cài đặt nội dung page builder
@@ -166,17 +165,17 @@ Kiểm tra tên nhóm hàng ở đúng thứ tự hàng trong bảng danh sách 
 
 Kiểm tra nhóm hàng hiển thị đúng thứ tự trên website
     [Arguments]    ${so_thu_tu}     ${ten_nhom_hang}
-    ${ten_nhom_hang_tren_web}       wait element and get text    (//div[@id="section-product-list"]//*[@texttype="text20S"])[${so_thu_tu}]
+    ${ten_nhom_hang_tren_web}       wait element and get text    (//div[contains(@data-section-name,'Catalog')]//div[@class="swiper-wrapper"]//p)[${so_thu_tu}]
     should be equal     ${ten_nhom_hang_tren_web}    ${ten_nhom_hang}
 
 Kiểm tra khi click button thiết lập nhóm hàng hóa sẽ mở thêm tab Danh sách nhóm hàng
     page should contain element         ${text_gioi_thieu_danh_sach_nhom_hang}
 
 Kiểm tra có parttern nhóm hàng hóa trên website
-    page should contain element         ${parttern_nhom_hang_hoa_theme}
+    page should contain element         ${parttern_nhom_hang_hoa_theme_on}
 
 Kiểm tra không có nhóm hàng hóa trên website
-    page should not contain element     ${parttern_nhom_hang_hoa_theme}
+    page should contain element     ${parttern_nhom_hang_hoa_theme_off}
 
 Kiểm tra nhóm hàng hóa hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
