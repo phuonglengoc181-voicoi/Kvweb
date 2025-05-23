@@ -4,6 +4,7 @@ Resource    ../Retail/theme.robot
 Resource    ../../Api/api_merchants.robot
 
 *** Variables ***
+${button_bat_noi_dung}                          //*[text()='Bật nội dung']
 ${title_chon_mau_sac_chu_de}                    //*[text()='Chọn màu sắc chủ đề:']
 ${title_cai_dat_chung}                          //p[text()='Cài đặt chung']
 ${mau_chu_de_dau_tien}                          //*[text()='Chọn màu sắc chủ đề:']/following-sibling::*[1]/div[1]
@@ -29,7 +30,7 @@ ${menu_banner_phu}                              //*[text()='Banner phụ']
 ${menu_logo_thuong_hieu}                        //*[text()='Logo thương hiệu']
 ${menu_thu_vien_anh}                            //*[text()='Thư viện ảnh']
 ${menu_danh_gia}                                //*[text()='Đánh giá']
-${menu_bai_viet}                                //*[text()='Nội dung:']/parent::div/following-sibling::*//*[text()='Bài viết']
+${menu_bai_viet}                                //*[contains(text(),'Nội dung')]/parent::div/following-sibling::*//*[text()='Bài viết']
 ${menu_chan_trang}                              //*[text()='Chân trang']
 ${menu_hang_phong_va_phong}                     //*[text()='Hạng phòng & Phòng']
 ${menu_tien_ich}                                //*[text()='Tiện ích']
@@ -95,6 +96,9 @@ ${button_X_dong_popup}                          //*[text()='Thay đổi của b�
         run keyword if    '${check}'=='False'    reload page
         exit for loop if    ${check}
     END
+
+Click button bật nội dung
+    wait element and click    ${button_bat_noi_dung}
 
 Click màu sắc chủ đề đầu tiên
     wait element and click    ${mau_chu_de_dau_tien}
@@ -198,15 +202,18 @@ Click menu thư viện ảnh
     wait until element is visible    ${button_pb_thu_vien_anh_back}      30s
 
 Click menu đánh giá
+    scroll element into view         ${menu_danh_gia}
     wait element and click           ${menu_danh_gia}
     wait until element is visible    ${button_pb_danh_gia_back}      30s
     Click button đã hiểu trên popup AI
 
 Click menu bài viết
+    scroll element into view         ${menu_bai_viet}
     wait element and click           ${menu_bai_viet}
     wait until element is visible    ${button_pb_bai_viet_back}      30s
 
 Click menu chân trang
+    scroll element into view         ${menu_chan_trang}
     wait element and click           ${menu_chan_trang}
     wait until element is visible    ${button_pb_chan_trang_back}       30s
 
@@ -234,7 +241,7 @@ Click button áp dụng trong page builder
     FOR    ${i}    IN RANGE    ${retry}
         sleep    0.5s
         click element using js    ${button_ap_dung}
-        ${check}    run keyword and return status    wait until page contains element    ${popup_ap_dung_thanh_cong}    15s
+        ${check}    run keyword and return status    wait until page contains element    ${popup_ap_dung_thanh_cong}    5s
         exit for loop if    ${check}
         reload page
         wait until page finish loading

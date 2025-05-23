@@ -2,6 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${toggle_pb_topbanner_display}                  //*[text()='Banner top']/parent::div/following-sibling::span
 ${button_xac_nhan_huy}                          //button[text()='Xác nhận hủy']
@@ -12,7 +13,6 @@ ${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
 ${bo_cuc_banner_hinh_ảnh}                       //*[text()='Banner hình ảnh']
 ${bo_cuc_banner_van_ban}                        //*[text()='Banner văn bản']
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
-${button_bat_noi_dung}                          //button[text()='Bật nội dung']
 ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
 ${section_banner_top}                           //div[@id='section-banner-top']
 ${checkbox_chay_slide_checked}                  //p[text()='Chạy slide']/preceding-sibling::span/input[@checked]
@@ -102,13 +102,11 @@ Kiểm tra banner top đang tắt thì click togger để bật banner top
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click toggle top banner display
 
-Click button bật nội dung
-    wait element and click    ${button_bat_noi_dung}
-
 Kiểm tra tính năng chạy slide đang bật
     ${check}    run keyword and return status    page should contain element    ${checkbox_chay_slide_checked}
     run keyword if    '${check}'=='False'    click element      ${checkbox_chay_slide}
     run keyword if    '${check}'=='False'    Click button áp dụng trong page builder
+    run keyword if    '${check}'=='False'    Tắt popup áp dụng thành công
 
 Sửa nội dung văn bản banner top
     [Arguments]    ${noi_dung}=random

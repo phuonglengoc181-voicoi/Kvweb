@@ -2,10 +2,10 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${button_pb_danh_gia_back}                          //*[text()='Đánh giá']/preceding-sibling::button
 ${toggle_bat_tat_danh_gia}                          //input[contains(@class,"PrivateSwitchBase-input")]/parent::span/parent::span
-${button_bat_noi_dung}                              //*[text()='Bật nội dung']
 ${bo_cuc_danh_gia_1}                                //*[text()='Bố cục 1']
 ${bo_cuc_danh_gia_2}                                //*[text()='Bố cục 2']
 ${bo_cuc_danh_gia_3}                                //*[text()='Bố cục 3']
@@ -31,7 +31,7 @@ Kiểm tra pattern đánh giá đang bật thì click togger để tắt pattern
 
 Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click Toggle bật/tắt pattern đánh giá
+    run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}

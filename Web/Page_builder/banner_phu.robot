@@ -2,6 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${toggle_pb_subbanner_display}          //*[text()='Banner phụ']/parent::div/following-sibling::span
 ${button_xac_nhan_huy}                  //button[text()='Xác nhận hủy']
@@ -9,10 +10,10 @@ ${title_popup_huy_chinh_sua}            //p[text()='Hủy chỉnh sửa']
 ${button_dong}                          //button[text()='Đóng']
 ${button_thay_doi_bo_cuc_hien_thi}      //button[text()='Thay đổi']
 ${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
-${button_bat_noi_dung}                  //button[text()='Bật nội dung']
-${banner_phu_kieu_1}                    //*[text()='Banner phụ kiểu 1']
-${banner_phu_kieu_2}                    //*[text()='Banner phụ kiểu 2']
-${banner_phu_kieu_3}                    //*[text()='Banner phụ kiểu 3']
+${banner_phu_kieu_1}                    //*[text()='Sub banner style 1']
+${banner_phu_kieu_2}                    //*[text()='Sub banner style 2']
+${banner_phu_kieu_3}                    //*[text()='Sub banner style 3']
+${banner_phu_kieu_4}                    //*[text()='Sub banner style 4']
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_chon_anh_1_banner_4/4}         //*[text()='Ảnh 1']/parent::div/following-sibling::div//button[text()='Chọn ảnh']
 ${banner_phu_kieu_1_checked}            //*[text()='Banner phụ kiểu 1']/parent::div/following-sibling::div//input[@checked]
@@ -53,15 +54,16 @@ Chọn bố cục hiển thị là banner phụ kiểu 3
     run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${banner_phu_kieu_3}
 
+Chọn bố cục hiển thị là banner phụ kiểu 4
+    run keyword and ignore error    Click button thay đổi bố cục hiển thị
+    wait element and click    ${banner_phu_kieu_4}
+
 Click button back chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
 
 Kiểm tra banner phụ đang tắt và click togger để tắt banner top
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click toggle top banner display
-
-Click button bật nội dung
-    wait element and click    ${button_bat_noi_dung}
 
 Click button chọn ảnh banner 4/4
     wait element and click    ${button_chon_anh_1_banner_4/4}
@@ -77,7 +79,7 @@ Kiểm tra banner phụ đang bật thì click togger để tắt banner phụ
 
 Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click toggle sub banner display
+    run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Thay ảnh banner phụ
     ${value}    Get CSS Property Value      ${button_chon_anh}    visibility

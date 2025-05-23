@@ -3,20 +3,20 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/danh_gia.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_danh_gia_tren_website}               //div[contains(@id,"section_review")]
-${bo_cuc_danh_gia_1_tren_website}              //*[@id="section_review1"]
-${bo_cuc_danh_gia_2_tren_website}              //*[@id="section_review2"]
-${bo_cuc_danh_gia_3_tren_website}              //*[@id="section_review3"]
-${bo_cuc_danh_gia_4_tren_website}              //*[@id="section_review4"]
+${pattern_danh_gia_tren_website}               //div[contains(@data-section-name,"Review") and @data-section-active="true"]
+${bo_cuc_danh_gia_1_tren_website}              //*[@data-section-name="Review1"]
+${bo_cuc_danh_gia_2_tren_website}              //*[@data-section-name="Review2"]
+${bo_cuc_danh_gia_3_tren_website}              //*[@data-section-name="Review3"]
+${bo_cuc_danh_gia_4_tren_website}              //*[@data-section-name="Review4"]
 ${background_danh_gia_tren_website}            //div[contains(@id,"section_review")]
 *** Test Cases ***
 Bật/Tắt đánh giá
-#    [Tags]    page_builder    danh_gia     danh_gia_01    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    danh_gia     danh_gia_01    retail     salon     hotel    dev    staging    live
     [Documentation]    chờ FE bỏ element hiển thị khi off pattern
     Đi đến page builder
     Click menu đánh giá
     Kiểm tra pattern đánh giá đang bật thì click togger để tắt pattern đánh giá
-    Click button lưu nháp
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -25,9 +25,9 @@ Bật/Tắt đánh giá
     @{windows}                          get window handles
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
-    Click menu thư viện ảnh
+    Click menu đánh giá
     Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá
-    Click button lưu nháp
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -37,7 +37,7 @@ Bật/Tắt đánh giá
 
 Thay đổi bố cục pattern đánh giá
     [Documentation]    chờ Nam fix id section_review4
-#    [Tags]    page_builder    danh_gia     danh_gia_02    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    danh_gia     danh_gia_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu đánh giá
     Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá

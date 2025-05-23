@@ -11,7 +11,6 @@ ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent:
 ${toggle_bat_tat_nhom_hang_hoa}                 //p[text()='Nhóm hàng hóa']/parent::span/parent::div/parent::div/following-sibling::div
 ${toggle_nhom_hang_hoa_in_menu}                 //p[text()='Nhóm hàng hóa']/parent::div/following-sibling::span
 ${toast_thao_tac_thanh_cong}                    //p[text()='Thao tác thành công']
-${button_bat_noi_dung}                          //*[text()='Bật nội dung']
 ${button_thiet_lap_nhom_hang_hoa}               //button[text()='Thiết lập nhóm hàng hóa']
 ${dropdown_button_chon_mau_nen}                 //p[text()='Màu nền']/following-sibling::div//button
 ${button_chon_mau}                              //p[text()='Màu nền']/parent::div/following-sibling::div//button

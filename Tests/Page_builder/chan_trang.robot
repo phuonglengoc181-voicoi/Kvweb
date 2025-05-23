@@ -3,18 +3,18 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/chan_trang.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_footer_1_theme}                                       //div[@id="section-footer-1"]
-${pattern_footer_2_theme}                                       //div[@id="section-footer-2"]
-${pattern_footer_3_theme}                                       //div[@id="section-footer-3"]
+${pattern_footer_1_theme}                                       //div[@data-section-name="Footer1"]
+${pattern_footer_2_theme}                                       //div[@data-section-name="Footer2"]
+${pattern_footer_3_theme}                                       //div[@data-section-name="Footer3"]
 *** Test Cases ***
 Thay đổi bố cục chân trang
-#    [Tags]    page_builder    chan_trang     chan_trang_01    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    chan_trang     chan_trang_01    retail     salon     hotel    dev    staging    live
     [Documentation]    chờ FE sửa id section-footer-3 (đang nhầm thành 2)
     Đi đến page builder
     Click menu chân trang
     Chọn bố cục hiển thị là chân trang kiểu 1
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
+#    Click button back trong phần chọn bố cục
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -25,8 +25,8 @@ Thay đổi bố cục chân trang
 
     Click menu chân trang
     Chọn bố cục hiển thị là chân trang kiểu 2
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
+#    Click button back trong phần chọn bố cục
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -37,8 +37,8 @@ Thay đổi bố cục chân trang
 
     Click menu chân trang
     Chọn bố cục hiển thị là chân trang kiểu 3
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
+#    Click button back trong phần chọn bố cục
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles

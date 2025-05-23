@@ -2,9 +2,9 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${button_pb_tien_ich_back}                      //*[text()='Tiện ích']/preceding-sibling::button
-${button_bat_noi_dung}                          //*[text()='Bật nội dung']
 ${toggle_bat_tat_tien_ich}                      //input[contains(@class,"PrivateSwitchBase-input")]/parent::span/parent::span
 ${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
 ${bo_cuc_tron}                                  //*[text()='Bố cục tròn']
@@ -30,7 +30,7 @@ Kiểm tra pattern Tiện ích đang bật thì click togger để tắt pattern
 
 Kiểm tra pattern Tiện ích đang tắt thì click togger để bật pattern Tiện ích
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click Toggle bật/tắt pattern Tiện ích
+    run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}

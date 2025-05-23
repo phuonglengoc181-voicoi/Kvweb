@@ -2,6 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${button_pb_dich_vu_back}                           //*[text()='Dịch vụ']/preceding-sibling::button
 ${button_back_chon_bo_cuc}                          //*[text()='Chọn bố cục']/preceding-sibling::button
@@ -11,7 +12,6 @@ ${popup_huy_chinh_sua}                              //*[text()='Hủy chỉnh s�
 ${button_dong}                                      //button[text()='Đóng']
 ${button_xac_nhan_huy}                              //button[text()='Xác nhận hủy']
 ${checkbox_hien_thi_mo_ta_dich_vu}                  //*[text()='Hiển thị mô tả dịch vụ']/preceding-sibling::span/input
-${button_bat_noi_dung}                              //*[text()='Bật nội dung']
 ${dich_vu_kieu_1}                                   //p[text()='Dịch vụ kiểu 1']
 ${dich_vu_kieu_2}                                   //p[text()='Dịch vụ kiểu 2']
 ${checkbox_hien_thi_mo_ta_dich_vu_checked}          //p[text()='Hiển thị mô tả dịch vụ']/parent::div//input[@checked]
@@ -49,8 +49,6 @@ Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
     sleep    3s
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
     run keyword if    ${check}    wait element and click    ${button_bat_noi_dung}
-    run keyword if   '${check}'=='False'    Click Toggle bật/tắt dịch vụ
-    run keyword if   '${check}'=='False'    wait element and click    ${button_bat_noi_dung}
 
 Kiểm tra pattern dịch vụ đang bật thì click togger để tắt pattern dịch vụ
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}

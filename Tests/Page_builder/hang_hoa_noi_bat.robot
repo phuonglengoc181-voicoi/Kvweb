@@ -10,6 +10,7 @@ Thay đổi bố cục hàng hóa nổi bật
     [Tags]    page_builder    pb_hang_hoa_noi_bat    hang_hoa_noi_bat_01    retail    dev    staging    live
     Đi đến page builder
     Click menu hàng hóa nổi bật
+    Kiểm tra pattern hàng hóa nổi bật đang tắt thì click togger để bật pattern hàng hóa nổi bật
     Click button thay đổi bố cục hiển thị
     Click chọn danh mục loại 1
     Kiểm tra màn preview hiển thị bố cục danh mục loại 1

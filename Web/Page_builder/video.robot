@@ -2,9 +2,9 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${button_pb_video_back}                      //*[text()='Video']/preceding-sibling::button
-${button_bat_noi_dung}                       //*[text()='Bật nội dung']
 ${toggle_bat_tat_video}                      //input[contains(@class,"PrivateSwitchBase-input")]/parent::span/parent::span
 ${input_textbox_tieu_de_video}               //input[@name="videoSettings.title"]
 ${input_textbox_mo_ta_video}                 //textarea[@name="videoSettings.description"]
@@ -34,7 +34,7 @@ Kiểm tra pattern Video đang bật thì click togger để tắt pattern Video
 
 Kiểm tra pattern Video đang tắt thì click togger để bật pattern Video
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click Toggle bật/tắt pattern Video
+    run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Kiểm tra đã tích chọn bố cục toàn màn hình
     ${check}    run keyword and return status      page should contain element    ${checkbox_bo_cuc_toan_man_hinh_checked}

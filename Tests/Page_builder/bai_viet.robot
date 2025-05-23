@@ -7,16 +7,15 @@ ${bo_cuc_bai_viet_kieu_1_pb}                           //*[text()='Bài viết k
 ${bo_cuc_bai_viet_kieu_2_pb}                           //*[text()='Bài viết kiểu 2']
 ${bo_cuc_bai_viet_kieu_3_pb}                           //*[text()='Bài viết kiểu 3']
 ${bo_cuc_bai_viet_kieu_4_pb}                           //*[text()='Bài viết kiểu 4']
-${bo_cuc_bai_viet_kieu_1_tren_website}                 //*[@id="section_blogpost1"]
-${bo_cuc_bai_viet_kieu_2_tren_website}                 //*[@id="section_blogpost2"]
-${bo_cuc_bai_viet_kieu_3_tren_website}                 //*[@id="section_blogpost3"]
-${bo_cuc_bai_viet_kieu_4_tren_website}                 //*[@id="section_blogpost4"]
+${bo_cuc_bai_viet_kieu_1_tren_website}                 //*[@data-section-name="BlogPost1"]
+${bo_cuc_bai_viet_kieu_2_tren_website}                 //*[@data-section-name="BlogPost2"]
+${bo_cuc_bai_viet_kieu_3_tren_website}                 //*[@data-section-name="BlogPost3"]
+${bo_cuc_bai_viet_kieu_4_tren_website}                 //*[@data-section-name="BlogPost4"]
 ${background_bai_viet_tren_website}                    //div[contains(@id,"section_blogpost")]
 ${title_cho_phep_thiet_lap_bai_viet_tren_website}      //p[text()='Cho phép thiết lập Bài viết hiển thị trên website']
 *** Test Cases ***
 Thay đổi bố cục bài viết
-#    [Tags]    page_builder    bai_viet     bai_viet_01    retail     dev    staging    live
-    [Documentation]    chờ FE update id theo section trên theme
+    [Tags]    page_builder    bai_viet     bai_viet_01    retail     dev    staging    live
     Đi đến page builder
     Click menu bài viết
     Chọn kiểu bố cục hiển thị pattern bài viết                                     ${bo_cuc_bai_viet_kieu_1_pb}

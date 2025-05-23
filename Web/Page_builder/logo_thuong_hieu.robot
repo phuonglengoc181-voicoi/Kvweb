@@ -2,6 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${button_pb_thuong_hieu_back}           //*[text()='Thương hiệu']/preceding-sibling::button
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
@@ -10,7 +11,6 @@ ${popup_huy_chinh_sua}                  //*[text()='Hủy chỉnh sửa']
 ${button_dong}                          //button[text()='Đóng']
 ${button_xac_nhan_huy}                  //button[text()='Xác nhận hủy']
 ${checkbox_hien_thi_mo_ta_dich_vu}      //*[text()='Hiển thị mô tả dịch vụ']/preceding-sibling::span/input
-${button_bat_noi_dung}                  //*[text()='Bật nội dung']
 ${button_chon_anh_1}                    (//button[text()='Chọn ảnh'])[1]
 ${button_chon_mau_nen}                  //button[text()='Chọn màu']
 ${dropdown_button_mau_nen}              //p[text()='Màu nền']/following-sibling::div/button
@@ -47,7 +47,7 @@ Kiểm tra logo thương hiệu đang bật thì click togger để tắt logo t
 
 Kiểm tra logo thương hiệu đang tắt thì click togger để bật logo thương hiệu
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click Toggle bật/tắt logo thương hiệu
+    run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Thay ảnh 1 logo thương hiệu
     ${value}    Get CSS Property Value      ${button_chon_anh_1}    visibility

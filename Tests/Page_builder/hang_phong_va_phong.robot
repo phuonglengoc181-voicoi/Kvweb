@@ -13,7 +13,6 @@ ${poster_theme}                                             (//div[contains(@id,
 
 *** Test Cases ***
 Bật/Tắt pattern Hạng phòng và phòng
-    [Documentation]    đợi fe ẩn pattern trên theme
 #    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_01         hotel    dev    staging    live
     Đi đến page builder
     Click menu Hạng phòng và phòng

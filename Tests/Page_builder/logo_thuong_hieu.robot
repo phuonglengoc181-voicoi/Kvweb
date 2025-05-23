@@ -4,19 +4,18 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/logo_thuong_hieu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_logo_thuong_hieu_tren_website}               //div[contains(@id,"section-banner-brand")]
+${pattern_logo_thuong_hieu_tren_website}               //div[contains(@id,"section-banner-brand") and @data-section-active="true"]
 ${background_banner_phu}                               //p[text()='THƯƠNG HIỆU']/parent::div/following-sibling::div/div
 ${anh_logo_1_tren_website}                             (//div[contains(@id,"section-banner-brand")]//img)[1]
 
 
 *** Test Cases ***
 Bật/Tắt logo thương hiệu
-#    [Tags]    page_builder    logo_thuong_hieu     logo_thuong_hieu_01    retail    dev    staging    live
-    [Documentation]    chờ FE bỏ element hiển thị khi off pattern
+    [Tags]    page_builder    logo_thuong_hieu     logo_thuong_hieu_01    retail    dev    staging    live
     Đi đến page builder
     Click menu logo thương hiệu
     Kiểm tra logo thương hiệu đang bật thì click togger để tắt logo thương hiệu
-    Click button lưu nháp
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -27,7 +26,7 @@ Bật/Tắt logo thương hiệu
     Tắt popup áp dụng thành công
     Click menu logo thương hiệu
     Kiểm tra logo thương hiệu đang tắt thì click togger để bật logo thương hiệu
-    Click button lưu nháp
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles

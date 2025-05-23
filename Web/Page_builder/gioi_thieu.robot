@@ -2,9 +2,9 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${button_pb_introduction_back}                  //*[text()='Giới thiệu']/preceding-sibling::button
-${button_bat_noi_dung}                          //button[text()='Bật nội dung']
 ${toggle_pb_gioi_thieu_display}                 //*[text()='Giới thiệu']/parent::div/following-sibling::span
 ${button_thay_doi_pb_gioi_thieu}                //button[text()='Thay đổi']
 ${bo_cuc_loai_1}                                //p[text()='Bố cục loại 1']
@@ -37,10 +37,7 @@ Kiểm tra pattern giới thiệu đang bật thì click togger để tắt patt
 
 Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click toggle bật tắt pattern giới thiệu
-
-Click button bật nội dung
-    wait element and click    ${button_bat_noi_dung}
+    run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click toggle bật tắt pattern giới thiệu
     wait element and click    ${toggle_pb_gioi_thieu_display}

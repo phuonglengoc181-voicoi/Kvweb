@@ -91,6 +91,7 @@ Sửa nội dung văn bản, kiểm tra tính năng đường dẫn văn bản v
     switch window                       ${windows}[1]
     Kiểm tra banner top có chạy slide
     Kiểm tra hiển thị văn bản mới sau khi sửa nội dung banner top    ${noi_dung}
+    @{windows}    get window handles
     Kiểm tra khi click banner top sẽ có đường dẫn mở ra tab mới
     [Teardown]    close all browsers
 

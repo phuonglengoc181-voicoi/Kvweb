@@ -2,9 +2,9 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${button_pb_thu_vien_anh_back}                  //*[text()='Thư viện ảnh']/preceding-sibling::button
-${button_bat_noi_dung}                          //*[text()='Bật nội dung']
 ${toggle_bat_tat_thu_vien_anh}                  //input[contains(@class,"PrivateSwitchBase-input")]/parent::span/parent::span
 ${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
 ${bo_cuc_gach}                                  //*[text()='Bố cục gạch']
@@ -32,7 +32,7 @@ Kiểm tra pattern thư viện ảnh đang bật thì click togger để tắt p
 
 Kiểm tra pattern thư viện ảnh đang tắt thì click togger để bật pattern thư viện ảnh
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click Toggle bật/tắt pattern thư viện ảnh
+    run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}

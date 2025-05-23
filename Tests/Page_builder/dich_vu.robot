@@ -5,15 +5,13 @@ Resource           ../../Web/Page_builder/dich_vu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${pattern_dich_vu_tren_website}                     //div[contains(@id,'section-service')]/div/div/div
-#${dich_vu_icon_1}                                   (//div[contains(@id,'section-service')]/div//div[@style])[1]/*
-${dich_vu_icon_1}                                   //div[contains(@id,'section-service')]//*[@alt="Ảnh service 1"]
 ${pattern_dich_vu_kieu_1}                           //div[@id='section-service-1']
 ${pattern_dich_vu_kieu_2}                           //div[@id='section-service-2']
+${pattern_dich_vu_tren_website}                     //div[contains(@data-section-name,"Services") and @data-section-active="true"]
 
 *** Test Cases ***
 Bật/Tắt pattern dịch vụ
-#    [Tags]    page_builder    pb_dich_vu    dich_vu_01    retail     salon      dev    staging    live
-    [Documentation]    chờ fe update ẩn hiện id pattern service
+    [Tags]    page_builder    pb_dich_vu    dich_vu_01    retail     salon      dev    staging    live
     Đi đến page builder
     Click menu dịch vụ
     Kiểm tra pattern dịch vụ đang bật thì click togger để tắt pattern dịch vụ
@@ -159,8 +157,8 @@ Kiểm tra website hiển thị pattern dịch vụ kiểu 2
 
 Kiểm tra không có pattern dịch vụ hiển thị trên website
     wait until page finish loading
-    page should not contain element    ${dich_vu_icon_1}
+    page should not contain element    ${pattern_dich_vu_tren_website}
 
 Kiểm tra có pattern dịch vụ hiển thị trên website
     wait until page finish loading
-    page should contain element    ${dich_vu_icon_1}
+    page should contain element    ${pattern_dich_vu_tren_website}

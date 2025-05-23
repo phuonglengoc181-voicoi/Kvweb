@@ -2,8 +2,20 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 
 *** Keywords ***
+Click toggle productlist display
+    wait element and click    ${toggle_pb_productlist_display}
+
+Kiểm tra pattern hàng hóa đang bật thì click togger để tắt pattern hàng hóa
+    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    run keyword if    '${check}'=='False'    Click toggle productlist display
+
+Kiểm tra pattern hàng hóa đang tắt thì click togger để bật pattern hàng hóa
+    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    run keyword if    '${check}'=='True'    Click button bật nội dung
+
 Click button thay đổi bố cục hiển thị
     wait until page finish loading
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}
@@ -58,3 +70,4 @@ ${nhom_hh_5}                                    //*[text()='Nhóm hàng hóa 5']
 ${nhom_hh_6}                                    //*[text()='Nhóm hàng hóa 6']
 ${sl_hien_thi}                                  //div[contains(text(),'nhóm hàng')]
 ${title_chon_bo_cuc}                            //p[text()='Chọn bố cục']
+${toggle_pb_productlist_display}                //*[text()='Hàng hóa']/parent::div/following-sibling::span

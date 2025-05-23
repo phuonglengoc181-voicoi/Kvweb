@@ -2,9 +2,9 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    page_builder.robot
 *** Variables ***
 ${button_pb_hang_phong_va_phong_back}           //*[text()='Hạng phòng & Phòng']/preceding-sibling::button
-${button_bat_noi_dung}                          //*[text()='Bật nội dung']
 ${toggle_bat_tat_hang_phong_va_phong}           //input[contains(@class,"PrivateSwitchBase-input")]/parent::span/parent::span
 ${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
 ${bo_cuc_gach}                                  //*[text()='Bố cục gạch']
@@ -36,7 +36,7 @@ Kiểm tra pattern Hạng phòng và phòng đang bật thì click togger để 
 
 Kiểm tra pattern Hạng phòng và phòng đang tắt thì click togger để bật pattern Hạng phòng và phòng
     ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
-    run keyword if    '${check}'=='True'    Click Toggle bật/tắt pattern Hạng phòng và phòng
+    run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}

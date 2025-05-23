@@ -5,15 +5,14 @@ Resource           ../../Web/Page_builder/banner_phu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${anh_banner_phu_1_theme}                    //*[@alt="Banner phụ 1"]
-${anh_banner_phu_1}                          (//div[contains(@id,"section-banner-extra")]//span/span)[1]/following-sibling::img
-${anh_banner_phu_2}                          (//div[contains(@id,"section-banner-extra")]//span/span)[2]/following-sibling::img
-${anh_banner_phu_3}                          (//div[contains(@id,"section-banner-extra")]//span/span)[3]/following-sibling::img
-${anh_banner_phu_4}                          (//div[contains(@id,"section-banner-extra")]//span/span)[4]/following-sibling::img
+${banner_phu_1_theme_on}                          //*[@data-section-name="BannerExtra1" and @data-section-active="true"]
+${banner_phu_2_theme_on}                          //*[@data-section-name="BannerExtra2" and @data-section-active="true"]
+${banner_phu_3_theme_on}                          //*[@data-section-name="BannerExtra3" and @data-section-active="true"]
+${banner_phu_4_theme_on}                          //*[@data-section-name="BannerExtra4" and @data-section-active="true"]
 ${background_banner_phu}                     //p[text()='BANNER PHỤ']/parent::div/following-sibling::div/div
 *** Test Cases ***
 Bật/Tắt banner top
-#    [Tags]    page_builder    banner_phu     banner_phu_01    retail     salon     hotel    dev    staging    live
-    [Documentation]    chờ FE bỏ element hiển thị khi off pattern
+    [Tags]    page_builder    banner_phu     banner_phu_01    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang bật thì click togger để tắt banner phụ
@@ -42,8 +41,8 @@ Thay đổi bố cục banner phụ
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Chọn bố cục hiển thị là banner phụ kiểu 1
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
+#    Click button back trong phần chọn bố cục
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -54,8 +53,8 @@ Thay đổi bố cục banner phụ
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Chọn bố cục hiển thị là banner phụ kiểu 2
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
+#    Click button back trong phần chọn bố cục
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
@@ -66,13 +65,26 @@ Thay đổi bố cục banner phụ
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
     Chọn bố cục hiển thị là banner phụ kiểu 3
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
+#    Click button back trong phần chọn bố cục
+#    Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[3]
     Kiểm tra hiển thị banner phụ kiểu 3 trên website
+
+    switch window                       ${windows}[0]
+    Tắt popup áp dụng thành công
+    Click menu banner phụ
+    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Chọn bố cục hiển thị là banner phụ kiểu 4
+#    Click button back trong phần chọn bố cục
+#    Click button lưu nháp
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[4]
+    Kiểm tra hiển thị banner phụ kiểu 4 trên website
     [Teardown]    close all browsers
 
 Thay đổi màu nền banner phụ
@@ -108,25 +120,27 @@ Thay ảnh banner phụ
 *** Keywords ***
 Kiểm tra không có banner phụ hiển thị trên website
     wait until page finish loading
-    page should not contain element    ${anh_banner_phu_1}
+    page should not contain element    ${banner_phu_1_theme_on}
 
 Kiểm tra có banner phụ hiển thị trên website
     wait until page finish loading
-    page should contain element    ${anh_banner_phu_1}
+    page should contain element    ${banner_phu_1_theme_on}
 
 Kiểm tra hiển thị banner phụ kiểu 1 trên website
     wait until page finish loading
-    page should contain element    ${anh_banner_phu_2}
-    page should not contain element    ${anh_banner_phu_3}
+    page should contain element    ${banner_phu_1_theme_on}
 
 Kiểm tra hiển thị banner phụ kiểu 2 trên website
     wait until page finish loading
-    page should contain element    ${anh_banner_phu_3}
-    page should not contain element    ${anh_banner_phu_4}
+    page should contain element    ${banner_phu_2_theme_on}
 
 Kiểm tra hiển thị banner phụ kiểu 3 trên website
     wait until page finish loading
-    page should contain element    ${anh_banner_phu_4}
+    page should contain element    ${banner_phu_3_theme_on}
+
+Kiểm tra hiển thị banner phụ kiểu 4 trên website
+    wait until page finish loading
+    page should contain element    ${banner_phu_4_theme_on}
 
 Kiểm tra hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}

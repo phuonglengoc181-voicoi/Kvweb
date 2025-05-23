@@ -10,6 +10,7 @@ Thay đổi hàng hóa kiểu 1
     [Tags]    page_builder    pb_hang_hoa    hang_hoa_01    retail    dev    staging    live
     Đi đến page builder
     Click menu hàng hóa
+    Kiểm tra pattern hàng hóa đang tắt thì click togger để bật pattern hàng hóa
     Chọn bố cục hiển thị là nhóm hàng hóa 1
     Click button back trong phần chọn bố cục
     Click button lưu nháp
@@ -144,8 +145,8 @@ Kiểm tra website hiển thị bố cục hàng hóa kiểu 6
 
 *** Variables ***
 ${section_hh_kieu_1}            //div[@data-section-name="ProductList3"]
-${section_hh_kieu_2}            //div[@data-section-name="ProductList1"]
-${section_hh_kieu_3}            //div[@data-section-name="ProductList2"]
+${section_hh_kieu_2}            //div[@data-section-name="ProductList7"]
+${section_hh_kieu_3}            //div[@data-section-name="ProductList8"]
 ${section_hh_kieu_4}            //div[@data-section-name="ProductList4"]
 ${section_hh_kieu_5}            //div[@data-section-name="ProductList7"]
 ${section_hh_kieu_6}            //div[@data-section-name="ProductList8"]
