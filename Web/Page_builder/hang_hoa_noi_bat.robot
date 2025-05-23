@@ -29,11 +29,11 @@ Click toggle featured product display
     wait element and click    ${toggle_pb_featured_product_display}
 
 Kiểm tra pattern hàng hóa nổi bật đang bật thì click togger để tắt pattern hàng hóa nổi bật
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'   Click toggle featured product display
 
 Kiểm tra pattern hàng hóa nổi bật đang tắt thì click togger để bật pattern hàng hóa nổi bật
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'   Click button bật nội dung
 
 *** Variables ***

@@ -55,7 +55,7 @@ Click toggle bật tắt nhóm hàng hóa và kiểm tra toast xác nhận thao 
 
 Tắt nhóm hàng hóa tại màn hình cài đặt nội dung page builder
     select frame    ${iframe_pb_preview}
-    ${check}    run keyword and return status    page should not contain element    ${parttern_nhom_hang_hoa_theme_on}
+    ${check}    run keyword and return status    page should contain element    ${parttern_nhom_hang_hoa_theme_on}
     unselect frame
     run keyword if    ${check}      Click toggle bật tắt nhóm hàng hóa và kiểm tra toast xác nhận thao tác thành công
 
