@@ -27,27 +27,27 @@ Thay đổi bố cục hàng hóa nổi bật
 *** Keywords ***
 Kiểm tra màn preview hiển thị bố cục danh mục loại 1
     select frame    ${iframe_pb_preview}
-    page should contain element         ${section_danh_muc_loai_1}
+    wait until element is visible         ${section_danh_muc_loai_1}
     unselect frame
 
 Kiểm tra màn preview hiển thị bố cục danh mục loại 2
     select frame    ${iframe_pb_preview}
-    page should contain element         ${section_danh_muc_loai_2}
+    wait until element is visible         ${section_danh_muc_loai_2}
     unselect frame
 
 Kiểm tra màn preview hiển thị bố cục danh mục loại 3
     select frame    ${iframe_pb_preview}
-    page should contain element         ${section_danh_muc_loai_3}
+    wait until element is visible         ${section_danh_muc_loai_3}
     unselect frame
 
 Kiểm tra màn preview hiển thị bố cục danh mục loại 4
     select frame    ${iframe_pb_preview}
-    page should contain element         ${section_danh_muc_loai_4}
+    wait until element is visible         ${section_danh_muc_loai_4}
     unselect frame
 
 Kiểm tra màn preview hiển thị bố cục danh mục loại 5
     select frame    ${iframe_pb_preview}
-    page should contain element         ${section_danh_muc_loai_5}
+    wait until element is visible         ${section_danh_muc_loai_5}
     unselect frame
 
 *** Variables ***

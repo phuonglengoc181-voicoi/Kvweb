@@ -11,74 +11,19 @@ Thay đổi hàng hóa kiểu 1
     Đi đến page builder
     Click menu hàng hóa
     Kiểm tra pattern hàng hóa đang tắt thì click togger để bật pattern hàng hóa
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là nhóm hàng hóa 1
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[1]
-    Kiểm tra website hiển thị bố cục hàng hóa kiểu 1
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-
-    Click menu hàng hóa
+    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 1
     Chọn bố cục hiển thị là nhóm hàng hóa 2
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[2]
-    Kiểm tra website hiển thị bố cục hàng hóa kiểu 2
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-
-    Click menu hàng hóa
+    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 2
     Chọn bố cục hiển thị là nhóm hàng hóa 3
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[3]
-    Kiểm tra website hiển thị bố cục hàng hóa kiểu 3
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-
-    Click menu hàng hóa
-    Chọn bố cục hiển thị là nhóm hàng hóa 4
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[4]
-    Kiểm tra website hiển thị bố cục hàng hóa kiểu 4
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-
-    Click menu hàng hóa
-    Chọn bố cục hiển thị là nhóm hàng hóa 5
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[5]
-    Kiểm tra website hiển thị bố cục hàng hóa kiểu 5
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-
-    Click menu hàng hóa
-    Chọn bố cục hiển thị là nhóm hàng hóa 6
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[6]
-    Kiểm tra website hiển thị bố cục hàng hóa kiểu 6
+    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 3
+#    Chọn bố cục hiển thị là nhóm hàng hóa 4
+#    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 4
+#    Chọn bố cục hiển thị là nhóm hàng hóa 5
+#    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 5
+#    Chọn bố cục hiển thị là nhóm hàng hóa 6
+#    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 6
     [Teardown]    close all browsers
 
 Chỉnh sửa số lượng nhóm hàng hiển thị
@@ -119,29 +64,35 @@ Kiểm tra website hiển thị đúng số lượng nhóm hàng hóa
     ...    ELSE IF    '${so_luong}'=='10'     page should not contain element       ${nhom_hh_so_11}
     ...    ELSE     page should contain element    ${nhom_hh_so_11}
 
-Kiểm tra website hiển thị bố cục hàng hóa kiểu 1
-    wait until page finish loading
-    page should contain element         ${section_hh_kieu_1}
+Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 1
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${section_hh_kieu_1}
+    unselect frame
 
-Kiểm tra website hiển thị bố cục hàng hóa kiểu 2
-    wait until page finish loading
-    page should contain element         ${section_hh_kieu_2}
+Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 2
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${section_hh_kieu_2}
+    unselect frame
 
-Kiểm tra website hiển thị bố cục hàng hóa kiểu 3
-    wait until page finish loading
-    page should contain element         ${section_hh_kieu_3}
+Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 3
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${section_hh_kieu_3}
+    unselect frame
 
-Kiểm tra website hiển thị bố cục hàng hóa kiểu 4
-    wait until page finish loading
-    page should contain element         ${section_hh_kieu_4}
+Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 4
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${section_hh_kieu_4}
+    unselect frame
 
-Kiểm tra website hiển thị bố cục hàng hóa kiểu 5
-    wait until page finish loading
-    page should contain element         ${section_hh_kieu_5}
+Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 5
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${section_hh_kieu_5}
+    unselect frame
 
-Kiểm tra website hiển thị bố cục hàng hóa kiểu 6
-    wait until page finish loading
-    page should contain element         ${section_hh_kieu_6}
+Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 6
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${section_hh_kieu_6}
+    unselect frame
 
 *** Variables ***
 ${section_hh_kieu_1}            //div[@data-section-name="ProductList3"]

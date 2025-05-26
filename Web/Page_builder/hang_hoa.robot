@@ -22,27 +22,21 @@ Click button thay đổi bố cục hiển thị
     wait until element is visible    ${title_chon_bo_cuc}
 
 Chọn bố cục hiển thị là nhóm hàng hóa 1
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${nhom_hh_1}
 
 Chọn bố cục hiển thị là nhóm hàng hóa 2
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${nhom_hh_2}
 
 Chọn bố cục hiển thị là nhóm hàng hóa 3
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${nhom_hh_3}
 
 Chọn bố cục hiển thị là nhóm hàng hóa 4
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${nhom_hh_4}
 
 Chọn bố cục hiển thị là nhóm hàng hóa 5
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${nhom_hh_5}
 
 Chọn bố cục hiển thị là nhóm hàng hóa 6
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${nhom_hh_6}
 
 Chọn số lượng nhóm hàng hóa hiển thị
