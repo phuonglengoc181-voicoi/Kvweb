@@ -300,7 +300,7 @@ Kiểm tra tính năng button preview page builder giao diện Mobile
     select frame    ${iframe_pb_preview}
     wait until page contains element    ${header_pattern}
     ${width_mobile}    Get CSS Property Value      ${header_pattern}      width
-    should contain    ${width_mobile}    424px
+    should contain    ${width_mobile}    426px
 
 Kiểm tra hiển thị popup Chọn hình ảnh có đủ các tab và button Tải ảnh
     page should contain element    ${tab_kho_anh_mau}

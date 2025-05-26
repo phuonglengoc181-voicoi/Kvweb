@@ -26,11 +26,11 @@ Click Toggle bật/tắt pattern đánh giá
     wait element and click    ${toggle_bat_tat_danh_gia}
 
 Kiểm tra pattern đánh giá đang bật thì click togger để tắt pattern đánh giá
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click Toggle bật/tắt pattern đánh giá
 
 Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visiblet    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click button thay đổi bố cục hiển thị

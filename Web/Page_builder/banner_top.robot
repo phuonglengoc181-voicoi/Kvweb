@@ -95,11 +95,11 @@ Click button lưu
     set test variable    ${mau_van_ban_banner_top_pb}    ${mau_van_ban_banner_top_pb}
 
 Kiểm tra banner top đang bật thì click togger để tắt banner top
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click toggle top banner display
 
 Kiểm tra banner top đang tắt thì click togger để bật banner top
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click toggle top banner display
 
 Kiểm tra tính năng chạy slide đang bật
@@ -143,11 +143,11 @@ Kiểm tra hiển thị toggle On/Off và Button Thay đổi
     page should contain element    ${button_thay_doi_bo_cuc_hien_thi}
 
 Kiểm tra xuất hiện button Bật nội dung và Button Lưu Nháp, toggle Off bị disable
-    page should contain element    ${button_bat_noi_dung}
+    Element Should Be Visible    ${button_bat_noi_dung}
     page should contain element    ${button_luu_nhap}
 
 Kiểm tra không có button Bật nội dung
-    page should not contain element    ${button_bat_noi_dung}
+    element should not be visible   ${button_bat_noi_dung}
 
 Click button chọn ảnh banner top
     ${value}    Get CSS Property Value      ${button_chon_anh}    visibility

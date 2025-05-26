@@ -13,7 +13,6 @@ ${nhom_hh_loai_2_preview}                       //*[@data-section-name="Catalog2
 *** Test Cases ***
 Bật/Tắt nhóm hàng hóa
     [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_01    retail    dev    staging    live
-    [Documentation]    chờ fe ẩn element khi tắt pattern
     Đi đến page builder
     Bật nhóm hàng hóa tại màn hình cài đặt nội dung page builder
     Click button lưu nháp

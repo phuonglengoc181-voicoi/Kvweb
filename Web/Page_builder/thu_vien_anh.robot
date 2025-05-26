@@ -27,11 +27,11 @@ Click Toggle bật/tắt pattern thư viện ảnh
     wait element and click    ${toggle_bat_tat_thu_vien_anh}
 
 Kiểm tra pattern thư viện ảnh đang bật thì click togger để tắt pattern thư viện ảnh
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click Toggle bật/tắt pattern thư viện ảnh
 
 Kiểm tra pattern thư viện ảnh đang tắt thì click togger để bật pattern thư viện ảnh
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click button thay đổi bố cục hiển thị

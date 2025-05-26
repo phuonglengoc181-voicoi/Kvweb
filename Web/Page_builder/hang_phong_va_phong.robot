@@ -31,11 +31,11 @@ Click Toggle bật/tắt pattern Hạng phòng và phòng
     wait element and click    ${toggle_bat_tat_hang_phong_va_phong}
 
 Kiểm tra pattern Hạng phòng và phòng đang bật thì click togger để tắt pattern Hạng phòng và phòng
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click Toggle bật/tắt pattern Hạng phòng và phòng
 
 Kiểm tra pattern Hạng phòng và phòng đang tắt thì click togger để bật pattern Hạng phòng và phòng
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click button thay đổi bố cục hiển thị

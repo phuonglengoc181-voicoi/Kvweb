@@ -47,15 +47,15 @@ Click checkbox hiển thị mô tả dịch vụ
 
 Kiểm tra toggle dịch vụ đang tắt và click button bật nội dung
     sleep    3s
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    ${check}    wait element and click    ${button_bat_noi_dung}
 
 Kiểm tra pattern dịch vụ đang bật thì click togger để tắt pattern dịch vụ
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click Toggle bật/tắt dịch vụ
 
 Kiểm tra pattern dịch vụ đang tắt thì click togger để bật pattern dịch vụ
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    wait element and click    ${button_bat_noi_dung}
 
 Chọn bố cục là pattern dịch vụ 1

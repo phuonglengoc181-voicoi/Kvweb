@@ -62,7 +62,7 @@ Click button back chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
 
 Kiểm tra banner phụ đang tắt và click togger để tắt banner top
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click toggle top banner display
 
 Click button chọn ảnh banner 4/4
@@ -74,11 +74,11 @@ Chọn 1 bố cục khác với bố cục đang sử dụng
     run keyword if    '${check}'=='False'    wait element and click    ${banner_phu_kieu_1}
 
 Kiểm tra banner phụ đang bật thì click togger để tắt banner phụ
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click toggle sub banner display
 
 Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Thay ảnh banner phụ

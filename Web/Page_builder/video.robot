@@ -29,11 +29,11 @@ Click Toggle bật/tắt pattern Video
     wait element and click    ${toggle_bat_tat_video}
 
 Kiểm tra pattern Video đang bật thì click togger để tắt pattern Video
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click Toggle bật/tắt pattern Video
 
 Kiểm tra pattern Video đang tắt thì click togger để bật pattern Video
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Kiểm tra đã tích chọn bố cục toàn màn hình

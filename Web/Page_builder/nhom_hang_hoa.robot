@@ -63,11 +63,11 @@ Click Toggle bật/tắt nhóm hàng hóa trong màn hình menu nhóm hàng hóa
     wait element and click    ${toggle_nhom_hang_hoa_in_menu}
 
 Bật nhóm hàng hóa trong màn hình menu nhóm hàng hóa
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    ${check}    wait element and click    ${button_bat_noi_dung}
 
 Tắt nhóm hàng hóa trong màn hình menu nhóm hàng hóa
-    ${check}    run keyword and return status    page should not contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    element should not be visible    ${button_bat_noi_dung}
     run keyword if    ${check}    Click Toggle bật/tắt nhóm hàng hóa trong màn hình menu nhóm hàng hóa
 
 Đổi màu nền banner chính

@@ -32,11 +32,11 @@ ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành c�
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
 *** Keywords ***
 Kiểm tra pattern giới thiệu đang bật thì click togger để tắt pattern giới thiệu
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click toggle bật tắt pattern giới thiệu
 
 Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click toggle bật tắt pattern giới thiệu

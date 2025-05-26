@@ -9,11 +9,11 @@ Click toggle productlist display
     wait element and click    ${toggle_pb_productlist_display}
 
 Kiểm tra pattern hàng hóa đang bật thì click togger để tắt pattern hàng hóa
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click toggle productlist display
 
 Kiểm tra pattern hàng hóa đang tắt thì click togger để bật pattern hàng hóa
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Click button thay đổi bố cục hiển thị

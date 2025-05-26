@@ -42,11 +42,11 @@ Click Toggle bật/tắt logo thương hiệu
     wait element and click    ${toggle_bat_tat_logo_thuong_hieu}
 
 Kiểm tra logo thương hiệu đang bật thì click togger để tắt logo thương hiệu
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='False'    Click Toggle bật/tắt logo thương hiệu
 
 Kiểm tra logo thương hiệu đang tắt thì click togger để bật logo thương hiệu
-    ${check}    run keyword and return status    page should contain element    ${button_bat_noi_dung}
+    ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
     run keyword if    '${check}'=='True'    Click button bật nội dung
 
 Thay ảnh 1 logo thương hiệu
