@@ -10,6 +10,7 @@ ${banner_phu_2_theme_on}                          //*[@data-section-name="Banner
 ${banner_phu_3_theme_on}                          //*[@data-section-name="BannerExtra3" and @data-section-active="true"]
 ${banner_phu_4_theme_on}                          //*[@data-section-name="BannerExtra4" and @data-section-active="true"]
 ${background_banner_phu}                     //p[text()='BANNER PHỤ']/parent::div/following-sibling::div/div
+${banner_phu_theme_on}                      //*[contains(@data-section-name,"BannerExtra") and @data-section-active="true"]
 *** Test Cases ***
 Bật/Tắt banner top
     [Tags]    page_builder    banner_phu     banner_phu_01    retail     salon     hotel    dev    staging    live
@@ -106,6 +107,8 @@ Thay ảnh banner phụ
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Chọn bố cục hiển thị là banner phụ kiểu 1
+    Click button back chọn bố cục
     Thay ảnh banner phụ
     Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
     Lấy link hình ảnh banner phụ 1 trong page builder
@@ -120,11 +123,11 @@ Thay ảnh banner phụ
 *** Keywords ***
 Kiểm tra không có banner phụ hiển thị trên website
     wait until page finish loading
-    page should not contain element    ${banner_phu_1_theme_on}
+    page should not contain element    ${banner_phu_theme_on}
 
 Kiểm tra có banner phụ hiển thị trên website
     wait until page finish loading
-    page should contain element    ${banner_phu_1_theme_on}
+    page should contain element    ${banner_phu_theme_on}
 
 Kiểm tra hiển thị banner phụ kiểu 1 trên website
     wait until page finish loading

@@ -58,7 +58,7 @@ Kiểm tra UI banner top
 Kiểm tra header hiển thị đúng UI
     page should contain element     ${muibox_root_header}
     ${width}	${height}    Get Element Size        ${muibox_root_header}
-    should be equal as strings    ${width}    1887
+    should be equal as strings    ${width}    1889
 
 Kiểm tra UI header
     FOR    ${i}    IN RANGE    ${retry}

@@ -9,7 +9,11 @@ ${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
 ${banner_tong_hop_1}                            //*[text()='Banner tổng hợp 1']
 ${banner_tong_hop_2}                            //*[text()='Banner tổng hợp 2']
 ${banner_tong_hop_3}                            //*[text()='Banner tổng hợp 3']
-${banner_1_hinh_anh}                            //*[text()='Banner 1 hình ảnh']
+${banner_tong_hop_4}                            //*[text()='Banner tổng hợp 4']
+${banner_tong_hop_5}                            //*[text()='Banner tổng hợp 5']
+${banner_tong_hop_6}                            //*[text()='Banner tổng hợp 6']
+${banner_tong_hop_7}                            //*[text()='Banner tổng hợp 7']
+${banner_tong_hop_8}                            //*[text()='Banner tổng hợp 8']
 ${button_chon_anh_banner_slide_1/6}             //*[text()='Banner slide 1/6']/parent::div/following-sibling::div//button[text()='Chọn ảnh']
 ${banner_tong_hop_1_checked}                    //*[text()='Banner tổng hợp 1']/parent::div/following-sibling::div//input[@checked]
 ${popup_huy_chinh_sua}                          //*[text()='Hủy chỉnh sửa']
@@ -36,20 +40,28 @@ Click button xác nhận hủy trong popup hủy chỉnh sửa
     run keyword if    ${check}    wait element and click    ${button_xac_nhan_huy}
 
 Chọn bố cục hiển thị là banner tổng hợp 1
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${banner_tong_hop_1}
 
 Chọn bố cục hiển thị là banner tổng hợp 2
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${banner_tong_hop_2}
 
 Chọn bố cục hiển thị là banner tổng hợp 3
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${banner_tong_hop_3}
 
-Chọn bố cục hiển thị là banner 1 hình ảnh
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
-    wait element and click    ${banner_1_hinh_anh}
+Chọn bố cục hiển thị là banner tổng hợp 4
+    wait element and click    ${banner_tong_hop_4}
+
+Chọn bố cục hiển thị là banner tổng hợp 5
+    wait element and click    ${banner_tong_hop_5}
+
+Chọn bố cục hiển thị là banner tổng hợp 6
+    wait element and click    ${banner_tong_hop_6}
+
+Chọn bố cục hiển thị là banner tổng hợp 7
+    wait element and click    ${banner_tong_hop_7}
+
+Chọn bố cục hiển thị là banner tổng hợp 8
+    wait element and click    ${banner_tong_hop_8}
 
 Click button back chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}

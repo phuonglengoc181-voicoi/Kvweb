@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 Citigo@123
+${password}                 Citigo@1234
 ${iframe}                   //iframe[contains(@src,"admin")]
 
 #GA
@@ -33,7 +33,7 @@ ${URL_CDN}                  https://cdn.kiotvietweb.vn
 ${environment}              production
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            Citigo@123
+${USER_PASSWORD}            Citigo@1234
 ${RETAILER_NAME}            kvweb
 ${retailer_id}              500379569
 ${mykiot_merchant_id}       6e671ae6b69f3f92bd52d6d90d3f16e5

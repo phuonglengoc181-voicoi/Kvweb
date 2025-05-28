@@ -6,7 +6,7 @@ Resource    ../Retail/kvpos.robot
 ${button_pb_danh_gia_back}                          //*[text()='Đánh giá']/preceding-sibling::button
 ${button_thay_doi_bo_cuc_hien_thi}                  //button[text()='Thay đổi']
 ${input_textbox_tieu_de_bai_viet}                   //input[@name='blogPostSettings.title']
-${title_hien_thi_bai_viet}                          //p[text()='Hệ thống sẽ hiển thị bài viết có trạng thái “Hiển thị”']
+${title_hien_thi_bai_viet}                          //p[text()='Hệ thống sẽ hiển thị bài viết có trạng thái "Hiển thị"']
 ${button_quan_ly_danh_sach_bai_viet}                //button[text()='Quản lý danh sách bài viết']
 *** Keywords ***
 Click button back pattern đánh giá
