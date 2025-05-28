@@ -10,11 +10,13 @@ Resource    api_access.robot
     [Return]      ${response}
 
 Áp dụng giao diện Tạp hóa MINIMARK
+    ${check1}    run keyword and return status    should contain    ${api_gateway_url}    dev
+    ${check2}    run keyword and return status    should contain    ${api_gateway_url}    stg
+    ${theme_id}    run keyword if    ${check1}    set variable    64acdb5610b350884a23a656    ELSE IF    ${check2}      set variable    64a63e92a901ac3553e24eb4    ELSE   set variable    64ad7eb8d6f98616cd927700
     ${headers}     Create Dictionary    Authorization=${bearer_token}    content-type=application/json
     Create Session    API     ${api_gateway_url}     headers=${headers}    verify=True
     ${body}    set variable    {}
-#    ${response}=     Post Request    API    /v1/retail/merchant/apply-theme/grocery_2
-    ${response}=     Put Request    API    /v2/page-builder/apply/64ad7eb8d6f98616cd927700    data=${body}
+    ${response}=     Put Request    API    /v2/page-builder/apply/${theme_id}    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
