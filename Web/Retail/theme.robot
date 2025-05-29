@@ -2,6 +2,8 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../../Api/import_api.robot
 
+*** Variables ***
+${variables_width}            1889
 *** Keywords ***
 Mở website
     [Arguments]    ${url}    ${browser}
@@ -58,7 +60,7 @@ Kiểm tra UI banner top
 Kiểm tra header hiển thị đúng UI
     page should contain element     ${muibox_root_header}
     ${width}	${height}    Get Element Size        ${muibox_root_header}
-    should be equal as strings    ${width}    1889
+    should be equal as strings    ${width}    ${variables_width}
 
 Kiểm tra UI header
     FOR    ${i}    IN RANGE    ${retry}
@@ -72,7 +74,7 @@ Kiểm tra UI header
 Kiểm tra banner main hiển thị đúng UI
     page should contain element     ${muibox_root_banner_main}
     ${width}	${height}    Get Element Size        ${muibox_root_banner_main}
-    should be equal as strings    ${width}    1887
+    should be equal as strings    ${width}    ${variables_width}
 
 Kiểm tra UI banner main
     FOR    ${i}    IN RANGE    ${retry}
@@ -86,7 +88,7 @@ Kiểm tra UI banner main
 Kiểm tra pattern service hiển thị đúng UI
     page should contain element     ${muibox_root_service}
     ${width}	${height}    Get Element Size        ${muibox_root_service}
-    should be equal as strings    ${width}    1887
+    should be equal as strings    ${width}    ${variables_width}
 
 Kiểm tra UI pattern service
     FOR    ${i}    IN RANGE    ${retry}
@@ -100,7 +102,7 @@ Kiểm tra UI pattern service
 Kiểm tra pattern list brand hiển thị đúng UI
     page should contain element     ${muibox_root_list_brand}
     ${width}	${height}    Get Element Size        ${muibox_root_list_brand}
-    should be equal as strings    ${width}    1887
+    should be equal as strings    ${width}    ${variables_width}
 
 Kiểm tra UI pattern list brand
     FOR    ${i}    IN RANGE    ${retry}
@@ -114,7 +116,7 @@ Kiểm tra UI pattern list brand
 Kiểm tra pattern product list hiển thị đúng UI
     page should contain element     ${muibox_root_product_list}
     ${width}	${height}    Get Element Size        ${muibox_root_product_list}
-    should be equal as strings    ${width}    1887
+    should be equal as strings    ${width}    ${variables_width}
 
 Kiểm tra UI pattern product list
     FOR    ${i}    IN RANGE    ${retry}
@@ -128,7 +130,7 @@ Kiểm tra UI pattern product list
 Kiểm tra banner sub hiển thị đúng UI
     page should contain element     ${muibox_root_banner_sub}
     ${width}	${height}    Get Element Size        ${muibox_root_banner_sub}
-    should be equal as strings    ${width}    1887
+    should be equal as strings    ${width}    ${variables_width}
 
 Kiểm tra UI banner sub
     FOR    ${i}    IN RANGE    ${retry}
@@ -142,7 +144,7 @@ Kiểm tra UI banner sub
 Kiểm tra footer hiển thị đúng UI
     page should contain element     ${muibox_root_footer}
     ${width}	${height}    Get Element Size        ${muibox_root_footer}
-    should be equal as strings    ${width}    1887
+    should be equal as strings    ${width}    ${variables_width}
 #    should be equal as strings    ${height}    190
 
 Kiểm tra UI footer
