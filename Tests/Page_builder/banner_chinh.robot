@@ -6,7 +6,7 @@ Resource           ../../Web/Page_builder/banner_chinh.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${anh_1}                                    //img[@alt="ảnh 1"]
-${background_color_banner_chinh_theme}      (//div[@id="section-banner"]/div)[last()]
+${background_color_banner_chinh_theme}      (//div[contains(@data-section-name,"Banner1")]/div)[last()]
 ${banner_tong_hop_1_on_theme}               //div[@data-section-name="Banner1"]
 ${banner_tong_hop_2_on_theme}               //div[@data-section-name="Banner2"]
 ${banner_tong_hop_3_on_theme}               //div[@data-section-name="Banner3"]
@@ -43,6 +43,9 @@ Thay đổi màu nền banner chính
     [Tags]    page_builder    pb_banner_chinh    banner_chinh_02    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu banner chính
+    Click button thay đổi bố cục hiển thị
+    Chọn bố cục hiển thị là banner tổng hợp 1
+    Click button back chọn bố cục
     Đổi màu nền
     Click button lưu nháp
     Click button áp dụng trong page builder

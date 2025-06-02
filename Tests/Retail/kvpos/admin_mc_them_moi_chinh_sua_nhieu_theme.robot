@@ -9,6 +9,7 @@ ${theme_young_club}                     Young-Club
 ${theme_tap_hoa_hoa_mai}                Tạp hóa Hoa Mai
 ${title_kho_luu_tru_giao_dien}          //p[text()='Kho lưu trữ giao diện']
 ${theme_tap_hoa_mini}                   Tạp hóa MINIMARK
+${theme_test}                           Nước hoa perfomy
 *** Test Cases ***
 Kho lưu trữ giao diện - Chưa có GD nào được add vào - Kiểm tra đúng theme được add - Thứ tự sắp xếp các giao diện
     [Tags]     test_theme_new     test_theme_new_01    retail    dev    staging    live
@@ -90,6 +91,7 @@ Màn chi tiết giao diện - Thêm giao diện vào Kho lưu trữ giao diện
     [Teardown]    close all browsers
 
 Đặt làm GD chính
+    [Documentation]    testcase này để test apply theme mới
     [Tags]     test_theme_new     test_theme_new_06    retail    dev    staging    live
     Đi đến màn hình admin merchant
     Click menu chỉnh sửa giao diện
@@ -98,12 +100,13 @@ Màn chi tiết giao diện - Thêm giao diện vào Kho lưu trữ giao diện
     reload page
     Kiểm tra giao diện đang sử dụng theo tên giao diện    ${theme_tap_hoa_mini}
     Xóa tất cả theme đang có trong kho lưu trữ giao diện
-    Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện     ${theme_name_dien_may_dunk}
+    Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện     ${theme_test}
     Click button đặt làm giao diện chính
     Kiểm tra button Hủy trên popup đặt làm GD chính, Hủy thành công thao tác đặt làm GD chính và GD phụ ko trở thành GD chính
     Đặt làm giao diện chính
-    Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)    ${theme_name_dien_may_dunk}    ${theme_tap_hoa_mini}
+    Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)    ${theme_test}    ${theme_tap_hoa_mini}
 
+    Xóa tất cả theme đang có trong kho lưu trữ giao diện
     Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện     ${theme_young_club}
     Click button chỉnh sửa theo tên giao diện       ${theme_young_club}
     @{windows}                          get window handles
@@ -113,11 +116,11 @@ Màn chi tiết giao diện - Thêm giao diện vào Kho lưu trữ giao diện
     switch window                       ${windows}[0]
     reload page
     wait until page finish loading
-    Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)    ${theme_young_club}    ${theme_name_dien_may_dunk}
+    Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)    ${theme_young_club}    ${theme_test}
 
     Xóa tất cả theme đang có trong kho lưu trữ giao diện
-    Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện     ${theme_name_dien_may_dunk}
-    Click button chỉnh sửa theo tên giao diện       ${theme_name_dien_may_dunk}
+    Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện     ${theme_test}
+    Click button chỉnh sửa theo tên giao diện       ${theme_test}
     @{windows}                          get window handles
     switch window                       ${windows}[2]
     Click button xem trước
@@ -126,7 +129,7 @@ Màn chi tiết giao diện - Thêm giao diện vào Kho lưu trữ giao diện
     switch window                       ${windows}[0]
     reload page
     wait until page finish loading
-    Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)     ${theme_name_dien_may_dunk}    ${theme_young_club}
+    Kiểm tra Với block “kho lưu trữ giao diện”: Hoán đổi vị trí của theme phụ & theme chính. (Đầu danh sách)     ${theme_test}    ${theme_young_club}
     [Teardown]    close all browsers
 
 Xem trước giao diện

@@ -33,7 +33,7 @@ Bật/Tắt đánh giá
     @{windows}                          get window handles
     switch window                       ${windows}[2]
     Kiểm tra có pattern đánh giá hiển thị trên website
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 
 Thay đổi bố cục pattern đánh giá
     [Documentation]    chờ Nam fix id section_review4

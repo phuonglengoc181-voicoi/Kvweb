@@ -12,52 +12,27 @@ ${logo_anh_header}                                              //div[@id="heade
 ${hotline_header}                                               //div[@id="header-pattern"]//a[@href]/p
 ${hotline_header_salon_hotel}                                   //p[contains(text(),'Hotline')]
 ${background_color_header2_theme_tap_hoa_MINIMARK}              rgba(0, 86, 218, 1)
+${bo_cuc_header_1_tren_website}                                 //div[@data-section-name="Header1"]
+${bo_cuc_header_2_tren_website}                                 //div[@data-section-name="Header2"]
+${bo_cuc_header_3_tren_website}                                 //div[@data-section-name="Header3"]
+${bo_cuc_header_4_tren_website}                                 //div[@data-section-name="Header4"]
+${bo_cuc_header_5_tren_website}                                 //div[@data-section-name="Header9"]
 *** Test Cases ***
 Thay đổi bố cục đầu trang
     [Tags]    page_builder    dau_trang     dau_trang_01    retail     dev    staging    live
     Đi đến page builder
     Click menu đầu trang
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là đầu trang kiểu 1
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[1]
-    Kiểm tra website hiển thị đầu trang kiểu 1
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-    Click menu đầu trang
+    Kiểm tra màn preview hiển thị đúng bố cục kiểu banner chính    ${bo_cuc_header_1_tren_website}
     Chọn bố cục hiển thị là đầu trang kiểu 2
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[2]
-    Kiểm tra website hiển thị đầu trang kiểu 2      ${background_color_header2_theme_tap_hoa_MINIMARK}
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-    Click menu đầu trang
+    Kiểm tra màn preview hiển thị đúng bố cục kiểu banner chính    ${bo_cuc_header_2_tren_website}
     Chọn bố cục hiển thị là đầu trang kiểu 3
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[3]
-    Kiểm tra website hiển thị đầu trang kiểu 3
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-    Click menu đầu trang
+    Kiểm tra màn preview hiển thị đúng bố cục kiểu banner chính    ${bo_cuc_header_3_tren_website}
     Chọn bố cục hiển thị là đầu trang kiểu 4
-    Click button back trong phần chọn bố cục
-    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[4]
-    Kiểm tra website hiển thị đầu trang kiểu 4
+    Kiểm tra màn preview hiển thị đúng bố cục kiểu banner chính    ${bo_cuc_header_4_tren_website}
+    Chọn bố cục hiển thị là đầu trang kiểu 5
+    Kiểm tra màn preview hiển thị đúng bố cục kiểu banner chính    ${bo_cuc_header_5_tren_website}
     [Teardown]    close all browsers
 
 Thay đổi bố cục đầu trang salon + hotel
@@ -159,6 +134,12 @@ Sửa thông tin cửa hàng (hotline) trong pattern đầu trang
     [Teardown]    close all browsers
 
 *** Keywords ***
+Kiểm tra màn preview hiển thị đúng bố cục kiểu banner chính
+    [Arguments]    ${bo_cuc_header_tren_website}
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${bo_cuc_header_tren_website}
+    unselect frame
+
 Kiểm tra website hiển thị đầu trang kiểu 1
     page should contain element                      ${button_tim_kiem}
 

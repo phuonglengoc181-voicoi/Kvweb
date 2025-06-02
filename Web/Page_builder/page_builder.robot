@@ -83,6 +83,8 @@ ${popup_thay_doi_cua_ban_chua_duoc_luu}         //*[text()='Thay đổi của b�
 ${button_thoat_ma_khong_luu}                    //*[text()='Thoát mà không lưu']
 ${button_luu_ban_nhap}                          //*[text()='Lưu bản nháp']
 ${button_X_dong_popup}                          //*[text()='Thay đổi của bạn chưa được lưu']/following-sibling::button
+${button_them_noi_dung}                         //button[text()='Thêm nội dung']
+${title_chon_noi_dung}                          //*[text()='Chọn nội dung']
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -99,6 +101,10 @@ ${button_X_dong_popup}                          //*[text()='Thay đổi của b�
 
 Click button bật nội dung
     wait element and click    ${button_bat_noi_dung}
+
+Click button thêm nội dung
+    wait element and click    ${button_them_noi_dung}
+    wait until element is visible    ${title_chon_noi_dung}
 
 Click màu sắc chủ đề đầu tiên
     wait element and click    ${mau_chu_de_dau_tien}
@@ -157,7 +163,7 @@ Kiểm tra Màn Xem trước hiển thị Banner top
     unselect frame
 
 Click button đã hiểu trên popup AI
-    run keyword and ignore error    wait element and click    ${button_da_hieu_tren_popup_AI}
+    run keyword and ignore error    wait element and click    ${button_da_hieu_tren_popup_AI}    5s
 
 Click menu đầu trang
     wait element and click           ${menu_dau_trang}

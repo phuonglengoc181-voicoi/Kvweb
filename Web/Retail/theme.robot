@@ -535,11 +535,12 @@ Click button đọc thêm nội dung
     wait element and click    ${button_doc_them_noi_dung}
 
 Lấy số lượng hàng hóa có sẵn trong màn chi tiết sản phẩm
-    ${sl_co_san}       wait element and get text        ${so_luong_sp_co_san}
+    wait until element is visible          ${so_luong_sp_co_san}
+    ${sl_co_san}       get value           ${so_luong_sp_co_san}
     [Return]    ${sl_co_san}
 
 *** Variables ***
-${so_luong_sp_co_san}                   //*[contains(text(),'Có sẵn')]/span
+${so_luong_sp_co_san}                   //*[contains(text(),'Số lượng')]/following-sibling::div//input
 ${button_ve_trang_chu}                  //button[text()="Về trang chủ"]
 ${title_ket_qua_tim_kiem}               //*[text()[contains(.,'phù hợp với từ khóa')]]
 ${title_xac_nhan_don_hang}              //*[text()="Xác nhận đơn hàng"]
@@ -585,7 +586,7 @@ ${detail_san_pham_dau_tien_homepage}    ((//button[text()="Chọn mua"])[1]/ance
 ${button_xem_them_san_pham_dau_tien_homepage}   (//button[contains(text(),'Xem thêm')])[1]
 ${button_doc_them_noi_dung}             //*[text()="Đọc thêm nội dung"]
 ${button_he_thong_cua_hang}             //*[text()='Hệ thống cửa hàng']
-${section_banner_tren_theme}            //div[@id="section-banner"]
+${section_banner_tren_theme}            //div[@id="section-banner-1"]
 ${xpath_meta_property_title}            //meta[@property="title" and @content]
 ${xpath_meta_property_og:image}         //meta[@property="og:image" and @content]
 ${xpath_meta_property_og:description}   //meta[@property="og:description" and @content]

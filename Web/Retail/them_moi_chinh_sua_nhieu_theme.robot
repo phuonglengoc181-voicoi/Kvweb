@@ -60,6 +60,8 @@ Count và return số theme trong kho lưu trữ giao diện
 Xóa tất cả theme đang có trong kho lưu trữ giao diện
     ${check}    run keyword and return status    page should contain element    ${text_hien_thi_khi_danh_sach_trong}
     run keyword if    ${check}     Return From Keyword
+    reload page
+    wait until page finish loading
     ${count}    Count và return số theme trong kho lưu trữ giao diện
     FOR    ${i}    IN RANGE    ${count}
         Xóa theme đã được add trong kho lưu trữ giao diện
@@ -117,7 +119,8 @@ Kiểm tra không add được nhiều hơn 3 themes vào kho lưu trữ giao di
 Add theme vào kho lưu trữ giao diện và kiểm tra điều hướng sang block Kho lưu trữ giao diện
     [Arguments]    ${theme_name}
     Click menu kho giao diện
-    wait element and click    //p[text()='${theme_name}']/../../../../following-sibling::div//button[text()='Thêm']
+    Tìm theo tên và thêm giao diện trong kho giao diện và kho lưu trữ    ${theme_name}
+#    wait element and click    //p[text()='${theme_name}']/../../../../following-sibling::div//button[text()='Thêm']
     wait until element is visible    ${toast_them_giao_dien_thanh_cong}
     set test variable    ${theme_name}    ${theme_name}
     wait until page contains element    ${button_chinh_sua_giao_dien}    #kiểm tra tự động điều hướng chuyển sang màn chỉnh sửa giao diện sau khi add theme
@@ -190,7 +193,8 @@ Click button Đóng để close popup "Thêm giao diện mới thành công"
     page should not contain element    ${title_popup_them_giao_dien_moi_thanh_cong}
 
 Đặt làm giao diện chính
-    wait element and click    ${button_dat_lam_giao_dien_chinh}
+    wait until page finish loading
+    click element using js    ${button_dat_lam_giao_dien_chinh}
     Kiểm tra popup xác nhận hiển thị đúng nội dung
     wait element and click    ${button_xac_nhan}
     wait until element is visible    ${toast_ap_dung_giao_dien_chinh_thanh_cong}

@@ -14,6 +14,7 @@ ${option_dau_trang_kieu_1}                  //p[text()='Đầu trang kiểu 1']
 ${option_dau_trang_kieu_2}                  //p[text()='Đầu trang kiểu 2']
 ${option_dau_trang_kieu_3}                  //p[text()='Đầu trang kiểu 3']
 ${option_dau_trang_kieu_4}                  //p[text()='Đầu trang kiểu 4']
+${option_dau_trang_kieu_5}                  //p[text()='Đầu trang kiểu 5']
 ${dropdown_list_font_chu}                   //p[text()='Phông chữ']/following-sibling::div//p
 ${input_textbox_font_size}                  //p[text()='Cỡ chữ']/following-sibling::div//input[@type='text']
 ${input_textbox_noi_dung_logotext}          //p[text()='Nội dung']/following-sibling::div//input[@type="text" and @maxlength="50"]
@@ -27,20 +28,19 @@ ${dropdown_button_hotline}                  //p[text()='Hotline']/parent::div/fo
 ${button_pb_header_back}                    //*[text()='Đầu trang']/preceding-sibling::button
 *** Keywords ***
 Chọn bố cục hiển thị là đầu trang kiểu 1
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${option_dau_trang_kieu_1}
 
 Chọn bố cục hiển thị là đầu trang kiểu 2
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${option_dau_trang_kieu_2}
 
 Chọn bố cục hiển thị là đầu trang kiểu 3
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${option_dau_trang_kieu_3}
 
 Chọn bố cục hiển thị là đầu trang kiểu 4
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${option_dau_trang_kieu_4}
+
+Chọn bố cục hiển thị là đầu trang kiểu 5
+    wait element and click    ${option_dau_trang_kieu_5}
 
 Click button header back
     wait element and click    ${button_pb_header_back}

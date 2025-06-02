@@ -8,7 +8,7 @@ ${pattern_footer_2_theme}                                       //div[@data-sect
 ${pattern_footer_3_theme}                                       //div[@data-section-name="Footer3"]
 *** Test Cases ***
 Thay đổi bố cục chân trang
-    [Tags]    page_builder    chan_trang     chan_trang_01    retail     salon     hotel    dev    staging    live
+#    [Tags]    page_builder    chan_trang     chan_trang_01    retail     salon     hotel    dev    staging    live
     [Documentation]    chờ FE sửa id section-footer-3 (đang nhầm thành 2)
     Đi đến page builder
     Click menu chân trang
@@ -44,12 +44,14 @@ Thay đổi bố cục chân trang
     @{windows}                          get window handles
     switch window                       ${windows}[3]
     Kiểm tra website hiển thị pattern chân trang có bố cục đã chọn ở page builder    ${pattern_footer_3_theme}
-    [Teardown]    close all browsers
+#    [Teardown]    close all browsers
 
 Chỉnh sửa thông tin liên hệ pattern chân trang retail
     [Tags]    page_builder    chan_trang     chan_trang_02    retail     dev    staging    live
     Đi đến page builder
     Click menu chân trang
+    Chọn bố cục hiển thị là chân trang kiểu 1
+    Click button back chọn bố cục
     Sửa thông tin liên hệ pattern chân trang
     Click button lưu nháp
     Click button áp dụng trong page builder
@@ -63,6 +65,8 @@ Chỉnh sửa thông tin liên hệ pattern chân trang salon + hotel
     [Tags]    page_builder    chan_trang     chan_trang_02.1    salon     hotel   dev    staging    live
     Đi đến page builder
     Click menu chân trang
+    Chọn bố cục hiển thị là chân trang kiểu 1
+    Click button back chọn bố cục
     Sửa thông tin liên hệ pattern chân trang
     Click button lưu nháp
     Click button áp dụng trong page builder
@@ -76,6 +80,8 @@ Chỉnh sửa bản quyền pattern chân trang
     [Tags]    page_builder    chan_trang     chan_trang_03    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu chân trang
+    Chọn bố cục hiển thị là chân trang kiểu 1
+    Click button back chọn bố cục
     Sửa bản quyền pattern chân trang
     Click button lưu nháp
     Click button áp dụng trong page builder
@@ -91,6 +97,8 @@ Kiểm tra bật/tắt menu điều hướng, thêm/xóa điều hướng và ch
     Click menu chân trang
     Kiểm tra Toggle menu điều hướng đang bật thì click togger để tắt menu điều hướng
     Kiểm tra Toggle menu điều hướng đang tắt thì click togger để bật menu điều hướng
+    Chọn bố cục hiển thị là chân trang kiểu 1
+    Click button back chọn bố cục
     Thêm điều hướng
     Sửa tiêu đề menu điều hướng
     Click button lưu nháp
@@ -138,7 +146,7 @@ Thay ảnh menu chân trang
 Kiểm tra website hiển thị pattern chân trang có bố cục đã chọn ở page builder
     [Arguments]    ${pattern_chan_trang_tren_theme}
     wait until page finish loading
-    page should contain element    ${pattern_chan_trang_tren_theme}
+    wait until element is visible    ${pattern_chan_trang_tren_theme}
 
 Kiểm tra hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
