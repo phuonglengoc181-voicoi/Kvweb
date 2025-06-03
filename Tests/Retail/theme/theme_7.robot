@@ -63,18 +63,18 @@ Case tạo mới 10k hàng hóa
         Kiểm tra hàng hóa KV đã được tạo     ${ma_hang}     ${ten_hang}     ${nhom_hang}    10000    1000
     END
 
-Case tạo 10 danh mục cấp 1
+Case tạo 40 danh mục cấp 1
     [Tags]    test     create_product_00
-    FOR    ${i}    IN RANGE    10
+    FOR    ${i}    IN RANGE    40
             Tạo nhóm hàng   ${list_cap1}[${i}]
         END
 
-Case tạo 100 danh mục cấp 2
+Case tạo 3 danh mục cấp 2 trong 40 danh mục cấp 1
     [Tags]    test     create_product_01
-    FOR    ${i}    IN RANGE    10
-        FOR    ${a}    IN RANGE    10
+    FOR    ${i}    IN RANGE    40
+        FOR    ${a}    IN RANGE    3
             ${a}    evaluate    ${a}+1
-            ${ten_nhom_cap_2}       catenate    ${list_cap1}[${i}]${a}
+            ${ten_nhom_cap_2}       catenate    ${list_cap1}[${i}].${a}
             run keyword and ignore error     Tạo nhóm hàng cấp 2    ${list_cap1}[${i}]    ${ten_nhom_cap_2}
         END
     END
@@ -115,7 +115,7 @@ Case tạo khoảng hơn 16.000 danh mục cấp 3
 
 *** Variables ***
 @{list_cap2}    B1    B2
-@{list_cap1}        A    B    C    D    E    F    G    H    I    K
+@{list_cap1}              A1      A2      A3      A4      A5      A6      A7      A8      A9      A10      A11      A12      A13      A14      A15      A16      A17      A18      A19      A20      A21      A22      A23      A24      A25      A26      A27      A28      A29      A30      A31      A32      A33      A34      A35      A36      A37      A38      A39      A40
 #Case đổi tên sản phẩm
 #    [Tags]    retail    dev    staging    live     job_sync_01
 #    ${list_ma_hh}    Get toàn bộ sản phẩm và lấy ra list mã hàng hóa    10

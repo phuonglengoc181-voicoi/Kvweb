@@ -6,6 +6,7 @@ Resource    ../Page_builder/page_builder.robot
 *** Variables ***
 ${button_add_them_trang_moi}                            //p[text()='Cài đặt trang']/following-sibling::div//button
 ${title_popup_them_trang_moi}                           //p[text()='Thêm trang mới']
+${button_popup_them_trang_moi}                          //p[text()='Thêm trang mới']
 ${checkbox_them_vao_menu_dieu_huong}                    //p[text()='Thêm vào menu điều hướng ở đầu trang']/preceding-sibling::span
 ${checkbox_them_vao_menu_dieu_huong_disabled}           //p[text()='Thêm vào menu điều hướng ở đầu trang']/preceding-sibling::span[@aria-disabled="true"]
 ${button_them}                                          //button[text()='Thêm']
@@ -31,6 +32,7 @@ ${toast_them_thanh_cong}                                //p[text()='Thêm thành
 *** Keywords ***
 Click button add thêm trang mới
     wait element and click    ${button_add_them_trang_moi}
+    wait element and click    ${button_popup_them_trang_moi}
     wait until element is visible    ${title_popup_them_trang_moi}
 
 Kiểm tra giao diện ban đầu của popup Thêm trang mới

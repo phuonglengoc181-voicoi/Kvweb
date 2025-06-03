@@ -168,73 +168,89 @@ Click button đã hiểu trên popup AI
 Click menu đầu trang
     wait element and click           ${menu_dau_trang}
     wait until element is visible    ${button_pb_header_back}           30s
+    wait until page finish loading
 
 Click menu banner chính
     wait element and click           ${menu_banner_chinh}
     wait until element is visible    ${button_pb_banner_chinh_back}     30s
+    wait until page finish loading
 
 Click menu nhóm hàng hóa
     wait element and click           ${menu_nhom_hang_hoa}
     wait until element is visible    ${button_pb_nhom_hang_hoa_back}    30s
+    wait until page finish loading
 
 Click menu hàng hóa
     wait element and click           ${menu_hang_hoa}
     wait until element is visible    ${button_pb_productlist_back}      30s
+    wait until page finish loading
 
 Click menu hàng hóa nổi bật
     wait element and click           ${menu_hang_hoa_noi_bat}
     wait until element is visible    ${button_pb_featuredproduct_back}      30s
+    wait until page finish loading
 
 Click menu giới thiệu
     wait element and click           ${menu_gioi_thieu}
     wait until element is visible    ${button_pb_introduction_back}     30s
     Click button đã hiểu trên popup AI
+    wait until page finish loading
 
 Click menu dịch vụ
     wait element and click           ${menu_dich_vu}
     wait until element is visible    ${button_pb_dich_vu_back}          30s
     Click button đã hiểu trên popup AI
+    wait until page finish loading
 
 Click menu banner phụ
     wait element and click           ${menu_banner_phu}
     wait until element is visible    ${button_pb_subbanner_back}        30s
+    wait until page finish loading
 
 Click menu logo thương hiệu
     wait element and click           ${menu_logo_thuong_hieu}
     wait until element is visible    ${button_pb_thuong_hieu_back}      30s
+    wait until page finish loading
 
 Click menu thư viện ảnh
     wait element and click           ${menu_thu_vien_anh}
     wait until element is visible    ${button_pb_thu_vien_anh_back}      30s
+    wait until page finish loading
 
 Click menu đánh giá
     scroll element into view         ${menu_danh_gia}
     wait element and click           ${menu_danh_gia}
     wait until element is visible    ${button_pb_danh_gia_back}      30s
     Click button đã hiểu trên popup AI
+    wait until page finish loading
 
 Click menu bài viết
     scroll element into view         ${menu_bai_viet}
     wait element and click           ${menu_bai_viet}
     wait until element is visible    ${button_pb_bai_viet_back}      30s
+    wait until page finish loading
 
 Click menu chân trang
     scroll element into view         ${menu_chan_trang}
     wait element and click           ${menu_chan_trang}
     wait until element is visible    ${button_pb_chan_trang_back}       30s
+    wait until page finish loading
 
 Click menu Hạng phòng và phòng
     wait element and click           ${menu_hang_phong_va_phong}
     wait until element is visible    ${button_pb_hang_phong_va_phong_back}       30s
+    wait until page finish loading
 
 Click menu Tiện ích
     wait element and click           ${menu_tien_ich}
     wait until element is visible    ${button_pb_tien_ich_back}       30s
+    wait until page finish loading
 
 Click menu Video
     wait element and click           ${menu_video}
     wait until element is visible    ${button_pb_video_back}       30s
-
+    wait until page finish loading
+    
 Click button back trong phần chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
 
@@ -249,6 +265,7 @@ Click button áp dụng trong page builder
         click element using js    ${button_ap_dung}
         ${check}    run keyword and return status    wait until page contains element    ${popup_ap_dung_thanh_cong}    5s
         exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    Không Áp dụng thành công
         reload page
         wait until page finish loading
     END
@@ -460,7 +477,7 @@ ${menu_dieu_huong_status_on}                                //div[@aria-label="�
 ${menu_dieu_huong_status_off}                               //div[@aria-label="Hiển thị menu điều hướng"]
 ${button_them_dieu_huong}                                   //button[text()='Thêm điều hướng']
 ${title_popup_them_dieu_huong}                              //p[text()='Thêm liên kết điều hướng']
-${input_textbox_duong_dan_lien_ket_menu_dieu_huong}         //input[@placeholder="Nhập đường dẫn liên kết"]
+${input_textbox_duong_dan_lien_ket_menu_dieu_huong}         //input[@placeholder="Nhập đường dẫn liên kết (URL)"]
 ${input_textbox_ten_dieu_huong}                             //input[@placeholder="Nhập tên điều hướng hiển thị lên website"]
 ${checkbox_mo_lien_ket_o_trang_moi}                         //input[@name="open_new_tab"]
 ${checkbox_mo_lien_ket_o_trang_moi_checked}                 //input[@name="open_new_tab" and @checked]
