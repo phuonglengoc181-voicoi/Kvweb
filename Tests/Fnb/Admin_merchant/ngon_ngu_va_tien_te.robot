@@ -33,6 +33,7 @@ Kiểm tra website hiển thị tiền usd
 Đổi bố cục đầu trang sang Đầu trang kiểu 1
     Đi đến page builder
     Click menu đầu trang
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là đầu trang kiểu 1
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công

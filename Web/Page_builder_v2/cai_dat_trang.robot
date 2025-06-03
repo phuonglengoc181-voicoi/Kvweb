@@ -2,7 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
-Resource    Web/Page_builder/page_builder.robot
+Resource    ../Page_builder/page_builder.robot
 *** Variables ***
 ${button_add_them_trang_moi}                            //p[text()='Cài đặt trang']/following-sibling::div//button
 ${title_popup_them_trang_moi}                           //p[text()='Thêm trang mới']
@@ -23,7 +23,7 @@ ${count_noi_dung}                                       //p[text()='Nội dung:'
 ${dropdown_list_cai_dat_trang}                          //p[text()='Cài đặt trang']/following-sibling::div/div
 ${ten_trang_trong_dropdown_list_cai_dat_trang}          //p[text()='Cài đặt trang']/following-sibling::div/div//p
 ${option_trang_chu}                                     (//p[text()='Trang chủ'])[last()]
-${option_trang_con_lien_duoi_trang_chu}                 (//p[text()='Trang chủ'])[last()]/parent::li/following-sibling::li[1]
+${option_trang_con_lien_duoi_trang_chu}                 (//p[text()='Trang chủ'])[last()]/parent::li/following-sibling::li[1]/p
 ${button_quan_ly_trang}                                 //p[text()='Quản lý trang']
 ${icon_dropdown_list_pattern_trong_chon_noi_dung}       //*[text()='Hiện tại, chỉ thêm được nội dung chưa có trên trang. Sắp tới, bạn có thể thêm được tất cả nội dung.']/parent::div/following-sibling::div//*[@fill="currentColor"]
 ${button_ap_dung_bo_cuc_dau_tien_trong_danh_sach_chon_noi_dung}     (//button[text()='Áp dụng bố cục'])[1]
@@ -103,7 +103,10 @@ Kiểm tra đang ở trang chủ trong phần cài đặt trang
 
 Chọn trang con liền bên dưới trang chủ trong phần cài đặt trang
     Click dropdown-list cài đặt trang
-    wait element and click    ${option_trang_con_lien_duoi_trang_chu}
+    ${name}    get text       ${option_trang_con_lien_duoi_trang_chu}
+    ${check}  run keyword and return status    should be equal    ${name}    Quản lý trang
+    Pass Execution If	${check}   Không tồn tại trang con
+    wait element and click     ${option_trang_con_lien_duoi_trang_chu}
     sleep    2s
 
 Chọn trang chủ trong dropdown_list cài đặt trang
@@ -114,9 +117,10 @@ Chọn trang chủ trong dropdown_list cài đặt trang
 Thêm tất cả pattern vào page builder bằng cách thêm nội dung
     Click button thêm nội dung
     ${count}    get element count    ${icon_dropdown_list_pattern_trong_chon_noi_dung}
-    ${count}    evaluate    ${count} - 1
     FOR    ${i}    IN RANGE    ${count}
         wait element and click    (${icon_dropdown_list_pattern_trong_chon_noi_dung})[1]
+        Scroll Element Into View    ${button_ap_dung_bo_cuc_dau_tien_trong_danh_sach_chon_noi_dung}
+        Sleep    0.5s
         wait element and click    ${button_ap_dung_bo_cuc_dau_tien_trong_danh_sach_chon_noi_dung}
         wait until element is visible    ${toast_them_thanh_cong}
         Click button thêm nội dung

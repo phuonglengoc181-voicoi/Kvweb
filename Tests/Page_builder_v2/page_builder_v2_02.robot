@@ -63,7 +63,7 @@ Kiểm tra Thiết lập Ban đầu + Bố cục Hình ảnh + Bố cục Văn b
 
 Thêm tất cả các pattern còn thiếu vào trang chủ page-builder
     [Documentation]    testcase này để test tất cả các pattern ngoài các pattern mặc định của theme mới
-    [Tags]    them_noi_dung  trang_chu_pb    retail     hotel     salon     dev    staging    live
+    [Tags]    them_noi_dung    trang_chu_pb    retail     hotel     salon     dev    staging    live
     Đi đến page builder
     Kiểm tra đang ở trang chủ trong phần cài đặt trang
     Thêm tất cả pattern vào page builder bằng cách thêm nội dung
@@ -71,7 +71,7 @@ Thêm tất cả các pattern còn thiếu vào trang chủ page-builder
 
 Thêm tất cả các pattern còn thiếu vào trang con liền bên dưới trang chủ page-builder
     [Documentation]    testcase này để test tất cả các pattern ngoài các pattern mặc định của theme mới
-    [Tags]    them_noi_dung  trang_con_pb    retail     hotel     salon     dev    staging    live
+    [Tags]    them_noi_dung    trang_con_pb    retail     hotel     salon     dev    staging    live
     Đi đến page builder
     Chọn trang con liền bên dưới trang chủ trong phần cài đặt trang
     Thêm tất cả pattern vào page builder bằng cách thêm nội dung
