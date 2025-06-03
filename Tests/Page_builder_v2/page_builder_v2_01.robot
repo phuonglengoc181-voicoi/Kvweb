@@ -66,7 +66,7 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     Kiểm tra hiển thị màn cài đặt trang với tên trang vừa thêm mới      Thư viện ảnh 1
     Kiểm tra hiển thị màn thiết lập trang Thư viện ảnh bao gồm 4 nội dung
 
-    Click dropdown-list quản lý trang
+    Click dropdown-list cài đặt trang
     Kiểm tra hiển thị dropdown-list Quản lý trang và show ra các trang đã thiết lập, trang tạo mới sẽ xuống dưới cùng    Thư viện ảnh 1
     Click vào Quản lý trang để sang màn Quản lý trang
     Click vào dấu ... ứng với tên section    Trang chủ
@@ -114,7 +114,7 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     [Teardown]      run keywords    Đi đến page builder
-    ...    AND    Click dropdown-list quản lý trang
+    ...    AND    Click dropdown-list cài đặt trang
     ...    AND    Click vào Quản lý trang để sang màn Quản lý trang
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi 1
@@ -126,7 +126,7 @@ Kiểm tra thêm mới trang trong Cài đặt trang
 Kiểm tra Thêm trang mới trong Quản lý trang
     [Tags]    page_builder    page_builder_v2     page_builder_v2_04    retail    fnb    salon    hotel    dev    staging    live
     Đi đến page builder
-    Click dropdown-list quản lý trang
+    Click dropdown-list cài đặt trang
     Click vào Quản lý trang để sang màn Quản lý trang
     Click button thêm trang mới trong quản lý trang
     Kiểm tra giao diện ban đầu của popup Thêm trang mới
@@ -137,7 +137,7 @@ Kiểm tra Thêm trang mới trong Quản lý trang
     Click vào tên trang trong màn hình quản lý trang              Về chúng tôi
     Kiểm tra hiển thị màn thiết lập trang Về chúng tôi bao gồm 5 nội dung
 
-    Click dropdown-list quản lý trang
+    Click dropdown-list cài đặt trang
     Click vào Quản lý trang để sang màn Quản lý trang
     Click button thêm trang mới trong quản lý trang
     Click vào trang về chúng tôi
@@ -146,7 +146,7 @@ Kiểm tra Thêm trang mới trong Quản lý trang
     Click vào tên trang trong màn hình quản lý trang              Về chúng tôi 1
     Kiểm tra hiển thị màn thiết lập trang Về chúng tôi bao gồm 5 nội dung
 
-    Click dropdown-list quản lý trang
+    Click dropdown-list cài đặt trang
     Click vào Quản lý trang để sang màn Quản lý trang
     Click button thêm trang mới trong quản lý trang
     Click vào trang thư viện ảnh
@@ -156,7 +156,7 @@ Kiểm tra Thêm trang mới trong Quản lý trang
     Click vào tên trang trong màn hình quản lý trang              Thư viện ảnh
     Kiểm tra hiển thị màn thiết lập trang Thư viện ảnh bao gồm 4 nội dung
 
-    Click dropdown-list quản lý trang
+    Click dropdown-list cài đặt trang
     Click vào Quản lý trang để sang màn Quản lý trang
     Click button thêm trang mới trong quản lý trang
     Click vào trang thư viện ảnh
@@ -193,7 +193,7 @@ Kiểm tra Thêm trang mới trong Quản lý trang
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
     [Teardown]      run keywords    Đi đến page builder
-    ...    AND    Click dropdown-list quản lý trang
+    ...    AND    Click dropdown-list cài đặt trang
     ...    AND    Click vào Quản lý trang để sang màn Quản lý trang
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi
     ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi 1

@@ -2,6 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../Retail/kvpos.robot
+Resource    Web/Page_builder/page_builder.robot
 *** Variables ***
 ${button_add_them_trang_moi}                            //p[text()='Cài đặt trang']/following-sibling::div//button
 ${title_popup_them_trang_moi}                           //p[text()='Thêm trang mới']
@@ -19,9 +20,14 @@ ${noi_dung_danh_gia}                                    //p[text()='Đánh giá'
 ${noi_dung_chan_trang}                                  //p[text()='Chân trang']
 ${noi_dung_thu_vien_anh}                                //p[text()='Thư viện ảnh']
 ${count_noi_dung}                                       //p[text()='Nội dung:']/following-sibling::ul/li
-${dropdown_list_quan_ly_trang}                          //p[text()='Cài đặt trang']/following-sibling::div/div
+${dropdown_list_cai_dat_trang}                          //p[text()='Cài đặt trang']/following-sibling::div/div
+${ten_trang_trong_dropdown_list_cai_dat_trang}          //p[text()='Cài đặt trang']/following-sibling::div/div//p
+${option_trang_chu}                                     (//p[text()='Trang chủ'])[last()]
+${option_trang_con_lien_duoi_trang_chu}                 (//p[text()='Trang chủ'])[last()]/parent::li/following-sibling::li[1]
 ${button_quan_ly_trang}                                 //p[text()='Quản lý trang']
-
+${icon_dropdown_list_pattern_trong_chon_noi_dung}       //*[text()='Hiện tại, chỉ thêm được nội dung chưa có trên trang. Sắp tới, bạn có thể thêm được tất cả nội dung.']/parent::div/following-sibling::div//*[@fill="currentColor"]
+${button_ap_dung_bo_cuc_dau_tien_trong_danh_sach_chon_noi_dung}     (//button[text()='Áp dụng bố cục'])[1]
+${toast_them_thanh_cong}                                //p[text()='Thêm thành công']
 *** Keywords ***
 Click button add thêm trang mới
     wait element and click    ${button_add_them_trang_moi}
@@ -83,14 +89,38 @@ Kiểm tra hiển thị màn thiết lập trang Thư viện ảnh bao gồm 4 n
     ${count}    get element count    ${count_noi_dung}
     should be equal as strings    ${count}    4
 
-Click dropdown-list quản lý trang
-    wait element and click    ${dropdown_list_quan_ly_trang}
+Click dropdown-list cài đặt trang
+    wait element and click    ${dropdown_list_cai_dat_trang}
 
 Kiểm tra hiển thị dropdown-list Quản lý trang và show ra các trang đã thiết lập, trang tạo mới sẽ xuống dưới cùng
     [Arguments]    ${ten_trang_moi_nhat}
     page should contain element    ${button_quan_ly_trang}
     page should contain element    //p[text()='Quản lý trang']/parent::li/preceding-sibling::li[1]/p[text()='${ten_trang_moi_nhat}']
 
+Kiểm tra đang ở trang chủ trong phần cài đặt trang
+    ${ten_trang}    wait element and get text    ${ten_trang_trong_dropdown_list_cai_dat_trang}
+    run keyword if    '${ten_trang}' != 'Trang chủ'     Chọn trang chủ trong dropdown_list cài đặt trang
+
+Chọn trang con liền bên dưới trang chủ trong phần cài đặt trang
+    Click dropdown-list cài đặt trang
+    wait element and click    ${option_trang_con_lien_duoi_trang_chu}
+    sleep    2s
+
+Chọn trang chủ trong dropdown_list cài đặt trang
+    Click dropdown-list cài đặt trang
+    wait element and click    ${option_trang_chu}
+    sleep    2s
+
+Thêm tất cả pattern vào page builder bằng cách thêm nội dung
+    Click button thêm nội dung
+    ${count}    get element count    ${icon_dropdown_list_pattern_trong_chon_noi_dung}
+    ${count}    evaluate    ${count} - 1
+    FOR    ${i}    IN RANGE    ${count}
+        wait element and click    (${icon_dropdown_list_pattern_trong_chon_noi_dung})[1]
+        wait element and click    ${button_ap_dung_bo_cuc_dau_tien_trong_danh_sach_chon_noi_dung}
+        wait until element is visible    ${toast_them_thanh_cong}
+        Click button thêm nội dung
+    END
 
 
 

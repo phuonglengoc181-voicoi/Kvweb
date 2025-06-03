@@ -61,6 +61,21 @@ Kiểm tra Thiết lập Ban đầu + Bố cục Hình ảnh + Bố cục Văn b
     Đổi màu nền
     Kiểm tra ở màn preview màu sắc thay đổi theo màu đã chọn    ${text_color_banner_top_van_ban}   color   ${background_color_pb}
 
+Thêm tất cả các pattern còn thiếu vào trang chủ page-builder
+    [Documentation]    testcase này để test tất cả các pattern ngoài các pattern mặc định của theme mới
+    [Tags]    them_noi_dung  trang_chu_pb    retail     hotel     salon     dev    staging    live
+    Đi đến page builder
+    Kiểm tra đang ở trang chủ trong phần cài đặt trang
+    Thêm tất cả pattern vào page builder bằng cách thêm nội dung
+    [Teardown]    close all browsers
+
+Thêm tất cả các pattern còn thiếu vào trang con liền bên dưới trang chủ page-builder
+    [Documentation]    testcase này để test tất cả các pattern ngoài các pattern mặc định của theme mới
+    [Tags]    them_noi_dung  trang_con_pb    retail     hotel     salon     dev    staging    live
+    Đi đến page builder
+    Chọn trang con liền bên dưới trang chủ trong phần cài đặt trang
+    Thêm tất cả pattern vào page builder bằng cách thêm nội dung
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra click vào banner top trong màn preview sẽ mở đường dẫn trong tab mới

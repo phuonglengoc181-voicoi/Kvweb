@@ -230,6 +230,7 @@ Kiểm tra website hiển thị header kiểu 1
 Chọn bố cục và kiểm tra hiển thị header là đầu trang kiểu 1
     Đi đến page builder
     Click menu đầu trang
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là đầu trang kiểu 1
     Click button back trong phần chọn bố cục
     Click button lưu nháp

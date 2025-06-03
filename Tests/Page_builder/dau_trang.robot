@@ -39,6 +39,7 @@ Thay đổi bố cục đầu trang salon + hotel
     [Tags]    page_builder    dau_trang     dau_trang_011    salon     hotel     dev    staging    live
     Đi đến page builder
     Click menu đầu trang
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là đầu trang kiểu 1
     Click button lưu nháp
     Click button áp dụng trong page builder
@@ -118,6 +119,7 @@ Sửa thông tin cửa hàng (hotline) trong pattern đầu trang
     [Tags]    page_builder      dau_trang     dau_trang_04    retail     dev    staging    live
     Đi đến page builder
     Click menu đầu trang
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là đầu trang kiểu 1
     Click button lưu nháp
     Click button áp dụng trong page builder
