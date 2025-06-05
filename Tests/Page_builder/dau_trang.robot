@@ -9,7 +9,7 @@ ${input_textbox_tim_kiem_san_pham}                              //input[@placeho
 ${button_search}                                                //div[@id='header-pattern']//button[@btnsize='small'][2]
 ${header_pattern}                                               //div[@id='header-pattern']
 ${logo_anh_header}                                              //div[@id="header-pattern"]//div/img
-${hotline_header}                                               //div[@id="header-pattern"]//a[@href]/p
+${hotline_header}                                               (//div[@id="header-pattern"]//a[@href]/p)[last()]
 ${hotline_header_salon_hotel}                                   //p[contains(text(),'Hotline')]
 ${background_color_header2_theme_tap_hoa_MINIMARK}              rgba(0, 86, 218, 1)
 ${bo_cuc_header_1_tren_website}                                 //div[@data-section-name="Header1"]
