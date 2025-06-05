@@ -170,13 +170,13 @@ Kiểm tra website hiển thị đầu trang kiểu 4
     page should not contain element                  ${header_pattern}
 
 Kiểm tra đầu trang đang dùng logo hình ảnh
-    page should contain element                      ${logo_anh_header}
+    wait until element is visible                      ${logo_anh_header}
 
 Kiểm tra đầu trang đang dùng logo text
     ${response}    Get thông tin cửa hàng
     ${ten_cua_hang}    get value from json           ${response.json()}     $.merchant.name
     ${ten_cua_hang}    set variable                  ${ten_cua_hang}[0]
-    page should contain element                      //div[@id='header-pattern']//*[text()='${ten_cua_hang}']
+    wait until element is visible                      //div[@id='header-pattern']//*[text()='${ten_cua_hang}']
 
 kiểm tra website update logo text mới
     [Arguments]    ${noi_dung_logo_text}

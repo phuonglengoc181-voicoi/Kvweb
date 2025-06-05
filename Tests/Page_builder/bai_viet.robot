@@ -105,7 +105,7 @@ Kiểm tra button Quản lý danh sách bài viết
 Kiểm tra website hiển thị pattern bài viết có bố cục đã chọn ở page builder
     [Arguments]    ${pattern_bai_viet_tren_theme}
     wait until page finish loading
-    page should contain element    ${pattern_bai_viet_tren_theme}
+    wait until element is visible    ${pattern_bai_viet_tren_theme}
 
 Kiểm tra hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
@@ -119,6 +119,6 @@ Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề b
     scroll element into view    //div[contains(@id,'section_blogpost')]//*[text()='${tieu_de}']
 
 Kiểm tra button 'quản lý danh sách bài viết' có hoạt động
-    page should contain element     ${title_cho_phep_thiet_lap_bai_viet_tren_website}
+    wait until element is visible     ${title_cho_phep_thiet_lap_bai_viet_tren_website}
     ${current_url}    get current url
     should be equal     ${current_url}     ${URL_ADMIN_MERCHANT}/retail/admin-merchant/blogs

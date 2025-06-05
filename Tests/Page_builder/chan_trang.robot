@@ -6,6 +6,7 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 ${pattern_footer_1_theme}                                       //div[@data-section-name="Footer1"]
 ${pattern_footer_2_theme}                                       //div[@data-section-name="Footer2"]
 ${pattern_footer_3_theme}                                       //div[@data-section-name="Footer3"]
+${menu_dieu_huong_tren_theme}                                   (//div[contains(@data-section-name,'Footer')]//p[@texttype="text16S"])[2]
 *** Test Cases ***
 Thay đổi bố cục chân trang
 #    [Tags]    page_builder    chan_trang     chan_trang_01    retail     salon     hotel    dev    staging    live
@@ -95,10 +96,12 @@ Kiểm tra bật/tắt menu điều hướng, thêm/xóa điều hướng và ch
     [Tags]    page_builder    chan_trang     chan_trang_04    retail     dev    staging    live
     Đi đến page builder
     Click menu chân trang
-    Kiểm tra Toggle menu điều hướng đang bật thì click togger để tắt menu điều hướng
-    Kiểm tra Toggle menu điều hướng đang tắt thì click togger để bật menu điều hướng
     Chọn bố cục hiển thị là chân trang kiểu 1
     Click button back chọn bố cục
+    Kiểm tra Toggle menu điều hướng đang bật thì click togger để tắt menu điều hướng
+    Kiểm tra không có menu điều hướng trên theme preview
+    Kiểm tra Toggle menu điều hướng đang tắt thì click togger để bật menu điều hướng
+    Kiểm tra có hiển thị menu điều hướng trên theme preview
     Thêm điều hướng
     Sửa tiêu đề menu điều hướng
     Click button lưu nháp
@@ -123,7 +126,7 @@ Kiểm tra bật/tắt menu điều hướng, thêm/xóa điều hướng và ch
     Xóa điều hướng                      ${ten_dieu_huong}
     Click button lưu nháp
     Click button áp dụng trong page builder
-    [Teardown]     close all browsers
+#    [Teardown]     close all browsers
 
 Thay ảnh menu chân trang
     [Tags]    page_builder    chan_trang     chan_trang_05    retail     salon     hotel    dev    staging    live
@@ -143,6 +146,16 @@ Thay ảnh menu chân trang
     [Teardown]    close all browsers
 
 *** Keywords ***
+Kiểm tra có hiển thị menu điều hướng trên theme preview
+    select frame    ${iframe_pb_preview}
+    wait until element is visible    ${menu_dieu_huong_tren_theme}
+    unselect frame
+
+Kiểm tra không có menu điều hướng trên theme preview
+    select frame    ${iframe_pb_preview}
+    wait until element is not visible    ${menu_dieu_huong_tren_theme}
+    unselect frame
+
 Kiểm tra website hiển thị pattern chân trang có bố cục đã chọn ở page builder
     [Arguments]    ${pattern_chan_trang_tren_theme}
     wait until page finish loading
@@ -180,13 +193,14 @@ Kiểm tra footer hiển thị thông tin bản quyền mới sau khi sửa bả
 Kiểm tra footer hiển thị tiêu đề menu điều hướng mới sau khi thay đổi
     [Arguments]    ${tieu_de}
     wait until page finish loading
-    page should contain element    //*[text()='${tieu_de}']
+    scroll element into view         //*[text()='${tieu_de}']
+    wait until element is visible    //*[text()='${tieu_de}']
 
 Kiểm tra điều hướng trên footer
     [Arguments]    ${ten_dieu_huong}        ${link}
     wait until page finish loading
-    page should contain element    //p[text()='${ten_dieu_huong}']
     scroll element into view       //p[text()='${ten_dieu_huong}']
+    wait until element is visible  //p[text()='${ten_dieu_huong}']
     wait element and click         //p[text()='${ten_dieu_huong}']
     Switch window to new open tab
     ${current_url}      get current url

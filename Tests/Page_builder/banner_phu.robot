@@ -93,6 +93,8 @@ Thay đổi màu nền banner phụ
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Chọn bố cục hiển thị là banner phụ kiểu 1
+    Click button back chọn bố cục
     Đổi màu nền
     Click button lưu nháp
     Click button áp dụng trong page builder

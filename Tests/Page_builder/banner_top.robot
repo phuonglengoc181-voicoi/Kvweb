@@ -98,6 +98,7 @@ Sửa nội dung văn bản, kiểm tra tính năng đường dẫn văn bản v
 *** Keywords ***
 Kiểm tra khi click banner top sẽ có đường dẫn mở ra tab mới
     [Arguments]    ${title}=Báo Dân trí
+    scroll element into view    ${text_banner_top_theme}
     wait element and click    ${text_banner_top_theme}
     @{window_titles}                          Get Window Titles
     should contain    ${window_titles}[2]      ${title}

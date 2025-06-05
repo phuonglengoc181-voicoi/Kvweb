@@ -24,9 +24,9 @@ ${input_textbox_facebook}                       //input[@name='contactInfo.faceb
 ${input_textbox_zalo}                           //input[@name='contactInfo.zalo_url']
 ${input_textbox_email}                          //input[@name='contactInfo.email']
 ${dropdown_thong_tin_lien_he}                   //p[text()='Thông tin liên hệ']/parent::div//following-sibling::div
-${input_textbox_tieu_de_menu_dieu_huong}        //input[@name='navigation_title']
+${input_textbox_tieu_de_menu_dieu_huong}        //input[@placeholder="Nhập tiêu đề menu điều hướng"]
 ${dropdown_tieu_de_menu_dieu_huong}             //p[text()='Tiêu đề menu điều hướng']/parent::div//following-sibling::div
-${button_chon_anh_1}                            (//button[text()='Chọn ảnh'])[1]
+${button_chon_anh_1}                            (//button[text()='Chọn ảnh'])[last()]
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
 ${dropdown_banner_slide}                        //*[contains(text(),'Banner slide')]/parent::div/following-sibling::div
 ${anh_avar_slide1_pb}                           (//*[@class="MuiAccordion-region"]//img)[1]
@@ -156,10 +156,8 @@ Sửa tiêu đề menu điều hướng
     ${text}                  generate random string      20    [LETTERS][NUMBERS]
     ${tieu_de}    set variable if     '${tieu_de}'!='random'      ${tieu_de}     ${text}
     ${tieu_de}    catenate    Tiêu đề menu điều hướng ${tieu_de}
-    Press Keys      ${input_textbox_tieu_de_menu_dieu_huong}      CTRL+a
-    sleep    0.5s
-    press keys    None    BACKSPACE
-    wait element and input text    ${input_textbox_tieu_de_menu_dieu_huong}    ${tieu_de}
+    scroll element into view    ${input_textbox_tieu_de_menu_dieu_huong}
+    Input new text    ${input_textbox_tieu_de_menu_dieu_huong}    ${tieu_de}
     set test variable    ${tieu_de}    ${tieu_de}
 
 Thay ảnh slide 1 pattern chân trang
