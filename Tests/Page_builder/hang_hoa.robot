@@ -18,12 +18,12 @@ Thay đổi hàng hóa kiểu 1
     Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 2
     Chọn bố cục hiển thị là nhóm hàng hóa 3
     Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 3
-#    Chọn bố cục hiển thị là nhóm hàng hóa 4
-#    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 4
-#    Chọn bố cục hiển thị là nhóm hàng hóa 5
-#    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 5
-#    Chọn bố cục hiển thị là nhóm hàng hóa 6
-#    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 6
+    Chọn bố cục hiển thị là nhóm hàng hóa 4
+    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 4
+    Chọn bố cục hiển thị là nhóm hàng hóa 5
+    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 5
+    Chọn bố cục hiển thị là nhóm hàng hóa 6
+    Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 6
     [Teardown]    close all browsers
 
 Chỉnh sửa số lượng nhóm hàng hiển thị
@@ -95,12 +95,12 @@ Kiểm tra màn preview hiển thị bố cục hàng hóa kiểu 6
     unselect frame
 
 *** Variables ***
-${section_hh_kieu_1}            //div[@data-section-name="ProductList3"]
-${section_hh_kieu_2}            //div[@data-section-name="ProductList7"]
-${section_hh_kieu_3}            //div[@data-section-name="ProductList8"]
+${section_hh_kieu_1}            //div[@data-section-name="ProductList1"]
+${section_hh_kieu_2}            //div[@data-section-name="ProductList2"]
+${section_hh_kieu_3}            //div[@data-section-name="ProductList3"]
 ${section_hh_kieu_4}            //div[@data-section-name="ProductList4"]
-${section_hh_kieu_5}            //div[@data-section-name="ProductList7"]
-${section_hh_kieu_6}            //div[@data-section-name="ProductList8"]
+${section_hh_kieu_5}            //div[@data-section-name="ProductList5"]
+${section_hh_kieu_6}            //div[@data-section-name="ProductList6"]
 ${nhom_hh_so_5}                 //div[@id='productList-4']
 ${nhom_hh_so_6}                 //div[@id='productList-5']
 ${nhom_hh_so_11}                //div[@id='productList-10']
