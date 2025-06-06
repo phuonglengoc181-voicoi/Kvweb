@@ -127,9 +127,8 @@ Nhập link đường dẫn không hợp lệ và kiểm tra hệ thống báo l
 
 Nhập link đường dẫn trong banner top
     [Arguments]    ${link}=https://dantri.com.vn/
-    Press Keys      ${input_textbox_nhap_duong_dan_banner_top}      CTRL+a
-    sleep    0.5s
-    press keys    None    BACKSPACE
+    scroll element into view    ${input_textbox_nhap_duong_dan_banner_top}
+    clear element text    ${input_textbox_nhap_duong_dan_banner_top}
     wait element and input text    ${input_textbox_nhap_duong_dan_banner_top}    ${link}
     set test variable    ${link}    ${link}
 

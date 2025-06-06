@@ -21,7 +21,7 @@ Kiểm tra website load giao diện thành công
     switch window                       ${windows}[${i}]
     FOR    ${i}    IN RANGE    ${retry}
         wait until page finish loading
-        ${check}    run keyword and return status    wait until page contains element    ${section_banner_tren_theme}
+        ${check}    run keyword and return status    wait until element is visible    ${section_header_tren_theme}    5s
         exit for loop if    ${check}
         reload page
     END
@@ -586,7 +586,8 @@ ${detail_san_pham_dau_tien_homepage}    ((//button[text()="Chọn mua"])[1]/ance
 ${button_xem_them_san_pham_dau_tien_homepage}   (//button[contains(text(),'Xem thêm')])[1]
 ${button_doc_them_noi_dung}             //*[text()="Đọc thêm nội dung"]
 ${button_he_thong_cua_hang}             //*[text()='Hệ thống cửa hàng']
-${section_banner_tren_theme}            //div[@id="section-banner-1"]
+${section_header_tren_theme}            //div[contains(@data-section-name,"Header")]
 ${xpath_meta_property_title}            //meta[@property="title" and @content]
 ${xpath_meta_property_og:image}         //meta[@property="og:image" and @content]
 ${xpath_meta_property_og:description}   //meta[@property="og:description" and @content]
+

@@ -85,6 +85,8 @@ ${button_luu_ban_nhap}                          //*[text()='Lưu bản nháp']
 ${button_X_dong_popup}                          //*[text()='Thay đổi của bạn chưa được lưu']/following-sibling::button
 ${button_them_noi_dung}                         //button[text()='Thêm nội dung']
 ${title_chon_noi_dung}                          //*[text()='Chọn nội dung']
+${bo_cuc_header_5_on_website}                   //div[@data-section-name="Header9"]
+${button_x_header_5_retail_on_website}          (//div[contains(@data-section-name,"Header")]//button)[1]
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -256,7 +258,7 @@ Click button back trong phần chọn bố cục
     wait element and click    ${button_back_chon_bo_cuc}
 
 Click button lưu nháp
-    ${check}    run keyword and return status    wait element and click           ${button_luu_nhap}
+    ${check}    run keyword and return status    click element using js           ${button_luu_nhap}
     run keyword if    ${check}      wait until element is visible        ${toast_luu_nhap_thanh_cong}    30s
     run keyword if    ${check}      wait until element is visible        ${title_cai_dat_chung}          30s
 
@@ -266,7 +268,7 @@ Click button áp dụng trong page builder
         click element using js    ${button_ap_dung}
         ${check}    run keyword and return status    wait until page contains element    ${popup_ap_dung_thanh_cong}    5s
         exit for loop if    ${check}
-        run keyword if     '${i}'=='4'    Không Áp dụng thành công
+        run keyword if     '${i}'=='4'    fail    Không Áp dụng thành công
         reload page
         wait until page finish loading
     END
@@ -280,7 +282,12 @@ Kiểm tra hiển thị link website trong popup
 
 Click button xem website sau khi áp dụng thành công
     Wait Element And Click      ${button_xem_website}
+    @{windows}                          get window handles
+    ${new_window}    Get From List    ${windows}    -1
+    Switch Window    ${new_window}
     Kiểm tra website load giao diện thành công
+    ${check}    run keyword and return status    element should be visible    ${bo_cuc_header_5_on_website}
+    run keyword if    ${check}    wait element and click    ${button_x_header_5_retail_on_website}
 
 Click button sao chép
     wait element and click    ${button_sao_chep_link_website_tren_popup_ap_dung_thanh_cong}
