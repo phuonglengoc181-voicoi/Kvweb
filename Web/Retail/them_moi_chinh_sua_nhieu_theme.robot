@@ -40,7 +40,7 @@ ${button_dang_la_gd_chinh_disabled}                    //button[text()='Đang l�
 Tìm theo tên và thêm giao diện trong kho giao diện và kho lưu trữ
     [Arguments]    ${theme_name}
     Click menu kho giao diện
-    FOR    ${i}    IN RANGE    6
+    FOR    ${i}    IN RANGE    10
         ${n}    evaluate    ${i} + 1
         wait element and click     //div[@role="tablist"]/button[${n}]
         ${check}    run keyword and return status    scroll element into view    //p[text()='${theme_name}']

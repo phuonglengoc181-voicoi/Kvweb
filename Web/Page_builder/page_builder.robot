@@ -101,6 +101,7 @@ ${title_chon_noi_dung}                          //*[text()='Chọn nội dung']
 
 Click button bật nội dung
     wait element and click    ${button_bat_noi_dung}
+    wait until element is not visible    ${button_bat_noi_dung}
 
 Click button thêm nội dung
     wait element and click    ${button_them_noi_dung}
