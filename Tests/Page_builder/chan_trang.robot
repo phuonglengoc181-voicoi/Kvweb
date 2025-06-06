@@ -126,7 +126,7 @@ Kiểm tra bật/tắt menu điều hướng, thêm/xóa điều hướng và ch
     Xóa điều hướng                      ${ten_dieu_huong}
     Click button lưu nháp
     Click button áp dụng trong page builder
-#    [Teardown]     close all browsers
+    [Teardown]     close all browsers
 
 Thay ảnh menu chân trang
     [Tags]    page_builder    chan_trang     chan_trang_05    retail     salon     hotel    dev    staging    live
