@@ -10,10 +10,10 @@ ${title_popup_huy_chinh_sua}            //p[text()='Hủy chỉnh sửa']
 ${button_dong}                          //button[text()='Đóng']
 ${button_thay_doi_bo_cuc_hien_thi}      //button[text()='Thay đổi']
 ${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
-${banner_phu_kieu_1}                    //*[text()='Sub banner style 1']
-${banner_phu_kieu_2}                    //*[text()='Sub banner style 2']
-${banner_phu_kieu_3}                    //*[text()='Sub banner style 3']
-${banner_phu_kieu_4}                    //*[text()='Sub banner style 4']
+${banner_phu_kieu_1}                    //*[text()='Banner phụ kiểu 1']
+${banner_phu_kieu_2}                    //*[text()='Banner phụ kiểu 2']
+${banner_phu_kieu_3}                    //*[text()='Banner phụ kiểu 3']
+${banner_phu_kieu_4}                    //*[text()='Banner phụ kiểu 4']
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_chon_anh_1_banner_4/4}         //*[text()='Ảnh 1']/parent::div/following-sibling::div//button[text()='Chọn ảnh']
 ${banner_phu_kieu_1_checked}            //*[text()='Banner phụ kiểu 1']/parent::div/following-sibling::div//input[@checked]
@@ -43,19 +43,15 @@ Click button thay đổi bố cục hiển thị
     wait element and click    ${button_thay_doi_bo_cuc_hien_thi}
 
 Chọn bố cục hiển thị là banner phụ kiểu 1
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${banner_phu_kieu_1}
 
 Chọn bố cục hiển thị là banner phụ kiểu 2
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${banner_phu_kieu_2}
 
 Chọn bố cục hiển thị là banner phụ kiểu 3
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${banner_phu_kieu_3}
 
 Chọn bố cục hiển thị là banner phụ kiểu 4
-    run keyword and ignore error    Click button thay đổi bố cục hiển thị
     wait element and click    ${banner_phu_kieu_4}
 
 Click button back chọn bố cục

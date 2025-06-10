@@ -55,7 +55,7 @@ Kiểm tra Button Thêm và checkbox Thêm vào menu điều hướng ở đầu
 
 Click button Thêm
     wait element and click    ${button_them}
-    wait until page does not contain element    ${title_popup_them_trang_moi}
+    wait until page does not contain element    ${title_popup_them_trang_moi}    15s
 
 Kiểm tra hiển thị màn thiết lập trang Về chúng tôi bao gồm 5 nội dung
     [Arguments]

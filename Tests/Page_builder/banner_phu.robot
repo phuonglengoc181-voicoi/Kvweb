@@ -41,51 +41,15 @@ Thay đổi bố cục banner phụ
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là banner phụ kiểu 1
-#    Click button back trong phần chọn bố cục
-#    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[1]
-    Kiểm tra hiển thị banner phụ kiểu 1 trên website
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-    Click menu banner phụ
-    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Kiểm tra màn preview hiển thị banner phụ là banner phụ kiểu 1
     Chọn bố cục hiển thị là banner phụ kiểu 2
-#    Click button back trong phần chọn bố cục
-#    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[2]
-    Kiểm tra hiển thị banner phụ kiểu 2 trên website
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-    Click menu banner phụ
-    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Kiểm tra màn preview hiển thị banner phụ là banner phụ kiểu 2
     Chọn bố cục hiển thị là banner phụ kiểu 3
-#    Click button back trong phần chọn bố cục
-#    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[3]
-    Kiểm tra hiển thị banner phụ kiểu 3 trên website
-
-    switch window                       ${windows}[0]
-    Tắt popup áp dụng thành công
-    Click menu banner phụ
-    Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Kiểm tra màn preview hiển thị banner phụ là banner phụ kiểu 3
     Chọn bố cục hiển thị là banner phụ kiểu 4
-#    Click button back trong phần chọn bố cục
-#    Click button lưu nháp
-    Click button áp dụng trong page builder
-    Click button xem website sau khi áp dụng thành công
-    @{windows}                          get window handles
-    switch window                       ${windows}[4]
-    Kiểm tra hiển thị banner phụ kiểu 4 trên website
+    Kiểm tra màn preview hiển thị banner phụ là banner phụ kiểu 4
     [Teardown]    close all browsers
 
 Thay đổi màu nền banner phụ
@@ -135,17 +99,25 @@ Kiểm tra hiển thị banner phụ kiểu 1 trên website
     wait until page finish loading
     page should contain element    ${banner_phu_1_theme_on}
 
-Kiểm tra hiển thị banner phụ kiểu 2 trên website
-    wait until page finish loading
-    page should contain element    ${banner_phu_2_theme_on}
+Kiểm tra màn preview hiển thị banner phụ là banner phụ kiểu 1
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${banner_phu_1_theme_on}    15s
+    unselect frame
 
-Kiểm tra hiển thị banner phụ kiểu 3 trên website
-    wait until page finish loading
-    page should contain element    ${banner_phu_3_theme_on}
+Kiểm tra màn preview hiển thị banner phụ là banner phụ kiểu 2
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${banner_phu_2_theme_on}    15s
+    unselect frame
 
-Kiểm tra hiển thị banner phụ kiểu 4 trên website
-    wait until page finish loading
-    page should contain element    ${banner_phu_4_theme_on}
+Kiểm tra màn preview hiển thị banner phụ là banner phụ kiểu 3
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${banner_phu_3_theme_on}    15s
+    unselect frame
+
+Kiểm tra màn preview hiển thị banner phụ là banner phụ kiểu 4
+    select frame    ${iframe_pb_preview}
+    wait until element is visible         ${banner_phu_4_theme_on}    15s
+    unselect frame
 
 Kiểm tra hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}

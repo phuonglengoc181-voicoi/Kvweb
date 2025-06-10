@@ -67,6 +67,7 @@ Scroll up on page
 
 Wait Element And Click
     [Arguments]    ${locator}   ${timeout}=10s
+    SeleniumLibrary.Wait Until Element Is Enabled    ${locator}    ${timeout}
     SeleniumLibrary.wait until element is visible    ${locator}    ${timeout}
     SeleniumLibrary.click element    ${locator}
 

@@ -18,6 +18,7 @@ Thay đổi bố cục bài viết
     [Tags]    page_builder    bai_viet     bai_viet_01    retail     dev    staging    live
     Đi đến page builder
     Click menu bài viết
+    Click button thay đổi bố cục hiển thị
     Chọn kiểu bố cục hiển thị pattern bài viết                                     ${bo_cuc_bai_viet_kieu_1_pb}
     Click button back trong phần chọn bố cục
     Click button lưu nháp

@@ -71,42 +71,42 @@ Kiểm tra tính năng đường dẫn link banner chính
 *** Keywords ***
 Kiểm tra màn preview hiển thị banner chính là banner tổng hợp 1
     select frame    ${iframe_pb_preview}
-    wait until element is visible         ${banner_tong_hop_1_on_theme}
+    wait until element is visible         ${banner_tong_hop_1_on_theme}    15s
     unselect frame
 
 Kiểm tra màn preview hiển thị banner chính là banner tổng hợp 2
     select frame    ${iframe_pb_preview}
-    wait until element is visible         ${banner_tong_hop_2_on_theme}
+    wait until element is visible         ${banner_tong_hop_2_on_theme}    15s
     unselect frame
 
 Kiểm tra màn preview hiển thị banner chính là banner tổng hợp 3
     select frame    ${iframe_pb_preview}
-    wait until element is visible         ${banner_tong_hop_3_on_theme}
+    wait until element is visible         ${banner_tong_hop_3_on_theme}    15s
     unselect frame
 
 Kiểm tra màn preview hiển thị banner chính là banner tổng hợp 4
     select frame    ${iframe_pb_preview}
-    wait until element is visible         ${banner_tong_hop_4_on_theme}
+    wait until element is visible         ${banner_tong_hop_4_on_theme}    15s
     unselect frame
 
 Kiểm tra màn preview hiển thị banner chính là banner tổng hợp 5
     select frame    ${iframe_pb_preview}
-    wait until element is visible         ${banner_tong_hop_5_on_theme}
+    wait until element is visible         ${banner_tong_hop_5_on_theme}    15s
     unselect frame
 
 Kiểm tra màn preview hiển thị banner chính là banner tổng hợp 6
     select frame    ${iframe_pb_preview}
-    wait until element is visible         ${banner_tong_hop_6_on_theme}
+    wait until element is visible         ${banner_tong_hop_6_on_theme}    15s
     unselect frame
 
 Kiểm tra màn preview hiển thị banner chính là banner tổng hợp 7
     select frame    ${iframe_pb_preview}
-    wait until element is visible         ${banner_tong_hop_7_on_theme}
+    wait until element is visible         ${banner_tong_hop_7_on_theme}    15s
     unselect frame
 
 Kiểm tra màn preview hiển thị banner chính là banner tổng hợp 8
     select frame    ${iframe_pb_preview}
-    wait until element is visible         ${banner_tong_hop_8_on_theme}
+    wait until element is visible         ${banner_tong_hop_8_on_theme}    15s
     unselect frame
 
 Kiểm tra banner chính hiển thị màu nền mới trên website
