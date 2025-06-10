@@ -27,3 +27,4 @@ ${api_gateway_url}          https://gateway.dev-kiotvietweb.fun/api
 ${api_gateway_kvw}          https://gateway.dev-kiotvietweb.fun/api
 ${merchant_name}            bkhair4
 ${platform}                 booking
+${header_pattern}           //div[@id='section-header']

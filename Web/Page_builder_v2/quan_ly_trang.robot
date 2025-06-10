@@ -1,5 +1,6 @@
 *** Settings ***
 Resource    ../../Common/Lib/import.robot
+Resource    ../Page_builder/page_builder.robot
 *** Variables ***
 ${quan_ly_trang}                        //p[text()='Quản lý trang']
 ${button_them_trang_moi}                //p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//button[text()='Thêm trang mới']
@@ -12,6 +13,11 @@ ${button_luu}                           //button[text()='Lưu']
 ${button_huy}                           //button[text()='Hủy']
 ${button_xoa}                           //button[text()='Xóa']
 ${toast_doi_ten_trang_thanh_cong}       //p[text()='Đổi tên trang thành công']
+${so_luong_trang_con}                   //p[text()='Quản lý trang']//parent::div/parent::div/following-sibling::div/div
+${so_luong_trang_ve_chung_toi}          //p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p[contains(text(),'Về chúng tôi')]
+${so_luong_trang_thu_vien_anh}          //p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p[contains(text(),'Thư viện ảnh')]
+${button_..._ve_chung_toi_first}        (//p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p[contains(text(),'Về chúng tôi')])[1]/parent::div/following-sibling::button
+${button_back_quan_ly_trang}            //p[text()='Quản lý trang']/preceding-sibling::button
 *** Keywords ***
 Click vào Quản lý trang để sang màn Quản lý trang
     wait element and click    ${quan_ly_trang}
@@ -85,3 +91,31 @@ Kiểm tra hiển thị trang vừa thêm mới ở màn quản lý trang
 Click vào tên trang trong màn hình quản lý trang
     [Arguments]    ${ten_trang}
     wait element and click     //p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p[text()='${ten_trang}']
+
+Lấy số lượng trang con trong Quản lý trang
+    ${sl_trang_con}    get element count    ${so_luong_trang_con}
+    set test variable    ${sl_trang_con}    ${sl_trang_con}
+
+Xóa hết trang con có chứa text sau trong Quản lý trang
+    [Documentation]    keyword này xóa hết trang con có chứa tên theo biến truyền vào
+    [Arguments]    ${ten_trang}
+    ${count}    get element count    //p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p[contains(text(),'${ten_trang}')]    #so_luong_trang theo ${ten_trang}
+    FOR    ${i}    IN RANGE    ${count}
+        wait element and click    (//p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p[contains(text(),'${ten_trang}')])[1]/parent::div/following-sibling::button    #button ... của ${ten_trang} đầu tiên
+        Click button xóa trang, hiển thị popup Xóa trang
+        wait element and click    ${button_xoa}
+    END
+
+Xóa hết trang con trong Quản lý trang
+    [Documentation]    keyword này xóa hết trang con, trừ Trang chủ
+    ${count}    get element count    //p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p
+    ${count}    evaluate    ${count}-1
+    FOR    ${i}    IN RANGE    ${count}
+        wait element and click    (//p[text()='Quản lý trang']/parent::div/parent::div/following-sibling::div//p)[2]/parent::div/following-sibling::button
+        Click button xóa trang, hiển thị popup Xóa trang
+        wait element and click    ${button_xoa}
+    END
+
+Click button back Quản lý trang
+    wait element and click      ${button_back_quan_ly_trang}
+    wait until element is visible    ${title_cai_dat_chung}

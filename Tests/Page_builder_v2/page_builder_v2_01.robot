@@ -8,7 +8,7 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Test Cases ***
 Kiểm tra màu sắc và font chữ trong cài đặt chung
-    [Tags]    page_builder    page_builder_v2     page_builder_v2_02    retail    fnb    salon    hotel    dev    staging    live
+    [Tags]    page_builder    page_builder_v2     page_builder_v2_02    retail    dev    staging    live
     Đi đến page builder
     Chọn random 1 màu sắc trong cài đặt chung và lấy ra mã màu
     Chọn font chữ trong cài đặt chung và lấy ra tên font chữ
@@ -34,6 +34,10 @@ Kiểm tra màu sắc và font chữ trong cài đặt chung
 Kiểm tra thêm mới trang trong Cài đặt trang
     [Tags]    page_builder    page_builder_v2     page_builder_v2_03    retail    fnb    salon    hotel    dev    staging    live
     Đi đến page builder
+    Click dropdown-list cài đặt trang
+    Click vào Quản lý trang để sang màn Quản lý trang
+    Xóa hết trang con trong Quản lý trang
+    Click button back Quản lý trang
     Click button add thêm trang mới
     Kiểm tra giao diện ban đầu của popup Thêm trang mới
     Click vào trang về chúng tôi
@@ -113,21 +117,14 @@ Kiểm tra thêm mới trang trong Cài đặt trang
     @{windows}                          get window handles
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
-    [Teardown]      run keywords    Đi đến page builder
-    ...    AND    Click dropdown-list cài đặt trang
-    ...    AND    Click vào Quản lý trang để sang màn Quản lý trang
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi 1
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh 1
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    ${ten_trang_moi}
-    ...    AND    close all browsers
+    [Teardown]      close all browsers
 
 Kiểm tra Thêm trang mới trong Quản lý trang
     [Tags]    page_builder    page_builder_v2     page_builder_v2_04    retail    fnb    salon    hotel    dev    staging    live
     Đi đến page builder
     Click dropdown-list cài đặt trang
     Click vào Quản lý trang để sang màn Quản lý trang
+    Xóa hết trang con trong Quản lý trang
     Click button thêm trang mới trong quản lý trang
     Kiểm tra giao diện ban đầu của popup Thêm trang mới
     Click vào trang về chúng tôi
@@ -192,14 +189,7 @@ Kiểm tra Thêm trang mới trong Quản lý trang
     @{windows}                          get window handles
     switch window                       ${windows}[0]
     Tắt popup áp dụng thành công
-    [Teardown]      run keywords    Đi đến page builder
-    ...    AND    Click dropdown-list cài đặt trang
-    ...    AND    Click vào Quản lý trang để sang màn Quản lý trang
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Về chúng tôi 1
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh
-    ...    AND    run keyword and ignore error    Xóa trang trong quản lý trang    Thư viện ảnh 1
-    ...    AND    close all browsers
+    [Teardown]      close all browsers
 *** Keywords ***
 Kiểm tra website mở trong tab mới, hiển thị đúng màu sắc và font chữ vừa thiết lập
     [Arguments]    ${background_color}    ${font_name}

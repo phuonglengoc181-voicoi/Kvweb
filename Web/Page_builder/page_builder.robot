@@ -96,7 +96,7 @@ ${button_x_header_5_retail_on_website}          (//div[contains(@data-section-na
     ${branch_id_theme}    Get branch id theme
     Mở website    ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=${platform}&preview=false&id=${current_theme_id}&code_theme=${theme_code}&access_token=${token}&merchantId=${merchant_id}&branchId=${branch_id_theme}&is_sample=false    ${browser}
     FOR     ${i}    IN RANGE    ${retry}
-        ${check}    run keyword and return status    wait until element is visible    ${menu_gioi_thieu}
+        ${check}    run keyword and return status    wait until element is visible    ${menu_dau_trang}
         run keyword if    '${check}'=='False'    reload page
         exit for loop if    ${check}
     END
