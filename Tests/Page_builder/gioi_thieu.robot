@@ -102,6 +102,7 @@ Thay đổi màu nền giới thiệu
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
+    Click button Màu
     Đổi màu nền
     Click button lưu nháp
     Click button áp dụng trong page builder
