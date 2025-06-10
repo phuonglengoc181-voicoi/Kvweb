@@ -19,7 +19,7 @@ ${mau_nen_logo_thuong_hieu}             //*[text()='Chọn màu']/parent::div/pr
 ${button_chon_anh_brand_1}              (//button[text()='Chọn ảnh'])[1]
 ${dropdown_button_banner_brand_6/6}     //p[text()='Banner brand 6/6']/following-sibling::div/button
 ${tab_kho_anh_mau}                      //button[text()='Kho ảnh mẫu']
-${anh_avar_banner_1}                    //img[@alt="Brand số 1"]
+${anh_avar_banner_1}                    //p[contains(normalize-space(), 'Ảnh') and contains(normalize-space(), '1')]/following-sibling::div//img
 *** Keywords ***
 Click button back logo thương hiệu
     wait element and click    ${button_pb_thuong_hieu_back}

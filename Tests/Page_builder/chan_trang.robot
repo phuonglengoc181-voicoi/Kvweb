@@ -6,7 +6,8 @@ Suite Setup        run keyword    Get BearerToken as suite variable    admin
 ${pattern_footer_1_theme}                                       //div[@data-section-name="Footer1"]
 ${pattern_footer_2_theme}                                       //div[@data-section-name="Footer2"]
 ${pattern_footer_3_theme}                                       //div[@data-section-name="Footer3"]
-${menu_dieu_huong_tren_theme}                                   (//div[contains(@data-section-name,'Footer')]//p[@texttype="text16S"])[2]
+${menu_dieu_huong_tren_theme}                                   (//div[contains(@data-section-name,'Footer')]/div[2]/div/div[1]/div[last()]//p)[1]
+${menu_dieu_huong_tren_theme_1}                                 //div[contains(@data-section-name,'Footer')]/div[2]/div/div[1]/div[5]
 *** Test Cases ***
 Thay đổi bố cục chân trang
 #    [Tags]    page_builder    chan_trang     chan_trang_01    retail     salon     hotel    dev    staging    live
@@ -101,8 +102,8 @@ Kiểm tra bật/tắt menu điều hướng, thêm/xóa điều hướng và ch
     Kiểm tra Toggle menu điều hướng đang bật thì click togger để tắt menu điều hướng
     Kiểm tra không có menu điều hướng trên theme preview
     Kiểm tra Toggle menu điều hướng đang tắt thì click togger để bật menu điều hướng
-    Kiểm tra có hiển thị menu điều hướng trên theme preview
     Thêm điều hướng
+    Kiểm tra có hiển thị menu điều hướng trên theme preview
     Sửa tiêu đề menu điều hướng
     Click button lưu nháp
     Click button áp dụng trong page builder
@@ -148,12 +149,16 @@ Thay ảnh menu chân trang
 *** Keywords ***
 Kiểm tra có hiển thị menu điều hướng trên theme preview
     select frame    ${iframe_pb_preview}
+    ${check}    run keyword and return status    element should be visible    ${bo_cuc_header_5_on_website}
+    run keyword if    ${check}    wait element and click    ${button_x_header_5_retail_on_website}
     wait until element is visible    ${menu_dieu_huong_tren_theme}
     unselect frame
 
 Kiểm tra không có menu điều hướng trên theme preview
     select frame    ${iframe_pb_preview}
-    wait until element is not visible    ${menu_dieu_huong_tren_theme}
+    ${check}    run keyword and return status    element should be visible    ${bo_cuc_header_5_on_website}
+    run keyword if    ${check}    wait element and click    ${button_x_header_5_retail_on_website}
+    wait until element is not visible    ${menu_dieu_huong_tren_theme_1}
     unselect frame
 
 Kiểm tra website hiển thị pattern chân trang có bố cục đã chọn ở page builder
