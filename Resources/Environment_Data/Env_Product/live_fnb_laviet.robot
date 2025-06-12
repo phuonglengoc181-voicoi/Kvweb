@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-#${web_url}                  https://kvweb.kiotviet.vn/man/#
+${web_url}                  https://fnb.kiotviet.vn/laviet#/DashBoard
 ${website}                  https://laviet.kiotvietweb.vn
 ${e_menu}                   https://theme.kiotvietweb.vn/fnb/1499567-10344-_all
 ${retry}                    5

@@ -32,6 +32,7 @@ ${button_copy_link_v1}                      //p[text()='Bán hàng trực tuyế
 ${button_copy_link_v2}                      //p[text()='Website trực tuyến']/parent::div/parent::div/following-sibling::div/div/*[@viewBox]
 ${toast_sao_chep_lien_ket_thanh_cong}       //p[text()='Sao chép liên kết thành công']
 ${title_chinh_sua_giao_dien}                //p[text()='Chỉnh sửa giao diện']
+${swiper_button_next}                       //div[@class="swiper-button-next"]
 
 *** Keywords ***
 Click button đồng bộ thủ công
@@ -46,8 +47,16 @@ Kiểm tra hiển thị banner quảng cáo website ver2.0
 Kiểm tra button trải nghiệm ngay trên banner quảng cáo website ver2.0
     page should contain element    ${button_trai_nghiem_ngay}
 
+Click button next trên banner
+    wait element and click    ${swiper_button_next}
+
 Kiểm tra hiển thị banner chỉnh sửa giao diện v2
-    wait until page contains element    ${banner_chinh_sua_giao_dien_ver2}
+    FOR    ${i}    IN RANGE    5
+        ${check}    run keyword and return status    wait until element is visible    ${banner_chinh_sua_giao_dien_ver2}
+        run keyword if    '${check}'=='false'    Click button next trên banner
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail
+    END
 
 Kiểm tra button chỉnh sửa giao diện trên banner quảng cáo chỉnh sửa giao diện
     click element    ${banner_chinh_sua_giao_dien_ver2}
