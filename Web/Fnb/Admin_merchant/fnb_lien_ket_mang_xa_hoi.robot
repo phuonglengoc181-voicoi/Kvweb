@@ -2,6 +2,7 @@
 Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/Fnb/api_access_fnb.robot
 Resource    ../../../Api/Fnb/api_thong_tin_cua_hang_fnb.robot
+Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 
 *** Variables ***
 ${link_huong_dan_lay_lien_ket_messenger}            //*[text()='Messenger']/following-sibling::a/*[text()='Hướng dẫn lấy liên kết']
@@ -123,12 +124,6 @@ Tắt toggle liên kết hotline
     ${check}    run keyword and return status    page should contain element    ${toggle_hotline_enable}
     run keyword if    '${check}'=='True'       click element    ${toggle_hotline}
     run keyword and ignore error    Click button lưu thay đổi liên kết mạng xã hội
-
-Switch sang tab trình duyệt vừa mở
-    @{windows}                          get window handles
-    ${lenght}    get length    ${windows}
-    ${lenght}    evaluate    ${lenght}-1
-    switch window                       ${windows}[${lenght}]
 
 Kiểm tra link hướng dẫn lấy liên kết messenger
     wait element and click    ${link_huong_dan_lay_lien_ket_messenger}

@@ -41,7 +41,7 @@ Click button Hủy trên popup Thiết lập hàng hóa hiển thị lên websit
 
 Xuất bản website
     wait element and click      ${button_xuat_ban_website}
-    page should contain element    ${text_website_da_xuat_ban}
+    page should contain element    ${text_xuat_ban_thanh_cong}
     wait until page finish loading
 
 Kết nối tên miền và kiểm tra hiển thị màn kvpos tên miền
@@ -113,6 +113,13 @@ Click button Lưu thay đổi
 Click button Lưu
     wait element and click    ${button_luu}
     wait until page finish loading
+
+Switch sang tab trình duyệt vừa mở
+    @{windows}                          get window handles
+    ${lenght}    get length    ${windows}
+    ${lenght}    evaluate    ${lenght}-1
+    switch window                       ${windows}[${lenght}]
+
 *** Variables ***
 ${button_dung_thu_ngay}                     //button[text()="Dùng thử ngay"]
 ${url_thiet_lap_website}                    ${web_url}/PosParameter#tab-mykiot
@@ -128,7 +135,7 @@ ${button_menu_website}                      //button[@class="mk-create-btn"]
 ${button_thiet_lap_website}                 //button[text()="Thiết lập website"]
 ${url_thiet_lap_cua_hang}                   ${web_url}/PosParameter#tab-product
 ${button_xuat_ban_website}                  //button[text()="Xuất bản website"]
-${text_website_da_xuat_ban}                 //p[text()="Website của bạn đã được xuất bản và đang hoạt động Online"]
+${text_xuat_ban_thanh_cong}                 //p[text()="Xuất bản thành công!"]
 ${button_ngung_xuat_ban}                    (//button[text()="Ngừng xuất bản"])[1]
 ${button_xac_nhan_ngung_xuat_ban}           (//button[text()="Ngừng xuất bản"])[last()]
 ${button_huy}                               //button[text()="Hủy"]

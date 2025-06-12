@@ -62,11 +62,11 @@ Ngừng xuất bản website
 
 Click button ngừng xuất bản
     wait element and click      ${button_ngung_xuat_ban}
-
-Xuất bản website
-    wait element and click      ${button_xuat_ban_website}
-    page should contain element    ${text_website_da_xuat_ban}
-    wait until page finish loading
+#
+#Xuất bản website
+#    wait element and click      ${button_xuat_ban_website}
+#    page should contain element    ${text_website_da_xuat_ban}
+#    wait until page finish loading
 
 Click button đồng bộ
     wait element and click          ${button_dong_bo}
