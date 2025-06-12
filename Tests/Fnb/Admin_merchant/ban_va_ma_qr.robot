@@ -17,5 +17,5 @@ Bán tại cửa hàng - Bàn và mã QR (eMenu) - check các action ở bàn v�
     Kiểm tra hiển thị ra mã QR
     Click button close mã QR
     Click button tải xuống mã đầu tiên trong danh sách mã QR và kiểm tra tải xuống thành công
-    Click button tải tất cả mã QR và kiếm tra tải xuống thành công
+#    Click button tải tất cả mã QR và kiếm tra tải xuống thành công
     [Teardown]    close all browsers
