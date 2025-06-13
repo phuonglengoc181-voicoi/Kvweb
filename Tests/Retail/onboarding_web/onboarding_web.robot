@@ -16,7 +16,6 @@ Kiểm tra luồng Onboard Website và Kiểm tra truy cập website thành côn
     Click button khởi tạo ngay
     Click button tiếp tục ở màn hình Bạn kinh doanh mặt hàng gì?
     Click button tùy chỉnh từ mẫu có sẵn
-#    Nhập tên cửa hàng
     Click button tiếp theo ở màn hình nhập tên cửa hàng
     Chọn 1 theme bất kỳ làm giao diện website và click button hoàn thành
     Chờ load xong màn đồng bộ dữ liệu
@@ -34,10 +33,17 @@ Kiểm tra đồng bộ tất cả sản phẩm sau khi Onboard Website
     Reset merchant về trạng thái chưa onboard      ${merchant_name}       ${platform}
     Đi đến màn hình admin merchant
     Click button khởi tạo ngay
+    Click button tiếp tục ở màn hình Bạn kinh doanh mặt hàng gì?
+    Click button tùy chỉnh từ mẫu có sẵn
     Click button tiếp theo ở màn hình nhập tên cửa hàng
     Chọn 1 theme bất kỳ làm giao diện website và click button hoàn thành
+    Chờ load xong màn đồng bộ dữ liệu
+    Kiểm tra bắn ra newtab hiển thị toast website của bạn đã sẵn sàng
+    Xuất bản website
+    @{windows}                          get window handles
+    switch window                       ${windows}[0]
     Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
-    Kiểm tra kích hoạt website thành công
+    Click button xem website và kiểm tra kích hoạt website thành công
     ${dict_product_kvw}    Tạo Dics thông tin tên hàng hóa + giá bán trong phần danh sách hàng hóa Admin Merchant
     Kiểm tra đã đồng bộ hết tất cả sản phẩm ngay sau khi Onboard Website    ${dict_product_retail}    ${dict_product_kvw}
     [Teardown]    close all browsers
