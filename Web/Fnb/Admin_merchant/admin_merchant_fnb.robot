@@ -42,8 +42,8 @@ Mở admin merchant FnB trong tab mới
     Kiểm tra có popup new feature và đóng popup
 
 Kiểm tra có popup new feature và đóng popup
-    run keyword and ignore error    page should contain element    ${img-feature-release}
-    run keyword and ignore error    Đóng popup new feature
+    ${check}    run keyword and return status    page should contain element    ${img-feature-release}
+    run keyword if    ${check}   Đóng popup new feature
 
 Đóng popup new feature
     wait element and click    ${button_close_img-feature-release}
@@ -113,4 +113,9 @@ Kiểm tra hiển thị sang màn website bán hàng
 Kiểm tra hiển thị sang màn website trực tuyến
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    wait until page contains element         ${button_thuc_don}     30s
+    FOR    ${i}    IN RANGE    5
+        ${check}    run keyword and return status     wait until element is visible        ${button_thuc_don}     10s
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail
+        reload page
+    END

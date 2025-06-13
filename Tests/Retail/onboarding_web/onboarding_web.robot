@@ -26,7 +26,7 @@ Kiểm tra luồng Onboard Website và Kiểm tra truy cập website thành côn
     switch window                       ${windows}[0]
     Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
     Click button xem website và kiểm tra kích hoạt website thành công
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 Kiểm tra đồng bộ tất cả sản phẩm sau khi Onboard Website
     [Tags]     Onboarding     Onboarding_sync_branch    retail    dev    staging    live
