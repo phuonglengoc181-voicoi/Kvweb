@@ -33,6 +33,8 @@ ${button_tuy_chinh_tu_mau_co_san}       //button[text()='Tùy chỉnh từ mẫu
 ${input_textbox_ten_cua_hang*}          //input[@name="name"]
 ${tablist_theme}                        //div[@role="tablist"]/button
 ${toast_xuat_ban_website}               //p[text()='Xuất bản website']
+${popup_tao_nhieu_trang}                //div[@role='dialog']
+${button_close_popup_tao_nhieu_trang}   //div[@role='dialog']/div/button
 
 *** Keywords ***
 Reset merchant về trạng thái chưa onboard
@@ -104,10 +106,15 @@ Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao
     run keyword if    '${check}'=='True'    click element using js    ${checkbox_khong_hien_thi_lai_lan_sau}
     run keyword if    '${check}'=='True'    click element using js    ${button_dong}
 
+Kiểm tra hiển thị và tắt popup tạo nhiều trang & sắp xếp nội dung dễ dàng
+    ${check}    run keyword and return status    page should contain element    ${popup_tao_nhieu_trang}
+    run keyword if    '${check}'=='True'    click element using js    ${button_close_popup_tao_nhieu_trang}
+
 Click button xem website và kiểm tra kích hoạt website thành công
     Kiểm tra có popup new feature và đóng popup
     reload page
     wait until page finish loading
+    Kiểm tra hiển thị và tắt popup tạo nhiều trang & sắp xếp nội dung dễ dàng
     wait element and click    ${button_xem_website}
     Switch sang tab trình duyệt vừa mở
     page should not contain element    ${title_website_dang_o_che_do_xem_thu}
