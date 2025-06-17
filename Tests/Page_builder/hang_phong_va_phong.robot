@@ -3,17 +3,17 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/hang_phong_va_phong.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_hang_phong_va_phong_tren_website}                 //div[contains(@data-section-name,"OutstandingService") and @data-section-active="true"]
-${pattern_hang_phong_va_phong_bo_cuc_gach}                  //*[@data-section-name="OutstandingService1" and @data-section-active="true"]
-${pattern_hang_phong_va_phong_bo_cuc_kem_anh}               //*[@data-section-name="OutstandingService2" and @data-section-active="true"]
-${pattern_hang_phong_va_phong_bo_cuc_truot}                 //*[@data-section-name="OutstandingService3" and @data-section-active="true"]
-${pattern_hang_phong_va_phong_bo_cuc_zigzag}                //*[@data-section-name="OutstandingService4" and @data-section-active="true"]
-${background_hang_phong_va_phong_tren_website}              (//div[contains(@id,"section_outstandingservice")]/div)[last()]
-${poster_theme}                                             (//div[contains(@id,"section_outstandingservice")]//div[contains(@class,'MuiGrid-container')]/div/div)[1]/div
+${pattern_tren_website}                 //div[contains(@data-section-name,"OutstandingService") and @data-section-active="true"]
+${bo_cuc_gach}                          //*[@data-section-name="OutstandingService1" and @data-section-active="true"]
+${bo_cuc_kem_anh}                       //*[@data-section-name="OutstandingService2" and @data-section-active="true"]
+${bo_cuc_truot}                         //*[@data-section-name="OutstandingService3" and @data-section-active="true"]
+${bo_cuc_zigzag}                        //*[@data-section-name="OutstandingService4" and @data-section-active="true"]
+${background_tren_website}              (//div[contains(@id,"section_outstandingservice")]/div)[last()]
+${poster_theme}                         (//div[contains(@id,"section_outstandingservice")]//div[contains(@class,'MuiGrid-container')]/div/div)[1]/div
 
 *** Test Cases ***
 Bật/Tắt pattern Hạng phòng và phòng
-    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_01         hotel    dev    staging    live
+    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_01      hotel    dev    staging    live
     Đi đến page builder
     Click menu Hạng phòng và phòng
     Kiểm tra pattern Hạng phòng và phòng đang bật thì click togger để tắt pattern Hạng phòng và phòng
@@ -37,7 +37,7 @@ Bật/Tắt pattern Hạng phòng và phòng
     [Teardown]    close all browsers
 
 Thay đổi bố cục Hạng phòng và phòng
-    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_02         hotel    dev    staging    live
+    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_02      hotel    dev    staging    live
     Đi đến page builder
     Click menu Hạng phòng và phòng
     Kiểm tra pattern Hạng phòng và phòng đang tắt thì click togger để bật pattern Hạng phòng và phòng
@@ -201,29 +201,29 @@ Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả Hạng 
 
 Kiểm tra không có pattern Hạng phòng và phòng hiển thị trên website
     wait until page finish loading
-    page should not contain element    ${pattern_hang_phong_va_phong_tren_website}
+    page should not contain element    ${pattern_tren_website}
 
 Kiểm tra có pattern Hạng phòng và phòng hiển thị trên website
     wait until page finish loading
-    page should contain element    ${pattern_hang_phong_va_phong_tren_website}
+    wait until page contains element    ${pattern_tren_website}
 
 Kiểm tra website hiển thị Hạng phòng và phòng có bố cục gạch
     wait until page finish loading
-    page should contain element    ${pattern_hang_phong_va_phong_bo_cuc_gach}
+    page should contain element    ${bo_cuc_gach}
 
 Kiểm tra website hiển thị Hạng phòng và phòng có bố cục kèm ảnh
     wait until page finish loading
-    page should contain element    ${pattern_hang_phong_va_phong_bo_cuc_kem_anh}
+    page should contain element    ${bo_cuc_kem_anh}
 
 Kiểm tra website hiển thị Hạng phòng và phòng có bố cục trượt
     wait until page finish loading
-    page should contain element    ${pattern_hang_phong_va_phong_bo_cuc_truot}
+    page should contain element    ${bo_cuc_truot}
 
 Kiểm tra website hiển thị Hạng phòng và phòng có bố cục zigzag
     wait until page finish loading
-    page should contain element    ${pattern_hang_phong_va_phong_bo_cuc_zigzag}
+    page should contain element    ${bo_cuc_zigzag}
 
 Kiểm tra hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
-    ${background_hang_phong_va_phong_theme}     Get CSS Property Value       ${background_hang_phong_va_phong_tren_website}       background-color
+    ${background_hang_phong_va_phong_theme}     Get CSS Property Value       ${background_tren_website}       background-color
     should be equal    ${background_hang_phong_va_phong_theme}    ${mau_nen_trong_pb}

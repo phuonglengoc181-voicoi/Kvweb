@@ -25,7 +25,7 @@ Thay đổi bố cục hàng hóa nổi bật
     [Teardown]    close all browsers
 
 Thay đổi màu nền hàng hóa nổi bật
-    [Tags]    page_builder    pb_hang_hoa_noi_bat    hang_hoa_noi_bat_02    retail     salon     hotel    dev    staging    live    hex
+    [Tags]    page_builder    pb_hang_hoa_noi_bat    hang_hoa_noi_bat_02    retail      dev    staging    live    hex
     Đi đến page builder
     Click menu hàng hóa nổi bật
     Kiểm tra pattern hàng hóa nổi bật đang tắt thì click togger để bật pattern hàng hóa nổi bật

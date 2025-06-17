@@ -64,6 +64,8 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     Đi đến page builder
     Click menu banner top
     Kiểm tra banner top đang tắt thì click togger để bật banner top
+    Chọn bố cục hiển thị là banner văn bản
+    Click button back trong phần chọn bố cục
     Đổi màu nền
     Đổi màu văn bản banner top
     Click button lưu nháp
