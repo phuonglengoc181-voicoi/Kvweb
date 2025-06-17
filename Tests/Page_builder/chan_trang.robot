@@ -7,7 +7,7 @@ ${pattern_footer_1_theme}                                       //div[@data-sect
 ${pattern_footer_2_theme}                                       //div[@data-section-name="Footer2"]
 ${pattern_footer_3_theme}                                       //div[@data-section-name="Footer3"]
 ${menu_dieu_huong_tren_theme}                                   (//div[contains(@data-section-name,'Footer')]/div[2]/div/div[1]/div[last()]//p)[1]
-${menu_dieu_huong_tren_theme_1}                                 //div[contains(@data-section-name,'Footer')]/div[2]/div/div[1]/div[5]
+${background_color_chan_trang_theme}                            //div[contains(@data-section-name,"Footer")]
 *** Test Cases ***
 Thay đổi bố cục chân trang
 #    [Tags]    page_builder    chan_trang     chan_trang_01    retail     salon     hotel    dev    staging    live
@@ -146,7 +146,28 @@ Thay ảnh menu chân trang
     Kiểm tra link ảnh slide 1 trong footer trên website giống với link ảnh trong page builder       ${link}
     [Teardown]    close all browsers
 
+Thay đổi màu nền chân trang
+    [Tags]    page_builder    chan_trang    chan_trang_06    retail     salon     hotel    dev    staging    live    hex
+    Đi đến page builder
+    Click menu chân trang
+    Chọn bố cục hiển thị là chân trang kiểu 2
+    Click button back trong phần chọn bố cục
+    Click button dropdown-list Nền
+    Đổi màu nền
+    Click button lưu nháp
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra chân trang hiển thị màu nền mới trên website       ${background_color_pb}
+    [Teardown]    close all browsers
+
 *** Keywords ***
+Kiểm tra chân trang hiển thị màu nền mới trên website
+    [Arguments]    ${mau_nen_trong_pb}
+    ${value}     Get CSS Property Value     ${background_color_chan_trang_theme}              background-color
+    should be equal    ${value}    ${mau_nen_trong_pb}
+
 Kiểm tra có hiển thị menu điều hướng trên theme preview
     select frame    ${iframe_pb_preview}
     ${check}    run keyword and return status    element should be visible    ${bo_cuc_header_5_on_website}
@@ -158,7 +179,7 @@ Kiểm tra không có menu điều hướng trên theme preview
     select frame    ${iframe_pb_preview}
     ${check}    run keyword and return status    element should be visible    ${bo_cuc_header_5_on_website}
     run keyword if    ${check}    wait element and click    ${button_x_header_5_retail_on_website}
-    wait until element is not visible    ${menu_dieu_huong_tren_theme_1}
+    wait until element is not visible    ${menu_dieu_huong_tren_theme}
     unselect frame
 
 Kiểm tra website hiển thị pattern chân trang có bố cục đã chọn ở page builder

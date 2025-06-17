@@ -30,6 +30,7 @@ ${button_chon_anh_1}                            (//button[text()='Chọn ảnh']
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
 ${dropdown_banner_slide}                        //*[contains(text(),'Banner slide')]/parent::div/following-sibling::div
 ${anh_avar_slide1_pb}                           (//*[@class="MuiAccordion-region"]//img)[1]
+${dropdown_button_nen}                          //p[text()='Nền']/following-sibling::div/button
 *** Keywords ***
 Click button back chân trang
     wait element and click    ${button_pb_chan_trang_back}
@@ -169,3 +170,6 @@ Thay ảnh slide 1 pattern chân trang
 Lấy link hình ảnh slide 1 trong pattern chân trang ở page builder
     ${link}     get element attribute    ${anh_avar_slide1_pb}     src
     set test variable       ${link}      ${link}
+
+Click button dropdown-list Nền
+    wait element and click    ${dropdown_button_nen}

@@ -40,7 +40,7 @@ Thay đổi bố cục banner chính
     [Teardown]    close all browsers
 
 Thay đổi màu nền banner chính
-    [Tags]    page_builder    pb_banner_chinh    banner_chinh_02    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    pb_banner_chinh    banner_chinh_02    retail     salon     hotel    dev    staging    live    hex
     Đi đến page builder
     Click menu banner chính
     Click button thay đổi bố cục hiển thị

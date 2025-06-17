@@ -70,17 +70,6 @@ Tắt nhóm hàng hóa trong màn hình menu nhóm hàng hóa
     ${check}    run keyword and return status    element should not be visible    ${button_bat_noi_dung}
     run keyword if    ${check}    Click Toggle bật/tắt nhóm hàng hóa trong màn hình menu nhóm hàng hóa
 
-Đổi màu nền banner chính
-    ${value}    Get CSS Property Value      ${button_chon_mau}    visibility
-    run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_chon_mau_nen}
-    wait element and click    ${button_chon_mau}
-    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
-    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-    click element at coordinates    ${background_color}    ${x}[0]    ${y}[0]
-    ${background_color_nhom_hang_hoa_pb}    Get CSS Property Value       ${mau_nen_banner_chinh}       background-color
-    Press Keys    None   ESC
-    set test variable    ${background_color_nhom_hang_hoa_pb}    ${background_color_nhom_hang_hoa_pb}
-
 Thay ảnh nhóm hàng hóa đầu tiên bằng ảnh trong kho ảnh mẫu
     ${value}    Get CSS Property Value      ${button_chon_anh_nhom_hang_1}    visibility
     run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_nhom_hang_hoa_1}

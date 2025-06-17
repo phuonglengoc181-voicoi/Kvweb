@@ -24,7 +24,25 @@ Thay đổi bố cục hàng hóa nổi bật
     Kiểm tra màn preview hiển thị bố cục danh mục loại 5
     [Teardown]    close all browsers
 
+Thay đổi màu nền hàng hóa nổi bật
+    [Tags]    page_builder    pb_hang_hoa_noi_bat    hang_hoa_noi_bat_02    retail     salon     hotel    dev    staging    live    hex
+    Đi đến page builder
+    Click menu hàng hóa nổi bật
+    Kiểm tra pattern hàng hóa nổi bật đang tắt thì click togger để bật pattern hàng hóa nổi bật
+    Đổi màu nền
+    Click button lưu nháp
+    Click button áp dụng trong page builder
+    Click button xem website sau khi áp dụng thành công
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    Kiểm tra hàng hóa nổi bật hiển thị màu nền mới trên website    ${background_color_pb}
+    [Teardown]    close all browsers
 *** Keywords ***
+Kiểm tra hàng hóa nổi bật hiển thị màu nền mới trên website
+    [Arguments]    ${mau_nen_trong_pb}
+    ${value}     Get CSS Property Value       ${background_color_hh_noi_bat_theme}       background-color
+    should be equal    ${value}    ${mau_nen_trong_pb}
+
 Kiểm tra màn preview hiển thị bố cục danh mục loại 1
     select frame    ${iframe_pb_preview}
     wait until element is visible         ${section_danh_muc_loai_1}
@@ -56,3 +74,4 @@ ${section_danh_muc_loai_2}     //div[@data-section-name="FeaturedProduct2"]
 ${section_danh_muc_loai_3}     //div[@data-section-name="FeaturedProduct3"]
 ${section_danh_muc_loai_4}     //div[@data-section-name="FeaturedProduct4"]
 ${section_danh_muc_loai_5}     //div[@data-section-name="FeaturedProduct5"]
+${background_color_hh_noi_bat_theme}    (//div[contains(@data-section-name,'FeaturedProduct')]/div)[last()]

@@ -53,17 +53,17 @@ Bật/Tắt nhóm hàng hóa
     [Teardown]    close all browsers
 
 Thay đổi màu nền nhóm hàng hóa
-    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_02    retail    dev    staging    live
+    [Tags]    page_builder    pb_nhom_hang_hoa    nhom_hang_hoa_02    retail    dev    staging    live    hex
     Đi đến page builder
     Click menu nhóm hàng hóa
     Bật nhóm hàng hóa trong màn hình menu nhóm hàng hóa
-    Đổi màu nền banner chính
+    Đổi màu nền
     Click button lưu nháp
     Click button áp dụng trong page builder
     Click button xem website sau khi áp dụng thành công
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    Kiểm tra nhóm hàng hóa hiển thị màu nền mới trên website        ${background_color_nhom_hang_hoa_pb}
+    Kiểm tra nhóm hàng hóa hiển thị màu nền mới trên website        ${background_color_pb}
     [Teardown]    close all browsers
 
 kiểm tra button thiết lập nhóm hàng hóa và điều chỉnh thứ tự nhóm hàng hóa

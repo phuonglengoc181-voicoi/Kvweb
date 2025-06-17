@@ -97,7 +97,7 @@ Thay đổi giữa logo text và logo hình ảnh, sửa nội dung logo text tr
     [Teardown]    close all browsers
 
 Sửa font chữ, font size, color Logotext trong pattern đầu trang
-    [Tags]    page_builder      dau_trang     dau_trang_03    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder      dau_trang     dau_trang_03    retail     salon     hotel    dev    staging    live    hex
     Đi đến page builder
     Click menu đầu trang
     Show nội dung chỉnh sửa logo

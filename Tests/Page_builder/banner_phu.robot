@@ -53,10 +53,11 @@ Thay đổi bố cục banner phụ
     [Teardown]    close all browsers
 
 Thay đổi màu nền banner phụ
-    [Tags]    page_builder    banner_phu     banner_phu_03    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    banner_phu     banner_phu_03    retail     salon     hotel    dev    staging    live    hex
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là banner phụ kiểu 1
     Click button back chọn bố cục
     Đổi màu nền

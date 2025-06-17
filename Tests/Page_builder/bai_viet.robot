@@ -66,7 +66,7 @@ Thay đổi bố cục bài viết
     [Teardown]    close all browsers
 
 Thay đổi màu nền pattern bài viết
-    [Tags]    page_builder    bai_viet     bai_viet_02    retail     dev    staging    live
+    [Tags]    page_builder    bai_viet     bai_viet_02    retail     dev    staging    live    hex
     Đi đến page builder
     Click menu bài viết
     Đổi màu nền

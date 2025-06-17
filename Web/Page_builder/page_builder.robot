@@ -52,6 +52,7 @@ ${button_luu}                                   //*[text()='Lưu']
 ${button_huy}                                   //*[text()='Hủy']
 ${background_color_saturation}                  //div[@class="rcp-saturation"]
 ${mau_nen}                                      //*[text()='Chọn màu']/parent::div/preceding-sibling::div
+${input_textbox_nhap_ma_hex}                    //*[text()='HEX']/preceding-sibling::input
 ${button_chon_mau_nen}                          //button[text()='Chọn màu']
 ${dropdown_button_mau_nen}                      //p[text()='Màu nền']/following-sibling::div/button
 ${button_pb_topbanner_back}                     //*[text()='Banner top']/preceding-sibling::button
@@ -87,6 +88,7 @@ ${button_them_noi_dung}                         //button[text()='Thêm nội dun
 ${title_chon_noi_dung}                          //*[text()='Chọn nội dung']
 ${bo_cuc_header_5_on_website}                   //div[@data-section-name="Header9"]
 ${button_x_header_5_retail_on_website}          (//div[contains(@data-section-name,"Header")]//button)[1]
+${button_mau}                                   //p[text()='Màu']
 *** Keywords ***
 Đi đến page builder
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
@@ -225,7 +227,7 @@ Click menu đánh giá
     wait element and click           ${menu_danh_gia}
     wait until element is visible    ${button_pb_danh_gia_back}      30s
     Click button đã hiểu trên popup AI
-    wait until page finish loading
+#    wait until page finish loading
 
 Click menu bài viết
     scroll element into view         ${menu_bai_viet}
@@ -359,17 +361,51 @@ Chọn và sử dụng ảnh unsplash 1 trong kho ảnh mẫu
         wait element and click               ${button_luu}
     END
 
+Random Hex Color
+    ${hex}=    Evaluate    "#{:06x}".format(__import__('random').randint(0, 0xFFFFFF))
+    [Return]   ${hex}
+
+Chuyển mã HEX sang RGB
+    [Arguments]    ${hex}
+    ${hex}=    Evaluate    '${hex}'.replace('#', '')
+    log    ${hex}
+    ${r}=      Evaluate    int("${hex}"[0:2], 16)
+    ${g}=      Evaluate    int("${hex}"[2:4], 16)
+    ${b}=      Evaluate    int("${hex}"[4:6], 16)
+    ${rgb}=    Set Variable    rgb(${r}, ${g}, ${b})
+    [Return]   ${rgb}
+
+Click button Màu
+    wait element and click    ${button_mau}
+
 Đổi màu nền
     ${check}    run keyword and return status    page should contain element    ${dropdown_button_mau_nen}
     ${value}    run keyword if    '${check}'    Get CSS Property Value      ${button_chon_mau_nen}    visibility
     run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_button_mau_nen}
     wait element and click    ${button_chon_mau_nen}
-    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
-    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
-    click element at coordinates    ${background_color_saturation}    ${x}[0]    ${y}[0]
+#    ${x}    Evaluate    random.sample(range(10, 30), 1)    random
+#    ${y}    Evaluate    random.sample(range(10, 30), 1)    random
+#    click element at coordinates    ${background_color_saturation}    ${x}[0]    ${y}[0]
+    ${hex}    Random Hex Color
+    ${rgb}    Chuyển mã HEX sang RGB    ${hex}
+    Double Click Element    ${input_textbox_nhap_ma_hex}
+    Press Keys      ${input_textbox_nhap_ma_hex}      CTRL+a
+    sleep    1s
+    press keys    None    BACKSPACE
+    capture page screenshot
+    wait element and input text    ${input_textbox_nhap_ma_hex}     ${hex}
+    capture page screenshot
+    Sleep         1s
+    Double Click Element    ${input_textbox_nhap_ma_hex}
+    capture page screenshot
+    press keys      ${input_textbox_nhap_ma_hex}    ENTER
+    capture page screenshot
     ${background_color_pb}    Get CSS Property Value       ${mau_nen}       background-color
-    Press Keys    None   ESC
+    ${rgb_new}    remove string    ${rgb}    rgba  rgb    (    )
+    ${background_color_pb_new}    remove string    ${background_color_pb}    rgba  rgb    (    )
+    should contains    ${background_color_pb_new}    ${rgb_new}
     set test variable    ${background_color_pb}    ${background_color_pb}
+    Press Keys    None   ESC
 
 Kiểm tra ở màn preview màu sắc thay đổi theo màu đã chọn
     [Arguments]     ${location}   ${attribute}    ${mau_nen_trong_pb}

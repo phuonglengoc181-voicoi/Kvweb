@@ -3,17 +3,17 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/hang_phong_va_phong.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_hang_phong_va_phong_tren_website}                 //div[contains(@id,"section_outstandingservice")]
-${pattern_hang_phong_va_phong_bo_cuc_gach}                  //div[@id="section_outstandingservice1"]
-${pattern_hang_phong_va_phong_bo_cuc_kem_anh}               //div[@id="section_outstandingservice2"]
-${pattern_hang_phong_va_phong_bo_cuc_truot}                 //div[@id="section_outstandingservice3"]
-${pattern_hang_phong_va_phong_bo_cuc_zigzag}                //div[@id="section_outstandingservice4"]
+${pattern_hang_phong_va_phong_tren_website}                 //div[contains(@data-section-name,"OutstandingService") and @data-section-active="true"]
+${pattern_hang_phong_va_phong_bo_cuc_gach}                  //*[@data-section-name="OutstandingService1" and @data-section-active="true"]
+${pattern_hang_phong_va_phong_bo_cuc_kem_anh}               //*[@data-section-name="OutstandingService2" and @data-section-active="true"]
+${pattern_hang_phong_va_phong_bo_cuc_truot}                 //*[@data-section-name="OutstandingService3" and @data-section-active="true"]
+${pattern_hang_phong_va_phong_bo_cuc_zigzag}                //*[@data-section-name="OutstandingService4" and @data-section-active="true"]
 ${background_hang_phong_va_phong_tren_website}              (//div[contains(@id,"section_outstandingservice")]/div)[last()]
 ${poster_theme}                                             (//div[contains(@id,"section_outstandingservice")]//div[contains(@class,'MuiGrid-container')]/div/div)[1]/div
 
 *** Test Cases ***
 Bật/Tắt pattern Hạng phòng và phòng
-#    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_01         hotel    dev    staging    live
+    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_01         hotel    dev    staging    live
     Đi đến page builder
     Click menu Hạng phòng và phòng
     Kiểm tra pattern Hạng phòng và phòng đang bật thì click togger để tắt pattern Hạng phòng và phòng

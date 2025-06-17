@@ -10,13 +10,13 @@ ${title_popup_huy_chinh_sua}            //p[text()='Hủy chỉnh sửa']
 ${button_dong}                          //button[text()='Đóng']
 ${button_thay_doi_bo_cuc_hien_thi}      //button[text()='Thay đổi']
 ${button_luu_nhap}                      //*[text()='Lưu nháp']/parent::button
-${banner_phu_kieu_1}                    //*[text()='Banner phụ kiểu 1']
-${banner_phu_kieu_2}                    //*[text()='Banner phụ kiểu 2']
-${banner_phu_kieu_3}                    //*[text()='Banner phụ kiểu 3']
-${banner_phu_kieu_4}                    //*[text()='Banner phụ kiểu 4']
+${banner_phu_kieu_1}                    //*[text()='Sub banner style 1']
+${banner_phu_kieu_2}                    //*[text()='Sub banner style 2']
+${banner_phu_kieu_3}                    //*[text()='Sub banner style 3']
+${banner_phu_kieu_4}                    //*[text()='Sub banner style 4']
 ${button_back_chon_bo_cuc}              //*[text()='Chọn bố cục']/preceding-sibling::button
 ${button_chon_anh_1_banner_4/4}         //*[text()='Ảnh 1']/parent::div/following-sibling::div//button[text()='Chọn ảnh']
-${banner_phu_kieu_1_checked}            //*[text()='Banner phụ kiểu 1']/parent::div/following-sibling::div//input[@checked]
+${banner_phu_kieu_1_checked}            //*[text()='Sub banner style 1']/parent::div/following-sibling::div//input[@checked]
 ${toggle_bat_tat_dich_vu}               //input[contains(@class,"PrivateSwitchBase-input")]
 ${button_chon_anh}                      (//button[text()='Chọn ảnh'])[1]
 ${dropdown_button_noi_dung_chinh_sua}   //div[@id="extra-banner-section"]/div/div/button

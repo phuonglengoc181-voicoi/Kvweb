@@ -91,10 +91,12 @@ Thay đổi bố cục pattern đánh giá
     [Teardown]    close all browsers
 
 Thay đổi màu nền pattern đánh giá
-    [Tags]    page_builder    danh_gia     danh_gia_03    retail     salon     hotel    dev    staging    live
+    [Tags]    page_builder    danh_gia     danh_gia_03    retail     salon     hotel    dev    staging    live    hex
     Đi đến page builder
     Click menu đánh giá
     Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá
+    Chọn bố cục hiển thị pattern đánh giá là bố cục 2
+    Click button back trong phần chọn bố cục
     Đổi màu nền
     Click button lưu nháp
     Click button áp dụng trong page builder

@@ -30,7 +30,6 @@ ${button_huy}                                   //*[text()='Hủy']
 ${anh_avar_introduction_1}                      //img[@alt='Introduction 1']
 ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
-${button_mau}                                   //p[text()='Màu']
 *** Keywords ***
 Kiểm tra pattern giới thiệu đang bật thì click togger để tắt pattern giới thiệu
     ${check}    run keyword and return status    Element Should Be Visible    ${button_bat_noi_dung}
@@ -103,6 +102,3 @@ Lấy link hình ảnh introduction 1 trong page builder
 Click button lưu
     wait element and click    ${button_luu_nhap}
     element should be visible    ${toast_luu_nhap_thanh_cong}
-
-Click button Màu
-    wait element and click    ${button_mau}
