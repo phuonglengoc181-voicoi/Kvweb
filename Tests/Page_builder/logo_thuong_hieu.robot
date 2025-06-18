@@ -35,7 +35,7 @@ Bật/Tắt logo thương hiệu
     [Teardown]    close all browsers
 
 Thay đổi màu nền logo thương hiệu
-    [Tags]    page_builder    logo_thuong_hieu     logo_thuong_hieu_02    retail    dev    staging    live    hex
+    [Tags]    page_builder    logo_thuong_hieu     logo_thuong_hieu_02    retail    dev    staging    live    hex    fnb
     Đi đến page builder
     Click menu logo thương hiệu
     Kiểm tra logo thương hiệu đang tắt thì click togger để bật logo thương hiệu

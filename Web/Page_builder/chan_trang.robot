@@ -27,6 +27,7 @@ ${dropdown_thong_tin_lien_he}                   //p[text()='Thông tin liên h�
 ${input_textbox_tieu_de_menu_dieu_huong}        //input[@placeholder="Nhập tiêu đề menu điều hướng"]
 ${dropdown_tieu_de_menu_dieu_huong}             //p[text()='Tiêu đề menu điều hướng']/parent::div//following-sibling::div
 ${button_chon_anh_1}                            (//button[text()='Chọn ảnh'])[last()]
+${button_them_anh_1}                            (//*[text()='Thêm ảnh'])[last()]
 ${tab_kho_anh_mau}                              //button[text()='Kho ảnh mẫu']
 ${dropdown_banner_slide}                        //*[contains(text(),'Banner slide')]/parent::div/following-sibling::div
 ${anh_avar_slide1_pb}                           (//*[@class="MuiAccordion-region"]//img)[1]
@@ -162,8 +163,9 @@ Sửa tiêu đề menu điều hướng
     set test variable    ${tieu_de}    ${tieu_de}
 
 Thay ảnh slide 1 pattern chân trang
-    ${value}    Get CSS Property Value      ${button_chon_anh_1}    visibility
+    ${value}    Get CSS Property Value    ${button_them_anh_1}    visibility
     run keyword if    '${value}'=='hidden'    wait element and click    ${dropdown_banner_slide}
+    wait element and click    ${button_them_anh_1}
     wait element and click    ${button_chon_anh_1}
     wait until element is visible    ${tab_kho_anh_mau}
 
@@ -173,3 +175,6 @@ Lấy link hình ảnh slide 1 trong pattern chân trang ở page builder
 
 Click button dropdown-list Nền
     wait element and click    ${dropdown_button_nen}
+
+Click button dropdown-list banner slide ảnh
+    wait element and click    ${dropdown_banner_slide}

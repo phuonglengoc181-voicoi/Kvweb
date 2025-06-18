@@ -91,7 +91,7 @@ Thay đổi bố cục pattern đánh giá
     [Teardown]    close all browsers
 
 Thay đổi màu nền pattern đánh giá
-    [Tags]    page_builder    danh_gia     danh_gia_03    retail     salon     hotel    dev    staging    live    hex
+    [Tags]    page_builder    danh_gia     danh_gia_03    retail     salon     hotel    dev    staging    live    hex    fnb
     Đi đến page builder
     Click menu đánh giá
     Kiểm tra pattern đánh giá đang tắt thì click togger để bật pattern đánh giá

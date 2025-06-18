@@ -147,7 +147,7 @@ Thay ảnh menu chân trang
     [Teardown]    close all browsers
 
 Thay đổi màu nền chân trang
-    [Tags]    page_builder    chan_trang    chan_trang_06    retail     salon     hotel    dev    staging    live    hex
+    [Tags]    page_builder    chan_trang    chan_trang_06    retail     salon     hotel    dev    staging    live    hex    fnb
     Đi đến page builder
     Click menu chân trang
     Chọn bố cục hiển thị là chân trang kiểu 2

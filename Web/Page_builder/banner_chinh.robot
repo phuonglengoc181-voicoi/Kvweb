@@ -10,6 +10,7 @@ ${banner_tong_hop_1}                            //*[text()='Banner tổng hợp 
 ${banner_tong_hop_2}                            //*[text()='Banner tổng hợp 2']
 ${banner_tong_hop_3}                            //*[text()='Banner tổng hợp 3']
 ${banner_tong_hop_4}                            //*[text()='Banner tổng hợp 4']
+${banner_1_hinh_anh}                            //*[text()='Banner 1 hình ảnh']
 ${banner_tong_hop_5}                            //*[text()='Banner tổng hợp 5']
 ${banner_tong_hop_6}                            //*[text()='Banner tổng hợp 6']
 ${banner_tong_hop_7}                            //*[text()='Banner tổng hợp 7']
@@ -49,7 +50,8 @@ Chọn bố cục hiển thị là banner tổng hợp 3
     wait element and click    ${banner_tong_hop_3}
 
 Chọn bố cục hiển thị là banner tổng hợp 4
-    wait element and click    ${banner_tong_hop_4}
+    run keyword if    '${platform}'=='hotel'    wait element and click     ${banner_1_hinh_anh}
+...  ELSE    wait element and click    ${banner_tong_hop_4}
 
 Chọn bố cục hiển thị là banner tổng hợp 5
     wait element and click    ${banner_tong_hop_5}

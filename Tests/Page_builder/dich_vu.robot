@@ -88,7 +88,7 @@ Kiểm tra bật tắt hiển thị mô tả dịch vụ
     [Teardown]    close all browsers
 
 Thay đổi màu nền pattern dịch vụ
-    [Tags]    page_builder    pb_dich_vu    dich_vu_04    retail     salon     hotel    dev    staging    live    hex
+    [Tags]    page_builder    pb_dich_vu    dich_vu_04    retail     salon     hotel    dev    staging    live    hex    fnb
     Đi đến page builder
     Click menu dịch vụ
     Kiểm tra pattern dịch vụ đang tắt thì click togger để bật pattern dịch vụ

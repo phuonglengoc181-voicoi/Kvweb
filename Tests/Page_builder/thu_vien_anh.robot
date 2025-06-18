@@ -90,7 +90,7 @@ Thay đổi bố cục thư viện ảnh
     [Teardown]    close all browsers
 
 Thay đổi màu nền thư viện ảnh
-    [Tags]    page_builder    thu_vien_anh     thu_vien_anh_03    retail     salon     hotel    dev    staging    live    hex
+    [Tags]    page_builder    thu_vien_anh     thu_vien_anh_03    retail     salon     hotel    dev    staging    live    hex    fnb
     Đi đến page builder
     Click menu thư viện ảnh
     Kiểm tra pattern thư viện ảnh đang tắt thì click togger để bật pattern thư viện ảnh

@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  chrome
+${browser}                  headlesschrome
 ${web_url}                  https://wakanda.kvfnb.vip/kvwebautofnb3
 ${website}                  https://theme-dev.kiotvietweb.vn/weborder/kvwebautofnb3-471522-5456
 ${retry}                    5
@@ -14,7 +14,7 @@ ${password}                 12345678
 #Api
 ${API_URL}                  https://gateway.dev-kiotvietweb.fun/api
 ${BRANCH_ID}                598
-${URL}                      https://dev.kvfnb.vip
+${URL}                      https://wakanda.kvfnb.vip
 ${URL_ADMIN_MERCHANT}       https://admin-fnb.dev-kiotvietweb.fun
 ${API_PARTNER_FNB}          https://fnb-partner.kiotviet.vn
 ${USER_ADMIN}               0902197710

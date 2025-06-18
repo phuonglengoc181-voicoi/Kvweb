@@ -120,6 +120,7 @@ Thêm tất cả pattern vào page builder bằng cách thêm nội dung
     Click button thêm nội dung
     ${count}    get element count    ${icon_dropdown_list_pattern_trong_chon_noi_dung}
     FOR    ${i}    IN RANGE    ${count}
+        Sleep    0.5s
         wait element and click    (${icon_dropdown_list_pattern_trong_chon_noi_dung})[1]
         Scroll Element Into View    ${button_ap_dung_bo_cuc_dau_tien_trong_danh_sach_chon_noi_dung}
         Sleep    0.5s

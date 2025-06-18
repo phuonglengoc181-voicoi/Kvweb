@@ -14,7 +14,7 @@ ${password}                 123
 #Api
 ${API_URL}                  https://gateway.dev-kiotvietweb.fun/api
 ${BRANCH_ID}                5456
-${URL}                      https://dev.kvfnb.vip
+${URL}                      https://wakanda.kvfnb.vip
 ${URL_ADMIN_MERCHANT}       https://admin-fnb.dev-kiotvietweb.fun
 ${API_PARTNER_FNB}          https://fnb-partner.kiotviet.vn
 ${USER_ADMIN}               admin

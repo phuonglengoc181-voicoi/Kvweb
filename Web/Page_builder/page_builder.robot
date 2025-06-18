@@ -2,6 +2,7 @@
 Resource    ../../Common/Lib/import.robot
 Resource    ../Retail/theme.robot
 Resource    ../../Api/api_merchants.robot
+Resource    ../../Api/Fnb/api_access_fnb.robot
 
 *** Variables ***
 ${button_bat_noi_dung}                          //*[text()='Bật nội dung']
@@ -91,12 +92,27 @@ ${button_x_header_5_retail_on_website}          (//div[contains(@data-section-na
 ${button_mau}                                   //p[text()='Màu']
 *** Keywords ***
 Đi đến page builder
+    run keyword if    '${platform}'=='fnb'    Đi đến page builder FnB    ELSE    Đi đến page builder Retail/Hotel/Salon
+
+Đi đến page builder Retail/Hotel/Salon
     ${token}    remove string    ${bearertoken}    Bearer    ${SPACE}
     ${current_theme_id}    Get current theme id
     ${theme_code}    Get current theme code
     ${merchant_id}    Get merchant id
     ${branch_id_theme}    Get branch id theme
     Mở website    ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=${platform}&preview=false&id=${current_theme_id}&code_theme=${theme_code}&access_token=${token}&merchantId=${merchant_id}&branchId=${branch_id_theme}&is_sample=false    ${browser}
+    FOR     ${i}    IN RANGE    ${retry}
+        ${check}    run keyword and return status    wait until element is visible    ${menu_dau_trang}
+        run keyword if    '${check}'=='False'    reload page
+        exit for loop if    ${check}
+    END
+
+Đi đến page builder FnB
+    Get accessToken login by FnB as suite variable    admin
+    ${token}    remove string    ${access_token}    Bearer    ${SPACE}
+    ${current_theme_id}    Get current theme id
+    ${theme_code}    Get current theme code
+    Mở website    ${URL_ADMIN_MERCHANT}/preview-v2/${current_theme_id}?platform=${platform}&preview=false&id=${current_theme_id}&code_theme=${theme_code}&access_token=${token}    ${browser}
     FOR     ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    wait until element is visible    ${menu_dau_trang}
         run keyword if    '${check}'=='False'    reload page

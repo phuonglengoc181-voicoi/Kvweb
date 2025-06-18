@@ -60,7 +60,7 @@ Thay đổi bố cục hiển thị Banner top giữa Văn bản và Hình ảnh
     [Teardown]    close all browsers
 
 Đổi màu nền và màu văn bản banner top
-    [Tags]    page_builder     banner_top     banner_top_03    retail    dev    staging    live    hex
+    [Tags]    page_builder     banner_top     banner_top_03    retail    dev    staging    live    hex    fnb
     Đi đến page builder
     Click menu banner top
     Kiểm tra banner top đang tắt thì click togger để bật banner top

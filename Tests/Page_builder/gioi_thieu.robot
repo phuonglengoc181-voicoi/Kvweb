@@ -98,7 +98,7 @@ Thay đổi bố cục pattern giới thiệu
     [Teardown]    close all browsers
 
 Thay đổi màu nền giới thiệu
-    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_03    retail     salon     hotel    dev    staging    live    hex
+    [Tags]    page_builder    pb_gioi_thieu    gioi_thieu_03    retail     salon     hotel    dev    staging    live    hex    fnb
     Đi đến page builder
     Click menu giới thiệu
     Kiểm tra pattern giới thiệu đang tắt thì click togger để bật pattern giới thiệu
