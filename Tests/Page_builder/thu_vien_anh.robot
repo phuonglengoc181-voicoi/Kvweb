@@ -3,7 +3,7 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/thu_vien_anh.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_thu_vien_anh_tren_website}               //div[contains(@id,"section_imagegallery")]
+${pattern_thu_vien_anh_tren_website}               //div[contains(@id,"section_imagegallery") and @data-section-active="true"]
 ${thu_vien_anh_bo_cuc_gach}                        //*[@id="section_imagegallery1"]
 ${thu_vien_anh_bo_cuc_luoi}                        //*[@id="section_imagegallery2"]
 ${thu_vien_anh_bo_cuc_truot}                       //*[@id="section_imagegallery3"]
@@ -14,8 +14,7 @@ ${mo_ta_thu_vien_anh_theme}                        //div[contains(@id,'section_i
 ${anh_1_thu_vien_anh_theme}                        //*[@alt="image_gallery 1"]
 *** Test Cases ***
 Bật/Tắt Thư viện ảnh
-#    [Tags]    page_builder    thu_vien_anh     thu_vien_anh_01    retail     salon     hotel    dev    staging    live
-    [Documentation]    chờ FE bỏ element hiển thị khi off pattern
+    [Tags]    page_builder    thu_vien_anh     thu_vien_anh_01    retail     salon     hotel    dev    staging    live
     Đi đến page builder
     Click menu thư viện ảnh
     Kiểm tra pattern thư viện ảnh đang bật thì click togger để tắt pattern thư viện ảnh

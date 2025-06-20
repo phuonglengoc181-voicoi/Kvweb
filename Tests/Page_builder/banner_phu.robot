@@ -74,6 +74,7 @@ Thay ảnh banner phụ
     Đi đến page builder
     Click menu banner phụ
     Kiểm tra banner phụ đang tắt thì click togger để bật banner phụ
+    Click button thay đổi bố cục hiển thị
     Chọn bố cục hiển thị là banner phụ kiểu 1
     Click button back chọn bố cục
     Thay ảnh banner phụ

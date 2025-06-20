@@ -4,10 +4,10 @@ Resource           ../../Web/Page_builder/hang_phong_va_phong.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 ${pattern_tren_website}                 //div[contains(@data-section-name,"OutstandingService") and @data-section-active="true"]
-${bo_cuc_gach}                          //*[@data-section-name="OutstandingService1" and @data-section-active="true"]
-${bo_cuc_kem_anh}                       //*[@data-section-name="OutstandingService2" and @data-section-active="true"]
-${bo_cuc_truot}                         //*[@data-section-name="OutstandingService3" and @data-section-active="true"]
-${bo_cuc_zigzag}                        //*[@data-section-name="OutstandingService4" and @data-section-active="true"]
+${bo_cuc_gach_tren_theme}               //*[@data-section-name="OutstandingService1" and @data-section-active="true"]
+${bo_cuc_kem_anh_tren_theme}            //*[@data-section-name="OutstandingService2" and @data-section-active="true"]
+${bo_cuc_truot_tren_theme}              //*[@data-section-name="OutstandingService3" and @data-section-active="true"]
+${bo_cuc_zigzag_tren_theme}             //*[@data-section-name="OutstandingService4" and @data-section-active="true"]
 ${background_tren_website}              (//div[contains(@id,"section_outstandingservice")]/div)[last()]
 ${poster_theme}                         (//div[contains(@id,"section_outstandingservice")]//div[contains(@class,'MuiGrid-container')]/div/div)[1]/div
 
@@ -88,7 +88,7 @@ Thay đổi bố cục Hạng phòng và phòng
     [Teardown]    close all browsers
 
 Thay đổi màu nền Hạng phòng và phòng
-    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_03       hotel    dev    staging    live
+    [Tags]    page_builder    hang_phong_va_phong     hang_phong_va_phong_03       hotel    dev    staging    live    hex
     Đi đến page builder
     Click menu Hạng phòng và phòng
     Kiểm tra pattern Hạng phòng và phòng đang tắt thì click togger để bật pattern Hạng phòng và phòng
@@ -177,12 +177,12 @@ Kiểm tra link hình ảnh nổi bật trong Hạng phòng và phòng trên web
 Kiểm tra hiển thị tên phòng mới
     [Arguments]    ${ten_phong}
     wait until page finish loading
-    page should contain element    //p[text()="${ten_phong}"]
+    page should contain element    //*[text()="${ten_phong}"]
 
 Kiểm tra hiển thị giá phòng mới
     [Arguments]    ${gia_phong}
     wait until page finish loading
-    page should contain element    //p[text()="${gia_phong}"]
+    page should contain element    //*[text()="${gia_phong}"]
 
 Kiểm tra link hình ảnh phòng vừa thay đổi trong page builder giống với link ảnh trên website
     [Arguments]    ${link}
@@ -192,12 +192,12 @@ Kiểm tra link hình ảnh phòng vừa thay đổi trong page builder giống 
 Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề Hạng phòng và phòng
     [Arguments]    ${tieu_de}
     wait until page finish loading
-    scroll element into view    //div[contains(@id,'section_outstandingservice')]//p[text()='${tieu_de}']
+    scroll element into view    //div[contains(@id,'section_outstandingservice')]//*[text()='${tieu_de}']
 
 Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả Hạng phòng và phòng
     [Arguments]    ${mo_ta}
     wait until page finish loading
-    scroll element into view    //div[contains(@id,'section_outstandingservice')]//p[text()='${mo_ta}']
+    scroll element into view    //div[contains(@id,'section_outstandingservice')]//*[text()='${mo_ta}']
 
 Kiểm tra không có pattern Hạng phòng và phòng hiển thị trên website
     wait until page finish loading
@@ -209,19 +209,19 @@ Kiểm tra có pattern Hạng phòng và phòng hiển thị trên website
 
 Kiểm tra website hiển thị Hạng phòng và phòng có bố cục gạch
     wait until page finish loading
-    page should contain element    ${bo_cuc_gach}
+    page should contain element    ${bo_cuc_gach_tren_theme}
 
 Kiểm tra website hiển thị Hạng phòng và phòng có bố cục kèm ảnh
     wait until page finish loading
-    page should contain element    ${bo_cuc_kem_anh}
+    page should contain element    ${bo_cuc_kem_anh_tren_theme}
 
 Kiểm tra website hiển thị Hạng phòng và phòng có bố cục trượt
     wait until page finish loading
-    page should contain element    ${bo_cuc_truot}
+    page should contain element    ${bo_cuc_truot_tren_theme}
 
 Kiểm tra website hiển thị Hạng phòng và phòng có bố cục zigzag
     wait until page finish loading
-    page should contain element    ${bo_cuc_zigzag}
+    page should contain element    ${bo_cuc_zigzag_tren_theme}
 
 Kiểm tra hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
