@@ -12,8 +12,8 @@ Resource    ../../../Web/Fnb/Emenu/emenu_man_cac_mon_dang_goi.robot
 Suite Setup        run keyword    Get accessToken login by FnB as suite variable    admin
 
 *** Variables ***
-${ten_danh_muc}                             CLASSIC COCKTAILS
-${ten_hh_kv}                                MILANO
+${ten_danh_muc}                             BIA & THUỐC LÁ
+${ten_hh_kv}                                Thuốc lá Vinataba
 ${ten_hh_thuoc_tinh}                        Coca chai 390ml
 ${ten_hh_km}                                CUBA LIBRE
 *** Test Cases ***
