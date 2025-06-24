@@ -16,13 +16,15 @@ Kiểm tra luồng Onboard Website và Kiểm tra tất cả sản phẩm đã �
     Reset merchant fnb về trạng thái chưa onboard      ${merchant_name}       ${platform}
     Đi đến màn hình admin merchant FnB khi chưa onboard website
     Click button khởi tạo ngay
+    Click button tiếp theo ở màn hình 'Bạn đang kinh doanh gì?'
+    Click button tùy chỉnh từ mẫu có sẵn
     Click button tiếp theo ở màn hình nhập tên cửa hàng
-    Chọn 1 theme fnb bất kỳ làm giao diện website
-    Kiểm tra pass qua màn đồng bộ sản phẩm
-    Kiểm tra pass qua màn chúc mừng khởi tạo website thành công
-    Kiểm tra có popup new feature và đóng popup
-    Kiểm tra hiển thị popup website khởi tạo thành công
-    Kiểm tra hiển thị và bỏ qua hướng dẫn thiết lập chung
+    Click button Hoàn thành
+    Kiểm tra pass qua màn đồng bộ dữ liệu
+#    Kiểm tra pass qua màn chúc mừng khởi tạo website thành công
+#    Kiểm tra có popup new feature và đóng popup
+#    Kiểm tra hiển thị popup website khởi tạo thành công
+#    Kiểm tra hiển thị và bỏ qua hướng dẫn thiết lập chung
     Kiểm tra kích hoạt website thành công
     [Teardown]    close all browsers
 

@@ -27,7 +27,7 @@ ${button_su_dung_anh}                           //button[text()='Sử dụng ả
 ${title_popup_cat_anh}                          //*[text()='Cắt ảnh']
 ${button_luu}                                   //*[text()='Lưu']
 ${button_huy}                                   //*[text()='Hủy']
-${anh_avar_introduction_1}                      //img[@alt='Introduction 1']
+${anh_avar_introduction_1}                      (//button[text()='Chọn ảnh'])[1]/preceding-sibling::div/img
 ${toast_luu_nhap_thanh_cong}                    //p[text()='Lưu nháp thành công']
 ${button_luu_nhap}                              //*[text()='Lưu nháp']/parent::button
 *** Keywords ***

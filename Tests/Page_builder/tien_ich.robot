@@ -135,7 +135,7 @@ Chỉnh sửa tiêu đề, mô tả pattern Tiện ích
 Kiểm tra hiển thị tên tiện ích mới
     [Arguments]    ${ten_tien_ich}
     wait until page finish loading
-    page should contain element    //p[text()="${ten_tien_ich}"]
+    page should contain element    //*[text()="${ten_tien_ich}"]
 
 Kiểm tra link hình ảnh tiện ích vừa thay đổi trong page builder giống với link ảnh trên website
     [Arguments]     ${stt_tien_ich}    ${link}
@@ -146,12 +146,12 @@ Kiểm tra link hình ảnh tiện ích vừa thay đổi trong page builder gi�
 Kiểm tra hiển thị tiêu đề mới sau khi sửa nội dung tiêu đề Tiện ích
     [Arguments]    ${tieu_de}
     wait until page finish loading
-    scroll element into view    //div[contains(@id,'section_groupservice')]//p[text()='${tieu_de}']
+    scroll element into view    //div[contains(@id,'section_groupservice')]//*[text()='${tieu_de}']
 
 Kiểm tra hiển thị mô tả mới sau khi sửa nội dung mô tả Tiện ích
     [Arguments]    ${mo_ta}
     wait until page finish loading
-    scroll element into view    //div[contains(@id,'section_groupservice')]//p[text()='${mo_ta}']
+    scroll element into view    //div[contains(@id,'section_groupservice')]//*[text()='${mo_ta}']
 
 Kiểm tra không có pattern Tiện ích hiển thị trên website
     wait until page finish loading

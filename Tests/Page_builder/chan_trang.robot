@@ -153,6 +153,7 @@ Thay đổi màu nền chân trang
     Chọn bố cục hiển thị là chân trang kiểu 2
     Click button back trong phần chọn bố cục
     Click button dropdown-list Nền
+    Click button Màu
     Đổi màu nền
     Click button lưu nháp
     Click button áp dụng trong page builder

@@ -10,11 +10,14 @@ ${tour_guide_thiet_lap_chung}                       //p[text()='Tùy chỉnh th�
 ${button_tiep_tuc}                                  //button[text()='Tiếp tục']
 ${button_bo_qua}                                    //p[text()='Bỏ qua']
 ${popup_chuc_mung_website_khoi_tao_thanh_cong}      //p[text()='Website cửa hàng của bạn đã khởi tạo thành công']
-${title_dang_dong_bo_san_pham}                      //*[contains(text(),'Đang đồng bộ sản phẩm')]
+${title_dang_dong_bo_du_lieu}                       //*[contains(text(),'Đang đồng bộ dữ liệu')]
 ${button_xem_website}                               //button[text()='Xem website']
 ${button_thiet_lap_website}                         //button[contains(text(),'Thiết lập website')]
 ${button_tiep_theo}                                 //button[text()='Tiếp theo']
+${button_tiep_tuc}                                  //button[text()='Tiếp tục']
 ${title_chon_mau_giao_dien_ban_thich}               //*[contains(text(),'Chọn mẫu giao diện bạn thích')]
+${button_tuy_chinh_tu_mau_co_san}                   //button[text()='Tùy chỉnh từ mẫu có sẵn']
+${button_hoan_thanh}                                //button[text()='Hoàn thành']
 *** Keywords ***
 Reset merchant fnb về trạng thái chưa onboard
     [Arguments]    ${merchant_name}     ${platform}
@@ -28,6 +31,16 @@ Reset merchant fnb về trạng thái chưa onboard
 
 Click button khởi tạo ngay
     Click element till it disappear    ${button_khoi_tao_ngay}
+
+Click button tiếp theo ở màn hình 'Bạn đang kinh doanh gì?'
+    Click element till it disappear              ${button_tiep_tuc}
+    wait until element is visible   ${button_tuy_chinh_tu_mau_co_san}
+
+Click button tùy chỉnh từ mẫu có sẵn
+    wait element and click    ${button_tuy_chinh_tu_mau_co_san}
+
+Click button Hoàn thành
+    wait element and click    ${button_hoan_thanh}
 
 Click button tiếp theo ở màn hình nhập tên cửa hàng
     Click element till it disappear              ${button_tiep_theo}
@@ -46,9 +59,9 @@ Chọn 1 theme fnb bất kỳ làm giao diện website
     wait element and click      //p[text()='${theme_name}']
     wait element and click    ${button_tiep_tuc}
 
-Kiểm tra pass qua màn đồng bộ sản phẩm
-    page should contain element       ${title_dang_dong_bo_san_pham}
-    wait until element is not visible       ${title_dang_dong_bo_san_pham}    30s
+Kiểm tra pass qua màn đồng bộ dữ liệu
+    page should contain element       ${title_dang_dong_bo_du_lieu}
+    wait until element is not visible       ${title_dang_dong_bo_du_lieu}    30s
 
 Kiểm tra pass qua màn chúc mừng khởi tạo website thành công
     page should contain element             ${popup_chuc_mung_website_khoi_tao_thanh_cong}
