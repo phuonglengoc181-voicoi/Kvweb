@@ -554,7 +554,7 @@ ${menu_gio_hang}                        //span/following-sibling::p[text()="Gi�
 ${toast_sp_duoc_them_vao_gio_hang}      //*[text()="Sản phẩm được thêm vào giỏ hàng"]
 ${title_tim_kiem_gan_day}               //*[text()="Tìm kiếm gần đây"]
 ${textbox_tim_kiem_san_pham}            //input[@placeholder="Tìm kiếm sản phẩm"]
-${button_tim_kiem}                      //button[text()="Tìm kiếm"]
+${button_tim_kiem}                      //*[text()="Tìm kiếm"]
 ${logo}                                 ///div[contains(@class,"MuiBox-root")]/img[contains(@style,"box-sizing: border-box")]
 ${banner_main}                          //div[@class="swiper-slide swiper-slide-active"]
 ${muibox_root_banner_top}               //div[contains(@id,'section-banner-top')]
@@ -571,7 +571,7 @@ ${button_xem_them_sp_dien_cong_nghiep}  //div[@aria-label="Điện công nghiệ
 ${danh_muc_san_pham_dau_tien}           //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[1]/p
 ${danh_muc_san_pham_thu_2}              //button[text()="Danh mục sản phẩm"]/following-sibling::div/div/div/div[2]/p
 ${button_xem_tat_ca_danh_muc_dau_tien}  (//button[text()="Xem tất cả"])[1]
-${button_danh_muc_san_pham}             //button[text()="Danh mục"]
+${button_danh_muc_san_pham}             //*[text()="Danh mục"]
 ${button_xem_tat_ca_danh_muc}           (//button[text()="Xem tất cả danh mục"])[1]
 ${button_xem_tat_ca}                    //button[text()="Xem tất cả"]
 ${button_xem_tat_ca_nuoc_ngot}          //*[text()="Nước ngọt"]/following-sibling::button[text()="Xem tất cả"]

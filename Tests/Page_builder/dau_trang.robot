@@ -4,7 +4,7 @@ Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/dau_trang.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${button_tim_kiem}                                              //button[text()="Tìm kiếm"]
+${button_tim_kiem}                                              //*[text()="Tìm kiếm"]
 ${input_textbox_tim_kiem_san_pham}                              //input[@placeholder='Tìm kiếm sản phẩm']
 ${button_search}                                                //div[@id='header-pattern']//button[@btnsize='small'][2]
 ${header_pattern}                                               //div[@id='header-pattern']
