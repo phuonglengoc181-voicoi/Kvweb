@@ -24,7 +24,7 @@ Kiểm tra Lefmenu
     Kiểm tra màn preview hiển thị khung chứa section    BANNER TOP
     [Teardown]    close all browsers
 
-Kiểm tra Thiết lập Ban đầu + Bố cục Hình ảnh + Bố cục Văn bản
+Kiểm tra Thiết lập Ban đầu + Bố cục Hình ảnh + Bố cục Văn bản Banner top
     [Tags]    page_builder    page_builder_v2     page_builder_v2_06    retail     dev    staging    live
     Đi đến page builder
     Click menu banner top

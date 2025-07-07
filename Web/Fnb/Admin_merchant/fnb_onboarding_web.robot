@@ -11,6 +11,7 @@ ${button_tiep_tuc}                                  //button[text()='Tiếp tụ
 ${button_bo_qua}                                    //p[text()='Bỏ qua']
 ${popup_chuc_mung_website_khoi_tao_thanh_cong}      //p[text()='Website cửa hàng của bạn đã khởi tạo thành công']
 ${title_dang_dong_bo_du_lieu}                       //*[contains(text(),'Đang đồng bộ dữ liệu')]
+${title_ban_dang_kinh_doanh_gi}                     //*[contains(text(),'Bạn đang kinh doanh gì?')]
 ${button_xem_website}                               //button[text()='Xem website']
 ${button_thiet_lap_website}                         //button[contains(text(),'Thiết lập website')]
 ${button_tiep_theo}                                 //button[text()='Tiếp theo']
@@ -33,6 +34,7 @@ Click button khởi tạo ngay
     Click element till it disappear    ${button_khoi_tao_ngay}
 
 Click button tiếp theo ở màn hình 'Bạn đang kinh doanh gì?'
+    wait until element is visible    ${title_ban_dang_kinh_doanh_gi}
     Click element till it disappear              ${button_tiep_tuc}
     wait until element is visible   ${button_tuy_chinh_tu_mau_co_san}
 
@@ -78,6 +80,7 @@ Kiểm tra hiển thị và bỏ qua hướng dẫn thiết lập chung
 Kiểm tra kích hoạt website thành công
     wait until page finish loading
     wait until page does not contain element    ${button_thiet_lap_website}
+    Click menu website của tôi
     Kiểm tra có popup new feature và đóng popup
     Click xem website trực tuyến
     Kiểm tra hiển thị sang màn website trực tuyến
