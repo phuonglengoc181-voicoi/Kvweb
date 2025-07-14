@@ -124,9 +124,13 @@ Get BearerToken from API
     [Timeout]    5 minutes
     # post to get bearer token
     Run Keyword If    '${account}'=='admin'    Set Global Variable    \${USER_NAME}    ${USER_ADMIN}      ELSE      Set Global Variable    \${USER_NAME}    ${USER_ND}
-    ${credential}=    Create Dictionary    UserName=${USER_NAME}    Password=${USER_PASSWORD}
+    ${credential1}=    Create Dictionary    UserName=${USER_NAME}    Password=${USER_PASSWORD}
+    ${credential2}    set variable    UserName=${USER_NAME}&Password=${USER_PASSWORD}&Language=vi-VN
+    ${credential}    Run Keyword If    '${platform}'=='booking'    Set Variable        ${credential2}     ELSE      Set Variable    ${credential1}
     ${headers1}=    Create Dictionary    Content-Type=application/json    Retailer=${RETAILER_NAME}
-    Create Session    ali    ${URL}    headers=${headers1}       timeout=${timeout}     max_retries=${max_retries}
+    ${headers2}=    Create Dictionary    Content-Type=application/x-www-form-urlencoded; charset=UTF-8    Retailer=${RETAILER_NAME}
+    ${headers}    Run Keyword If    '${platform}'=='booking'    Set Variable        ${headers2}     ELSE      Set Variable    ${headers1}
+    Create Session    ali    ${URL}    headers=${headers}       timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    ali    /api/auth/salelogin    data=${credential}
     Log    ${resp.text}
     Log    ${resp.json()}

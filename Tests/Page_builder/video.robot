@@ -3,12 +3,11 @@ Resource           ../../Web/Page_builder/page_builder.robot
 Resource           ../../Web/Page_builder/video.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_video_tren_website}                                //div[contains(@id,"section_video")]
+${pattern_video_tren_website}                                //div[contains(@data-section-name,"Video") and @data-section-active="true"]
 ${img_video_tren_website}                                    //div[contains(@id,"section_video")]//img[@style]
 *** Test Cases ***
 Bật/Tắt pattern Video
-    [Documentation]    đợi fe ẩn pattern trên theme
-#    [Tags]    page_builder    video     video_01         hotel    dev    staging    live
+    [Tags]    page_builder    video     video_01     retail    hotel    salon    dev    staging    live
     Đi đến page builder
     Click menu Video
     Kiểm tra pattern Video đang bật thì click togger để tắt pattern Video
@@ -32,7 +31,7 @@ Bật/Tắt pattern Video
     [Teardown]    close all browsers
 
 Kiểm tra chọn bố cục toàn màn hình
-    [Tags]    page_builder    video     video_02         hotel    dev    staging    live
+    [Tags]    page_builder    video     video_02     retail    hotel    salon    dev    staging    live
     Đi đến page builder
     Click menu Video
     Kiểm tra pattern Video đang tắt thì click togger để bật pattern Video
@@ -57,7 +56,7 @@ Kiểm tra chọn bố cục toàn màn hình
     [Teardown]    close all browsers
 
 Thay đổi màu nền Video
-    [Tags]    page_builder    video     video_03       hotel    dev    staging    live
+    [Tags]    page_builder    video     video_03     retail    hotel    salon    dev    staging    live
     Đi đến page builder
     Click menu Video
     Kiểm tra pattern Video đang tắt thì click togger để bật pattern Video
@@ -71,7 +70,7 @@ Thay đổi màu nền Video
     [Teardown]    close all browsers
 
 Chỉnh sửa tiêu đề, mô tả và thay ảnh đại diện pattern Video
-    [Tags]    page_builder    video    video_04        hotel    dev    staging    live
+    [Tags]    page_builder    video    video_04     retail    hotel    salon    dev    staging    live
     Đi đến page builder
     Click menu Video
     Kiểm tra pattern Video đang tắt thì click togger để bật pattern Video
@@ -91,7 +90,7 @@ Chỉnh sửa tiêu đề, mô tả và thay ảnh đại diện pattern Video
     [Teardown]    close all browsers
 
 Thay link video
-    [Tags]    page_builder    video    video_05        hotel    dev    staging    live
+    [Tags]    page_builder    video    video_05     retail    hotel    salon    dev    staging    live
     Đi đến page builder
     Click menu Video
     Kiểm tra pattern Video đang tắt thì click togger để bật pattern Video

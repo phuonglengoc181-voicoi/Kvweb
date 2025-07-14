@@ -9,7 +9,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 Kvweb@2024
+${password}                 Kvweb@2025
 ${iframe}                   //iframe[contains(@src,"admin")]
 
 #GA
@@ -33,7 +33,7 @@ ${URL_CDN}                  https://cdn.kiotvietweb.vn
 ${environment}              production
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            Kvweb@2024
+${USER_PASSWORD}            Kvweb@2025
 ${RETAILER_NAME}            voicoiday
 ${retailer_id}              500364057
 ${mykiot_merchant_id}       6e671ae6b69f3f92bd52d6d90d3f16e5
