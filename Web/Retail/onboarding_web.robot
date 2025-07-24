@@ -35,8 +35,8 @@ ${tablist_theme}                        //div[@role="tablist"]/button
 ${toast_xuat_ban_website}               //p[text()='Xuất bản website']
 ${popup_tao_nhieu_trang}                //div[@role='dialog']
 ${button_close_popup_tao_nhieu_trang}   //div[@role='dialog']/div/button
-${popup_94%_shop_co_luot_truy_cap_cap}  //*[@alt="img-feature-release"]
-${button_close_popup_94%}               //*[@alt="img-feature-release"]/following-sibling::button
+${popup_94%_shop_co_luot_truy_cap_cap}  //*[@alt='img-feature-release']
+${button_close_popup_94%}               //*[@alt='img-feature-release']/following-sibling::button
 
 *** Keywords ***
 Reset merchant về trạng thái chưa onboard
