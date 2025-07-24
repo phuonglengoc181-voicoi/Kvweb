@@ -4,10 +4,9 @@ Resource           ../../Web/Page_builder/cai_dat_chung.robot
 Resource           ../../Web/Page_builder/dich_vu.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
-${pattern_dich_vu_tren_website}                     //div[contains(@id,'section-service')]/div/div/div
-${pattern_dich_vu_kieu_1}                           //div[@id='section-service-1']
-${pattern_dich_vu_kieu_2}                           //div[@id='section-service-2']
-${pattern_dich_vu_tren_website}                     //div[contains(@data-section-name,"Services") and @data-section-active="true"]
+${pattern_dich_vu_kieu_1}                           //div[@data-section-name="Services1"]
+${pattern_dich_vu_kieu_2}                           //div[@data-section-name="Services2"]
+${pattern_dich_vu_tren_website}                     //div[contains(@data-section-name,"Services") and @data-section-active="true"]/div/div/div
 
 *** Test Cases ***
 Bật/Tắt pattern dịch vụ
@@ -104,9 +103,9 @@ Thay đổi màu nền pattern dịch vụ
 *** Keywords ***
 Kiểm tra pattern dịch vụ hiển thị màu nền mới trên website
     [Arguments]    ${mau_nen_trong_pb}
-    ${background_pattern_service_theme}     Get CSS Property Value       ${pattern_dich_vu_tren_website}       background
+    ${background_pattern_service_theme}     Get CSS Property Value       ${pattern_dich_vu_tren_website}       background-color
     ${mau_nen_trong_pb}    remove string    ${mau_nen_trong_pb}    rgba  rgb    (    )
-    ${background_pattern_service_theme}      remove string    ${background_pattern_service_theme}     rgba    rgb    (    ) none repeat scroll 0% 0% / auto padding-box border-box
+    ${background_pattern_service_theme}      remove string    ${background_pattern_service_theme}     rgba    rgb    (    )    none repeat scroll 0% 0% / auto padding-box border-box
     should contain      ${mau_nen_trong_pb}     ${background_pattern_service_theme}
 
 Kiểm tra website không hiển thị mô tả ở pattern dịch vụ

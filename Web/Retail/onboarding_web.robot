@@ -35,6 +35,8 @@ ${tablist_theme}                        //div[@role="tablist"]/button
 ${toast_xuat_ban_website}               //p[text()='Xuất bản website']
 ${popup_tao_nhieu_trang}                //div[@role='dialog']
 ${button_close_popup_tao_nhieu_trang}   //div[@role='dialog']/div/button
+${popup_94%_shop_co_luot_truy_cap_cap}  //*[@alt="img-feature-release"]
+${button_close_popup_94%}               //*[@alt="img-feature-release"]/following-sibling::button
 
 *** Keywords ***
 Reset merchant về trạng thái chưa onboard
@@ -109,6 +111,10 @@ Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao
 Kiểm tra hiển thị và tắt popup tạo nhiều trang & sắp xếp nội dung dễ dàng
     ${check}    run keyword and return status    page should contain element    ${popup_tao_nhieu_trang}
     run keyword if    '${check}'=='True'    click element using js    ${button_close_popup_tao_nhieu_trang}
+
+Kiểm tra hiển thị và tắt popup 94% shop có lượt truy cập cao
+    ${check}    run keyword and return status    page should contain element    ${popup_94%_shop_co_luot_truy_cap_cap}
+    run keyword if    '${check}'=='True'    click element using js    ${button_close_popup_94%}
 
 Click button xem website và kiểm tra kích hoạt website thành công
     Kiểm tra có popup new feature và đóng popup

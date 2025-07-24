@@ -24,6 +24,7 @@ Kiểm tra luồng Onboard Website và Kiểm tra truy cập website thành côn
     @{windows}                          get window handles
     switch window                       ${windows}[0]
     Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
+    Kiểm tra hiển thị và tắt popup 94% shop có lượt truy cập cao
     Click button xem website và kiểm tra kích hoạt website thành công
     [Teardown]    close all browsers
 
@@ -43,6 +44,7 @@ Kiểm tra đồng bộ tất cả sản phẩm sau khi Onboard Website
     @{windows}                          get window handles
     switch window                       ${windows}[0]
     Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
+    Kiểm tra hiển thị và tắt popup 94% shop có lượt truy cập cao
     Click button xem website và kiểm tra kích hoạt website thành công
     ${dict_product_kvw}    Tạo Dics thông tin tên hàng hóa + giá bán trong phần danh sách hàng hóa Admin Merchant
     Kiểm tra đã đồng bộ hết tất cả sản phẩm ngay sau khi Onboard Website    ${dict_product_retail}    ${dict_product_kvw}

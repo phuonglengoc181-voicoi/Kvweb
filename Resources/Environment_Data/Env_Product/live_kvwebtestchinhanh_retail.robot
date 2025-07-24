@@ -1,3 +1,4 @@
+#Gian hàng để test Admin Merchant
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://kvwebtestchinhanh.kiotviet.vn/man/#
