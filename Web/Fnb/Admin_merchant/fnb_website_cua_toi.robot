@@ -9,7 +9,7 @@ ${xpath_anh_banner_cap_nhat_v2}             //*[text()='Chúng tôi đã có b�
 ${banner_cap_nhat_ver2}                     //*[text()='Chúng tôi đã có bản cập nhật Ver 2.0']
 ${banner_chinh_sua_giao_dien_ver2}          //*[@class="swiper-slide swiper-slide-active"]//*[@src="${URL_CDN}/page_builder/my_website/fnb/banner_02_pc.png"]
 ${text_quang_cao_chinh_sua_giao_dien}       //*[text()='Hãy tạo ra ấn tượng tốt với khách hàng và thúc đẩy họ thực hiện hành động trên trang web của bạn.']
-${text_quang_cao_ver2}                      //*[text()='Cập nhật các tính năng, giao diện website hoàn toàn mới. Đem đến trải nghiệm tốt hơn ']
+${text_quang_cao_ver2}                      //*[text()='Cập nhật các tính năng, giao diện website hoàn toàn mới. Đem đến trải nghiệm tốt hơn']
 ${button_trai_nghiem_ngay}                  //button[text()='Trải nghiệm ngay']
 ${button_chinh_sua_giao_dien}               //button[text()='Chỉnh sửa giao diện']
 ${toggle_on_off_ban_tai_cua_hang}           //p[text()='Bán tại cửa hàng']/parent::div/following-sibling::div/span//input
