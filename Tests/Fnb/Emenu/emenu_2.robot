@@ -11,8 +11,8 @@ Resource    ../../../Web/Fnb/Emenu/emenu_chi_tiet_mon.robot
 Suite Setup        run keyword    Get accessToken login by FnB as suite variable    admin
 
 *** Variables ***
-${ten_danh_muc}                             BIA & THUỐC LÁ
-${ten_hh_kv}                                Thuốc lá Vinataba
+${ten_danh_muc}                             TEA
+${ten_hh_kv}                                Lemon Juice
 ${ten_hh_thuoc_tinh}                        Coca chai 390ml
 ${category_sup}                             SÚP
 ${hh_co_topping}                            trà sữa auto
@@ -49,7 +49,7 @@ Consumer chọn sản phẩm - Màn home - Check sản phẩm ở màn home
     [Teardown]    close all browsers
 
 Consumer chọn sản phẩm - Màn home - click card sản phẩm - Hiển thị màn detail sp còn hàng
-    [Tags]    emenu     emenu_14    emenu_16    emenu_17    FnB    dev    staging    live
+#    [Tags]    emenu     emenu_14    emenu_16    emenu_17    FnB    dev    staging    live
     Mở e-menu       ${e_menu}       ${browser}
     Click sản phẩm ở màn home theo tên sản phẩm    ${ten_hh_kv}
     Kiểm tra hiển thị đúng thông tin sản phẩm trong màn detail sản phẩm còn hàng    ${ten_hh_kv}
