@@ -21,17 +21,19 @@ Kiểm tra luồng Onboard Website và Kiểm tra tất cả sản phẩm đã �
     Click button tiếp theo ở màn hình nhập tên cửa hàng
     Click button Hoàn thành
     Kiểm tra pass qua màn đồng bộ dữ liệu
+
 #    Kiểm tra pass qua màn chúc mừng khởi tạo website thành công
 #    Kiểm tra có popup new feature và đóng popup
 #    Kiểm tra hiển thị popup website khởi tạo thành công
 #    Kiểm tra hiển thị và bỏ qua hướng dẫn thiết lập chung
+
     Kiểm tra kích hoạt website thành công
     [Teardown]    close all browsers
 
 Check iframe trên MHQL FnB
     [Tags]     admin_fnb     AD_FNB_00    fnb    dev    staging    live    smoke
     Đăng nhập quản lý FnB trên Kiotviet    ${web_url}     ${merchant_name}     ${account}    ${password}
-    Kiểm tra đi tới iframe website bán hàng
+    Kiểm tra đi tới iframe website bán hàng từ màn hình Dashboard Fnb
     [Teardown]    close all browsers
 
 *** Keywords ***

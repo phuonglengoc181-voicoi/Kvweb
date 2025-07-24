@@ -88,14 +88,20 @@ Select iframe fnb
     wait until keyword succeeds         1 minute     5 seconds    element should be visible    ${iframe}
     select frame                        ${iframe}
 
-Kiểm tra đi tới iframe website bán hàng
+Kiểm tra đi tới iframe website bán hàng từ màn hình Dashboard Fnb
+    Kiểm tra có popup đăng ký vay vốn VPBank
     mouse over                ${menu_ban_online}
     wait element and click    ${menu_website_ban_hang}
     wait until page finish loading
     Select iframe fnb         ${kvw-iframe-wrapper}
     wait until element is visible    ${button_xem_thuc_don_dien_tu_fnb}
 
+Kiểm tra có popup đăng ký vay vốn VPBank
+    ${check}    run keyword and return status    page should contain element    ${popup_dang_ky_vay_von_vpbank}
+    run keyword if    '${check}'=='True'    click element using js    ${button_close_qc}
+
 *** Variables ***
+${popup_dang_ky_vay_von_vpbank}      //img[@src="https://cdn-ktarget.citigo.com.vn/cms/image/20250718/17528518161707-vp-popup-desktop-1687a6568a65b9.png"]
 ${kvw-iframe-wrapper}                //div[@id="kvw-iframe-wrapper"]/iframe
 ${button_xem_thuc_don_dien_tu_fnb}   //button[text()='Xem thực đơn điện tử']
 ${menu_ban_online}                   //a[normalize-space()='Bán Online']
