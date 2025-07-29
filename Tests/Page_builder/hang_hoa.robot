@@ -51,7 +51,21 @@ kiểm tra button thiết lập nhóm hàng hóa
     Kiểm tra khi click button thiết lập nhóm hàng hóa sẽ mở thêm tab Danh sách nhóm hàng
     [Teardown]    close all browsers
 
+Kiểm tra màn xem nhóm hàng đã chọn, cột "SL hàng hóa" phải được hiển thị
+    [Tags]    page_builder    pb_hang_hoa    hang_hoa_04    retail    dev    staging    live
+    [Documentation]    M2-19064
+    Đi đến page builder
+    Click menu hàng hóa
+    Click button thêm nhóm hàng
+    Click vào phần nhóm hàng đã chọn trong popup Chọn nhóm hàng
+    Kiểm tra cột SL hàng hóa hiển thị số lượng mỗi nhóm hàng
+    [Teardown]    close all browsers
+
 *** Keywords ***
+Kiểm tra cột SL hàng hóa hiển thị số lượng mỗi nhóm hàng
+    ${value}    get text    ${value_sl_hh_dau_tien}
+    should not be empty    ${value}    "Giá trị số lượng hiển thị bị rỗng!"
+
 Kiểm tra khi click button thiết lập nhóm hàng hóa sẽ mở thêm tab Danh sách nhóm hàng
     page should contain element         ${text_gioi_thieu_danh_sach_nhom_hang}
 
@@ -105,3 +119,4 @@ ${nhom_hh_so_5}                 //div[@id='productList-4']
 ${nhom_hh_so_6}                 //div[@id='productList-5']
 ${nhom_hh_so_11}                //div[@id='productList-10']
 ${text_gioi_thieu_danh_sach_nhom_hang}      //p[text()='Tùy chỉnh hiển thị nhóm hàng lên website theo nhu cầu của bạn']
+${value_sl_hh_dau_tien}         ((//div[@role="dialog"])[last()]//tr/td[2])[1]

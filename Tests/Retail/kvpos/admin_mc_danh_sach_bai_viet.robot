@@ -3,8 +3,7 @@ Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/import_api.robot
 Resource    ../../../Web/Retail/kvpos.robot
 Resource    ../../../Web/Retail/danh_sach_bai_viet.robot
-Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
+Suite Setup        run keyword    Get BearerToken as suite variable    admin
 *** Variables ***
 *** Test Cases ***
 Tạo - sửa - xóa danh sách bài viết

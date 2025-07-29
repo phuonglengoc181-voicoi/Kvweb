@@ -6,8 +6,9 @@ Resource    ../../../Web/Retail/theme.robot
 Resource    ../../../Web/Kiot_viet/thiet_lap_website.robot
 Resource    ../../../Web/Retail/gio_hang.robot
 Resource    ../../../Api/api_retail_products.robot
+Resource    ../../../Web/Retail/admin_merchant_danh_sach_san_pham.robot
+
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***
@@ -104,14 +105,30 @@ Quản lý hiển thị - Check thiết lập giá liên hệ
     [Teardown]    close all browsers
 
 Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
-    [Tags]    kvpos     Pos_29      Pos_31     retail    dev    staging    live
+    [Tags]    kvpos     Pos_29     retail    dev    staging    live
     Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Chọn bộ lọc theo trạng thái             Đang hiển thị trên website
     Kiểm tra đúng luồng chọn hàng hóa
-    Chọn bộ lọc theo trạng thái             Bị ẩn khỏi website
+    Chọn bộ lọc theo trạng thái             Đang ẩn trên website
     Chọn bộ lọc theo trạng thái             Tất cả
     [Teardown]    close all browsers
+
+Danh sách hàng hóa - Sort column
+    [Tags]    kvpos     Pos_31      retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu danh sách hàng hóa
+    Chọn hiển thị 100/trang
+    Click button "có sẵn" để sort icon up - từ thấp đến cao
+    Kiểm tra cột có sẵn sắp xếp theo thứ tự tăng dần
+    Click button có sẵn để sort icon down - từ cao đến thấp
+    Kiểm tra cột có sẵn sắp xếp theo thứ tự giảm dần
+    [Teardown]    close all browsers
+
+Danh sách hàng hóa - Bộ lọc - theo hàng hóa, dịch vụ, combo
+    [Tags]    kvpos     Pos_32.1      retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu danh sách hàng hóa
 
 *** Keywords ***
 Kiểm tra sản phẩm hiển thị giá liên hệ trên website

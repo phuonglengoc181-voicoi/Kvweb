@@ -2,12 +2,17 @@
 Resource    ../../../Common/Lib/import.robot
 Resource    ../../../Api/import_api.robot
 Resource    ../../../Web/Retail/kvpos.robot
+Resource    ../../../Web/Retail/admin_merchant_danh_sach_san_pham.robot
 Resource    ../../../Web/Retail/theme.robot
 Resource    ../../../Web/Retail/onboarding_web.robot
 Suite Setup        run keyword    Get BearerToken as suite variable    admin
 
 *** Variables ***
 ${ten_theme_onboarding}             null
+${ten_hh_combo}                     combo test onboarding
+${ma_hh_combo}                      combotestonboarding
+${ten_hh_dich_vu}                   hh dịch vụ onboarding
+${ma_hh_dich_vu}                    hhdichvuonboarding
 *** Test Cases ***
 Kiểm tra luồng Onboard Website và Kiểm tra truy cập website thành công
     [Tags]     Onboarding    Onboarding_01    retail    salon   hotel    dev    staging    live
@@ -48,6 +53,30 @@ Kiểm tra đồng bộ tất cả sản phẩm sau khi Onboard Website
     Click button xem website và kiểm tra kích hoạt website thành công
     ${dict_product_kvw}    Tạo Dics thông tin tên hàng hóa + giá bán trong phần danh sách hàng hóa Admin Merchant
     Kiểm tra đã đồng bộ hết tất cả sản phẩm ngay sau khi Onboard Website    ${dict_product_retail}    ${dict_product_kvw}
+    [Teardown]    close all browsers
+
+Kiểm tra ẩn hàng combo và dịch vụ sau khi Onboard Website
+    [Documentation]    case này cancel https://citigo.atlassian.net/browse/M2-19097
+#    [Tags]     Onboarding     Onboarding_02    retail    dev    staging    live
+    Reset merchant về trạng thái chưa onboard      ${merchant_name}       ${platform}
+    Đi đến màn hình admin merchant
+    Click button khởi tạo ngay
+    Click button tiếp tục ở màn hình Bạn kinh doanh mặt hàng gì?
+    Click button tùy chỉnh từ mẫu có sẵn
+    Click button tiếp theo ở màn hình nhập tên cửa hàng
+    Chọn 1 theme bất kỳ làm giao diện website và click button hoàn thành
+    Chờ load xong màn đồng bộ dữ liệu
+    Kiểm tra bắn ra newtab hiển thị toast website của bạn đã sẵn sàng
+    Xuất bản website
+    @{windows}                          get window handles
+    switch window                       ${windows}[0]
+    Kiểm tra hiển thị và tắt popup nâng cấp website với 200 mẫu giao diện mới
+    Kiểm tra hiển thị và tắt popup 94% shop có lượt truy cập cao
+    Click menu danh sách hàng hóa
+    Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     ${ma_hh_combo}            ${ten_hh_combo}
+    Kiểm tra hàng hóa đang ẩn trong bảng danh sách hàng hóa    ${ten_hh_combo}
+    Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm     ${ma_hh_dich_vu}            ${ten_hh_dich_vu}
+    Kiểm tra hàng hóa đang ẩn trong bảng danh sách hàng hóa    ${ten_hh_dich_vu}
     [Teardown]    close all browsers
 
 *** Keywords ***

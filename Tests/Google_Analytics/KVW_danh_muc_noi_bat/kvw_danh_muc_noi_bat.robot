@@ -23,7 +23,7 @@ mc_catetop
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
     Kiểm tra đang ở màn hình analytics theo Properties & App    ${properties&app_retail}
@@ -43,7 +43,7 @@ mc_catetop_arrange
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click button điều chỉnh thứ tự
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -64,7 +64,7 @@ mc_catetop_create
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click button tạo danh mục
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -85,7 +85,7 @@ mc_catetop_display
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click toggle tắt/bật danh mục sản phẩm đầu tiên
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -106,7 +106,7 @@ mc_catetop_delete
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click thao tác xóa danh mục nổi bật đầu tiên và ấn nút hủy
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -127,7 +127,7 @@ mc_catetop_edit
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click sửa danh mục nổi bật đầu tiên
 #Lấy số event count trên Realtime report Google Analytics lần 2
     Đăng nhập vào Google Analytics      ${account_GA}       ${password_GA}
@@ -148,7 +148,7 @@ mc_catetop_arrange_addjust
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click button điều chỉnh thứ tự
     Click button di chuyển xuống dưới của danh mục sản phẩm đầu tiên
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -170,7 +170,7 @@ mc_catetop_arrange_addjust_close
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click button điều chỉnh thứ tự
     Click button di chuyển xuống dưới của danh mục sản phẩm đầu tiên
     Click button hủy
@@ -193,7 +193,7 @@ mc_catetop_create_name
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click button tạo danh mục
     Click textbox nhập tên danh mục hiển thị
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -215,7 +215,7 @@ mc_catetop_create_addproduct
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click button tạo danh mục
     Click button thêm sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -237,7 +237,7 @@ mc_catetop_create_cf
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click button tạo danh mục
     Click button hủy
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -259,7 +259,7 @@ mc_catetop_edit_name
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click sửa danh mục nổi bật đầu tiên
     Click textbox nhập tên danh mục hiển thị
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -281,7 +281,7 @@ mc_catetop_edit_addproduct
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click sửa danh mục nổi bật đầu tiên
     Click button thêm sản phẩm
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -303,7 +303,7 @@ mc_catetop_edit_arange
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click sửa danh mục nổi bật đầu tiên
     Click button xóa sản phẩm đầu tiên trong danh sách
 #Lấy số event count trên Realtime report Google Analytics lần 2
@@ -325,7 +325,7 @@ mc_catetop_edit_cf
     Set testcase pass nếu event count khác 0    ${event_count_1}
 #thao tác trên KV
     Đi đến màn hình admin merchant
-    Click menu danh mục sản phẩm nổi bật
+    Click menu danh mục nổi bật
     Click sửa danh mục nổi bật đầu tiên
     Click button xác nhận
 #Lấy số event count trên Realtime report Google Analytics lần 2

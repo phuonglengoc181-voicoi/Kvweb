@@ -71,7 +71,70 @@ Click button ẩn nhóm hàng được chọn
     wait element and click          ${button_an}
     wait until element is visible   ${toast_da_an_1_san_pham}
 
+Lấy trạng thái ẩn/hiện của hàng hóa trong bảng danh sách hàng hóa
+    [Documentation]    gọi key "Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm" trước
+    [Arguments]    ${ten_hh_kv}
+    ${status}    wait element and get text    //p[text()='${ten_hh_kv}']//ancestor::td//following-sibling::td[last()]//button/p
+    [Return]    ${status}
+
+Kiểm tra hàng hóa đang ẩn trong bảng danh sách hàng hóa
+    [Arguments]    ${ten_hh_kv}
+    ${status}    Lấy trạng thái ẩn/hiện của hàng hóa trong bảng danh sách hàng hóa    ${ten_hh_kv}
+    should be equal as strings    ${status}    Ẩn
+
+Click button "có sẵn" để sort icon up - từ thấp đến cao
+    FOR    ${i}    IN RANGE    3
+        wait element and click    ${button_co_san}
+        ${check}    run keyword and return status    page should contain element    ${co_san_sort_up_icon}
+        exit for loop if    ${check}
+    END
+
+Click button có sẵn để sort icon down - từ cao đến thấp
+    FOR    ${i}    IN RANGE    3
+        wait element and click    ${button_co_san}
+        ${check}    run keyword and return status    page should contain element    ${co_san_sort_down_icon}
+        exit for loop if    ${check}
+    END
+
+Chọn hiển thị 100/trang
+    scroll down on page
+    wait element and click              ${items_per_page_dropdown}
+    wait element and click              ${100/trang}
+    wait until table finish loading
+
+Kiểm tra cột có sẵn sắp xếp theo thứ tự tăng dần
+    ${list}    Create List
+    ${elements}    Get WebElements    ${xpath_value_cot_co_san}
+    FOR    ${i}    IN    @{elements}
+        ${text}    Get Text    ${i}
+        ${check}    run keyword and return status    Convert To Integer    ${text}
+        ${number}      run keyword if    ${check}    Convert To Integer    ${text}
+        run keyword if    ${check}    Append To List    ${list}    ${number}    ELSE    Append To List    ${list}    ${text}
+    END
+    Remove Values From List    ${list}    ---
+    ${sorted_list}    Copy List    ${list}
+    Sort List    ${sorted_list}
+    Should Be Equal    ${list}    ${sorted_list}
+
+Kiểm tra cột có sẵn sắp xếp theo thứ tự giảm dần
+    ${list}    Create List
+    ${elements}    Get WebElements    ${xpath_value_cot_co_san}
+    FOR    ${i}    IN    @{elements}
+        ${text}    Get Text    ${i}
+        ${check}    run keyword and return status    Convert To Integer    ${text}
+        ${number}      run keyword if    ${check}    Convert To Integer    ${text}
+        run keyword if    ${check}    Append To List    ${list}    ${number}    ELSE    Append To List    ${list}    ${text}
+    END
+    Remove Values From List    ${list}    ---
+    ${sorted_list}    Copy List    ${list}
+    sort list    ${sorted_list}
+    reverse list    ${sorted_list}
+    Should Be Equal    ${list}    ${sorted_list}
+
 *** Variables ***
+${xpath_value_cot_co_san}                           //p[text()='Tất cả ']/parent::div/following-sibling::div//tbody/tr/td[5]
+${100/trang}                                        //li[@data-value="100"]
+${items_per_page_dropdown}                          //p[text()='Hiển thị: ']/following-sibling::div
 ${icon_sort_ten_san_pham}                           (//*[text()="Tên sản phẩm"]/following-sibling::div)[1]
 ${textbox_search_ten_san_pham}                      //*[@placeholder="Nhập tên, mã sản phẩm"]
 ${button_bo_loc}                                    //button[text()="Bộ lọc"]
@@ -96,3 +159,6 @@ ${button_hien_thi_hang_hoa}                         //*[text()='Hiển thị hà
 ${button_an_hang_hoa}                               //*[text()='Ẩn hàng hóa']
 ${button_hien_thi_gia_ban}                          //*[text()='Hiển thị giá bán']
 ${button_hien_thi_gia_lien_he}                      //*[text()='Hiển thị giá liên hệ']
+${co_san_sort_up_icon}                              //p[text()='Có sẵn']/following-sibling::*//*[contains(@d,'M182.6 41.4c')]
+${co_san_sort_down_icon}                            //p[text()='Có sẵn']/following-sibling::*//*[contains(@d,'M182.6 470.6c')]
+${button_co_san}                                    //p[text()='Có sẵn']

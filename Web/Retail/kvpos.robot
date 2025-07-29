@@ -155,9 +155,8 @@ Click menu thiết kế banner
     wait element and click          ${menu_thiet_ke_banner}
     wait until page finish loading
 
-Click menu danh mục sản phẩm nổi bật
+Click menu danh mục nổi bật
     wait element and click          ${menu_danh_muc_san_pham_noi_bat}
-    run keyword and ignore error    wait element and click    ${button_kham_pha_ngay}
     wait until page finish loading
 
 Kiểm tra hiển thị và click btn khám phá thêm về kho giao diện
@@ -271,6 +270,7 @@ Kiểm tra hiển thị sdt lên header website
 
 Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
     [Arguments]    ${keyword_tim_kiem}     ${ten_hang_hoa}
+    clear text using js
     wait element and input text         ${textbox_nhap_ten_ma_san_pham}     ${keyword_tim_kiem}
     press keys                          ${textbox_nhap_ten_ma_san_pham}     ENTER
     sleep    2s
@@ -278,7 +278,7 @@ Tìm kiếm sản phẩm trong màn hình danh sách sản phẩm
     press keys                          ${textbox_nhap_ten_ma_san_pham}     ENTER
     wait until page finish loading
     ${ten_hang_hoa}    convert to lower case    ${ten_hang_hoa}
-    ${ten_hang_hoa}    Get First Character And Capitalize    ${ten_hang_hoa}
+#    ${ten_hang_hoa}    Get First Character And Capitalize    ${ten_hang_hoa}
     page should contain element         //p[text()="${ten_hang_hoa}"]
 
 Ẩn hàng hóa lên website

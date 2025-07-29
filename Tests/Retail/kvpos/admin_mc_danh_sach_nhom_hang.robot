@@ -4,7 +4,6 @@ Resource    ../../../Api/import_api.robot
 Resource    ../../../Web/Retail/kvpos.robot
 Resource    ../../../Web/Retail/admin_merchant_danh_sach_nhom_hang.robot
 Suite Setup        run keywords    Get BearerToken as suite variable    admin
-...                AND    Áp dụng giao diện Tạp hóa MINIMARK
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_kv}     ${ten_hh_kv}     Nước ngọt    7000    6500
 ...                AND    Kiểm tra hàng hóa KV đã được tạo     ${ma_hh_het_hang}     ${ten_hh_het_hang}     Nước ngọt    7000    1000    0
 *** Variables ***

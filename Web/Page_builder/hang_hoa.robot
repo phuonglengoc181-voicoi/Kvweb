@@ -52,7 +52,13 @@ Chọn số lượng nhóm hàng hóa hiển thị
 Click button thiết lập nhóm hàng hóa
     wait element and click          ${button_thiet_lap_nhom_hang_hoa}
 
+Click button thêm nhóm hàng
+    wait element and click    ${button_them_nhom_hang}
+
+Click vào phần nhóm hàng đã chọn trong popup Chọn nhóm hàng
+    wait element and click    ${nhom_hang_da_chon}
 *** Variables ***
+${nhom_hang_da_chon}                            //p[text()='Đã chọn ']/span
 ${button_pb_productlist_back}                   //*[text()='Hàng hoá']/preceding-sibling::button
 ${button_thiet_lap_nhom_hang_hoa}               //button[text()=' Thiết lập nhóm hàng hoá']
 ${button_thay_doi_bo_cuc_hien_thi}              //button[text()='Thay đổi']
@@ -65,3 +71,4 @@ ${nhom_hh_6}                                    //*[text()='Nhóm hàng hóa 6']
 ${sl_hien_thi}                                  //div[contains(text(),'nhóm hàng')]
 ${title_chon_bo_cuc}                            //p[text()='Chọn bố cục']
 ${toggle_pb_productlist_display}                //*[text()='Hàng hóa']/parent::div/following-sibling::span
+${button_them_nhom_hang}                        //div[@aria-label="Thêm nhóm hàng"]
