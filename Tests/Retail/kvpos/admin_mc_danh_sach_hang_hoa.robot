@@ -21,6 +21,7 @@ ${ten_hh_het_hang}      Pepsi chai 390ml
 ${ten_hh_km_web}        Chai nước km web
 ${ma_hh_km_web}         chaikmweb
 ${ten_hh_dich_vu}       Coca dịch vụ
+${ten_hh_combo}         Combo test onboarding
 *** Test Cases ***
 Thiết lập hiển thị - Checkbox/uncheck hàng hóa dịch vụ - Hiển thị/không hiển thị hàng dịch vụ trên website bán hàng
     [Tags]    kvpos     Pos_16    retail    dev    staging    live
@@ -105,12 +106,13 @@ Quản lý hiển thị - Check thiết lập giá liên hệ
     [Teardown]    close all browsers
 
 Quản lý hiển thị - Áp dụng bộ lọc - chọn hàng hóa
-    [Tags]    kvpos     Pos_29     retail    dev    staging    live
+    [Tags]    kvpos     Pos_29.1     retail    dev    staging    live
     Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
     Chọn bộ lọc theo trạng thái             Đang hiển thị trên website
     Kiểm tra đúng luồng chọn hàng hóa
     Chọn bộ lọc theo trạng thái             Đang ẩn trên website
+    Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng    ${ten_hh_combo}
     Chọn bộ lọc theo trạng thái             Tất cả
     [Teardown]    close all browsers
 
@@ -126,11 +128,39 @@ Danh sách hàng hóa - Sort column
     [Teardown]    close all browsers
 
 Danh sách hàng hóa - Bộ lọc - theo hàng hóa, dịch vụ, combo
-    [Tags]    kvpos     Pos_32.1      retail    dev    staging    live
+    [Tags]    kvpos     Pos_29.2      retail    dev    staging    live
     Đi đến màn hình admin merchant
     Click menu danh sách hàng hóa
+    Chọn bộ lọc theo loại hàng    Hàng hóa
+    Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng    ${ten_hh_kv}
+    Clear tất cả bộ lọc trong màn danh sách hàng hóa
+    Chọn bộ lọc theo loại hàng    Dịch vụ
+    Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng    ${ten_hh_dich_vu}
+    Clear tất cả bộ lọc trong màn danh sách hàng hóa
+    Chọn bộ lọc theo loại hàng    Combo - Đóng gói
+    Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng    ${ten_hh_combo}
+    [Teardown]    close all browsers
+
+Danh sách hàng hóa - Bộ lọc theo tồn kho - còn hàng, hết hàng, tất cả
+    [Tags]    kvpos     Pos_29.3      retail    dev    staging    live
+    Đi đến màn hình admin merchant
+    Click menu danh sách hàng hóa
+    Chọn bộ lọc theo tồn kho    Còn hàng trong kho
+    Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng    ${ten_hh_kv}
+    Chọn bộ lọc theo tồn kho    Hết hàng trong kho
+    Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng    ${ten_hh_het_hang}
+    Chọn bộ lọc theo tồn kho    Tất cả
+    Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng    ${ten_hh_het_hang}
+    Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng    ${ten_hh_kv}
+    [Teardown]    close all browsers
 
 *** Keywords ***
+Kiểm tra bảng danh sách hàng hóa hiển thị đúng hàng hóa theo bộ lọc vừa áp dụng
+    [Arguments]    ${ten_sp}
+    ${check}    run keyword and return status    wait until element is visible    //p[text()='${ten_sp}']
+    ${ten_sp}    run keyword if    '${check}'=='False'    convert to lower case    ${ten_sp}
+    run keyword if    '${check}'=='False'    wait until element is visible    //p[text()='${ten_sp}']
+
 Kiểm tra sản phẩm hiển thị giá liên hệ trên website
     [Arguments]    ${ten_sp}
     wait until page contains element    //*[text()="${ten_sp}"]/ancestor::div[contains(@class,"MuiGrid-root MuiGrid-item")]//button[text()="Liên hệ"]       30s

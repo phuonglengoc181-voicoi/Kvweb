@@ -131,7 +131,45 @@ Kiểm tra cột có sẵn sắp xếp theo thứ tự giảm dần
     reverse list    ${sorted_list}
     Should Be Equal    ${list}    ${sorted_list}
 
+Clear tất cả bộ lọc trong màn danh sách hàng hóa
+    ${count}    get element count    ${button_cancel_filter}
+    FOR    ${i}    IN RANGE    ${count}
+        click element    ${button_cancel_filter}
+    END
+
+Chọn bộ lọc theo trạng thái
+    [Documentation]    có 3 trạng thái : Tất cả, Đang hiển thị trên website, Bị ẩn khỏi website
+    [Arguments]    ${trang_thai}=Đang hiển thị trên website
+    wait element and click          ${button_bo_loc}
+    wait element and click          ${dropdown_list_bo_loc_trang_thai}
+    wait element and click          //p[text()="${trang_thai}"]
+    wait element and click          ${button_ap_dung_bo_loc}
+    wait until element is visible    //span[text()="Trạng thái: ${trang_thai}"]
+    wait until page finish loading
+
+Chọn bộ lọc theo loại hàng
+    [Documentation]     có 3 option : Hàng hóa, Dịch vụ, Combo - Đóng gói
+    [Arguments]    ${loai_hang}=Hàng hóa
+    wait element and click          ${button_bo_loc}
+    wait element and click          ${dropdown_list_bo_loc_loai_hang}
+    wait element and click          //li[text()="${loai_hang}"]
+    wait element and click          ${button_ap_dung_bo_loc}
+    wait until element is visible   //span[text()="Loại hàng: ${loai_hang}"]
+
+Chọn bộ lọc theo tồn kho
+    [Documentation]     có 3 option : Còn hàng trong kho, Hết hàng trong kho, Tất cả
+    [Arguments]    ${filter_ton_kho}=Còn hàng trong kho
+    wait element and click          ${button_bo_loc}
+    click element using js          ${dropdown_list_ton_kho}
+    wait element and click          //li[text()="${filter_ton_kho}"]
+    wait element and click          ${button_ap_dung_bo_loc}
+    wait until element is visible   //span[text()="Tồn kho: ${filter_ton_kho}"]
+
 *** Variables ***
+${dropdown_list_bo_loc_trang_thai}                  //p[text()="Bộ lọc"]/parent::div/following-sibling::div//p[text()="Trạng thái"]/following-sibling::div
+${dropdown_list_bo_loc_loai_hang}                   //input[@placeholder="Chọn loại hàng"]/following-sibling::div/button
+${dropdown_list_ton_kho}                            //p[text()='Chọn trạng thái tồn kho']/parent::div
+${button_cancel_filter}                             //*[@data-testid="CancelIcon"]
 ${xpath_value_cot_co_san}                           //p[text()='Tất cả ']/parent::div/following-sibling::div//tbody/tr/td[5]
 ${100/trang}                                        //li[@data-value="100"]
 ${items_per_page_dropdown}                          //p[text()='Hiển thị: ']/following-sibling::div
